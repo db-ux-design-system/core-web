@@ -66,6 +66,8 @@ jobs:
         env:
           # `gh actions-lock --verify` resolves action refs against GitHub.
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Plain-text failure report, printed again by the failing step below.
+          VALIDATION_REPORT_FILE: ${{ runner.temp }}/validation-report.txt
         run: |
           pnpm run validate && exit_code=0 || exit_code=$?
           echo "exit_code=$exit_code" >> $GITHUB_OUTPUT
@@ -103,7 +105,19 @@ jobs:
 
       - name: ❌ Fail on unfixable issues
         if: ${{ steps.orchestrator.outputs.exit_code == '1' }}
+        env:
+          VALIDATION_REPORT_FILE: ${{ runner.temp }}/validation-report.txt
+        shell: bash
         run: |
-          echo "::error title=Validation failed::Checks failed and could not be auto-fixed. See the job summary and the annotations for the failing checks."
-          echo "Please review the orchestrator output above and fix remaining issues manually."
+          report="Checks failed and could not be auto-fixed."
+          if [ -s "$VALIDATION_REPORT_FILE" ]; then
+            report="$(cat "$VALIDATION_REPORT_FILE")"
+          fi
+          echo "$report"
+          # Escape for a workflow command so the report shows up in the job's
+          # error annotation, not only in the summary.
+          report="${report//'%'/'%25'}"
+          report="${report//$'\r'/'%0D'}"
+          report="${report//$'\n'/'%0A'}"
+          echo "::error title=Validation failed::${report}"
           exit 1

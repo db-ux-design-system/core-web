@@ -9,7 +9,7 @@
 //   2 - Checks failed, fixes produced file changes
 
 import { spawn, type ChildProcess } from 'node:child_process';
-import { appendFileSync } from 'node:fs';
+import { appendFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
@@ -575,13 +575,28 @@ const maxLocationAnnotations = 10;
 
 // Prints which checks failed and why. In GitHub Actions this also emits
 // `::error` annotations and writes the job summary.
-export function printFailureReport(results: CheckResult[]): void {
+export type FailureReportOptions = {
+	// Emit `::error` annotations (GitHub Actions only).
+	annotate?: boolean;
+	// Markdown job summary file ($GITHUB_STEP_SUMMARY).
+	summaryFile?: string;
+	// Plain-text copy of the report, so a later workflow step can print it
+	// again right where the job fails.
+	reportFile?: string;
+};
+
+export function printFailureReport(
+	results: CheckResult[],
+	options: FailureReportOptions = {}
+): void {
 	const failed = results.filter((r) => !r.passed);
 	if (failed.length === 0) {
 		return;
 	}
 
-	log(`\n❌ ${failed.length} check(s) failed:`);
+	const headline = `❌ ${failed.length} check(s) failed:`;
+	const plain: string[] = [headline];
+	log(`\n${headline}`);
 	const summary: string[] = [
 		`## ❌ ${failed.length} check(s) failed`,
 		'',
@@ -595,15 +610,17 @@ export function printFailureReport(results: CheckResult[]): void {
 			? 'timed out'
 			: `exit code ${result.exitCode ?? 'unknown'}`;
 		const tail = tailOutput(result.output ?? '');
-		log(`\n─── ${result.name} (${reason}) ───`);
+		const title = `─── ${result.name} (${reason}) ───`;
+		log(`\n${title}`);
 		log(tail || '(no output)');
+		plain.push('', title, tail || '(no output)');
 
 		summary.push(`| \`${result.name}\` | ${reason} |`);
 		details.push(
 			`<details><summary><code>${result.name}</code> (${reason})</summary>\n\n\`\`\`text\n${tail || '(no output)'}\n\`\`\`\n\n</details>`
 		);
 
-		if (!isGitHubActions) {
+		if (!options.annotate) {
 			continue;
 		}
 
@@ -621,16 +638,20 @@ export function printFailureReport(results: CheckResult[]): void {
 		}
 	}
 
-	const summaryFile = process.env.GITHUB_STEP_SUMMARY;
-	if (summaryFile) {
+	// The summary and report files are a nicety, never fail the run because of them.
+	if (options.summaryFile) {
 		try {
 			appendFileSync(
-				summaryFile,
+				options.summaryFile,
 				`${summary.join('\n')}\n\n${details.join('\n\n')}\n`
 			);
-		} catch {
-			// The summary is a nicety, never fail the run because of it.
-		}
+		} catch {}
+	}
+
+	if (options.reportFile) {
+		try {
+			writeFileSync(options.reportFile, `${plain.join('\n')}\n`);
+		} catch {}
 	}
 }
 
@@ -749,6 +770,7 @@ export async function orchestrate(
 		totalTimeoutMs?: number;
 		spawnFn?: typeof spawnCommand;
 		detectChangesFn?: typeof hasFileChanges;
+		failureReport?: FailureReportOptions;
 	}
 ): Promise<OrchestratorResult> {
 	const timeout = options?.totalTimeoutMs ?? totalTimeoutMs;
@@ -842,7 +864,7 @@ export async function orchestrate(
 		if (!hasFilesChanged) {
 			log('❌ Fixes did not produce file changes. Exiting with code 1.');
 			printSummaryTable(results);
-			printFailureReport(results);
+			printFailureReport(results, options?.failureReport);
 			return {
 				exitCode: exitUnfixable,
 				checkResults: results,
@@ -853,7 +875,7 @@ export async function orchestrate(
 
 		log('✅ Fixes applied. Exiting with code 2.');
 		printSummaryTable(results);
-		printFailureReport(results);
+		printFailureReport(results, options?.failureReport);
 		return {
 			exitCode: exitFixedWithChanges,
 			checkResults: results,
@@ -873,7 +895,13 @@ const isDirectExecution = process.argv.some(
 );
 if (isDirectExecution) {
 	log('🏁 Self-Healing CI Orchestrator starting...');
-	const result = await orchestrate();
+	const result = await orchestrate(checkFixMap, {
+		failureReport: {
+			annotate: isGitHubActions,
+			summaryFile: process.env.GITHUB_STEP_SUMMARY,
+			reportFile: process.env.VALIDATION_REPORT_FILE
+		}
+	});
 	log(`🏁 Orchestrator finished with exit code ${result.exitCode}`);
 	// eslint-disable-next-line unicorn/no-process-exit
 	process.exit(result.exitCode);
