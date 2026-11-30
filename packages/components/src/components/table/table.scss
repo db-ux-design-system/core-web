@@ -79,7 +79,16 @@
 	}
 }
 
-%divider {
+/*
+ * The structure of the table (divider, variant, sticky header, grid, cells)
+ * is applied inside `@scope (.db-table) to (.db-table)` at the end of this
+ * file. That way the rules of a table never reach the elements of a table
+ * nested in it, e.g. in a drawer opened from a cell. A descendant selector
+ * like `.db-table tr` would match them, too.
+ * `@extend` has to stay out of the scope: Sass would place the extending
+ * selector at the position of the placeholder, outside of the `@scope`.
+ */
+@mixin divider {
 	&:is([data-divider="none"], [data-divider="vertical"]) {
 		table {
 			border-block-end: component.$component-border;
@@ -117,7 +126,7 @@
 	}
 }
 
-%set-grid-cells {
+@mixin set-grid-cells {
 	// `--db-table-columns` takes a plain number of equally sized columns.
 	// Without it, this custom property is invalid and the `var()` fallbacks
 	// below take over (detected column count or no explicit tracks).
@@ -225,7 +234,7 @@
 	}
 }
 
-%variant {
+@mixin variant {
 	&:not([data-variant]),
 	&[data-variant="flat"],
 	&[data-variant="zebra"] {
@@ -259,6 +268,45 @@
 					#{component.$component-border}
 				);
 			}
+
+			/*
+			 * Expandable row: a cell with a <details> is `display: contents`
+			 * (see table-row.scss) and renders no border. When it is the
+			 * first or last cell, the row draws the frame instead. As a
+			 * subgrid, the row border lines up with the cell borders of the
+			 * other rows and also spans the opened details content.
+			 * `:where()` keeps the specificity low, so the card border of the
+			 * list layout (mobileVariant="list") still wins on small screens.
+			 */
+			&:where(
+				:has(
+					> :is(td, th):first-child > details,
+					> :is(db-table-header-cell, db-table-data-cell):first-child
+						> :is(td, th)
+						> details
+				)
+			) {
+				// stylelint-disable-next-line db-ux/use-border-width, db-ux/use-border-color
+				border-inline-start: var(
+					--db-table-divider-inline-start,
+					#{component.$component-border}
+				);
+			}
+
+			&:where(
+				:has(
+					> :is(td, th):last-child > details,
+					> :is(db-table-header-cell, db-table-data-cell):last-child
+						> :is(td, th)
+						> details
+				)
+			) {
+				// stylelint-disable-next-line db-ux/use-border-width, db-ux/use-border-color
+				border-inline-end: var(
+					--db-table-divider-inline-end,
+					#{component.$component-border}
+				);
+			}
 		}
 	}
 
@@ -272,7 +320,7 @@
 
 		thead {
 			tr[data-sub-header-emphasis="weak"] {
-				@extend %sub-header-strong;
+				@include table-components.sub-header-strong;
 			}
 		}
 
@@ -300,9 +348,15 @@
 				border-color: transparent;
 			}
 
-			// Space between multiple items in a cell (e.g. text and button),
-			// only in the list layout, the regular table keeps its spacing
-			:is(.db-table-data-cell, .db-table-header-cell) {
+			/*
+			 * Space between multiple elements in a cell (e.g. tag and button),
+			 * only in the list layout, the regular table keeps its spacing.
+			 * A cell with a single element gets no gap, otherwise the gap
+			 * would add to the space between the header label and the content.
+			 */
+			:is(.db-table-data-cell, .db-table-header-cell):has(
+				> :nth-child(2)
+			) {
 				gap: variables.$db-spacing-fixed-xs;
 			}
 
@@ -357,6 +411,17 @@
 						> :is(#{custom-elements.$custom-elements}) > * {
 							justify-self: end;
 						}
+					}
+
+					/*
+					 * Expandable row: without a header label the cell has no
+					 * explicit columns, so its implicit column would only be as
+					 * wide as the summary while the row is collapsed and the
+					 * centered summary would stick to the start. One full-width
+					 * column keeps it centered, collapsed or expanded.
+					 */
+					&:not([data-header]):has(> details) {
+						grid-template-columns: minmax(0, 1fr);
 					}
 				}
 			}
@@ -442,7 +507,7 @@
 	}
 }
 
-%sticky-header {
+@mixin sticky-header {
 	&[data-sticky-header="both"],
 	&[data-sticky-header="horizontal"] {
 		thead {
@@ -487,10 +552,7 @@
 }
 
 .db-table {
-	@extend %divider;
-	@extend %variant;
 	@extend %sizes;
-	@extend %sticky-header;
 
 	container-type: inline-size;
 	inline-size: 100%;
@@ -504,10 +566,6 @@
 	&[data-width="full"] {
 		// A full-width table may be wider than its wrapper -> allow horizontal scrolling
 		overflow-x: auto;
-
-		table {
-			inline-size: inherit;
-		}
 	}
 
 	&[data-width="auto"] {
@@ -521,39 +579,61 @@
 		// No overflow-x here: the table is fit-content and centered, so it never
 		// exceeds the wrapper width. (Setting overflow-x: visible would be promoted
 		// to auto by the browser because overflow-y is auto.)
+	}
+}
+
+/*
+ * Everything inside of the table. The scope ends at the next `.db-table`, so
+ * a table nested in this one (e.g. in a drawer opened from a cell) is styled
+ * by its own attributes only.
+ */
+@scope (.db-table) to (.db-table) {
+	:scope {
+		@include divider;
+		@include variant;
+		@include sticky-header;
+
+		&:not([data-width]),
+		&[data-width="full"] {
+			table {
+				inline-size: inherit;
+			}
+		}
+
+		&[data-width="auto"] {
+			table {
+				--db-table-columns-size: auto;
+
+				inline-size: fit-content;
+			}
+		}
 
 		table {
-			--db-table-columns-size: auto;
+			@include set-grid-cells;
 
-			inline-size: fit-content;
+			display: grid;
+
+			caption {
+				// Spans all explicit tracks, including a custom
+				// `--db-table-grid-template-columns` beyond the detected column counts
+				grid-column: 1 / -1;
+				padding: variables.$db-spacing-fixed-xs
+					variables.$db-spacing-fixed-sm;
+				font-weight: bold;
+				text-align: start;
+			}
 		}
-	}
 
-	table {
-		@extend %set-grid-cells;
-
-		display: grid;
-
-		caption {
-			// Spans all explicit tracks, including a custom
-			// `--db-table-grid-template-columns` beyond the detected column counts
-			grid-column: 1 / -1;
-			padding: variables.$db-spacing-fixed-xs
-				variables.$db-spacing-fixed-sm;
-			font-weight: bold;
-			text-align: start;
+		&:not([data-show-caption="true"]) {
+			caption {
+				@include helpers.a11y-visually-hidden;
+			}
 		}
-	}
 
-	&:not([data-show-caption="true"]) {
-		caption {
-			@extend %a11y-visually-hidden;
+		:is(th, td) {
+			// Holds spacing tokens only, set per size in %sizes
+			/* stylelint-disable-next-line db-ux/use-spacings */
+			padding: var(--db-table-cell-padding);
 		}
-	}
-
-	:is(th, td) {
-		// Holds spacing tokens only, set per size in %sizes
-		/* stylelint-disable-next-line db-ux/use-spacings */
-		padding: var(--db-table-cell-padding);
 	}
 }
