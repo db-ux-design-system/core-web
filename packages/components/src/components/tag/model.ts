@@ -7,6 +7,7 @@ import type {
 	IconProps,
 	NoTextProps,
 	OverflowProps,
+	PropOverridesType,
 	SemanticProps,
 	ShowIconProps
 } from '../../shared/model';
@@ -52,8 +53,38 @@ export type DBTagDefaultProps = {
 	value?: string;
 };
 
+/**
+ * Mirrors the DOM tree of the remove button: `propOverrides.removeButton` targets the `<button>`,
+ * `propOverrides.removeButton.tooltip` targets the `DBTooltip` inside of it.
+ */
+export type DBTagPropOverridesType = PropOverridesType & {
+	removeButton?: PropOverridesType & {
+		tooltip?: Pick<
+			DBTooltipProps,
+			| 'id'
+			| 'className'
+			| 'variant'
+			| 'emphasis'
+			| 'placement'
+			| 'showArrow'
+			| 'wrap'
+			| 'animation'
+			| 'delay'
+			| 'width'
+		>;
+	};
+};
+
+export type DBTagPropOverridesProps = {
+	/**
+	 * Allows overriding props of nested elements: `id`, `removeButton` (the remove `<button>`) and `removeButton.tooltip` (its `DBTooltip`, e.g. `emphasis`, `placement`). The text of the tooltip is taken from `removeButton`.
+	 */
+	propOverrides?: DBTagPropOverridesType;
+};
+
 export type DBTagProps = DBTagDefaultProps &
 	GlobalProps &
+	DBTagPropOverridesProps &
 	IconProps &
 	SemanticProps &
 	OverflowProps &
