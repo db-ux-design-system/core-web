@@ -104,7 +104,7 @@
     "accessibility-checker-engine": "4.0.35",
     "cspell": "10.5.2",
     "eslint": "10.15.0",
-    "eslint-config-prettier": "10.1.8",
+    "eslint-config-prettier": "10.1.9",
     "eslint-config-xo": "8.0.0",
     "eslint-plugin-package-json": "1.14.0",
     "http-server": "14.1.1",
