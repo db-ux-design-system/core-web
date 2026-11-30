@@ -11,6 +11,7 @@ import type {
 	SemanticProps,
 	ShowIconProps
 } from '../../shared/model';
+import type { DBTooltipProps } from '../tooltip/model';
 
 export const TagBehaviorList = ['static', 'removable'] as const;
 export type TagBehaviorType = (typeof TagBehaviorList)[number];
