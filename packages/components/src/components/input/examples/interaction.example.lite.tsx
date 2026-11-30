@@ -102,14 +102,13 @@ export default function InputInteraction() {
 				type="time"
 				dataList={timeDataList}
 			/>
-			<div data-sb-ignore="true">
+			<div data-sb-ignore="true" data-testid="input-required-runtime">
 				<DBButton
 					data-testid="input-required-toggle"
 					onClick={() => state.toggleRequired()}>
 					Toggle required
 				</DBButton>
 				<DBInput
-					id="input-required-runtime"
 					label="Label"
 					validation="invalid"
 					required={state.inputRequired}

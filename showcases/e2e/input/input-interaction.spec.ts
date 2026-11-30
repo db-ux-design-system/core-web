@@ -179,11 +179,12 @@ test.describe('DBInput invalid message', () => {
 		path,
 		example,
 		async run({ content }) {
-			// Angular also puts the id on the db-input host
-			const input = content.locator('input#input-required-runtime');
-			const message = content.locator(
-				'#input-required-runtime-invalid-message'
-			);
+			// No id on the DBInput: Angular also puts it on the db-input host, which breaks the label association
+			const container = content.getByTestId('input-required-runtime');
+			const input = container.locator('input');
+			const message = container
+				.locator('.db-infotext[data-semantic="critical"]')
+				.first();
 
 			// Natively valid: only the fallback is available
 			await expect(message).toHaveText('TODO: Add an invalidMessage');
