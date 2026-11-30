@@ -15,6 +15,20 @@ test.describe('DBAccordion', () => {
 	});
 
 	runInteractionTest({
+		title: 'item opened by initOpenIndex reports onToggle(true) once',
+		path,
+		example: 'Init Open',
+		async run({ content }) {
+			await expect(content.getByTestId('toggle-item2')).toHaveText(
+				'true'
+			);
+			await expect(content.getByTestId('toggle-item2-count')).toHaveText(
+				'1'
+			);
+		}
+	});
+
+	runInteractionTest({
 		title: 'item opened by initOpenIndex closes on the first click (#8700)',
 		path,
 		example: 'Init Open',
@@ -61,10 +75,21 @@ test.describe('DBAccordion', () => {
 		async run({ content }) {
 			await content.getByTestId('item1').click();
 			await expect(content.getByTestId('button')).toBeVisible();
+			await expect(content.getByTestId('toggle-item1')).toHaveText(
+				'true'
+			);
 
 			await content.getByTestId('item2').click();
 			await expect(content.getByTestId('button')).toBeHidden();
 			await expect(content.getByTestId('textarea')).toBeVisible();
+
+			// The natively closed sibling reports false via onToggle
+			await expect(content.getByTestId('toggle-item1')).toHaveText(
+				'false'
+			);
+			await expect(content.getByTestId('toggle-item2')).toHaveText(
+				'true'
+			);
 
 			// Re-opening the item the browser closed natively takes one click (#8868)
 			await content.getByTestId('item1').click();
