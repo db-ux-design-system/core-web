@@ -640,7 +640,7 @@
 
 		:is(th, td) {
 			// Holds spacing tokens only, set per size in %sizes
-			/* stylelint-disable-next-line db-ux/use-spacings */
+			// stylelint-disable-next-line db-ux/use-spacings
 			padding: var(--db-table-cell-padding);
 		}
 	}
