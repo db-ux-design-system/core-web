@@ -68,6 +68,51 @@ describe('plan_migration intake', () => {
 		expect(output).not.toContain('"browserTool":false');
 	});
 
+	it.each([
+		['{ broken', 'is not valid JSON'],
+		['null', 'does not contain a JSON object'],
+		['[]', 'does not contain a JSON object']
+	])(
+		'reports an unusable package.json (%s) instead of hiding it',
+		async (content, problem) => {
+			const projectRoot = project({});
+			writeFileSync(join(projectRoot, 'package.json'), content);
+
+			const intake = await plan({ projectRoot });
+			const complete_ = await plan({ ...complete, projectRoot });
+
+			expect(intake).toContain(`**package.json ${problem}.**`);
+			expect(intake).toContain('| Framework | not detected |');
+			expect(complete_).toContain(`**package.json ${problem}.**`);
+			expect(complete_).toContain('## Migration plan');
+		}
+	);
+
+	it('ignores dependency fields that are no object', async () => {
+		const projectRoot = project({});
+		writeFileSync(
+			join(projectRoot, 'package.json'),
+			JSON.stringify({ dependencies: 'react', devDependencies: ['vue'] })
+		);
+		const output = await plan({ projectRoot });
+
+		expect(output).toContain('| Framework | not detected |');
+		expect(output).not.toContain('**package.json');
+	});
+
+	it('rejects an appUrl that is not http(s)', async () => {
+		const result = await handlePlanMigration({
+			...complete,
+			appRunsLocally: true,
+			appUrl: 'file:///etc/passwd'
+		});
+
+		expect(result.isError).toBe(true);
+		expect((result.content[0] as { text: string }).text).toContain(
+			'is not an http(s) URL'
+		);
+	});
+
 	it('always asks for the sources, because custom components cannot be detected', async () => {
 		const output = await plan({ ...complete, sources: undefined });
 
@@ -202,6 +247,17 @@ describe('plan_migration workflow', () => {
 			'Ask the user for a screenshot of each control'
 		);
 		expect(output).not.toContain('`take_snapshot`');
+	});
+
+	it('lists every source only once', async () => {
+		const output = await plan({
+			...complete,
+			sources: ['plain-html', 'plain-html', 'generation-2']
+		});
+
+		expect(output).toContain(
+			'| Current interface | plain-html, generation-2 |'
+		);
 	});
 
 	it('uses the HTML docs and the project build for plain HTML without DB Theme', async () => {

@@ -180,7 +180,8 @@ exports[`MCP server — stdio transport (modern era, 2026-07-28) > emits stable 
         "type": "string",
       },
       "appUrl": {
-        "description": "URL of the locally running application, e.g. http://localhost:5173.",
+        "description": "http(s) URL of the locally running application, e.g. http://localhost:5173.",
+        "format": "uri",
         "maxLength": 500,
         "type": "string",
       },

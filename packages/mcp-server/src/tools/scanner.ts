@@ -1,5 +1,6 @@
-import { existsSync, readFileSync, statSync } from 'node:fs';
-import { readFile, stat } from 'node:fs/promises';
+import { Buffer } from 'node:buffer';
+import { existsSync } from 'node:fs';
+import { type FileHandle, open, readFile, stat } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { migrationData } from '../data/db-ui-migration-map';
 import {
@@ -189,7 +190,7 @@ const RE_GENERATION_2_MARKER =
 const GENERATION_2_PACKAGE_MAP: Record<string, string> = {
 	'@db-ui/core': '@db-ux/core-foundations and @db-ux/core-components',
 	'@db-ui/base': '@db-ux/core-foundations',
-	'@db-ui/elements': '@db-ux/core-components',
+	'@db-ui/elements': '@db-ux/wc-core-components',
 	'@db-ui/react-elements': '@db-ux/react-core-components',
 	'@db-ui/ngx-elements': '@db-ux/ngx-core-components',
 	'@db-ui/v-elements': '@db-ux/v-core-components'
@@ -500,6 +501,11 @@ type ScanContext = {
 /**
  Matches a relative ES import: `import A from './a'`,
  `import { B, C as D } from '../b'`. Captures default name, named list, path.
+
+ Known limitation: path aliases (`@/components/...`, `~/...`) are not
+ resolved, so usages of components imported that way are not reported. The
+ component file itself is still reported by {@link scanComponentDefinition}
+ when it is scanned.
  */
 const RE_RELATIVE_IMPORT =
 	/^\s*import\s+(?!type\s)([\w$]+)?\s*,?\s*(?:\{([^}]{0,500})\})?\s*from\s*["'](\.{1,2}\/[^"']{1,300})["']/gm;
@@ -527,10 +533,50 @@ const SOURCE_EXTENSIONS = ['', '.tsx', '.jsx', '.ts', '.js', '.vue'];
  file inside the workspace that imports its own stylesheet. Pages and the app
  root import components too, but have no stylesheet of their own.
  */
-function isSelfBuiltComponentFile(
+/**
+ Bytes read from an imported file to find its stylesheet import. Imports
+ stand at the top of a module, so the whole file is not needed.
+ */
+const IMPORT_HEADER_SIZE = 64 * 1024;
+
+/**
+ Reads the start of a file, or returns undefined when it is no readable file
+ (missing, a directory, no permission, removed in the meantime).
+ */
+async function readFileStart(path: string): Promise<string | undefined> {
+	let handle: FileHandle | undefined;
+	try {
+		handle = await open(path, 'r');
+		const stats = await handle.stat();
+		if (!stats.isFile()) {
+			return undefined;
+		}
+
+		const buffer = Buffer.alloc(IMPORT_HEADER_SIZE);
+		const { bytesRead } = await handle.read(
+			buffer,
+			0,
+			IMPORT_HEADER_SIZE,
+			0
+		);
+		return buffer.toString('utf8', 0, bytesRead);
+	} catch {
+		return undefined;
+	} finally {
+		await handle?.close();
+	}
+}
+
+/**
+ Whether a relative import resolves to a self-built component file: a source
+ file inside the workspace that imports its own stylesheet. Pages and the app
+ root import components too, but have no stylesheet of their own. A file that
+ cannot be read is skipped, it does not fail the scan.
+ */
+async function isSelfBuiltComponentFile(
 	fromFile: string,
 	importPath: string
-): boolean {
+): Promise<boolean> {
 	const base = resolve(dirname(fromFile), importPath);
 	const candidates = [
 		...SOURCE_EXTENSIONS.map((extension) => base + extension),
@@ -547,16 +593,10 @@ function isSelfBuiltComponentFile(
 			return false;
 		}
 
-		if (!existsSync(safe)) {
-			continue;
-		}
-
-		const stats = statSync(safe);
-		if (stats.isFile()) {
-			return (
-				stats.size <= MAX_SCAN_SIZE &&
-				RE_OWN_STYLESHEET.test(readFileSync(safe, 'utf8'))
-			);
+		// Tried one after another: the first readable file decides.
+		const start = await readFileStart(safe);
+		if (start !== undefined) {
+			return RE_OWN_STYLESHEET.test(start);
 		}
 	}
 
@@ -567,16 +607,16 @@ function isSelfBuiltComponentFile(
  Returns the PascalCase components imported from relative paths that resolve
  to a self-built component file.
  */
-function collectLocalComponents(
-	content: string,
+async function collectLocalComponents(
+	code: string,
 	fromFile: string
-): Map<string, string> {
+): Promise<Map<string, string>> {
 	const components = new Map<string, string>();
-	for (const match of content.matchAll(RE_RELATIVE_IMPORT)) {
+	for (const match of code.matchAll(RE_RELATIVE_IMPORT)) {
 		const [, defaultName, named, path] = match;
 		if (
 			RE_ASSET_PATH.test(path) ||
-			!isSelfBuiltComponentFile(fromFile, path)
+			!(await isSelfBuiltComponentFile(fromFile, path))
 		) {
 			continue;
 		}
@@ -609,17 +649,16 @@ function collectLocalComponents(
  PascalCase component and imports its own stylesheet. This also catches
  non-interactive components such as cards, which have no control to detect.
  */
-function scanComponentDefinition(
-	lines: string[],
-	content: string
-): ScanFinding[] {
-	const stylesheet = RE_OWN_STYLESHEET.exec(content)?.[1];
+function scanComponentDefinition(lines: string[], code: string): ScanFinding[] {
+	// `code` has its comments masked, so a commented-out stylesheet import or
+	// export does not count. The context shows the original line.
+	const stylesheet = RE_OWN_STYLESHEET.exec(code)?.[1];
 	if (!stylesheet) {
 		return [];
 	}
 
-	for (const [index, line] of lines.entries()) {
-		const match = RE_EXPORTED_COMPONENT.exec(line);
+	for (const [index, codeLine] of code.split('\n').entries()) {
+		const match = RE_EXPORTED_COMPONENT.exec(codeLine);
 		const name = match?.[1] ?? match?.[2];
 		if (name) {
 			return [
@@ -627,7 +666,7 @@ function scanComponentDefinition(
 					line: index + 1,
 					type: 'candidate',
 					found: `component ${name}`,
-					context: line.trim().slice(0, 120),
+					context: lines[index].trim().slice(0, 120),
 					suggestion: `Self-built component with its own stylesheet (${stylesheet}). ${CANDIDATE_SUGGESTION} Migrate the component once, then replace all its usages.`
 				}
 			];
@@ -676,24 +715,32 @@ function elementSuggestion(tag: string, isWrapper: boolean): string {
  Generation 2 CSS packages. Their successors are the CSS packages, which a
  framework project does not install directly.
  */
-const GENERATION_2_CSS_PACKAGES = new Set([
-	'@db-ui/core',
-	'@db-ui/base',
-	'@db-ui/elements'
-]);
+const GENERATION_2_CSS_PACKAGES = new Set(['@db-ui/core', '@db-ui/base']);
+
+/** The framework packages, named in the notes below. */
+const FRAMEWORK_PACKAGES =
+	'@db-ux/react-core-components, @db-ux/ngx-core-components or @db-ux/v-core-components';
 
 /** Added to the suggestion of a Generation 2 CSS package. */
-const FRAMEWORK_PACKAGE_NOTE =
-	'In a React, Angular or Vue project install only the framework package (@db-ux/react-core-components, @db-ux/ngx-core-components or @db-ux/v-core-components): it depends on both CSS packages and brings their styles.';
+const FRAMEWORK_PACKAGE_NOTE = `In a React, Angular or Vue project install only the framework package (${FRAMEWORK_PACKAGES}): it depends on both CSS packages and brings their styles.`;
+
+/**
+ Added to the suggestion of `@db-ui/elements`, the Generation 2 Web
+ Components. Their successor registers its custom elements itself, which the
+ CSS-only `@db-ux/core-components` cannot do.
+ */
+const WEB_COMPONENTS_NOTE = `Register the components once with defineCustomElements() from @db-ux/wc-core-components (see its README). In a React, Angular or Vue project install the framework package instead (${FRAMEWORK_PACKAGES}).`;
 
 /** Suggestion for an `@db-ui/*` package reference. */
 function packageSuggestion(name: string): string {
 	const generation2 = GENERATION_2_PACKAGE_MAP[name];
 	if (generation2) {
-		const frameworkNote = GENERATION_2_CSS_PACKAGES.has(name)
+		const note = GENERATION_2_CSS_PACKAGES.has(name)
 			? ` ${FRAMEWORK_PACKAGE_NOTE}`
-			: '';
-		return `Generation 2 package. Replace with ${generation2}.${frameworkNote} Update all named imports to Generation 3 component names.`;
+			: name === '@db-ui/elements'
+				? ` ${WEB_COMPONENTS_NOTE}`
+				: '';
+		return `Generation 2 package. Replace with ${generation2}.${note} Update all named imports to Generation 3 component names.`;
 	}
 
 	const preRelease = GENERATION_3_PRE_RELEASE_PACKAGE_MAP[name];
@@ -1149,11 +1196,12 @@ export async function handleScanGeneration2Migration({
 	const context: ScanContext = {
 		hasGeneration2Markers: hasGeneration2Evidence(code),
 		skippedSharedTags: 0,
-		localComponents: collectLocalComponents(content, absolutePath),
+		// The masked code, so an import inside a comment is no component.
+		localComponents: await collectLocalComponents(code, absolutePath),
 		generation2Wrappers: collectGeneration2Wrappers(code)
 	};
 
-	findings.push(...scanComponentDefinition(lines, content));
+	findings.push(...scanComponentDefinition(lines, code));
 	for (const [i, line] of lines.entries()) {
 		findings.push(...scanLine(line, i + 1, context, codeLines[i]));
 	}

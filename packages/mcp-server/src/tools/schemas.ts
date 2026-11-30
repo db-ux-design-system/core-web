@@ -1,5 +1,10 @@
 import { z } from 'zod';
-import { APP_TYPES, PLAN_FRAMEWORKS, SOURCES } from './plan.js';
+import {
+	APP_TYPES,
+	APP_URL_PROTOCOL,
+	PLAN_FRAMEWORKS,
+	SOURCES
+} from './plan.js';
 
 export const listComponentsSchema = {
 	description:
@@ -191,11 +196,11 @@ export const planMigrationSchema = {
 				'true if the application can run locally for inspection.'
 			),
 		appUrl: z
-			.string()
+			.url({ protocol: APP_URL_PROTOCOL })
 			.max(500)
 			.optional()
 			.describe(
-				'URL of the locally running application, e.g. http://localhost:5173.'
+				'http(s) URL of the locally running application, e.g. http://localhost:5173.'
 			),
 		browserTool: z
 			.boolean()

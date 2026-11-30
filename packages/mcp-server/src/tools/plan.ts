@@ -45,7 +45,35 @@ type Detected = {
 	generation3Packages: string[];
 	otherLibraries: string[];
 	hasDbTheme: boolean;
+	/**
+	 Why an existing package.json could not be used: unreadable, invalid JSON
+	 or no JSON object. Shown in the output, so a broken manifest is not hidden
+	 behind a plan that looks normal.
+	 */
+	manifestProblem?: string;
 };
+
+/** Protocols accepted for `appUrl`. */
+export const APP_URL_PROTOCOL = /^https?$/;
+
+/** Whether the value is an absolute http or https URL. */
+function isHttpUrl(value: string): boolean {
+	if (!URL.canParse(value)) {
+		return false;
+	}
+
+	return APP_URL_PROTOCOL.test(new URL(value).protocol.replace(/:$/, ''));
+}
+
+/** Whether the value is a plain object, not null, an array or a primitive. */
+function isRecord(value: unknown): value is Record<string, unknown> {
+	return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/** The package names of a dependencies field, if it is an object. */
+function dependencyNames(field: unknown): string[] {
+	return isRecord(field) ? Object.keys(field) : [];
+}
 
 const GENERATION_2_PACKAGES = [
 	'@db-ui/core',
@@ -102,20 +130,34 @@ async function detect(projectRoot: string): Promise<Detected> {
 		return detected;
 	}
 
-	let manifest: {
-		dependencies?: Record<string, string>;
-		devDependencies?: Record<string, string>;
-	};
+	let source: string;
 	try {
-		manifest = JSON.parse(await readFile(packageJsonPath, 'utf8'));
-	} catch {
+		source = await readFile(packageJsonPath, 'utf8');
+	} catch (error_) {
+		const code = (error_ as NodeJS.ErrnoException).code ?? 'read error';
+		detected.manifestProblem = `could not be read (${code})`;
 		return detected;
 	}
 
-	const names = Object.keys({
-		...manifest.dependencies,
-		...manifest.devDependencies
-	});
+	let manifest: unknown;
+	try {
+		manifest = JSON.parse(source);
+	} catch {
+		detected.manifestProblem = 'is not valid JSON';
+		return detected;
+	}
+
+	if (!isRecord(manifest)) {
+		detected.manifestProblem = 'does not contain a JSON object';
+		return detected;
+	}
+
+	const names = [
+		...new Set([
+			...dependencyNames(manifest.dependencies),
+			...dependencyNames(manifest.devDependencies)
+		])
+	];
 	const isListed = (name: string) => names.includes(name);
 
 	if (isListed('@angular/core')) {
@@ -211,14 +253,27 @@ function merge(
 		framework: input.framework ?? detected.framework,
 		// Sources are never pre-filled: self-built components cannot be detected
 		// from package.json, so the user always answers this question. The
-		// detected packages are shown as a hint.
-		sources: input.sources?.length ? input.sources : undefined,
+		// detected packages are shown as a hint. Duplicates are dropped, so the
+		// context table does not list a source twice.
+		sources: input.sources?.length
+			? [...new Set(input.sources)]
+			: undefined,
 		dbProduct: input.dbProduct ?? (detected.hasDbTheme ? true : undefined),
 		appUrl: input.appRunsLocally ? input.appUrl : undefined,
 		// Without a running app there is nothing to inspect. While appRunsLocally is
 		// still open, browserTool stays unknown, so it is not shown as known `false`.
 		browserTool: input.appRunsLocally === false ? false : input.browserTool
 	};
+}
+
+/** Note shown in intake and plan when package.json exists but is unusable. */
+function renderManifestProblem(detected: Detected): string[] {
+	return detected.manifestProblem
+		? [
+				`> **package.json ${detected.manifestProblem}.** Nothing was detected from it, so everything depends on the answers. Tell the user, so the file can be fixed before the packages are installed.`,
+				''
+			]
+		: [];
 }
 
 function renderDetected(detected: Detected): string {
@@ -362,6 +417,15 @@ export async function handlePlanMigration(
 		);
 	}
 
+	// The schema checks this for tool calls; the handler is also exported, so
+	// library callers are checked here. The URL ends up in the plan as the page
+	// the agent opens, so only http(s) is accepted.
+	if (input.appUrl !== undefined && !isHttpUrl(input.appUrl)) {
+		return error(
+			`Error: appUrl '${input.appUrl.slice(0, 100)}' is not an http(s) URL. Pass the URL of the locally running application, for example http://localhost:5173.`
+		);
+	}
+
 	const detected = await detect(projectRoot);
 	const merged = merge(input, detected);
 	const questions = openQuestions(merged);
@@ -376,6 +440,7 @@ export async function handlePlanMigration(
 		const text = [
 			'## Migration intake',
 			'',
+			...renderManifestProblem(detected),
 			renderDetected(detected),
 			'',
 			'Ask the user the following questions in one message. Do not answer them yourself, except where stated.',
@@ -395,7 +460,10 @@ export async function handlePlanMigration(
 		content: [
 			{
 				type: 'text',
-				text: renderPlan(merged as PlanAnswers)
+				text: [
+					...renderManifestProblem(detected),
+					renderPlan(merged as PlanAnswers)
+				].join('\n')
 			}
 		]
 	};

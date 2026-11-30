@@ -1,4 +1,10 @@
-import { mkdirSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import {
+	chmodSync,
+	mkdirSync,
+	rmSync,
+	unlinkSync,
+	writeFileSync
+} from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { handleScanGeneration2Migration } from '../tools/scanner.js';
@@ -50,7 +56,7 @@ describe('scan_generation_2_migration package detection', () => {
 				'@db-ux/core-foundations and @db-ux/core-components'
 			],
 			['@db-ui/base', '@db-ux/core-foundations'],
-			['@db-ui/elements', '@db-ux/core-components'],
+			['@db-ui/elements', '@db-ux/wc-core-components'],
 			['@db-ui/ngx-elements', '@db-ux/ngx-core-components'],
 			['@db-ui/v-elements', '@db-ux/v-core-components']
 		]) {
@@ -90,6 +96,20 @@ describe('scan_generation_2_migration framework packages', () => {
 		expect(output).toContain(
 			'install only the framework package (@db-ux/react-core-components'
 		);
+	});
+
+	it('maps @db-ui/elements to the Web Components package, not to the CSS package', async () => {
+		const output = await scan(
+			'elements-web-components',
+			'<script type="module" src="node_modules/@db-ui/elements/dist/db-ui-elements/db-ui-elements.esm.js"></script>'
+		);
+
+		expect(output).toContain(
+			'Generation 2 package. Replace with @db-ux/wc-core-components.'
+		);
+		expect(output).toContain('defineCustomElements()');
+		expect(output).toContain('install the framework package instead');
+		expect(output).not.toContain('install only the framework package');
 	});
 
 	it('adds no framework note to the wrapper packages', async () => {
@@ -451,6 +471,74 @@ describe('scan_generation_2_migration class mapping', () => {
 		expect(output).toContain('"line": 3');
 		expect(output).toContain('own stylesheet (./OfferCard.css)');
 	});
+
+	it('ignores stylesheet imports and components inside comments', async () => {
+		const folder = join(process.cwd(), `.scan-test-comment-${Date.now()}`);
+		mkdirSync(folder);
+		writeFileSync(
+			join(folder, 'Card.tsx'),
+			"import './Card.css';\nexport function Card() { return null; }"
+		);
+		const file = join(folder, 'Page.tsx');
+		writeFileSync(
+			file,
+			[
+				'/*',
+				"import './Page.css';",
+				"import { Card } from './Card';",
+				'*/',
+				'export function Page() { return <Card />; }'
+			].join('\n')
+		);
+
+		try {
+			const result = await handleScanGeneration2Migration({
+				filePath: file
+			});
+			const output = (result.content[0] as { text: string }).text;
+
+			expect(output).toContain('No Generation 2 patterns found');
+		} finally {
+			rmSync(folder, { recursive: true, force: true });
+		}
+	});
+
+	// The root user can read the file despite chmod 000, so the case cannot be produced.
+	it.skipIf(process.getuid?.() === 0)(
+		'skips imported files that cannot be read instead of failing the scan',
+		async () => {
+			const folder = join(
+				process.cwd(),
+				`.scan-test-unreadable-${Date.now()}`
+			);
+			mkdirSync(folder);
+			// No read permission: reading it fails with EACCES.
+			const broken = join(folder, 'Broken.tsx');
+			writeFileSync(
+				broken,
+				"import './Broken.css';\nexport function Broken() { return null; }"
+			);
+			chmodSync(broken, 0o000);
+			const file = join(folder, 'App.tsx');
+			writeFileSync(
+				file,
+				'import { Broken } from \'./Broken\';\n<div className="cmp-card"><Broken /></div>'
+			);
+
+			try {
+				const result = await handleScanGeneration2Migration({
+					filePath: file
+				});
+				const output = (result.content[0] as { text: string }).text;
+
+				expect(result.isError).toBeFalsy();
+				expect(output).toContain('"found": "cmp-card"');
+				expect(output).not.toContain('"found": "<Broken>"');
+			} finally {
+				rmSync(folder, { recursive: true, force: true });
+			}
+		}
+	);
 
 	it('reports usages of self-built components, but not of pages', async () => {
 		const folder = join(process.cwd(), `.scan-test-usage-${Date.now()}`);

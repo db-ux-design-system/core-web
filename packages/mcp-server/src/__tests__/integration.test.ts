@@ -487,6 +487,45 @@ describe('handleGetExampleCode', () => {
 		expect(text(result.content[0])).toContain("'docs_search'");
 	});
 
+	it('does not blame the build when only one component has no example code', async () => {
+		resetManifestCache(
+			JSON.parse(
+				makeManifest({
+					components: {
+						button: {
+							props: null,
+							examples: ['Variant'],
+							exampleCode: {
+								react: {
+									'variant.example.tsx': FAKE_EXAMPLE_CODE
+								},
+								angular: {},
+								vue: {}
+							}
+						},
+						icon: {
+							props: null,
+							examples: [],
+							exampleCode: { react: {}, angular: {}, vue: {} }
+						}
+					}
+				})
+			)
+		);
+
+		const result = await handleGetExampleCode({
+			componentName: 'icon',
+			exampleName: 'Variant',
+			framework: 'react'
+		});
+
+		expect(result.isError).toBe(true);
+		expect(text(result.content[0])).toContain(
+			"Component 'icon' has no react example code"
+		);
+		expect(text(result.content[0])).not.toContain('build');
+	});
+
 	it('returns an error when the component is not in the manifest', async () => {
 		resetManifestCache(JSON.parse(makeManifest()));
 

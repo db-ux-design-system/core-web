@@ -6,6 +6,7 @@ Use this guide for controls that have no deterministic mapping: self-built butto
 
 - List every `candidate` finding of all scanned files.
 - Add the self-built components the scan cannot see, for example a component file whose markup is split over several lines. Search for components that render native `button`, `select`, `input`, `a` or a clickable `div`.
+- The scan only follows relative imports (`./`, `../`). Usages of components imported through a path alias (`@/components/...`, `~/...`) are not reported. Search for them by component name.
 - Group the usages by component. Migrate the component once, not every usage separately.
 
 ## 2. Classify
