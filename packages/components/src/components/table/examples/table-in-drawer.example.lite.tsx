@@ -1,4 +1,4 @@
-import { useMetadata } from '@builder.io/mitosis';
+import { useMetadata, useStore } from '@builder.io/mitosis';
 import DBButton from '../../button/button.lite';
 import DBDrawerHeader from '../../drawer-header/drawer-header.lite';
 import DBDrawer from '../../drawer/drawer.lite';
@@ -19,12 +19,20 @@ useMetadata({
 /*
  * The drawer sits in a cell of the outer table, so its table is a DOM
  * descendant of the outer one. It keeps its own variant and divider: the
- * outer table is the default variant with `divider="both"`, the table in the
- * drawer is `spaced` without a divider and looks like a standalone one.
+ * outer table is the default variant with `divider="both"` and its own
+ * `columnSizes` for two columns, the table in the drawer is `spaced` without
+ * a divider and has three columns. It looks like a standalone one.
  */
 export default function TableInDrawer() {
+	const state = useStore({
+		columnSizes: { 0: '1fr', 1: '3fr' }
+	});
+
 	return (
-		<DBTable divider="both" captionPlain="Outer table">
+		<DBTable
+			divider="both"
+			captionPlain="Outer table"
+			columnSizes={state.columnSizes}>
 			<DBTableHead>
 				<DBTableRow>
 					<DBTableHeaderCell scope="col">Number</DBTableHeaderCell>
@@ -61,6 +69,9 @@ export default function TableInDrawer() {
 										<DBTableHeaderCell scope="col">
 											Ipsum
 										</DBTableHeaderCell>
+										<DBTableHeaderCell scope="col">
+											Dolor
+										</DBTableHeaderCell>
 									</DBTableRow>
 								</DBTableHead>
 								<DBTableBody>
@@ -71,6 +82,9 @@ export default function TableInDrawer() {
 										<DBTableDataCell>
 											Consectetur
 										</DBTableDataCell>
+										<DBTableDataCell>
+											Adipiscing
+										</DBTableDataCell>
 									</DBTableRow>
 									<DBTableRow>
 										<DBTableDataCell>
@@ -78,6 +92,9 @@ export default function TableInDrawer() {
 										</DBTableDataCell>
 										<DBTableDataCell>
 											Tempor incididunt
+										</DBTableDataCell>
+										<DBTableDataCell>
+											Ut labore
 										</DBTableDataCell>
 									</DBTableRow>
 									<DBTableRow>
@@ -87,6 +104,9 @@ export default function TableInDrawer() {
 										<DBTableDataCell>
 											Dolore magna
 										</DBTableDataCell>
+										<DBTableDataCell>
+											Aliqua
+										</DBTableDataCell>
 									</DBTableRow>
 									<DBTableRow>
 										<DBTableDataCell>
@@ -94,6 +114,9 @@ export default function TableInDrawer() {
 										</DBTableDataCell>
 										<DBTableDataCell>
 											Minim veniam
+										</DBTableDataCell>
+										<DBTableDataCell>
+											Quis nostrud
 										</DBTableDataCell>
 									</DBTableRow>
 								</DBTableBody>

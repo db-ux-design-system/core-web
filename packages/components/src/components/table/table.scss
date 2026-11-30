@@ -159,25 +159,12 @@
 	// When cells use colSpan, the logical column count is higher than the child count.
 	// For tables with colSpan, use the `columnSizes` prop or set `--db-table-columns`
 	// or `--db-table-grid-template-columns` directly to define the correct grid tracks.
+	// Only the rows of this table count (`own-cells`): `@scope` doesn't limit
+	// what `:has()` looks at, so a descendant selector would count the rows of
+	// a table nested in a cell, too.
 	@for $num from 1 through table-components.$max-columns {
-		&:has(
-				tr
-					> :is(
-						td,
-						th,
-						db-table-data-cell,
-						db-table-header-cell
-					):nth-child(#{$num})
-			):not(
-				:has(
-					tr
-						> :is(
-							td,
-							th,
-							db-table-data-cell,
-							db-table-header-cell
-						):nth-child(#{$num + 1})
-				)
+		&:has(#{table-components.own-cells(":nth-child(#{$num})")}):not(
+				:has(#{table-components.own-cells(":nth-child(#{$num + 1})")})
 			) {
 			--db-table-grid-cells: #{$num};
 
@@ -353,6 +340,8 @@
 			 * only in the list layout, the regular table keeps its spacing.
 			 * A cell with a single element gets no gap, otherwise the gap
 			 * would add to the space between the header label and the content.
+			 * `:nth-child` ignores text nodes, so text next to one element
+			 * gets no gap either.
 			 */
 			:is(.db-table-data-cell, .db-table-header-cell):has(
 				> :nth-child(2)
@@ -579,6 +568,25 @@
 		// No overflow-x here: the table is fit-content and centered, so it never
 		// exceeds the wrapper width. (Setting overflow-x: visible would be promoted
 		// to auto by the browser because overflow-y is auto.)
+	}
+}
+
+// Custom properties are inherited and `@scope` doesn't stop that. A nested
+// table starts without the ones of its outer table (columns, track sizes,
+// list layout) and sets its own. `:where()` keeps the specificity at zero, so
+// anything set on the nested table itself still wins.
+:where(.db-table .db-table) {
+	--db-table-columns: initial;
+	--db-table-columns-size: initial;
+	--db-table-grid-template-columns: initial;
+	--db-table-mobile-variant-list-grid-columns: initial;
+	--db-table-cell-span: initial;
+	--db-table-divider-inline-start: initial;
+	--db-table-divider-inline-end: initial;
+	--db-table-grid-cells: initial;
+
+	@for $index from 0 to table-components.$max-columns {
+		--db-table-column-size-#{$index}: initial;
 	}
 }
 
