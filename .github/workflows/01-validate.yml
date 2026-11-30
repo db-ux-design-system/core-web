@@ -113,9 +113,8 @@ jobs:
           if [ -s "$VALIDATION_REPORT_FILE" ]; then
             report="$(cat "$VALIDATION_REPORT_FILE")"
           fi
-          echo "$report"
-          # Escape for a workflow command so the report shows up in the job's
-          # error annotation, not only in the summary.
+          # Escape for a workflow command. The annotation is also rendered in
+          # the step log, so the report is not echoed separately.
           report="${report//'%'/'%25'}"
           report="${report//$'\r'/'%0D'}"
           report="${report//$'\n'/'%0A'}"
