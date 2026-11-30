@@ -1,4 +1,4 @@
-import { useMetadata, useStore } from '@builder.io/mitosis';
+import { Fragment, useMetadata } from '@builder.io/mitosis';
 import DBButton from '../../button/button.lite';
 import DBDrawerHeader from '../../drawer-header/drawer-header.lite';
 import DBDrawer from '../../drawer/drawer.lite';
@@ -24,115 +24,117 @@ useMetadata({
  * a divider and has three columns. It looks like a standalone one.
  */
 export default function TableInDrawer() {
-	const state = useStore({
-		columnSizes: { 0: '1fr', 1: '3fr' }
-	});
-
 	return (
-		<DBTable
-			divider="both"
-			captionPlain="Outer table"
-			columnSizes={state.columnSizes}>
-			<DBTableHead>
-				<DBTableRow>
-					<DBTableHeaderCell scope="col">Number</DBTableHeaderCell>
-					<DBTableHeaderCell scope="col">Details</DBTableHeaderCell>
-				</DBTableRow>
-			</DBTableHead>
-			<DBTableBody>
-				<DBTableRow>
-					<DBTableDataCell>34621 234</DBTableDataCell>
-					<DBTableDataCell>
-						<DBButton
-							command="show-modal"
-							commandfor="table-in-drawer"
-							variant="ghost">
-							Show details
-						</DBButton>
-						<DBDrawer
-							propOverrides={{ id: 'table-in-drawer' }}
-							containerSize="medium"
-							header={
-								<DBDrawerHeader closeButtonText="Close">
-									<h2>Details</h2>
-								</DBDrawerHeader>
-							}>
-							<DBTable
-								variant="spaced"
-								divider="none"
-								captionPlain="Table in drawer">
-								<DBTableHead>
-									<DBTableRow>
-										<DBTableHeaderCell scope="col">
-											Lorem
-										</DBTableHeaderCell>
-										<DBTableHeaderCell scope="col">
-											Ipsum
-										</DBTableHeaderCell>
-										<DBTableHeaderCell scope="col">
-											Dolor
-										</DBTableHeaderCell>
-									</DBTableRow>
-								</DBTableHead>
-								<DBTableBody>
-									<DBTableRow>
-										<DBTableDataCell>
-											Dolor sit amet
-										</DBTableDataCell>
-										<DBTableDataCell>
-											Consectetur
-										</DBTableDataCell>
-										<DBTableDataCell>
-											Adipiscing
-										</DBTableDataCell>
-									</DBTableRow>
-									<DBTableRow>
-										<DBTableDataCell>
-											Sed do eiusmod
-										</DBTableDataCell>
-										<DBTableDataCell>
-											Tempor incididunt
-										</DBTableDataCell>
-										<DBTableDataCell>
-											Ut labore
-										</DBTableDataCell>
-									</DBTableRow>
-									<DBTableRow>
-										<DBTableDataCell>
-											Ut labore et
-										</DBTableDataCell>
-										<DBTableDataCell>
-											Dolore magna
-										</DBTableDataCell>
-										<DBTableDataCell>
-											Aliqua
-										</DBTableDataCell>
-									</DBTableRow>
-									<DBTableRow>
-										<DBTableDataCell>
-											Ut enim ad
-										</DBTableDataCell>
-										<DBTableDataCell>
-											Minim veniam
-										</DBTableDataCell>
-										<DBTableDataCell>
-											Quis nostrud
-										</DBTableDataCell>
-									</DBTableRow>
-								</DBTableBody>
-							</DBTable>
-						</DBDrawer>
-					</DBTableDataCell>
-				</DBTableRow>
-				<DBTableRow>
-					<DBTableDataCell>34621 235</DBTableDataCell>
-					<DBTableDataCell>No details</DBTableDataCell>
-				</DBTableRow>
-				<DBTableRow>
-					<DBTableDataCell>34621 236</DBTableDataCell>
-					<DBTableDataCell>No details</DBTableDataCell>
-				</DBTableRow>
-			</DBTableBody>
-		</DBTable>
+		<Fragment>
+			<DBTable
+				divider="both"
+				captionPlain="Outer table"
+				columnSizes={{ 0: '1fr', 1: '3fr' }}>
+				<DBTableHead>
+					<DBTableRow>
+						<DBTableHeaderCell scope="col">
+							Number
+						</DBTableHeaderCell>
+						<DBTableHeaderCell scope="col">
+							Details
+						</DBTableHeaderCell>
+					</DBTableRow>
+				</DBTableHead>
+				<DBTableBody>
+					<DBTableRow>
+						<DBTableDataCell>34621 234</DBTableDataCell>
+						<DBTableDataCell>
+							<DBButton
+								command="show-modal"
+								commandfor="table-in-drawer"
+								variant="ghost">
+								Show details
+							</DBButton>
+							<DBDrawer
+								propOverrides={{ id: 'table-in-drawer' }}
+								containerSize="medium"
+								header={
+									<DBDrawerHeader closeButtonText="Close">
+										<h2>Details</h2>
+									</DBDrawerHeader>
+								}>
+								<DBTable
+									variant="spaced"
+									divider="none"
+									captionPlain="Table in drawer">
+									<DBTableHead>
+										<DBTableRow>
+											<DBTableHeaderCell scope="col">
+												Lorem
+											</DBTableHeaderCell>
+											<DBTableHeaderCell scope="col">
+												Ipsum
+											</DBTableHeaderCell>
+											<DBTableHeaderCell scope="col">
+												Dolor
+											</DBTableHeaderCell>
+										</DBTableRow>
+									</DBTableHead>
+									<DBTableBody>
+										<DBTableRow>
+											<DBTableDataCell>
+												Dolor sit amet
+											</DBTableDataCell>
+											<DBTableDataCell>
+												Consectetur
+											</DBTableDataCell>
+											<DBTableDataCell>
+												Adipiscing
+											</DBTableDataCell>
+										</DBTableRow>
+										<DBTableRow>
+											<DBTableDataCell>
+												Sed do eiusmod
+											</DBTableDataCell>
+											<DBTableDataCell>
+												Tempor incididunt
+											</DBTableDataCell>
+											<DBTableDataCell>
+												Ut labore
+											</DBTableDataCell>
+										</DBTableRow>
+										<DBTableRow>
+											<DBTableDataCell>
+												Ut labore et
+											</DBTableDataCell>
+											<DBTableDataCell>
+												Dolore magna
+											</DBTableDataCell>
+											<DBTableDataCell>
+												Aliqua
+											</DBTableDataCell>
+										</DBTableRow>
+										<DBTableRow>
+											<DBTableDataCell>
+												Ut enim ad
+											</DBTableDataCell>
+											<DBTableDataCell>
+												Minim veniam
+											</DBTableDataCell>
+											<DBTableDataCell>
+												Quis nostrud
+											</DBTableDataCell>
+										</DBTableRow>
+									</DBTableBody>
+								</DBTable>
+							</DBDrawer>
+						</DBTableDataCell>
+					</DBTableRow>
+					<DBTableRow>
+						<DBTableDataCell>34621 235</DBTableDataCell>
+						<DBTableDataCell>No details</DBTableDataCell>
+					</DBTableRow>
+					<DBTableRow>
+						<DBTableDataCell>34621 236</DBTableDataCell>
+						<DBTableDataCell>No details</DBTableDataCell>
+					</DBTableRow>
+				</DBTableBody>
+			</DBTable>
+		</Fragment>
 	);
 }
