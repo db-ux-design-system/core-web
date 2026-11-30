@@ -368,6 +368,23 @@ to the inner element:
 Unit tests live in `configs/plugins/attribute-passing/index.spec.ts`, the runtime
 behavior is covered in `showcases/e2e/button/button-interaction.spec.ts`.
 
+## Consumer `id` is not forwarded: `propOverrides.id` ([#7729](https://github.com/db-ux-design-system/core-web/issues/7729))
+
+`enableAttributePassing` never moves `id`. On Angular and Web Components a consumer
+`id` set on the custom-element host therefore also renders on the inner element
+(`<db-heading-h-2 id="x"><h2 id="x">`): a duplicate id, and `getElementById` and
+fragment links resolve to the `display: contents` host, which has no box to scroll to.
+React and Vue have no host wrapper and are unaffected.
+
+The supported workaround is `propOverrides.id` (`PropOverridesType` in
+`src/shared/model.ts`, introduced in [#6122](https://github.com/db-ux-design-system/core-web/pull/6122)). It sets the id on the inner element only, so the host stays free of it.
+
+- **Every `.lite.tsx` binds `id={props.id ?? props.propOverrides?.id}`** on the element carrying the id, and uses `props.id ?? props.propOverrides?.id ?? state._id` where a fallback id is generated. A bare `id={props.id}` leaves that component without the workaround.
+- **Everything that derives from the id reads both** (`aria-labelledby`, `aria-describedby`, `htmlFor`, `resetId`), not only `props.id`.
+- **Examples and docs for Angular and Web Components** that point at a component id (permalinks, skip links, `aria-labelledby`) must use `propOverrides`, or the reference hits the host.
+- `propOverrides` is a global prop, so it shows up in every properties table. Describe the duplicate-id reason where `id` is explained in docs.
+- Do not "fix" this by moving the id in `enableAttributePassing` without a full `build-outputs` run and snapshot regeneration: ARIA snapshots contain ids, and the issue proposes it only as a future direction.
+
 ## Stencil `onInit` -> `componentWillLoad` (`configs/plugins/stencil/index.cjs`)
 
 The Mitosis Stencil generator maps `onMount` to `componentDidLoad`, `onUnMount`
