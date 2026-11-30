@@ -40,6 +40,9 @@ $icon-padding-custom-button: calc(
 	// icon variables set on the interactive child. Set them on the host too.
 	@extend %db-component-variables-md;
 
+	// Same color as the interactive child, so the icon doesn't inherit the ancestor's color
+	--db-icon-color: #{colors.$db-adaptive-on-bg-basic-emphasis-100-default};
+
 	&[data-size="small"] {
 		@extend %db-component-variables-sm;
 	}
