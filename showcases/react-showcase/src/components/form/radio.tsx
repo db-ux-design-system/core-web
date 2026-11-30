@@ -1,5 +1,6 @@
 import { DBRadio } from '@components';
-import React, { useState } from 'react';
+import type React from 'react';
+import { useState } from 'react';
 import FormWrapper from './form-wrapper';
 
 const FormRadios = () => {
