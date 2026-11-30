@@ -23,8 +23,10 @@ export default function AccordionInteractionInitOpen() {
 		toggleItem2Count: 0,
 		// `any`: the Angular output emits `boolean | void`, a `boolean`
 		// parameter fails the template type check on `(toggle)="...($event)"`.
+		// Stencil passes the `toggle` CustomEvent, so read `detail` there
+		// (same pattern as the DBPagination interaction example).
 		handleToggleItem2(open: any) {
-			state.toggleItem2 = String(open);
+			state.toggleItem2 = String(open?.detail ?? open);
 			state.toggleItem2Count = state.toggleItem2Count + 1;
 		}
 	});
