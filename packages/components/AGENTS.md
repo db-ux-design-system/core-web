@@ -374,14 +374,14 @@ behavior is covered in `showcases/e2e/button/button-interaction.spec.ts`.
 `id` set on the custom-element host therefore also renders on the inner element
 (`<db-heading-h-2 id="x"><h2 id="x">`): a duplicate id, and `getElementById` and
 fragment links resolve to the `display: contents` host, which has no box to scroll to.
-React and Vue have no host wrapper and are unaffected.
+React and Vue have no custom-element host and are unaffected: `id` is a component prop, rendered once on the element the component binds it to.
 
 The supported workaround is `propOverrides.id` (`PropOverridesType` in
 `src/shared/model.ts`, introduced in [#6122](https://github.com/db-ux-design-system/core-web/pull/6122)). It sets the id on the inner element only, so the host stays free of it.
 
-- **Every `.lite.tsx` binds `id={props.id ?? props.propOverrides?.id}`** on the element carrying the id, and uses `props.id ?? props.propOverrides?.id ?? state._id` where a fallback id is generated. A bare `id={props.id}` leaves that component without the workaround.
-- **Everything that derives from the id reads both** (`aria-labelledby`, `aria-describedby`, `htmlFor`, `resetId`), not only `props.id`.
-- **Examples and docs for Angular and Web Components** that point at a component id (permalinks, skip links, `aria-labelledby`) must use `propOverrides`, or the reference hits the host.
+- **Every `.lite.tsx` binds `id={props.id ?? props.propOverrides?.id}`** on the element carrying the id, and uses `props.id ?? props.propOverrides?.id ?? state._id` where a fallback id is generated. Binding `id={state._id}` is equally fine when `resetId` derives `state._id` from `props.id ?? props.propOverrides?.id ?? <fallback>` (checkbox, input, select, textarea, radio, switch, custom-select, tooltip, loading-indicator, control-panel-desktop), so do not rewrite it. A bare `id={props.id}` leaves that component without the workaround.
+- **Everything that derives from the id should read both** (`aria-labelledby`, `aria-describedby`, `htmlFor`, `resetId`, and the `onUpdate` dependencies `[props.id, props.propOverrides?.id]`), not only `props.id`. Known gaps: `navigation-item` (deprecated) derives `sub-nav-${props.id ?? uuid()}` and ignores `propOverrides.id`, and `loading-indicator` re-runs `resetIds()` only on `[props.id]`, so a runtime change of `propOverrides.id` is not picked up.
+- **Examples and docs for Angular and Web Components** that point at a component id (permalinks, skip links, `aria-labelledby`) must use `propOverrides={{ id }}` in the shared example. It is one `.lite.tsx` compiled to all outputs, so it cannot differ per framework. Otherwise the reference hits the host.
 - `propOverrides` is a global prop, so it shows up in every properties table. Describe the duplicate-id reason where `id` is explained in docs.
 - Do not "fix" this by moving the id in `enableAttributePassing` without a full `build-outputs` run and snapshot regeneration: ARIA snapshots contain ids, and the issue proposes it only as a future direction.
 
