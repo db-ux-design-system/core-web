@@ -66,6 +66,9 @@ export default function DBTextarea(props: DBTextareaProps) {
 			return !!(props.validMessage ?? props.validation === 'valid');
 		},
 		_refreshInvalidMessage: () => {
+			if (typeof window === 'undefined') {
+				return;
+			}
 			requestAnimationFrame(() => {
 				requestAnimationFrame(() => {
 					state._applyInvalidMessage();

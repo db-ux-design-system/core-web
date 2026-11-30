@@ -134,6 +134,9 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 			return !!(props.validMessage ?? props.validation === 'valid');
 		},
 		_refreshInvalidMessage: () => {
+			if (typeof window === 'undefined') {
+				return;
+			}
 			requestAnimationFrame(() => {
 				requestAnimationFrame(() => {
 					state._applyInvalidMessage();
@@ -141,8 +144,8 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 			});
 		},
 		_applyInvalidMessage: () => {
+			/* No syncNativeSelect here: this runs in a deferred callback that may hold the state of an older render (React), and the onUpdate below already syncs the native select after every render. */
 			if (selectRef) {
-				state.syncNativeSelect();
 				state._invalidMessage =
 					props.invalidMessage ||
 					selectRef.validationMessage ||
