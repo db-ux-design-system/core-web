@@ -104,6 +104,6 @@ jobs:
       - name: ❌ Fail on unfixable issues
         if: ${{ steps.orchestrator.outputs.exit_code == '1' }}
         run: |
-          echo "❌ Checks failed and could not be auto-fixed."
+          echo "::error title=Validation failed::Checks failed and could not be auto-fixed. See the job summary and the annotations for the failing checks."
           echo "Please review the orchestrator output above and fix remaining issues manually."
           exit 1
