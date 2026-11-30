@@ -88,8 +88,18 @@ const RE_DB_CUSTOM_ELEMENT = /<(db-[\w-]+)\b/g;
 /**
  Matches the React and Vue wrappers of `@db-ui/elements`: <DbButton, <DbCard.
  Generation 3 spells them `DBButton`, so the lowercase `b` is unambiguous.
+
+ The pattern also matches TypeScript generics such as `useState<DbUser>()`,
+ so a match is only reported when {@link isGeneration2Wrapper} confirms it.
  */
 const RE_GENERATION_2_WRAPPER = /<(Db[A-Z]\w*)\b/g;
+
+/**
+ Matches a named import from the Generation 2 wrapper packages and captures
+ the import list: `import { DbButton, DbCard as Card } from '@db-ui/react-elements'`.
+ */
+const RE_GENERATION_2_WRAPPER_IMPORT =
+	/import\s*\{([^}]{0,1000})\}\s*from\s*["']@db-ui\/(?:react-|v-|ngx-)?elements["']/g;
 
 /**
  Matches native form controls with an own class on the same line:
@@ -107,10 +117,19 @@ const RE_CLICKABLE_ELEMENT =
 
 /**
  Matches a CSS declaration or a style-object entry: `color: #fff`,
- `padding: 12px 16px`, `fontSize: '14px'`. Captures property and value.
+ `padding: 12px 16px`, `fontSize: '14px'`. Captures the property, and the
+ value either quoted (group 3) or unquoted (group 4).
+
+ - An unquoted value ends at a comma that starts the next object entry
+   (`{ padding: 0, color: "#fff" }`). Commas inside parentheses
+   (`rgba(0, 0, 0, 0.2)`) and in value lists (`font-family: a, b`) stay part
+   of the value.
+ - The lookbehind skips custom properties (`--gap:`) and SCSS and Less
+   variables (`$gap:`, `@gap:`). A variable is no declaration: only where it
+   is used decides whether a token fits.
  */
 const RE_DECLARATION =
-	/(?<![\w-])([a-z][a-z-]{0,40})\s*:\s*(['"]?)([^;{}'"\n]{1,300})\2/gi;
+	/(?<![\w$@-])([a-z][a-z-]{0,40})\s*:\s*(?:(['"])([^;{}'"\n]{1,300})\2|((?:[^;{}'"\n,()]|\((?:[^()\n]|\([^()\n]*\))*\)|,(?!\s*['"]?[a-z][\w-]*['"]?\s*:)){1,300}))/gi;
 
 /** Properties whose hard-coded colors should become semantic color tokens. */
 const RE_COLOR_PROPERTY =
@@ -124,7 +143,10 @@ const RE_SIZE_PROPERTY =
 const RE_COLOR_VALUE =
 	/#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{3,4})\b|\b(?:rgba?|hsla?)\(/i;
 
-/** Hard-coded lengths in px or rem, but not 0 and not inside var(). */
+/**
+ Hard-coded lengths in px or rem, but not 0. Tested against the value without
+ its `var()` parts (see {@link withoutCustomProperties}).
+ */
 const RE_LENGTH_VALUE = /(?<![\w.-])(?:\d*\.)?\d+(?:px|rem)\b/;
 
 /** Matches an opening JSX tag of a PascalCase component: <ActionButton */
@@ -152,10 +174,12 @@ const RE_DB_UI_PACKAGE = /(?<![\w-])(@db-ui\/[a-z][\w-]*)/g;
 
 /**
  Non-global check for markers that only occur in Generation 2 code. Used once
- per file to decide whether ambiguous `<db-*>` tags are reported.
+ per file to decide whether ambiguous `<db-*>` tags are reported. `<Db*>`
+ wrappers are checked separately in {@link hasGeneration2Evidence}, because
+ the bare pattern also matches TypeScript generics.
  */
 const RE_GENERATION_2_MARKER =
-	/(?<![\w-])@db-ui\/(?:core|base|elements|react-elements|ngx-elements|v-elements)\b|\b(?:cmp|elm|rea)-[\w-]+|<Db[A-Z]|\bdb-color-/;
+	/(?<![\w-])@db-ui\/(?:core|base|elements|react-elements|ngx-elements|v-elements)\b|\b(?:cmp|elm|rea)-[\w-]+|\bdb-color-/;
 
 /**
  Generation 2 (aka DB UI) packages and their Generation 3 successors.
@@ -257,8 +281,9 @@ const GENERATION_2_ELEMENTS: Record<
 
 /**
  Whether the file contains evidence that it is Generation 2 code: a marker
- from {@link RE_GENERATION_2_MARKER} or a `<db-*>` tag that only exists in
- Generation 2 (`sharedName: false`, e.g. `<db-mainnavigation>`).
+ from {@link RE_GENERATION_2_MARKER}, a `<db-*>` tag that only exists in
+ Generation 2 (`sharedName: false`, e.g. `<db-mainnavigation>`) or a wrapper
+ of a known Generation 2 element (`<DbButton>`).
  */
 function hasGeneration2Evidence(content: string): boolean {
 	if (RE_GENERATION_2_MARKER.test(content)) {
@@ -272,7 +297,46 @@ function hasGeneration2Evidence(content: string): boolean {
 		}
 	}
 
+	for (const match of content.matchAll(RE_GENERATION_2_WRAPPER)) {
+		if (GENERATION_2_ELEMENTS[toKebabTag(match[1])]) {
+			return true;
+		}
+	}
+
 	return false;
+}
+
+/**
+ Returns the local names imported from `@db-ui/react-elements`,
+ `@db-ui/v-elements` or `@db-ui/ngx-elements` (`DbCard as Card` yields `Card`).
+ */
+function collectGeneration2Wrappers(code: string): Set<string> {
+	const names = new Set<string>();
+	for (const match of code.matchAll(RE_GENERATION_2_WRAPPER_IMPORT)) {
+		for (const part of match[1].split(',')) {
+			const name = part
+				.split(/\s+as\s+/)
+				.pop()
+				?.trim();
+			if (name) {
+				names.add(name);
+			}
+		}
+	}
+
+	return names;
+}
+
+/**
+ Whether a `<Db*>` match is a Generation 2 wrapper and not a TypeScript
+ generic such as `useState<DbUser>()`: its tag is a known element of
+ `@db-ui/elements`, or the file imports it from a wrapper package.
+ */
+function isGeneration2Wrapper(name: string, context: ScanContext): boolean {
+	return (
+		Boolean(GENERATION_2_ELEMENTS[toKebabTag(name)]) ||
+		context.generation2Wrappers.has(name)
+	);
 }
 
 /** Characters after which `//` starts a line comment and is not part of a URL. */
@@ -429,6 +493,8 @@ type ScanContext = {
 	 (`<ActionButton>`) are self-built and reported as candidates.
 	 */
 	readonly localComponents: ReadonlyMap<string, string>;
+	/** Names the file imports from a Generation 2 wrapper package. */
+	readonly generation2Wrappers: ReadonlySet<string>;
 };
 
 /**
@@ -701,19 +767,7 @@ function scanLine(
 	}
 
 	// --- Generation 2 React / Vue wrappers (<Db*>) ---
-	for (const match of code.matchAll(RE_GENERATION_2_WRAPPER)) {
-		const old = match[1];
-		const tag = toKebabTag(old);
-		findings.push({
-			line: lineNumber,
-			type: 'component',
-			found: `<${old}>`,
-			context: ctx.trim(),
-			suggestion: GENERATION_2_ELEMENTS[tag]
-				? elementSuggestion(tag, true)
-				: `DB${old.slice(2)} (Generation 3) - verify that the component exists`
-		});
-	}
+	findings.push(...scanWrappers(code, lineNumber, ctx.trim(), context));
 
 	// --- Colors ---
 	for (const match of code.matchAll(RE_GENERATION_2_COLOR)) {
@@ -783,6 +837,71 @@ function scanLine(
 	return findings;
 }
 
+/** A `db-*` class in a class attribute: class="db-card", className={'x db-card'}. */
+const RE_DB_CLASS = /\bclass(?:Name)?\s*=\s*(?:\{\s*)?["'`](?:[^"'`]*\s)?db-/;
+
+/** An href attribute (HTML, JSX, Angular `[href]`, Vue `:href`) and its value. */
+const RE_HREF = /\bhref\]?\s*=\s*(\{[^}]{0,300}\}|["'`][^"'`]{0,300}["'`])/;
+
+/**
+ The text of the opening tag that starts at `index`, up to the next tag on
+ the line. Attributes may contain `>` (`onClick={() => a > b}`), so the tag
+ is not cut at the first `>`.
+ */
+function openingTagText(line: string, index: number): string {
+	const end = line.indexOf('<', index + 1);
+	return end === -1 ? line.slice(index) : line.slice(index, end);
+}
+
+/**
+ Whether the attributes describe a link with a real target: an href that is
+ neither empty, `#` nor `javascript:`, or an Angular `routerLink`.
+ */
+function isRealLink(attributes: string): boolean {
+	if (/\brouterLink\b/.test(attributes)) {
+		return true;
+	}
+
+	const href = RE_HREF.exec(attributes)?.[1];
+	if (!href) {
+		return false;
+	}
+
+	const target = href.replaceAll(/^[{\s"'`]+|[}\s"'`]+$/g, '');
+	return target !== '' && target !== '#' && !/^javascript:/i.test(target);
+}
+
+/** Reports the React and Vue wrappers of Generation 2 (`<DbButton>`). */
+function scanWrappers(
+	code: string,
+	lineNumber: number,
+	lineContext: string,
+	context: ScanContext
+): ScanFinding[] {
+	const findings: ScanFinding[] = [];
+
+	for (const match of code.matchAll(RE_GENERATION_2_WRAPPER)) {
+		const old = match[1];
+		// `useState<DbUser>()` is a generic, not a wrapper.
+		if (!isGeneration2Wrapper(old, context)) {
+			continue;
+		}
+
+		const tag = toKebabTag(old);
+		findings.push({
+			line: lineNumber,
+			type: 'component',
+			found: `<${old}>`,
+			context: lineContext,
+			suggestion: GENERATION_2_ELEMENTS[tag]
+				? elementSuggestion(tag, true)
+				: `DB${old.slice(2)} (Generation 3) - verify that the component exists`
+		});
+	}
+
+	return findings;
+}
+
 /** Suggestion for every self-built control. */
 const CANDIDATE_SUGGESTION =
 	'Self-built control without a deterministic mapping. Classify it before migrating: compare semantics, behavior and look with the DB UX components (take_snapshot / take_screenshot if a browser tool is available, otherwise ask the user for a screenshot), confirm the mapping with the user. See the custom-component-migration guide.';
@@ -816,6 +935,17 @@ function scanCandidates(
 
 	for (const match of line.matchAll(RE_CLICKABLE_ELEMENT)) {
 		const [, tag, trigger] = match;
+		const attributes = openingTagText(line, match.index);
+		// Design system markup (`<div class="db-card" role="button">`) is
+		// supported, and a link with a real target that also has a click
+		// handler (for example for analytics) is a link, not a self-built button.
+		if (
+			RE_DB_CLASS.test(attributes) ||
+			(tag === 'a' && isRealLink(attributes))
+		) {
+			continue;
+		}
+
 		findings.push({
 			line: lineNumber,
 			type: 'candidate',
@@ -829,8 +959,48 @@ function scanCandidates(
 }
 
 /**
+ Removes every `var(...)` including its fallback, nested `var()` and
+ parentheses: `var(--db-x, 12px) 4px` -> ` 4px`. What remains is written by
+ hand.
+ */
+function withoutCustomProperties(value: string): string {
+	let result = '';
+	let index = 0;
+
+	while (index < value.length) {
+		const start = value.indexOf('var(', index);
+		if (start === -1) {
+			result += value.slice(index);
+			break;
+		}
+
+		result += value.slice(index, start);
+		let depth = 0;
+		let end = start + 'var'.length;
+		for (; end < value.length; end++) {
+			if (value[end] === '(') {
+				depth++;
+			} else if (value[end] === ')') {
+				depth--;
+				if (depth === 0) {
+					break;
+				}
+			}
+		}
+
+		index = end + 1;
+	}
+
+	return result;
+}
+
+/** Shadow values that set no own shadow. */
+const RE_NO_OWN_SHADOW = /^(?:none|inherit|initial|unset|revert)?$/i;
+
+/**
  Reports hard-coded colors, sizes and shadows in CSS declarations and style
- objects. Values that already use a custom property are skipped.
+ objects. Custom properties are skipped, including their fallback
+ (`var(--db-x, 12px)`): only the part written by hand is checked.
  */
 function scanValues(
 	line: string,
@@ -841,10 +1011,13 @@ function scanValues(
 
 	for (const match of line.matchAll(RE_DECLARATION)) {
 		const property = match[1];
-		const value = match[3].trim();
+		const value = (match[3] ?? match[4]).trim();
+		const literal = withoutCustomProperties(value)
+			.replaceAll(/[\s,]+/g, ' ')
+			.trim();
 
 		if (/^box-?shadow$/i.test(property)) {
-			if (value !== 'none' && !value.includes('var(--db-elevation')) {
+			if (!RE_NO_OWN_SHADOW.test(literal)) {
 				findings.push({
 					line: lineNumber,
 					type: 'value',
@@ -858,7 +1031,7 @@ function scanValues(
 			continue;
 		}
 
-		if (RE_COLOR_PROPERTY.test(property) && RE_COLOR_VALUE.test(value)) {
+		if (RE_COLOR_PROPERTY.test(property) && RE_COLOR_VALUE.test(literal)) {
 			findings.push({
 				line: lineNumber,
 				type: 'value',
@@ -870,7 +1043,7 @@ function scanValues(
 			continue;
 		}
 
-		if (RE_SIZE_PROPERTY.test(property) && RE_LENGTH_VALUE.test(value)) {
+		if (RE_SIZE_PROPERTY.test(property) && RE_LENGTH_VALUE.test(literal)) {
 			findings.push({
 				line: lineNumber,
 				type: 'value',
@@ -976,7 +1149,8 @@ export async function handleScanGeneration2Migration({
 	const context: ScanContext = {
 		hasGeneration2Markers: hasGeneration2Evidence(code),
 		skippedSharedTags: 0,
-		localComponents: collectLocalComponents(content, absolutePath)
+		localComponents: collectLocalComponents(content, absolutePath),
+		generation2Wrappers: collectGeneration2Wrappers(code)
 	};
 
 	findings.push(...scanComponentDefinition(lines, content));

@@ -224,6 +224,31 @@ describe('scan_generation_2_migration markup detection', () => {
 		expect(output).not.toMatch(/DB(Header|Navigation) \(Generation 3\)/);
 	});
 
+	it('does not report TypeScript generics as wrappers or Generation 2 markers', async () => {
+		const output = await scan(
+			'generics',
+			[
+				'const [user] = useState<DbUser>();',
+				'const rows: Array<DbRow> = [];',
+				'<db-button variant="brand">Go</db-button>'
+			].join('\n')
+		);
+
+		expect(output).toContain('No Generation 2 patterns found');
+		// <db-button> stays valid Generation 3 markup.
+		expect(output).toContain('Skipped 1 <db-*> tag(s)');
+	});
+
+	it('reports wrappers imported from a Generation 2 package without a known tag', async () => {
+		const output = await scan(
+			'imported-wrapper',
+			"import { DbFancy, DbCard as Card } from '@db-ui/react-elements';\n<DbFancy />"
+		);
+
+		expect(output).toContain('"found": "<DbFancy>"');
+		expect(output).toContain('verify that the component exists');
+	});
+
 	it('does not report Generation 3 wrappers (<DB*>)', async () => {
 		const output = await scan(
 			'gen3-react',
@@ -491,6 +516,73 @@ describe('scan_generation_2_migration class mapping', () => {
 		expect(output).toContain('6 hard-coded value(s)');
 		expect(output).not.toContain('--db-spacing-fixed-md"');
 		expect(output).not.toContain('#add');
+	});
+
+	it('splits style-object entries at the comma, but not inside functions or lists', async () => {
+		const output = await scan(
+			'style-object',
+			[
+				'const style = { padding: 0, color: "#fff", margin: "4px" };',
+				'.a { font-family: Arial, sans-serif; transition: color 0.2s, background-color 0.2s; padding: 4px; }',
+				'.b { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(0, 0, 0, 0.1); }'
+			].join('\n')
+		);
+
+		expect(output).toContain('"found": "color: #fff"');
+		expect(output).toContain('"found": "margin: 4px"');
+		expect(output).toContain('"found": "padding: 4px"');
+		expect(output).toContain(
+			'"found": "box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(0, 0, 0, 0.1)"'
+		);
+		expect(output).toContain('4 hard-coded value(s)');
+	});
+
+	it('skips SCSS and Less variables and custom properties', async () => {
+		const output = await scan(
+			'variables',
+			'$gap: 12px;\n$primary-color: #ec0016;\n@gap: 12px;\n--gap: 12px;'
+		);
+
+		expect(output).toContain('No Generation 2 patterns found');
+	});
+
+	it('skips var() including its fallback, but reports what is written by hand', async () => {
+		const output = await scan(
+			'var-fallback',
+			[
+				'.a { padding: var(--db-spacing-fixed-md, 12px); }',
+				'.b { color: var(--db-x, #fff); }',
+				'.c { box-shadow: var(--my-shadow); }',
+				'.d { margin: var(--db-a, var(--db-b, 4px)); }',
+				'.e { padding: var(--db-spacing-fixed-md) 12px; }',
+				'.f { box-shadow: inset 0 0 0 1px var(--db-x); }'
+			].join('\n')
+		);
+
+		expect(output).toContain(
+			'"found": "padding: var(--db-spacing-fixed-md) 12px"'
+		);
+		expect(output).toContain(
+			'"found": "box-shadow: inset 0 0 0 1px var(--db-x)"'
+		);
+		expect(output).toContain('2 hard-coded value(s)');
+	});
+
+	it('does not report design system markup or real links as self-built controls', async () => {
+		const output = await scan(
+			'clickable-exclusions',
+			[
+				'<div className="db-card" role="button">Card</div>',
+				'<a href="/details" onClick={track}>Details</a>',
+				'<a [href]="url" (click)="track()">Details</a>',
+				'<a href="#" onClick={open}>Open</a>',
+				'<div className="tile" onClick={() => a > b}>Tile</div>'
+			].join('\n')
+		);
+
+		expect(output).toContain('"found": "<a onClick>"');
+		expect(output).toContain('"found": "<div onClick>"');
+		expect(output).toContain('2 self-built control(s) to classify');
 	});
 
 	it('points to the review-migration guide in every report with findings', async () => {
