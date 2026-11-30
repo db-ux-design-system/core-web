@@ -67,6 +67,10 @@ const controlPanelActionsComponents: Component[] = [
 
 export const getComponents = (): Component[] => [
 	{
+		name: 'accordion-item-header'
+	},
+
+	{
 		name: 'pagination-item'
 	},
 	{
