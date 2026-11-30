@@ -73,10 +73,7 @@ export default function DBTag(props: DBTagProps) {
 							props.propOverrides?.removeButton?.tooltip
 								?.className
 						}
-						variant={
-							props.propOverrides?.removeButton?.tooltip
-								?.variant ?? 'label'
-						}
+						variant="label"
 						emphasis={
 							props.propOverrides?.removeButton?.tooltip?.emphasis
 						}

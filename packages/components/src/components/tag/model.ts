@@ -11,6 +11,7 @@ import type {
 	SemanticProps,
 	ShowIconProps
 } from '../../shared/model';
+import type { DBTooltipProps } from '../tooltip/model';
 
 export const TagBehaviorList = ['static', 'removable'] as const;
 export type TagBehaviorType = (typeof TagBehaviorList)[number];
@@ -56,6 +57,7 @@ export type DBTagDefaultProps = {
 /**
  * Mirrors the DOM tree of the remove button: `propOverrides.removeButton` targets the `<button>`,
  * `propOverrides.removeButton.tooltip` targets the `DBTooltip` inside of it.
+ * The tooltip `variant` is not overridable: its text is the same as the button label, so `description` would announce it twice.
  */
 export type DBTagPropOverridesType = PropOverridesType & {
 	removeButton?: PropOverridesType & {
@@ -63,7 +65,6 @@ export type DBTagPropOverridesType = PropOverridesType & {
 			DBTooltipProps,
 			| 'id'
 			| 'className'
-			| 'variant'
 			| 'emphasis'
 			| 'placement'
 			| 'showArrow'
