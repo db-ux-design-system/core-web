@@ -24,10 +24,12 @@ export default function AccordionInteractionAction() {
 	const state = useStore({
 		toggleItem1: 'none',
 		toggleItem2: 'none',
-		handleToggleItem1(open: boolean) {
+		// `any`: the Angular output emits `boolean | void`, a `boolean`
+		// parameter fails the template type check on `(toggle)="...($event)"`.
+		handleToggleItem1(open: any) {
 			state.toggleItem1 = String(open);
 		},
-		handleToggleItem2(open: boolean) {
+		handleToggleItem2(open: any) {
 			state.toggleItem2 = String(open);
 		}
 	});

@@ -21,7 +21,9 @@ export default function AccordionInteractionInitOpen() {
 	const state = useStore({
 		toggleItem2: 'none',
 		toggleItem2Count: 0,
-		handleToggleItem2(open: boolean) {
+		// `any`: the Angular output emits `boolean | void`, a `boolean`
+		// parameter fails the template type check on `(toggle)="...($event)"`.
+		handleToggleItem2(open: any) {
 			state.toggleItem2 = String(open);
 			state.toggleItem2Count = state.toggleItem2Count + 1;
 		}
