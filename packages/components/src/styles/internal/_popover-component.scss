@@ -1,5 +1,3 @@
-// The offset is built from `--db-popover-distance`, which is a spacing token
-/* stylelint-disable db-ux/use-spacings */
 @use "sass:list";
 @use "sass:map";
 @use "sass:string";
@@ -72,48 +70,56 @@ $anchor-positioning-supports: "(position-area: top) and (anchor-name: --db-ancho
 		@position-try --db-popover-bottom-start {
 			position-area: block-end span-inline-end;
 			margin: 0;
+			// stylelint-disable-next-line db-ux/use-spacings
 			margin-block-start: var(--db-popover-offset);
 		}
 
 		@position-try --db-popover-bottom-end {
 			position-area: block-end span-inline-start;
 			margin: 0;
+			// stylelint-disable-next-line db-ux/use-spacings
 			margin-block-start: var(--db-popover-offset);
 		}
 
 		@position-try --db-popover-top-start {
 			position-area: block-start span-inline-end;
 			margin: 0;
+			// stylelint-disable-next-line db-ux/use-spacings
 			margin-block-end: var(--db-popover-offset);
 		}
 
 		@position-try --db-popover-top-end {
 			position-area: block-start span-inline-start;
 			margin: 0;
+			// stylelint-disable-next-line db-ux/use-spacings
 			margin-block-end: var(--db-popover-offset);
 		}
 
 		@position-try --db-popover-right-start {
 			position-area: inline-end span-block-end;
 			margin: 0;
+			// stylelint-disable-next-line db-ux/use-spacings
 			margin-inline-start: var(--db-popover-offset);
 		}
 
 		@position-try --db-popover-right-end {
 			position-area: inline-end span-block-start;
 			margin: 0;
+			// stylelint-disable-next-line db-ux/use-spacings
 			margin-inline-start: var(--db-popover-offset);
 		}
 
 		@position-try --db-popover-left-start {
 			position-area: inline-start span-block-end;
 			margin: 0;
+			// stylelint-disable-next-line db-ux/use-spacings
 			margin-inline-end: var(--db-popover-offset);
 		}
 
 		@position-try --db-popover-left-end {
 			position-area: inline-start span-block-start;
 			margin: 0;
+			// stylelint-disable-next-line db-ux/use-spacings
 			margin-inline-end: var(--db-popover-offset);
 		}
 	}
@@ -376,6 +382,7 @@ $anchored-placements: (
 
 		// The offset is only applied on the side which faces the anchor
 		margin: 0;
+		// stylelint-disable-next-line db-ux/use-spacings
 		margin-block-start: var(--db-popover-offset);
 
 		@include popover-ua-reset;
@@ -393,12 +400,16 @@ $anchored-placements: (
 				margin: 0;
 
 				@if string.index($placement, "top") == 1 {
+					// stylelint-disable-next-line db-ux/use-spacings
 					margin-block-end: var(--db-popover-offset);
 				} @else if string.index($placement, "bottom") == 1 {
+					// stylelint-disable-next-line db-ux/use-spacings
 					margin-block-start: var(--db-popover-offset);
 				} @else if string.index($placement, "left") == 1 {
+					// stylelint-disable-next-line db-ux/use-spacings
 					margin-inline-end: var(--db-popover-offset);
 				} @else {
+					// stylelint-disable-next-line db-ux/use-spacings
 					margin-inline-start: var(--db-popover-offset);
 				}
 			}

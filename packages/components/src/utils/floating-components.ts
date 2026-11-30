@@ -495,9 +495,13 @@ export const handleFixedPopover = ({
 }) => {
 	if (!element || !parent) return;
 	if (supportsAnchorPositioning()) {
-		// The browser positions the element via CSS, we only sync the side.
-		// `forceAbsolute` is still respected for the positioning scheme.
-		element.style.position = forceAbsolute ? 'absolute' : '';
+		/*
+		 * The browser positions the element via CSS, we only sync the side.
+		 * `forceAbsolute` is ignored: the element stays `position: fixed` (top
+		 * layer), as an absolute one would make the trigger its containing block
+		 * and invalidate the anchor.
+		 */
+		element.style.position = '';
 		syncAnchoredPlacement(
 			element,
 			parent,

@@ -124,21 +124,13 @@ export default function DBPopover(props: DBPopoverProps) {
 			}
 		},
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		handleLeave: (event?: any, manualOpen?: boolean) => {
+		handleLeave: (_event?: any, manualOpen?: boolean) => {
 			if (!manualOpen && props.open != null) {
 				return;
 			}
 
-			const element = event?.target as HTMLElement;
-			const parent = element?.parentNode;
-			if (
-				manualOpen ||
-				!parent ||
-				(element.parentNode.querySelector(':focus') !== element &&
-					element.parentNode.querySelector(':focus-within') !==
-						element &&
-					element.parentNode.querySelector(':hover') !== element)
-			) {
+			/* CSS still shows the popover while it is hovered or focused */
+			if (manualOpen || !_ref || !_ref.matches(':hover, :focus-within')) {
 				state.isExpanded = false;
 				if (_ref) {
 					hideFloating(_ref.querySelector(':scope > article'));
