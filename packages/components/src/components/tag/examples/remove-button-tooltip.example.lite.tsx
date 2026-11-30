@@ -4,7 +4,11 @@ import { StorybookTagArgTypes } from './_tag.arg.types';
 
 useMetadata({
 	storybookTitle: 'Remove Button Tooltip',
-	storybookNames: ['(Default) Tooltip', 'Strong Tooltip', 'Tooltip Placement'],
+	storybookNames: [
+		'(Default) Tooltip',
+		'Strong Tooltip',
+		'Tooltip Placement'
+	],
 	storybookArgTypes: StorybookTagArgTypes
 });
 
