@@ -1,10 +1,13 @@
 @use "@db-ux/core-foundations/build/styles/variables";
 @use "@db-ux/core-foundations/build/styles/helpers";
+@use "@db-ux/core-foundations/build/styles/icons";
 
 // Lives inside the <summary> of an accordion item. Spacing, typography and
 // interactive colors are inherited from the summary; the header only lays out
 // its start slot, content and end slot and takes the free space next to the
 // chevron. The gap matches the dialog/drawer header.
+// The chevron itself stays on the summary (see accordion-item.scss), so its
+// open/close rotation is the same for both chevron positions.
 .db-accordion-item-header {
 	@include helpers.display(inline-flex);
 
@@ -14,8 +17,29 @@
 	gap: variables.$db-spacing-fixed-sm;
 }
 
+// Leading/trailing icons follow the tab item label pattern
 .db-accordion-item-header-content {
+	@include helpers.display(inline-flex);
+
+	align-items: center;
 	flex: 1 1 auto;
 	min-inline-size: 0;
+	gap: variables.$db-spacing-fixed-xs;
 	overflow-wrap: anywhere;
+
+	&[data-icon]:not([data-show-icon="false"]) {
+		&::before {
+			@extend %icon;
+
+			margin-inline-end: 0;
+			flex-shrink: 0;
+		}
+	}
+
+	&[data-icon-trailing]:not([data-show-icon-trailing="false"]) {
+		&::after {
+			margin-inline-start: 0;
+			flex-shrink: 0;
+		}
+	}
 }

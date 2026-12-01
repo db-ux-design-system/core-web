@@ -6,6 +6,9 @@ For general installation and configuration take a look at the [react-core-compon
 
 The header is placed inside the `<summary>` of an accordion item. Use phrasing content only: no headings and no interactive elements (buttons, links, inputs).
 
+- `iconLeading` / `iconTrailing` show an icon before / after the text (toggle with `showIconLeading` / `showIconTrailing`)
+- `chevronPosition="start"` shows the chevron in front of the header (default: `end`)
+
 ```tsx App.tsx
 // App.tsx
 import {
@@ -17,7 +20,11 @@ import {
 const App = () => (
 	<DBAccordionItem
 		header={
-			<DBAccordionItemHeader endSlot={<DBBadge>New</DBBadge>}>
+			<DBAccordionItemHeader
+				iconLeading="account"
+				chevronPosition="start"
+				endSlot={<DBBadge>New</DBBadge>}
+			>
 				Title
 			</DBAccordionItemHeader>
 		}

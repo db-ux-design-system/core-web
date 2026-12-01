@@ -72,6 +72,16 @@
 				inset-inline-end: variables.$db-spacing-fixed-sm;
 			}
 
+			// chevronPosition="start" on DBAccordionItemHeader: move the
+			// chevron (a flex item) in front of the header. Descendant instead
+			// of child selector, because Angular and Web Components render a
+			// host element between summary and the header.
+			&:has(
+					.db-accordion-item-header[data-chevron-position="start"]
+				)::after {
+				order: -1;
+			}
+
 			&:focus-visible {
 				border-radius: variables.$db-border-radius-xs;
 			}
