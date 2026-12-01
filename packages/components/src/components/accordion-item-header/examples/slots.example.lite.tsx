@@ -1,5 +1,4 @@
 import { Fragment, useMetadata } from '@builder.io/mitosis';
-import DBAccordionItem from '../../accordion-item/accordion-item.lite';
 import DBBadge from '../../badge/badge.lite';
 import DBIcon from '../../icon/icon.lite';
 import DBAccordionItemHeader from '../accordion-item-header.lite';
@@ -15,25 +14,14 @@ export default function AccordionItemHeaderSlots() {
 	return (
 		<Fragment>
 			<div>
-				<DBAccordionItem
-					headline={
-						<DBAccordionItemHeader
-							startSlot={<DBIcon icon="account" />}>
-							With start slot
-						</DBAccordionItemHeader>
-					}>
-					Content
-				</DBAccordionItem>
+				<DBAccordionItemHeader startSlot={<DBIcon icon="account" />}>
+					With start slot
+				</DBAccordionItemHeader>
 			</div>
 			<div>
-				<DBAccordionItem
-					headline={
-						<DBAccordionItemHeader endSlot={<DBBadge>New</DBBadge>}>
-							With end slot
-						</DBAccordionItemHeader>
-					}>
-					Content
-				</DBAccordionItem>
+				<DBAccordionItemHeader endSlot={<DBBadge>New</DBBadge>}>
+					With end slot
+				</DBAccordionItemHeader>
 			</div>
 		</Fragment>
 	);

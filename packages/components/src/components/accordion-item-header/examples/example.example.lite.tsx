@@ -1,5 +1,4 @@
 import { Fragment, useMetadata } from '@builder.io/mitosis';
-import DBAccordionItem from '../../accordion-item/accordion-item.lite';
 import DBAccordionItemHeader from '../accordion-item-header.lite';
 import { StorybookAccordionItemHeaderArgTypes } from './_accordion-item-header.arg.types';
 
@@ -13,20 +12,12 @@ export default function AccordionItemHeaderExample() {
 	return (
 		<Fragment>
 			<div>
-				<DBAccordionItem
-					headline={
-						<DBAccordionItemHeader>
-							(Default) With children
-						</DBAccordionItemHeader>
-					}>
-					Content
-				</DBAccordionItem>
+				<DBAccordionItemHeader>
+					(Default) With children
+				</DBAccordionItemHeader>
 			</div>
 			<div>
-				<DBAccordionItem
-					headline={<DBAccordionItemHeader text="With text prop" />}>
-					Content
-				</DBAccordionItem>
+				<DBAccordionItemHeader text="With text prop" />
 			</div>
 		</Fragment>
 	);
