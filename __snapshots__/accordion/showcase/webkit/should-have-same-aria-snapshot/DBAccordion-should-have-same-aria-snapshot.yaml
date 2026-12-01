@@ -83,3 +83,9 @@
       - group: Select
     - listitem:
       - group: Other
+  - link "Header"
+  - list:
+    - listitem:
+      - group: Header slot
+    - listitem:
+      - group: Headline plain
