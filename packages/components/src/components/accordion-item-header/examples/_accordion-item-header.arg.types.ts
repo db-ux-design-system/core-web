@@ -6,7 +6,6 @@ import {
 
 export const StorybookAccordionItemHeaderArgTypes: Record<string, InputType> = {
 	text: { control: 'text' },
-	chevronPosition: { control: 'select', options: ['start', 'end'] },
 	...StorybookIconLeadingArgTypes,
 	...StorybookIconTrailingArgTypes,
 	id: { control: 'text' }

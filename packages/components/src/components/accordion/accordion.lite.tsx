@@ -9,9 +9,13 @@ import {
 	useStore
 } from '@builder.io/mitosis';
 import { cls, parseItems, uuid } from '../../utils';
+import DBAccordionItemHeader from '../accordion-item-header/accordion-item-header.lite';
 import DBAccordionItem from '../accordion-item/accordion-item.lite';
-import { DBAccordionItemDefaultProps } from '../accordion-item/model';
-import { DBAccordionProps, DBAccordionState } from './model';
+import {
+	DBAccordionItemData,
+	DBAccordionProps,
+	DBAccordionState
+} from './model';
 
 useMetadata({});
 
@@ -95,20 +99,37 @@ export default function DBAccordion(props: DBAccordionProps) {
 		}
 	}, [_ref, state._initOpenIndexDone, props.initOpenIndex]);
 
+	// Items always render a DBAccordionItemHeader; the deprecated
+	// `headlinePlain` of an item is mapped to the header text.
 	return (
 		<ul
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
 			class={cls('db-accordion', props.className)}
-			data-variant={props.variant}>
+			data-variant={props.variant}
+			data-chevron-position={props.chevronPosition}>
 			<Show when={props.items} else={props.children}>
 				<For each={parseItems(props.items)}>
-					{(item: DBAccordionItemDefaultProps, index: number) => (
+					{(item: DBAccordionItemData, index: number) => (
 						<DBAccordionItem
 							key={`accordion-item-${index}`}
-							headlinePlain={item.headlinePlain}
 							disabled={item.disabled}
 							text={item.text}
+							header={
+								<DBAccordionItemHeader
+									text={
+										item.header?.text ?? item.headlinePlain
+									}
+									iconLeading={item.header?.iconLeading}
+									iconTrailing={item.header?.iconTrailing}
+									showIconLeading={
+										item.header?.showIconLeading
+									}
+									showIconTrailing={
+										item.header?.showIconTrailing
+									}
+								/>
+							}
 						/>
 					)}
 				</For>

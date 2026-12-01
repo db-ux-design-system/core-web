@@ -1,9 +1,30 @@
 import {
+	ChevronPositionProps,
 	CollapsibleBehaviorProps,
 	GlobalProps,
 	InitializedState
 } from '../../shared/model';
+import type { DBAccordionItemHeaderProps } from '../accordion-item-header/model';
 import type { DBAccordionItemDefaultProps } from '../accordion-item/model';
+
+/**
+ * A simple representation of an accordion item for the `items` property.
+ * `header` takes the properties of `DBAccordionItemHeader`; the deprecated
+ * `headlinePlain` is still supported.
+ */
+export type DBAccordionItemData = Omit<
+	DBAccordionItemDefaultProps,
+	'header'
+> & {
+	header?: Pick<
+		DBAccordionItemHeaderProps,
+		| 'text'
+		| 'iconLeading'
+		| 'iconTrailing'
+		| 'showIconLeading'
+		| 'showIconTrailing'
+	>;
+};
 
 export const AccordionVariantList = ['divider', 'card'] as const;
 export type AccordionVariantType = (typeof AccordionVariantList)[number];
@@ -15,9 +36,10 @@ export type DBAccordionDefaultProps = {
 	initOpenIndex?: number[];
 
 	/**
-	 * Alternative to pass in a simple representation of accordion items
+	 * Alternative to pass in a simple representation of accordion items.
+	 * Use `header` (properties of `DBAccordionItemHeader`) for the summary content.
 	 */
-	items?: DBAccordionItemDefaultProps[] | string;
+	items?: DBAccordionItemData[] | string;
 
 	/**
 	 * Set details name for exclusive accordions, see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details#name
@@ -39,7 +61,8 @@ export type DBAccordionDefaultProps = {
 
 export type DBAccordionProps = DBAccordionDefaultProps &
 	GlobalProps &
-	CollapsibleBehaviorProps;
+	CollapsibleBehaviorProps &
+	ChevronPositionProps;
 
 export type DBAccordionDefaultState = {
 	_initOpenIndexDone: boolean;

@@ -23,8 +23,7 @@ export default function DBAccordionItemHeader(
 		<span
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
-			class={cls('db-accordion-item-header', props.className)}
-			data-chevron-position={props.chevronPosition}>
+			class={cls('db-accordion-item-header', props.className)}>
 			<Slot name="startSlot" />
 			<span
 				class="db-accordion-item-header-content"

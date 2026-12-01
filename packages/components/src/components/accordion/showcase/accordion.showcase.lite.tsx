@@ -2,8 +2,10 @@ import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
 import AccordionBehavior from '../examples/behavior.example.lite';
+import AccordionChevronPosition from '../examples/chevron-position.example.lite';
 import AccordionDensity from '../examples/density.example.lite';
 import AccordionInteractionAction from '../examples/interaction-action.example.lite';
+import AccordionInteractionChevron from '../examples/interaction-chevron.example.lite';
 import AccordionInteractionHeader from '../examples/interaction-header.example.lite';
 import AccordionInteractionInitOpen from '../examples/interaction-init-open.example.lite';
 import AccordionInteractionNested from '../examples/interaction-nested.example.lite';
@@ -45,6 +47,16 @@ export default function AccordionShowcase() {
 			<LinkWrapperShowcase exampleName="Header">
 				<CardWrapperShowcase>
 					<AccordionInteractionHeader />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Chevron Position">
+				<CardWrapperShowcase>
+					<AccordionChevronPosition />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Chevron">
+				<CardWrapperShowcase>
+					<AccordionInteractionChevron />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

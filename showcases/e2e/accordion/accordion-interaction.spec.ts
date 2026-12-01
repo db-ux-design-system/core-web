@@ -91,6 +91,35 @@ test.describe('DBAccordion', () => {
 	});
 
 	runInteractionTest({
+		title: 'chevronPosition on accordion should move the chevron of all items',
+		path,
+		example: 'Chevron',
+		async run({ content }) {
+			const chevronOrder = async (text: string) =>
+				content
+					.locator('summary', { hasText: text })
+					.evaluate(
+						(summary: HTMLElement) =>
+							getComputedStyle(summary, '::after').order
+					);
+
+			// The chevron is the summary::after, "start" moves it in front via order
+			expect(await chevronOrder('Start item')).toBe('-1');
+			expect(await chevronOrder('End item')).toBe('0');
+			expect(await chevronOrder('Items header')).toBe('-1');
+
+			// items with a header object render DBAccordionItemHeader
+			await expect(
+				content
+					.getByTestId('chevron-items')
+					.locator('.db-accordion-item-header-content')
+			).toHaveAttribute('data-icon', 'account');
+			await content.getByText('Items header', { exact: true }).click();
+			await expect(content.getByText('Items content')).toBeVisible();
+		}
+	});
+
+	runInteractionTest({
 		title: 'single behavior should work',
 		path,
 		example: 'Action',

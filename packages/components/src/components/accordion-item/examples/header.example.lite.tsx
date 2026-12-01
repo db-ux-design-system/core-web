@@ -6,7 +6,7 @@ import { StorybookAccordionItemArgTypes } from './_accordion-item.arg.types';
 
 useMetadata({
 	storybookTitle: 'Header',
-	storybookNames: ['Text', 'With icons', 'With end slot', 'Chevron start'],
+	storybookNames: ['Text', 'With icons', 'With end slot'],
 	storybookArgTypes: StorybookAccordionItemArgTypes
 });
 
@@ -35,16 +35,6 @@ export default function AccordionItemHeader() {
 					header={
 						<DBAccordionItemHeader endSlot={<DBBadge>New</DBBadge>}>
 							With end slot
-						</DBAccordionItemHeader>
-					}>
-					Content
-				</DBAccordionItem>
-			</div>
-			<div>
-				<DBAccordionItem
-					header={
-						<DBAccordionItemHeader chevronPosition="start">
-							Chevron start
 						</DBAccordionItemHeader>
 					}>
 					Content
