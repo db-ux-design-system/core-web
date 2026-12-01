@@ -4,33 +4,33 @@ For general installation and configuration look at the [react-core-components](h
 
 ### Use component
 
-#### With Slots
+#### With header
+
+Use the `header` slot with `DBAccordionItemHeader`. It only allows phrasing content: no headings and no interactive elements.
 
 ```tsx App.tsx
 // App.tsx
-import { DBAccordion, DBAccordionItem } from "@db-ux/react-core-components";
+import {
+	DBAccordion,
+	DBAccordionItem,
+	DBAccordionItemHeader
+} from "@db-ux/react-core-components";
 
 const App = () => (
 	<DBAccordion>
-		<DBAccordionItem headline="Title">Content</DBAccordionItem>
+		<DBAccordionItem
+			header={<DBAccordionItemHeader>Title</DBAccordionItemHeader>}
+		>
+			Content
+		</DBAccordionItem>
 	</DBAccordion>
 );
 export default App;
 ```
 
-#### With attributes
+#### Deprecated: `headline` and `headlinePlain`
 
-```tsx App.tsx
-// App.tsx
-import { DBAccordion, DBAccordionItem } from "@db-ux/react-core-components";
-
-const App = () => (
-	<DBAccordion>
-		<DBAccordionItem headline="Title" content="Content" />
-	</DBAccordion>
-);
-export default App;
-```
+`headline` and `headlinePlain` still work, but are deprecated and will be removed in the next major version. Replace them with `header`, e.g. `headlinePlain="Title"` with `header={<DBAccordionItemHeader text="Title" />}`.
 
 #### Controlled
 
@@ -39,7 +39,11 @@ If you pass `open`, the item is controlled and has to follow `onToggle`. The bro
 ```tsx App.tsx
 // App.tsx
 import { useState } from "react";
-import { DBAccordion, DBAccordionItem } from "@db-ux/react-core-components";
+import {
+	DBAccordion,
+	DBAccordionItem,
+	DBAccordionItemHeader
+} from "@db-ux/react-core-components";
 
 const App = () => {
 	const [open, setOpen] = useState(false);
@@ -47,7 +51,7 @@ const App = () => {
 	return (
 		<DBAccordion>
 			<DBAccordionItem
-				headlinePlain="Title"
+				header={<DBAccordionItemHeader text="Title" />}
 				open={open}
 				onToggle={setOpen}
 			>

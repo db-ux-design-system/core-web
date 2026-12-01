@@ -18,7 +18,7 @@ import {
 
 <template>
 	<DBAccordionItem>
-		<template v-slot:headline>
+		<template v-slot:header>
 			<DBAccordionItemHeader>
 				Title
 				<template v-slot:endSlot><DBBadge>New</DBBadge></template>

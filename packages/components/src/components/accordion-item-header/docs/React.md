@@ -16,7 +16,7 @@ import {
 
 const App = () => (
 	<DBAccordionItem
-		headline={
+		header={
 			<DBAccordionItemHeader endSlot={<DBBadge>New</DBBadge>}>
 				Title
 			</DBAccordionItemHeader>

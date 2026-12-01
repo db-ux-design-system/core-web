@@ -6,62 +6,36 @@ For general installation and configuration look at the [ngx-core-components](htt
 
 ```ts app.component.ts
 // app.component.ts
-import { DBAccordion, DBAccordionItem } from '@db-ux/ngx-core-components';
+import {
+	DBAccordion,
+	DBAccordionItem,
+	DBAccordionItemHeader
+} from '@db-ux/ngx-core-components';
 
 @Component({
   // ...
   standalone: true,
-  imports: [..., DBAccordion, DBAccordionItem],
+  imports: [..., DBAccordion, DBAccordionItem, DBAccordionItemHeader],
   // ...
 })
 ```
 
 ### Use component
 
-#### With Content Projection
+#### With header
+
+Use the `header` slot with `db-accordion-item-header`. It only allows phrasing content: no headings and no interactive elements.
 
 ```html app.component.html
 <!-- app.component.html -->
 <db-accordion>
 	<db-accordion-item>
-		<ng-container *headline>Title</ng-container>
+		<db-accordion-item-header header>Title</db-accordion-item-header>
 		Content
 	</db-accordion-item>
 </db-accordion>
 ```
 
-#### With attributes
+#### Deprecated: `headline` and `headlinePlain`
 
-```html app.component.html
-<!-- app.component.html -->
-<db-accordion>
-	<db-accordion-item
-		headlinePlain="Title"
-		content="Content"
-	></db-accordion-item>
-</db-accordion>
-```
-
-#### Controlled
-
-If you pass `open`, the item is controlled and has to follow `(toggle)`. The browser also changes the open state natively, e.g. when a sibling closes the item in an accordion with `behavior="single"`, and `(toggle)` reports these changes as well. For items opened via `initOpenIndex`, `(toggle)` is emitted once on load.
-
-```html app.component.html
-<!-- app.component.html -->
-<db-accordion>
-	<db-accordion-item
-		headlinePlain="Title"
-		[open]="open"
-		(toggle)="open = $event"
-	>
-		Content
-	</db-accordion-item>
-</db-accordion>
-```
-
-```ts app.component.ts
-// app.component.ts
-export class AppComponent {
-	open = false;
-}
-```
+`*headline` and `headlinePlain` still work, but are deprecated and will be removed in the next major version. Replace them with the `header` slot.

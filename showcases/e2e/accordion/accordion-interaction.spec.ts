@@ -69,6 +69,28 @@ test.describe('DBAccordion', () => {
 	});
 
 	runInteractionTest({
+		title: 'header slot and deprecated headlinePlain open their item',
+		path,
+		example: 'Header',
+		async run({ content }) {
+			const header = content.locator('summary .db-accordion-item-header');
+			await expect(header).toHaveCount(1);
+			// The header is phrasing content inside the summary, the summary stays the first child of details
+			await expect(
+				header.locator('xpath=ancestor::summary[1]')
+			).toHaveCount(1);
+
+			await expect(content.getByTestId('header-content')).toBeHidden();
+			await content.getByText('Header slot', { exact: true }).click();
+			await expect(content.getByTestId('header-content')).toBeVisible();
+
+			await expect(content.getByTestId('headline-content')).toBeHidden();
+			await content.getByText('Headline plain', { exact: true }).click();
+			await expect(content.getByTestId('headline-content')).toBeVisible();
+		}
+	});
+
+	runInteractionTest({
 		title: 'single behavior should work',
 		path,
 		example: 'Action',

@@ -27,12 +27,10 @@ The header is placed inside the `<summary>` of an accordion item. Use phrasing c
 ```html app.component.html
 <!-- app.component.html -->
 <db-accordion-item>
-	<ng-container *headline>
-		<db-accordion-item-header>
-			Title
-			<db-badge end-slot>New</db-badge>
-		</db-accordion-item-header>
-	</ng-container>
+	<db-accordion-item-header header>
+		Title
+		<db-badge end-slot>New</db-badge>
+	</db-accordion-item-header>
 	Content
 </db-accordion-item>
 ```
