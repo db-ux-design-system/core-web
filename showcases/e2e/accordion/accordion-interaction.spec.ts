@@ -15,6 +15,16 @@ test.describe('DBAccordion', () => {
 	});
 
 	runInteractionTest({
+		title: 'initOpenIndex as JSON string opens only the listed items',
+		path,
+		example: 'Init Open',
+		async run({ content }) {
+			await expect(content.getByTestId('string-item2')).toBeVisible();
+			await expect(content.getByTestId('string-item1')).toBeHidden();
+		}
+	});
+
+	runInteractionTest({
 		title: 'item opened by initOpenIndex reports onToggle(true) once',
 		path,
 		example: 'Init Open',
@@ -108,7 +118,7 @@ test.describe('DBAccordion', () => {
 			expect(await chevronOrder('End item')).toBe('0');
 			expect(await chevronOrder('Items header')).toBe('-1');
 
-			// items with a header object render DBAccordionItemHeader
+			// Items with a header object render DBAccordionItemHeader
 			await expect(
 				content
 					.getByTestId('chevron-items')

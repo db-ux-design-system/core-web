@@ -31,9 +31,10 @@ export type AccordionVariantType = (typeof AccordionVariantList)[number];
 
 export type DBAccordionDefaultProps = {
 	/**
-	 * The index of items which should be open when loading the accordion
+	 * The index of items which should be open when loading the accordion.
+	 * Accepts an array or a JSON string (e.g. `"[0, 2]"`) for HTML attributes.
 	 */
-	initOpenIndex?: number[];
+	initOpenIndex?: number[] | string;
 
 	/**
 	 * Alternative to pass in a simple representation of accordion items.

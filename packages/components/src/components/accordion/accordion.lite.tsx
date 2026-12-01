@@ -81,12 +81,14 @@ export default function DBAccordion(props: DBAccordionProps) {
 
 	onUpdate(() => {
 		if (_ref && state._initOpenIndexDone) {
-			if (props?.initOpenIndex && props.initOpenIndex!.length > 0) {
+			// A JSON string comes from HTML attributes (Web Components, plain Angular templates)
+			const parsedInitOpenIndex = parseItems<number>(props.initOpenIndex);
+			if (parsedInitOpenIndex.length > 0) {
 				const initOpenIndex =
 					props.behavior === 'single' &&
-					props.initOpenIndex!.length > 1
-						? [props.initOpenIndex![0]] // use only one index for behavior=single
-						: props.initOpenIndex;
+					parsedInitOpenIndex.length > 1
+						? [parsedInitOpenIndex[0]] // use only one index for behavior=single
+						: parsedInitOpenIndex;
 				state
 					.getItemDetails()
 					.forEach((details: HTMLDetailsElement, index: number) => {
