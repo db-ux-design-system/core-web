@@ -334,7 +334,7 @@ export default function DBSelect(props: DBSelectProps) {
 				disabled={getBoolean(props.disabled, 'disabled')}
 				id={state._id}
 				name={props.name}
-				size={props.size}
+				size={props.size ?? (props.multiple ? 1 : undefined)}
 				value={useTarget({
 					// React needs the raw prop so the element stays a
 					// controlled component; falling back to state._value would
