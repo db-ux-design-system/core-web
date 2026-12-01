@@ -52,13 +52,14 @@ test.describe('DBAccordionItem', () => {
 		async testFn(voiceOver, nvda) {
 			const screenReader = voiceOver ?? nvda;
 			await screenReader?.clearSpokenPhraseLog();
-			await screenReader?.next(); // Focus: "Text"
-			await screenReader?.act(); // Open: "Text"
-			await screenReader?.next(); // Focus: "Content"
-			await screenReader?.previous(); // Focus: "Text"
-			await screenReader?.act(); // Close: "Text"
+			// NVDA starts on the first item ("Text"), so the first hop reaches "With icons"
 			await screenReader?.next(); // Focus: "With icons" (no icon names)
+			await screenReader?.act(); // Open: "With icons"
+			await screenReader?.next(); // Focus: "Content"
+			await screenReader?.previous(); // Focus: "With icons"
+			await screenReader?.act(); // Close: "With icons"
 			await screenReader?.next(); // Focus: "With end slot" incl. badge "New"
+			await screenReader?.next(); // Last item: NVDA repeats "With end slot"
 		},
 		postTestFn
 	});

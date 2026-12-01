@@ -130,6 +130,107 @@ test.describe('DBAccordion', () => {
 	});
 
 	runInteractionTest({
+		title: 'chevron rotates and sits on the correct side in both positions, also in RTL',
+		path,
+		example: 'Chevron',
+		async run({ content }) {
+			const summary = (text: string) =>
+				content.locator('summary', { hasText: text });
+			const chevronTransform = async (text: string) =>
+				summary(text).evaluate(
+					(element: HTMLElement) =>
+						getComputedStyle(element, '::after').transform
+				);
+			// The header takes the free space next to the chevron, so the
+			// larger gap between summary and header is the chevron's side
+			const chevronSide = async (text: string) =>
+				summary(text).evaluate((element: HTMLElement) => {
+					const summaryRect = element.getBoundingClientRect();
+					const headerRect = element
+						.querySelector('.db-accordion-item-header')!
+						.getBoundingClientRect();
+					return headerRect.left - summaryRect.left >
+						summaryRect.right - headerRect.right
+						? 'left'
+						: 'right';
+				});
+
+			const cases = [
+				{ text: 'Start item', side: 'left' },
+				{ text: 'End item', side: 'right' },
+				{ text: 'RTL start', side: 'right' },
+				{ text: 'RTL end', side: 'left' }
+			];
+
+			for (const { text, side } of cases) {
+				expect(await chevronSide(text)).toBe(side);
+
+				// Closed: no rotation; open: rotated by 180deg (transition, so poll)
+				expect(await chevronTransform(text)).toBe('none');
+				await content.getByText(text, { exact: true }).click();
+				await expect
+					.poll(async () => chevronTransform(text))
+					.toMatch(/^matrix\(-1, /);
+				await content.getByText(text, { exact: true }).click();
+				await expect
+					.poll(async () => chevronTransform(text))
+					.toBe('none');
+			}
+		}
+	});
+
+	runInteractionTest({
+		title: 'header arranges start slot, icons, text, end slot and chevron',
+		path,
+		example: 'Chevron',
+		async run({ content }) {
+			const header = content.locator('.db-accordion-item-header', {
+				hasText: 'Arrangement'
+			});
+			const startBox = await content
+				.getByTestId('arrangement-start')
+				.boundingBox();
+			const textBox = await header
+				.locator('.db-accordion-item-header-content')
+				.boundingBox();
+			const endBox = await content
+				.getByTestId('arrangement-end')
+				.boundingBox();
+
+			expect(startBox!.x + startBox!.width).toBeLessThanOrEqual(
+				textBox!.x
+			);
+			expect(textBox!.x + textBox!.width).toBeLessThanOrEqual(endBox!.x);
+
+			// Leading and trailing icon are the pseudo elements of the content
+			const icons = await header
+				.locator('.db-accordion-item-header-content')
+				.evaluate((element: HTMLElement) => [
+					getComputedStyle(element, '::before').content,
+					getComputedStyle(element, '::after').content
+				]);
+			for (const icon of icons) {
+				expect(['none', 'normal']).not.toContain(icon);
+			}
+
+			// The chevron (default end) comes after the end slot
+			const isChevronAfterEnd = await content
+				.locator('summary', { hasText: 'Arrangement' })
+				.evaluate((element: HTMLElement) => {
+					const summaryRect = element.getBoundingClientRect();
+					const headerRect = element
+						.querySelector('.db-accordion-item-header')!
+						.getBoundingClientRect();
+					return (
+						summaryRect.right - headerRect.right >
+						headerRect.left - summaryRect.left
+					);
+				});
+			expect(isChevronAfterEnd).toBe(true);
+		}
+	});
+
+	runInteractionTest({
 		title: 'single behavior should work',
 		path,
 		example: 'Action',
