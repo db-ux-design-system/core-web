@@ -17,7 +17,8 @@
 	gap: variables.$db-spacing-fixed-sm;
 }
 
-// Leading/trailing icons follow the tab item label pattern
+// Leading/trailing icons (data-icon / data-icon-trailing) sit in the flex
+// row of the content, spaced by the gap instead of their default margin.
 .db-accordion-item-header-content {
 	@include helpers.display(inline-flex);
 
@@ -27,19 +28,18 @@
 	gap: variables.$db-spacing-fixed-xs;
 	overflow-wrap: anywhere;
 
-	&[data-icon]:not([data-show-icon="false"]) {
-		&::before {
-			@extend %icon;
-
-			margin-inline-end: 0;
-			flex-shrink: 0;
-		}
+	&::before,
+	&::after {
+		flex-shrink: 0;
 	}
 
-	&[data-icon-trailing]:not([data-show-icon-trailing="false"]) {
-		&::after {
-			margin-inline-start: 0;
-			flex-shrink: 0;
-		}
+	&[data-icon]:not([data-show-icon="false"])::before {
+		@extend %icon;
+
+		margin-inline-end: 0;
+	}
+
+	&[data-icon-trailing]:not([data-show-icon-trailing="false"])::after {
+		margin-inline-start: 0;
 	}
 }
