@@ -21,7 +21,7 @@ import type {
 
 export type DBSelectDefaultProps = {
 	/**
-	 * Enables multiple select. But it isn't styled, please use DBCustomSelect/db-custom-select instead, until we provide enhanced styling by Customizable select element
+	 * Enables multiple select.
 	 */
 	multiple?: boolean;
 
