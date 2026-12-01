@@ -89,6 +89,11 @@ export default function SelectShowcase() {
 					<SelectInteraction />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Multiple">
+				<CardWrapperShowcase>
+					<SelectMultiple />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>
 	);
 }
