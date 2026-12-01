@@ -41,3 +41,25 @@ test.describe('DBAccordion', () => {
 		postTestFn
 	});
 });
+
+test.describe('DBAccordionItem', () => {
+	testDefault({
+		test,
+		title: 'header',
+		description:
+			'should announce the DBAccordionItemHeader content without icon names and toggle the item',
+		url: './#/04/accordion-item?page=header',
+		async testFn(voiceOver, nvda) {
+			const screenReader = voiceOver ?? nvda;
+			await screenReader?.clearSpokenPhraseLog();
+			await screenReader?.next(); // Focus: "Text"
+			await screenReader?.act(); // Open: "Text"
+			await screenReader?.next(); // Focus: "Content"
+			await screenReader?.previous(); // Focus: "Text"
+			await screenReader?.act(); // Close: "Text"
+			await screenReader?.next(); // Focus: "With icons" (no icon names)
+			await screenReader?.next(); // Focus: "With end slot" incl. badge "New"
+		},
+		postTestFn
+	});
+});
