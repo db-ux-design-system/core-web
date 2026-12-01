@@ -21,6 +21,8 @@
   - listitem:
     - group: Text
   - listitem:
-    - group: With start slot
+    - group: With icons
   - listitem:
     - group: With end slot New
+  - listitem:
+    - group: Chevron start
