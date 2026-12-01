@@ -24,5 +24,3 @@
     - group: With icons
   - listitem:
     - group: With end slot New
-  - listitem:
-    - group: Chevron start
