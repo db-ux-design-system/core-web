@@ -116,4 +116,13 @@
       - group: End item
   - list:
     - listitem:
+      - group: RTL start
+  - list:
+    - listitem:
+      - group: RTL end
+  - list:
+    - listitem:
+      - group: S Arrangement E
+  - list:
+    - listitem:
       - group: Items header
