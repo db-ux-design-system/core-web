@@ -63,7 +63,7 @@ jobs:
     needs: [lint]
 
   # Everything below that depends on build-packages is skipped transitively for
-  # PRs which only need lint (isLintOnly: docs-only or Dependabot lint tool bumps), as for changeset releases.
+  # PRs which only need lint (isLintOnly: lint-covered files like docs, or lint tool bumps in the root package.json), as for changeset releases.
   build-packages:
     if: ${{ needs.init.outputs.isChangesetRelease != 'true' && needs.init.outputs.isLintOnly != 'true' }}
     uses: $/.github/workflows/01-build-packages.yml
@@ -301,18 +301,21 @@ jobs:
           IS_CHANGESET_RELEASE: ${{ needs.init.outputs.isChangesetRelease }}
           IS_LINT_ONLY: ${{ needs.init.outputs.isLintOnly }}
           RESULT_LINT: ${{ needs.lint.result }}
+          RESULT_AUDIT_FIX: ${{ needs.audit-fix.result }}
         run: |
           if [[ $IS_CHANGESET_RELEASE == "true" ]]; then
             echo "🎉 Changeset release PR - skipping checks."
             exit 0
           fi
-          # Docs-only PR or Dependabot lint tool bump: builds and tests are skipped, lint has to pass.
+          # Lint-only PR (lint-covered files or lint tool bump): builds and tests are skipped, lint has to pass.
+          # A lockfile fix of audit-fix must still succeed or be skipped, as in the full pipeline.
           if [[ $IS_LINT_ONLY == "true" ]]; then
-            if [[ $RESULT_LINT == "success" ]]; then
+            if [[ $RESULT_LINT == "success" ]] && \
+               [[ $RESULT_AUDIT_FIX == "success" || $RESULT_AUDIT_FIX == "skipped" ]]; then
               echo "🎉 Lint-only PR - lint passed, skipping builds and tests."
               exit 0
             fi
-            echo "Lint-only PR, but lint result is: $RESULT_LINT"
+            echo "Lint-only PR, but lint result is: $RESULT_LINT, audit-fix result is: $RESULT_AUDIT_FIX"
             exit 1
           fi
           resultBuildStorybooks="${{ needs.build-storybooks.result }}"
@@ -331,6 +334,7 @@ jobs:
           resultTestScreenReader="${{ needs.test-screen-reader.result }}"
           resultTestFigmaCodeConnect="${{ needs.test-figma-code-connect.result }}"
           resultAuditFix="${{ needs.audit-fix.result }}"
+          resultLint="$RESULT_LINT"
 
           echo "resultBuildStorybooks: $resultBuildStorybooks"
           echo "resultTestStorybooks: $resultTestStorybooks"
@@ -347,7 +351,8 @@ jobs:
           echo "resultTestShowcaseVue: $resultTestShowcaseVue"
           echo "resultTestScreenReader: $resultTestScreenReader"
 
-          if [[ $resultBuildStorybooks == "success" ]] && \
+          if [[ $resultLint == "success" ]] && \
+             [[ $resultBuildStorybooks == "success" ]] && \
              [[ $resultTestStorybooks == "success" || $resultTestStorybooks == "skipped" ]] && \
              [[ $resultTestFoundations == "success" ]] && \
              [[ $resultTestFigmaCodeConnect == "success" || $resultTestFigmaCodeConnect == "skipped" ]] && \
@@ -398,6 +403,7 @@ jobs:
       !cancelled() && github.actor != 'dependabot[bot]' &&
       (github.event_name == 'release' || github.event.pull_request == null || needs.init.outputs.isFork != 'true') &&
       needs.init.outputs.isChangesetRelease != 'true' &&
+      needs.init.outputs.isLintOnly != 'true' &&
       needs.checks-done.result == 'success'
       }}
     needs: [checks-done, init]
@@ -416,12 +422,12 @@ jobs:
     secrets: inherit
 
   preview-url-pr-description:
-    if: ${{ !cancelled() && github.event.pull_request != null && needs.init.outputs.isFork != 'true' }}
+    if: ${{ !cancelled() && github.event.pull_request != null && needs.init.outputs.isFork != 'true' && needs.init.outputs.isLintOnly != 'true' }}
     needs: [deploy, init]
     uses: $/.github/workflows/03-preview-url-pr-description.yml
 
   publishpackages:
-    if: ${{ !cancelled() && needs.init.outputs.isChangesetRelease != 'true' && needs.checks-done.result == 'success' }}
+    if: ${{ !cancelled() && needs.init.outputs.isChangesetRelease != 'true' && needs.init.outputs.isLintOnly != 'true' && needs.checks-done.result == 'success' }}
     uses: $/.github/workflows/03-publish-packages.yml
     needs: [init, checks-done, build-outputs]
     secrets: inherit
