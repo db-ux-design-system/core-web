@@ -38,7 +38,7 @@ export default function DBRadio(props: DBRadioProps) {
 	const _ref = useRef<HTMLInputElement | any>(null);
 	// jscpd:ignore-start
 	const state = useStore<DBRadioState>({
-		initialized: false,
+		_hasMounted: false,
 		_id: undefined,
 		abortController: undefined,
 		handleInput: (
@@ -115,7 +115,7 @@ export default function DBRadio(props: DBRadioProps) {
 	});
 
 	onMount(() => {
-		state.initialized = true;
+		state._hasMounted = true;
 		state.resetIds();
 	});
 
@@ -126,10 +126,10 @@ export default function DBRadio(props: DBRadioProps) {
 	}, [props.id, props.propOverrides?.id]);
 
 	onUpdate(() => {
-		if (props.checked && state.initialized && _ref) {
+		if (props.checked && state._hasMounted && _ref) {
 			_ref.checked = true;
 		}
-	}, [state.initialized, _ref, props.checked]);
+	}, [state._hasMounted, _ref, props.checked]);
 
 	onUpdate(() => {
 		if (_ref) {

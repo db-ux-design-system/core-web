@@ -34,7 +34,7 @@ export default function DBTooltip(props: DBTooltipProps) {
 	// jscpd:ignore-start
 	const state = useStore<DBTooltipState>({
 		_id: undefined,
-		initialized: false,
+		_hasMounted: false,
 		_documentScrollListenerCallbackId: undefined,
 		_intersectionObserverCallbackId: undefined,
 		_resizeObserverCallbackId: undefined,
@@ -282,7 +282,7 @@ export default function DBTooltip(props: DBTooltipProps) {
 
 	onMount(() => {
 		state.resetIds();
-		state.initialized = true;
+		state._hasMounted = true;
 	});
 
 	onUpdate(() => {
@@ -292,7 +292,7 @@ export default function DBTooltip(props: DBTooltipProps) {
 	}, [props.id, props.propOverrides?.id]);
 
 	onUpdate(() => {
-		if (_ref && state.initialized && state._id) {
+		if (_ref && state._hasMounted && state._id) {
 			const parent = state.getParent();
 			if (parent) {
 				state.handleAutoPlacement(parent);
@@ -339,9 +339,9 @@ export default function DBTooltip(props: DBTooltipProps) {
 				state._attachedId = state._id;
 			}
 
-			state.initialized = false;
+			state._hasMounted = false;
 		}
-	}, [_ref, state.initialized, state._id]);
+	}, [_ref, state._hasMounted, state._id]);
 
 	// Remove parent listeners/observers on unmount so stale closures do not fire after the tooltip is gone.
 	onUnMount(() => {
