@@ -27,7 +27,7 @@ export default function DBAccordionItem(props: DBAccordionItemProps) {
 	const state = useStore<DBAccordionItemState>({
 		_open: false,
 		_name: undefined,
-		initialized: false,
+		_hasMounted: false,
 		handleNameAttribute: () => {
 			if (_ref) {
 				const setAttribute = _ref.setAttribute;
@@ -71,14 +71,14 @@ export default function DBAccordionItem(props: DBAccordionItemProps) {
 			state._open = props.defaultOpen;
 		}
 
-		state.initialized = true;
+		state._hasMounted = true;
 	});
 
 	onUpdate(() => {
-		if (_ref && state.initialized) {
+		if (_ref && state._hasMounted) {
 			useTarget({ react: () => state.handleNameAttribute() });
 		}
-	}, [_ref, state.initialized]);
+	}, [_ref, state._hasMounted]);
 
 	onUpdate(() => {
 		if (props.name) {
