@@ -27,7 +27,7 @@ export default function DBAccordionItem(props: DBAccordionItemProps) {
 	const state = useStore<DBAccordionItemState>({
 		_open: false,
 		_name: undefined,
-		initialized: false,
+		_hasMounted: false,
 		handleNameAttribute: () => {
 			if (_ref) {
 				const setAttribute = _ref.setAttribute;
@@ -37,6 +37,20 @@ export default function DBAccordionItem(props: DBAccordionItemProps) {
 						state._name = value;
 					}
 				};
+			}
+		},
+		handleDetailsToggle: (event?: Event | any) => {
+			if (event?.target && event.target !== _ref) {
+				return;
+			}
+			if (_ref && state._open !== _ref.open) {
+				const nextOpen = _ref.open;
+				if (props.onToggle) {
+					props.onToggle(nextOpen);
+				}
+				if (props.open === undefined) {
+					state._open = nextOpen;
+				}
 			}
 		},
 		handleToggle: (event: ClickEvent<HTMLElement> | any) => {
@@ -57,14 +71,14 @@ export default function DBAccordionItem(props: DBAccordionItemProps) {
 			state._open = props.defaultOpen;
 		}
 
-		state.initialized = true;
+		state._hasMounted = true;
 	});
 
 	onUpdate(() => {
-		if (_ref && state.initialized) {
+		if (_ref && state._hasMounted) {
 			useTarget({ react: () => state.handleNameAttribute() });
 		}
-	}, [_ref, state.initialized]);
+	}, [_ref, state._hasMounted]);
 
 	onUpdate(() => {
 		if (props.name) {
@@ -89,7 +103,9 @@ export default function DBAccordionItem(props: DBAccordionItemProps) {
 				aria-disabled={getBooleanAsString(props.disabled, 'disabled')}
 				ref={_ref}
 				name={state._name}
-				open={state._open}>
+				open={state._open}
+				/* @ts-expect-error details has an event named onToggle */
+				onToggle={(event) => state.handleDetailsToggle(event)}>
 				<summary onClick={(event) => state.handleToggle(event)}>
 					<Show when={props.headlinePlain}>
 						{props.headlinePlain}
