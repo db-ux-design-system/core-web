@@ -125,4 +125,7 @@
       - group: S Arrangement E
   - list:
     - listitem:
+      - group: Outer start
+  - list:
+    - listitem:
       - group: Items header
