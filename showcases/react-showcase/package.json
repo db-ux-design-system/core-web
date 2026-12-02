@@ -14,7 +14,7 @@
     "build:01_tsc": "tsc",
     "build:02_vite": "vite build",
     "dev": "vite --open",
-    "preview": "npx http-server ../../build-showcases",
+    "preview": "pnpm exec http-server ../../build-showcases",
     "regenerate:aria-snapshots": "cross-env showcase=react-showcase pnpm exec playwright test --config ../playwright.aria-snapshots.ts --update-snapshots",
     "regenerate:visual-snapshots": "cross-env showcase=react-showcase pnpm exec playwright test -c ../playwright.visual-snapshots.ts --update-snapshots",
     "start": "vite",

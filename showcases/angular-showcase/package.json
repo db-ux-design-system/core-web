@@ -12,7 +12,7 @@
     "build": "ng build",
     "dev": "ng serve --serve-path angular-showcase --open",
     "ng": "ng",
-    "preview": "npx http-server ../../build-showcases",
+    "preview": "pnpm exec http-server ../../build-showcases",
     "start": "ng serve --serve-path angular-showcase",
     "test:a11y-checker": "cross-env showcase=angular-showcase pnpm exec playwright test --config=../playwright.a11y-checker.ts",
     "test:aria-snapshots": "cross-env showcase=angular-showcase pnpm exec playwright test --config=../playwright.aria-snapshots.ts",
