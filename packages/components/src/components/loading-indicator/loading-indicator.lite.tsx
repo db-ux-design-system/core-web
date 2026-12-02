@@ -51,7 +51,7 @@ export default function DBLoadingIndicator(props: DBLoadingIndicatorProps) {
 		// clears it when we set it (a parent may carry aria-busy for unrelated
 		// concurrent work that must not be cleared).
 		_didSetAriaBusy: false,
-		initialized: false,
+		_hasMounted: false,
 		resetIds: () => {
 			const mId =
 				props.id ||
@@ -108,7 +108,7 @@ export default function DBLoadingIndicator(props: DBLoadingIndicatorProps) {
 			// Note: do not gate the whole method on props.autoDisable. When
 			// autoDisable is turned off after this indicator already disabled
 			// the parent, we still need to run so the parent can be re-enabled.
-			if (_ref && state.initialized) {
+			if (_ref && state._hasMounted) {
 				const autoDisable = getBoolean(props.autoDisable);
 				let parent = (_ref as HTMLDivElement).parentElement;
 				if (parent && parent.localName === 'db-loading-indicator') {
@@ -153,7 +153,7 @@ export default function DBLoadingIndicator(props: DBLoadingIndicatorProps) {
 			}
 		},
 		handleParentAria: (remove: boolean) => {
-			if (_ref && state._id && state.initialized) {
+			if (_ref && state._id && state._hasMounted) {
 				let parent = (_ref as HTMLDivElement).parentElement;
 				if (parent && parent.localName === 'db-loading-indicator') {
 					parent = parent.parentElement;
@@ -233,7 +233,7 @@ export default function DBLoadingIndicator(props: DBLoadingIndicatorProps) {
 		},
 		// Runs on unmount. Mitosis compiles onUnMount to a React
 		// useEffect(() => cleanup, []) whose closure captures the first-render
-		// state (initialized: false, _timeoutId/_didDisableParent unset), so
+		// state (_hasMounted: false, _timeoutId/_didDisableParent unset), so
 		// the normal handlers would all bail out and never restore the parent.
 		// This cleanup therefore reads everything from the live _ref/DOM
 		// instead of from captured state.
@@ -313,7 +313,7 @@ export default function DBLoadingIndicator(props: DBLoadingIndicatorProps) {
 		// required because it also carries the internal transitions driven by
 		// onTimeout and state changes.
 		state._loadingState = props.state ?? 'active';
-		state.initialized = true;
+		state._hasMounted = true;
 	});
 
 	onUpdate(() => {
@@ -329,13 +329,13 @@ export default function DBLoadingIndicator(props: DBLoadingIndicatorProps) {
 
 	onUpdate(() => {
 		state.handleParentDisabled();
-	}, [_ref, state.initialized, props.autoDisable, state._loadingState]);
+	}, [_ref, state._hasMounted, props.autoDisable, state._loadingState]);
 
 	onUpdate(() => {
 		state.handleParentAria(false);
 	}, [
 		_ref,
-		state.initialized,
+		state._hasMounted,
 		state._loadingState,
 		props.overlay,
 		state._id

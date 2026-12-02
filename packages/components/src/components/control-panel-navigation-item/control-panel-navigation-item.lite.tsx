@@ -30,16 +30,16 @@ export default function DBControlPanelNavigationItem(
 		_savedHref: undefined,
 		_role: undefined,
 		_attributeObserver: undefined,
-		initialized: false
+		_hasMounted: false
 	});
 
 	onMount(() => {
-		state.initialized = true;
+		state._hasMounted = true;
 	});
 
 	// jscpd:ignore-start
 	onUpdate(() => {
-		if (!state.initialized || !_ref || state._attributeObserver) return;
+		if (!state._hasMounted || !_ref || state._attributeObserver) return;
 
 		// Read initial role value synchronously in case parent set it before mount
 		const initialRole =
@@ -66,7 +66,7 @@ export default function DBControlPanelNavigationItem(
 			attributeFilter: ['role']
 		});
 		state._attributeObserver = observer;
-	}, [_ref, state.initialized]);
+	}, [_ref, state._hasMounted]);
 
 	onUnMount(() => {
 		state._attributeObserver?.disconnect();
