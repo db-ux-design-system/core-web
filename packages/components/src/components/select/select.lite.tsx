@@ -68,7 +68,7 @@ export default function DBSelect(props: DBSelectProps) {
 		_placeholderId: '',
 		_descByIds: undefined,
 		_value: '',
-		initialized: false,
+		_hasMounted: false,
 		_voiceOverFallback: '',
 		abortController: undefined,
 		hasValidState: () => {
@@ -229,7 +229,7 @@ export default function DBSelect(props: DBSelectProps) {
 	});
 
 	onMount(() => {
-		state.initialized = true;
+		state._hasMounted = true;
 		state.resetIds();
 		state._invalidMessage = props.invalidMessage || DEFAULT_INVALID_MESSAGE;
 
@@ -255,7 +255,7 @@ export default function DBSelect(props: DBSelectProps) {
 	}, [_ref, props.invalidMessage]);
 
 	onUpdate(() => {
-		if (state._id && state.initialized) {
+		if (state._id && state._hasMounted) {
 			const messageId = state._id + DEFAULT_MESSAGE_ID_SUFFIX;
 			const placeholderId = state._id + DEFAULT_PLACEHOLDER_ID_SUFFIX;
 			state._messageId = messageId;
@@ -273,9 +273,9 @@ export default function DBSelect(props: DBSelectProps) {
 			}
 
 			state.handleValidation();
-			state.initialized = false;
+			state._hasMounted = false;
 		}
-	}, [state._id, state.initialized]);
+	}, [state._id, state._hasMounted]);
 
 	onUpdate(() => {
 		state._value = props.value;
