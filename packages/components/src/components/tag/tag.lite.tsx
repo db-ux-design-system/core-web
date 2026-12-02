@@ -68,7 +68,9 @@ export default function DBTag(props: DBTagProps) {
 					type="button">
 					{state.getRemoveButtonText()}
 					<DBTooltip
-						id={props.propOverrides?.removeButton?.tooltip?.id}
+						propOverrides={{
+							id: props.propOverrides?.removeButton?.tooltip?.id
+						}}
 						className={
 							props.propOverrides?.removeButton?.tooltip
 								?.className
