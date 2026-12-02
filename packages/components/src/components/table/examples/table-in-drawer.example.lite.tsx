@@ -24,12 +24,16 @@ useMetadata({
  * a divider and has three columns. It looks like a standalone one.
  */
 export default function TableInDrawer() {
+	const state = useStore({
+		columnSizes: { 0: '1fr', 1: '3fr' }
+	});
+
 	return (
 		<Fragment>
 			<DBTable
 				divider="both"
 				captionPlain="Outer table"
-				columnSizes={{ 0: '1fr', 1: '3fr' }}>
+				columnSizes={state.columnSizes}>
 				<DBTableHead>
 					<DBTableRow>
 						<DBTableHeaderCell scope="col">
