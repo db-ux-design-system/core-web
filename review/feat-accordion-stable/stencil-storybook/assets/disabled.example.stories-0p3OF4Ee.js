@@ -1,0 +1,17 @@
+import{n as e,r as t}from"./rolldown-runtime-sJBDdmOt.js";import{l as n,o as r}from"./iframe-DQHkdzeC.js";import{i,n as a,t as o}from"./apply-web-component-args-DiBkraBa.js";var s=t({DefaultFalse:()=>u,True:()=>d,__namedExportsOrder:()=>f,default:()=>l}),c,l,u,d,f;function p(){return(p=e((()=>{r(),o(),{fn:c}=__STORYBOOK_MODULE_TEST__,l={title:`Components/DBAccordionItem/Disabled`,component:`db-accordion-item`,parameters:{layout:`centered`},tags:[`autodocs`],argTypes:{disabled:{control:`boolean`},defaultOpen:{control:`boolean`},text:{control:`text`},name:{control:`text`},id:{control:`text`},autofocus:{control:`boolean`}}},u={args:{disabled:!1},render:({children:e,...t})=>n`<div><db-accordion-item ${a(t)}>${i(`<db-accordion-item-header slot="header" text="(Default) False"></db-accordion-item-header>(Default) False`)}</db-accordion-item></div>`},d={args:{disabled:!0},render:({children:e,...t})=>n`<div><db-accordion-item ${a(t)}>${i(`<db-accordion-item-header slot="header" text="True"></db-accordion-item-header>True`)}</db-accordion-item></div>`},f=[`DefaultFalse`,`True`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+  args: {
+    "disabled": false
+  },
+  render: ({
+    children,
+    ...args
+  }: any) => html\`<div><db-accordion-item \${spreadArgs(args)}>\${unsafeHTML(\`<db-accordion-item-header slot="header" text="(Default) False"></db-accordion-item-header>(Default) False\`)}</db-accordion-item></div>\`
+}`,...u.parameters?.docs?.source}}},d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  args: {
+    "disabled": true
+  },
+  render: ({
+    children,
+    ...args
+  }: any) => html\`<div><db-accordion-item \${spreadArgs(args)}>\${unsafeHTML(\`<db-accordion-item-header slot="header" text="True"></db-accordion-item-header>True\`)}</db-accordion-item></div>\`
+}`,...d.parameters?.docs?.source}}}})))()}export{p as i,d as n,s as r,u as t};
