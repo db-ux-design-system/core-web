@@ -292,3 +292,6 @@ formnovalidate
 Breaksand
 headingreset
 headingoffset
+rangegroup
+# GitHub Actions workflow commands
+endgroup

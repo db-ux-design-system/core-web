@@ -1,5 +1,81 @@
 # @db-ux/react-core-components
 
+## 6.5.0
+
+### Minor Changes
+
+- feat(DBTable): support expandable rows with `details` and `summary` - [see commit 0a6edf1](https://github.com/db-ux-design-system/core-web/commit/0a6edf193237f97372d1a5c94343a3cf0b166108):
+
+    - put a `<details>` into a cell of an interactive row and mark its `<summary>` with `data-table-row-trigger="true"`, the whole row then toggles the details
+    - the opened content spans the full row below the cells, for the default table layout and for `mobileVariant="list"`
+    - a `<summary>` with `data-icon="chevron_down"` rotates its icon while the details are open
+    - the opened content has the `level-2` background, for `variant="zebra"` it keeps the background color of its own row
+    - fix: a `noText` header cell no longer shows up as an empty item in the header row of `mobileVariant="list"`
+    - fix: cells of a `noText` column no longer show the header text as visual label in `mobileVariant="list"`
+
+- fix(DBTable): markup changes for `mobileVariant="list"` and expandable rows - [see commit 0a6edf1](https://github.com/db-ux-design-system/core-web/commit/0a6edf193237f97372d1a5c94343a3cf0b166108):
+
+    - cells of a column whose header cell has `data-no-text="true"` no longer get a `data-header` attribute, set `data-header` only for columns with a visible header text
+    - expandable row: `<td><details><summary data-table-row-trigger="true">…</summary><div>…</div></details></td>` inside a `<tr>` with `data-interactive="true"`, the cell and the `<details>` get `display: contents`
+
+### Patch Changes
+
+- fix(DBPopover): resolve the trigger independently of its child position - [see commit b32948e](https://github.com/db-ux-design-system/core-web/commit/b32948edd73c7268995cd7815e87157197218dcd):
+
+    - `getTrigger` now locates the slotted trigger host via `slot="trigger"` (web components), the `trigger` attribute (Angular), or the first child that is not `.db-popover-content`, instead of assuming it is `children[0]` with at least two children
+    - for a custom-element trigger host (e.g. `db-button`), the focusable control is now found with `querySelector` instead of `host.children`, so `aria-haspopup` and `aria-expanded` are still applied when the web-component build relocates slotted nodes
+    - fixes the controlled-mode popover trigger losing its `aria-expanded` state under the opt-in `experimentalSlotFixes` web-component build
+
+- fix(DBTable): improve divider rendering for `mobileVariant="list"` - [see commit 19587f4](https://github.com/db-ux-design-system/core-web/commit/19587f46b1e3124283dd0477ed54db2205ee70af):
+
+    - the vertical divider is now drawn by the label (`::before`) of the cell, the cell markup is unchanged
+    - a header row with interactive controls stays visible in the list layout
+    - a `thead` without controls is now only visually hidden in the list layout
+    - the colon after the label is removed, the label is rendered as `attr(data-header)` instead of `attr(data-header) ":"`
+    - new custom property `--db-table-mobile-variant-list-grid-columns` (default `40% 1fr`) sets the grid columns of header label and content, e.g. `30% 1fr`
+    - the cell padding of the selected `size` is preserved in the list layout
+
+- fix(DBTable): `mobileVariant="list"` no longer applies the spaced styles on wide screens - [see commit 0a6edf1](https://github.com/db-ux-design-system/core-web/commit/0a6edf193237f97372d1a5c94343a3cf0b166108):
+
+    - the row gap, the card border of the rows and the transparent header row of `variant="spaced"` now only apply to `mobileVariant="list"` below the `sm` breakpoint of the table
+
+## 6.4.1
+
+### Patch Changes
+
+- docs: document the CSS custom properties of the components - [see commit 0d3faa8](https://github.com/db-ux-design-system/core-web/commit/0d3faa8483e7e61dbf1d22df04983b9c9c0b7d89):
+
+    - The styling API (CSS custom properties consumers may set) is now registered with `@property` and documented for DBInput, DBSelect, DBCustomSelect, DBTextarea, DBCard, DBPopover, DBTooltip, DBDialog, DBDrawer, DBTable, DBLoadingIndicator, DBCustomSelectDropdown, DBControlPanelBrand, DBControlPanelDesktop and DBShellSubNavigation. Registering changes nothing at runtime: the properties have no `initial-value`, so the existing fallbacks still apply.
+    - The build writes the documented properties of a component to `build/components/<name>/<name>.css-properties.json`, shown as "CSS custom properties" on the overview pages in Storybook.
+
+## 6.4.0
+
+### Minor Changes
+
+- feat(layout): make the tablet and desktop breakpoints customizable - [see commit 78559f9](https://github.com/db-ux-design-system/core-web/commit/78559f9147423b1a243f3470f7868d0722496cf0):
+
+    - a single inheriting band token, `--db-breakpoint` (`"mobile"` / `"tablet"` / `"desktop"`), drives the layout switch; foundations resolve it from the viewport with two default media queries (tablet from `48em`/768px, desktop from `64em`/1024px) set on `:root` and `:host`
+    - non-deprecated components now switch via a container style query against `--db-breakpoint` instead of a fixed media query: `DBShell`, `DBControlPanelDesktop/Mobile/FlatIcon` and `DBControlPanelNavigation` switch at desktop; `DBBreadcrumb`, `DBPagination`, `DBFooterMeta`, `DBCustomSelect`, `DBPopover` and `DBTooltip` switch at the breakpoint matching their existing behavior
+    - a consumer moves a switch point by RE-DECLARING `--db-breakpoint` at any scope - their own `@media` on `:root`, `body` or a wrapper, or via JS - not by a length value; a style query reads an ancestor, so the override just needs to sit on an ancestor of the component
+    - set `--db-breakpoint: "mobile"` unconditionally to force the mobile layout on any viewport ("force mobile"), or `"desktop"` to force desktop - the force-mobile / force-desktop escape hatch
+    - the `DBShell`/`DBControlPanel` default switch is now `md` (1024px), aligned with `DBHeader` (was `sm`/768px); to restore the old 768px switch, add a consumer `@media (width >= 48em) { :root { --db-breakpoint: "desktop"; } }`
+    - the deprecated `DBPage`, `DBHeader`, `DBNavigation` and `DBNavigationItem` keep the old media-query mechanism (and `forceMobile`) unchanged
+    - styling-only, no rendered HTML changed, but CSS-only consumers pinned to the 768px switch should review the new default
+
+- feat(DBTable): add `text` property to DBTableDataCell and DBTableHeaderCell, update cell padding and selected interactive row styling - [see commit e873176](https://github.com/db-ux-design-system/core-web/commit/e873176a18d90fd09dbf357b56daf851c2062d9e):
+
+    - `DBTableDataCell` and `DBTableHeaderCell` gain an optional `text` property as an alternative to the default slot/children, matching the shared `TextProps` used by other components.
+    - Markup change: the `<td class="db-table-data-cell">` and `<th class="db-table-header-cell">` render `props.text` when it is set and fall back to their children otherwise, so the two are never rendered together.
+    - `DBTableRow` now forwards the `text` property of its `cells` entries to the rendered `DBTableDataCell` / `DBTableHeaderCell`, so the data-driven API renders `text` instead of silently ignoring it.
+    - Table cell padding now uses a smaller block value than inline for every size (block is one spacing step below inline): medium (default) `fixed-2xs`/`fixed-xs`, large `fixed-xs`/`fixed-sm`, small and x-small `fixed-3xs`/`fixed-2xs`.
+    - A selected interactive row now uses the `level-3` background tokens (default/hovered/pressed) instead of `level-2`, while keeping the informational color context.
+    - A selected interactive row now pins its divider `border-color` (row and cells) to the fixed neutral token (`neutral-on-bg-basic-emphasis-60`) so the border stays neutral instead of following the informational color context.
+
+- feat(DBTextarea): add `--db-form-component-min-block-size` styling API - [see commit 7c9b6e7](https://github.com/db-ux-design-system/core-web/commit/7c9b6e7aebf0de7b030afd56dbb1331733231a1e):
+
+    - Set the `--db-form-component-min-block-size` CSS Custom Property on a `.db-textarea` to give its textarea a minimum height, e.g. so a `fieldSizing="content"` textarea reserves room for a number of lines (`4lh`) even when empty or manually shrunk.
+    - Accepts any length; defaults to `auto` (no minimum), so the textarea is unchanged when the property is not set. Mirrors the existing `--db-form-component-min-inline-size`.
+
 ## 6.3.2
 
 ### Patch Changes
