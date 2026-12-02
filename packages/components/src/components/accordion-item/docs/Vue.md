@@ -33,3 +33,7 @@ import {
 #### Deprecated: `headline` and `headlinePlain`
 
 The `headline` slot and `headlinePlain` still work, but are deprecated and will be removed in the next major version. Replace them with the `header` slot.
+
+#### Deprecated: `disabled`
+
+`disabled` still works, but is deprecated and will be removed in the next major version. `<summary>` has no native disabled state, so keyboard, find in page and `behavior="single"` still toggle the item. Don't render content that is not available, or explain inside the item why it isn't.

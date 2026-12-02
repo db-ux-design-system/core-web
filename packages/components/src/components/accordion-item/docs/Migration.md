@@ -13,10 +13,11 @@
 
 ### props
 
-| Before     | Status | After                        | Description                                                                  |
-| ---------- | :----: | ---------------------------- | ---------------------------------------------------------------------------- |
-| `summary`  |   🔁   | `headline` / `headlinePlain` | The title/summary, as a slot (`headline`) or plain string (`headlinePlain`). |
-| `emphasis` |   ❌   | ❌                           | There is no emphasis anymore.                                                |
-| `size`     |   ❌   | ❌                           | Controlled by the density.                                                   |
-|            |   🆕   | `disabled`                   | Disable the component.                                                       |
-|            |   🆕   | `text`                       | Pass in a simple string as fallback to normal children/slot                  |
+| Before     | Status | After    | Description                                                                                                                                                    |
+| ---------- | :----: | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `summary`  |   🔁   | `header` | The summary as slot with `DBAccordionItemHeader` (`text`, `iconLeading`, `iconTrailing`, `startSlot`, `endSlot`). `headline` / `headlinePlain` are deprecated. |
+| `emphasis` |   ❌   | ❌       | There is no emphasis anymore.                                                                                                                                  |
+| `size`     |   ❌   | ❌       | Controlled by the density.                                                                                                                                     |
+|            |   🆕   | `text`   | Pass in a simple string as fallback to normal children/slot                                                                                                    |
+
+There is no disabled state: `disabled` is deprecated, because `<summary>` has no native disabled state. Don't render content that is not available, or explain inside the item why it isn't.
