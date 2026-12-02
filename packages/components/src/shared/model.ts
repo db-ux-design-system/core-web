@@ -587,7 +587,10 @@ export type FormState = {
 } & ResetIdState;
 
 export type InitializedState = {
-	initialized: boolean;
+	/**
+	 * Internal flag, set in `onMount`. Logic that needs the mounted component (e.g. the ref) checks it.
+	 */
+	_hasMounted: boolean;
 };
 
 export const LinkTargetList = ['_self', '_blank', '_parent', '_top'] as const;
