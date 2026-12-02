@@ -40,7 +40,7 @@ export default function DBTabs(props: DBTabsProps) {
 	const state: DBTabsState = useStore<DBTabsState>({
 		_activeIndex: 0,
 		_synced: false,
-		initialized: false,
+		_hasMounted: false,
 		showScrollStart: false,
 		showScrollEnd: false,
 		// must stay in state: needs to persist across onUpdate and onUnMount lifecycle hooks (Mitosis does not support cross-lifecycle local variables)
@@ -377,7 +377,7 @@ export default function DBTabs(props: DBTabsProps) {
 		// updating scroll buttons) can never reset a panel hidden state back
 		// to the initially selected tab.
 		getRenderIndex(): number {
-			return state.initialized
+			return state._hasMounted
 				? state._activeIndex
 				: state.getInitialIndex();
 		},
@@ -820,12 +820,12 @@ export default function DBTabs(props: DBTabsProps) {
 	// props.tabs so composition-API usage (children only) relies on the
 	// MutationObserver instead, avoiding a re-init feedback loop in Angular.
 	onUpdate(() => {
-		if (state.initialized && props.tabs) {
+		if (state._hasMounted && props.tabs) {
 			state.initTabList();
 			const resolvedIndex = state.initTabs();
 			state.syncSelection(resolvedIndex);
 		}
-	}, [props.tabs, state.initialized]);
+	}, [props.tabs, state._hasMounted]);
 
 	// Reset IDs when the id prop changes
 	onUpdate(() => {
@@ -909,14 +909,14 @@ export default function DBTabs(props: DBTabsProps) {
 	// the selection re-runs when they change, but are not required (tabs may be
 	// used without panels).
 	onUpdate(() => {
-		if (state.initialized && state._tabButtons.length > 0) {
+		if (state._hasMounted && state._tabButtons.length > 0) {
 			state.syncSelection(state._activeIndex);
 		}
 	}, [
 		state._tabButtons,
 		state._tabPanels,
 		state._activeIndex,
-		state.initialized
+		state._hasMounted
 	]);
 
 	onMount(() => {
@@ -926,7 +926,7 @@ export default function DBTabs(props: DBTabsProps) {
 		const { startIndex, hashApplied } = state._resolveHashIndex();
 
 		state._activeIndex = startIndex;
-		state.initialized = true;
+		state._hasMounted = true;
 
 		if (typeof window !== 'undefined' && _ref) {
 			// Run initialization synchronously — DOM is ready at onMount,

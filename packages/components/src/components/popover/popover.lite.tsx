@@ -27,7 +27,7 @@ export default function DBPopover(props: DBPopoverProps) {
 	const _ref = useRef<HTMLDivElement | any>(null);
 	// jscpd:ignore-start
 	const state = useStore<DBPopoverState>({
-		initialized: false,
+		_hasMounted: false,
 		isExpanded: false,
 		_documentScrollListenerCallbackId: undefined,
 		_intersectionObserverCallbackId: undefined,
@@ -199,7 +199,7 @@ export default function DBPopover(props: DBPopoverProps) {
 	});
 
 	onMount(() => {
-		state.initialized = true;
+		state._hasMounted = true;
 	});
 
 	onUnMount(() => {
@@ -224,8 +224,8 @@ export default function DBPopover(props: DBPopoverProps) {
 	});
 
 	onUpdate(() => {
-		if (_ref && state.initialized) {
-			state.initialized = false;
+		if (_ref && state._hasMounted) {
+			state._hasMounted = false;
 			const child = state.getTrigger();
 			if (child) {
 				child.ariaHasPopup = 'true';
@@ -242,7 +242,7 @@ export default function DBPopover(props: DBPopoverProps) {
 				_ref.addEventListener(event, () => state.handleLeave());
 			});
 		}
-	}, [_ref, state.initialized]);
+	}, [_ref, state._hasMounted]);
 
 	onUpdate(() => {
 		if (_ref) {
