@@ -81,8 +81,8 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@changesets/cli": "3.0.3",
-    "@changesets/types": "7.0.0",
+    "@changesets/cli": "3.1.0",
+    "@changesets/types": "7.1.0",
     "@commitlint/cli": "21.2.4",
     "@db-ux/core-components": "workspace:*",
     "@db-ux/core-eslint-plugin": "workspace:*",
