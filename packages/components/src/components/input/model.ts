@@ -75,7 +75,7 @@ export type DBInputDefaultProps = {
 	 */
 	pattern?: string;
 	/**
-	 * 	Type of form control
+	 * 	Type of form control ("month" and "week" aren't supported by Firefox and Safari yet)
 	 */
 	type?: InputTypeType | string;
 	/**

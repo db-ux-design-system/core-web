@@ -28,7 +28,7 @@ useDefaultProps<DBDrawerProps>({});
 export default function DBDrawer(props: DBDrawerProps) {
 	const _ref = useRef<HTMLDialogElement | any>(null);
 	const state = useStore<DBDrawerState>({
-		initialized: false,
+		_hasMounted: false,
 		_id: undefined,
 		// BEGIN: dialog ponyfill
 		// Id of the document keydown callback (Escape fallback) while open.
@@ -92,7 +92,7 @@ export default function DBDrawer(props: DBDrawerProps) {
 			);
 		// END: dialog ponyfill
 		state.handleDialogOpen();
-		state.initialized = true;
+		state._hasMounted = true;
 	});
 
 	// BEGIN: dialog ponyfill
@@ -130,7 +130,7 @@ export default function DBDrawer(props: DBDrawerProps) {
 	}, [props.open]);
 
 	onUpdate(() => {
-		if (_ref && state.initialized && props.position === 'absolute') {
+		if (_ref && state._hasMounted && props.position === 'absolute') {
 			const refElement = _ref as HTMLDialogElement;
 			let parent = refElement.parentElement;
 			// Skip host elements with display:contents (Angular/Stencil)
@@ -145,7 +145,7 @@ export default function DBDrawer(props: DBDrawerProps) {
 				}
 			}
 		}
-	}, [_ref, state.initialized, props.position]);
+	}, [_ref, state._hasMounted, props.position]);
 
 	return (
 		<dialog

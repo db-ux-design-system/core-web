@@ -614,7 +614,10 @@ export type FormState = {
 } & ResetIdState;
 
 export type InitializedState = {
-	initialized: boolean;
+	/**
+	 * Internal flag, set in `onMount`. Logic that needs the mounted component (e.g. the ref) checks it.
+	 */
+	_hasMounted: boolean;
 };
 
 export const LinkTargetList = ['_self', '_blank', '_parent', '_top'] as const;
@@ -991,10 +994,13 @@ export type PopoverState = {
 	handleLeave: (event?: any, manualOpen?: boolean) => void;
 } & DocumentScrollState;
 
-// TODO: Remove this after we migrate to one-platform
+/**
+ * @deprecated The Patternhub has been removed and no component reads this
+ * property anymore. Will be removed with the next major version.
+ */
 export interface PatternhubProps {
 	/**
-	 * Used for Patternhub
+	 * @deprecated Has no effect anymore.
 	 */
 	isPatternhub?: boolean;
 }
