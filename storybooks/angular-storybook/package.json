@@ -35,16 +35,16 @@
     "zone.js": "0.15.1"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "21.2.30",
-    "@angular/build": "21.2.30",
-    "@angular/cli": "21.2.30",
+    "@angular-devkit/build-angular": "21.2.31",
+    "@angular/build": "21.2.31",
+    "@angular/cli": "21.2.31",
     "@angular/compiler-cli": "21.2.26",
     "@compodoc/compodoc": "2.0.0",
-    "@storybook/addon-docs": "10.6.7",
-    "@storybook/angular": "10.6.7",
-    "@types/node": "26.6.6",
-    "eslint-plugin-storybook": "10.6.7",
+    "@storybook/addon-docs": "10.6.9",
+    "@storybook/angular": "10.6.9",
+    "@types/node": "26.6.11",
+    "eslint-plugin-storybook": "10.6.9",
     "react": "19.3.1",
-    "storybook": "10.6.7"
+    "storybook": "10.6.9"
   }
 }

@@ -272,7 +272,8 @@ When adding or modifying examples:
     Inline `style` also only reaches the element it sits on — it cannot express descendant or pseudo-element rules. When a one-off demo needs those, prefer dropping the fine-tuning over reintroducing a mystery class; keep it in the shared stylesheet only if the layout genuinely depends on it.
 
 - Examples must be valid Mitosis components — they go through the same compilation pipeline
-- **Every new example file MUST be wired into `showcase/<name>.showcase.lite.tsx` by hand**, in the same commit that adds the example: import the example's default export at the top (keep the existing alphabetical-by-import-path ordering), then add a `<LinkWrapperShowcase exampleName="...">` block for it **below all existing blocks**, right before the closing `</ContainerWrapperShowcase>`. Skipping this makes the example dead code that never renders in the showcases, Storybook, or the e2e suite, and — if the import is skipped but the JSX usage is still added (or vice versa) — breaks the Mitosis compile entirely.
+- **Whenever you add a `<LinkWrapperShowcase>` block (or any example component) to a `*.showcase.lite.tsx`, add the matching `import` at the top of that file in the same edit.** Do the import first, then the JSX, and re-read the file's import block before finishing. A JSX usage without its import (or an import without usage) breaks the Mitosis compile.
+- **Every new example file MUST be wired into `showcase/<name>.showcase.lite.tsx` by hand**, in the same commit that adds the example: import the example's default export at the top (keep the existing alphabetical-by-import-path ordering), then add a `<LinkWrapperShowcase exampleName="...">` block for it **below all existing blocks**, right before the closing `</ContainerWrapperShowcase>`. Skipping this makes the example dead code that never renders in Patternhub, Storybook, or the e2e suite, and — if the import is skipped but the JSX usage is still added (or vice versa) — breaks the Mitosis compile entirely.
 
 ## Component tests (`showcases/e2e/**/*-interaction.spec.ts`)
 
@@ -366,6 +367,23 @@ to the inner element:
 
 Unit tests live in `configs/plugins/attribute-passing/index.spec.ts`, the runtime
 behavior is covered in `showcases/e2e/button/button-interaction.spec.ts`.
+
+## Consumer `id` is not forwarded: `propOverrides.id` ([#7729](https://github.com/db-ux-design-system/core-web/issues/7729))
+
+`enableAttributePassing` never moves `id`. On Angular and Web Components a consumer
+`id` set on the custom-element host therefore also renders on the inner element
+(`<db-heading-h-2 id="x"><h2 id="x">`): a duplicate id, and `getElementById` and
+fragment links resolve to the `display: contents` host, which has no box to scroll to.
+React and Vue have no custom-element host and are unaffected: `id` is a component prop, rendered once on the element the component binds it to.
+
+The supported workaround is `propOverrides.id` (`PropOverridesType` in
+`src/shared/model.ts`, introduced in [#6122](https://github.com/db-ux-design-system/core-web/pull/6122)). It sets the id on the inner element only, so the host stays free of it.
+
+- **Every `.lite.tsx` binds `id={props.id ?? props.propOverrides?.id}`** on the element carrying the id, and uses `props.id ?? props.propOverrides?.id ?? state._id` where a fallback id is generated. Binding `id={state._id}` is equally fine when `resetId` derives `state._id` from `props.id ?? props.propOverrides?.id ?? <fallback>` (checkbox, input, select, textarea, radio, switch, custom-select, tooltip, loading-indicator, control-panel-desktop), so do not rewrite it. A bare `id={props.id}` leaves that component without the workaround.
+- **Everything that derives from the id should read both** (`aria-labelledby`, `aria-describedby`, `htmlFor`, `resetId`, and the `onUpdate` dependencies `[props.id, props.propOverrides?.id]`), not only `props.id`. Known gaps: `navigation-item` (deprecated) derives `sub-nav-${props.id ?? uuid()}` and ignores `propOverrides.id`, and `loading-indicator` re-runs `resetIds()` only on `[props.id]`, so a runtime change of `propOverrides.id` is not picked up.
+- **Examples and docs for Angular and Web Components** that point at a component id (permalinks, skip links, `aria-labelledby`) must use `propOverrides={{ id }}` in the shared example. It is one `.lite.tsx` compiled to all outputs, so it cannot differ per framework. Otherwise the reference hits the host.
+- `propOverrides` is a global prop, so it shows up in every properties table. Describe the duplicate-id reason where `id` is explained in docs.
+- Do not "fix" this by moving the id in `enableAttributePassing` without a full `build-outputs` run and snapshot regeneration: ARIA snapshots contain ids, and the issue proposes it only as a future direction.
 
 ## Stencil `onInit` -> `componentWillLoad` (`configs/plugins/stencil/index.cjs`)
 

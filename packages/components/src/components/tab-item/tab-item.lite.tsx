@@ -29,7 +29,7 @@ export default function DBTabItem(props: DBTabItemProps) {
 	const _labelRef = useRef<HTMLSpanElement | null>(null);
 
 	const state = useStore<DBTabItemState>({
-		initialized: false,
+		_hasMounted: false,
 		isTruncated: false,
 		tooltipText: '',
 		_resizeObserver: null,
@@ -94,7 +94,7 @@ export default function DBTabItem(props: DBTabItemProps) {
 	});
 
 	onMount(() => {
-		state.initialized = true;
+		state._hasMounted = true;
 	});
 
 	// Setup truncation check and resize observer once the label ref and
@@ -103,7 +103,7 @@ export default function DBTabItem(props: DBTabItemProps) {
 		if (
 			typeof window !== 'undefined' &&
 			_labelRef &&
-			state.initialized &&
+			state._hasMounted &&
 			!state._resizeObserver
 		) {
 			const setupObserverAndCheck = () => {
@@ -158,7 +158,7 @@ export default function DBTabItem(props: DBTabItemProps) {
 				setupObserverAndCheck();
 			}
 		}
-	}, [_labelRef, state.initialized]);
+	}, [_labelRef, state._hasMounted]);
 
 	// Disconnect the observers
 	onUnMount(() => {
@@ -176,10 +176,10 @@ export default function DBTabItem(props: DBTabItemProps) {
 	// fires on box-size changes, not when the text content (and thus scrollWidth)
 	// changes while the box stays the same size.
 	onUpdate(() => {
-		if (_labelRef && state.initialized) {
+		if (_labelRef && state._hasMounted) {
 			state.checkTruncation();
 		}
-	}, [props.label, state.initialized, _labelRef]);
+	}, [props.label, state._hasMounted, _labelRef]);
 
 	// Manually sync DOM attributes when truncation state changes
 	onUpdate(() => {
