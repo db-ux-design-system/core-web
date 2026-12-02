@@ -1,10 +1,15 @@
 /* This is a predefined beginner friendly bundle with default asset-paths (../assets) */
 
+// The icon fallback font file is copied from core-foundations into build/assets on prepack
+@use "@db-ux/core-foundations/build/styles/theme/default.assets-paths" with (
+	$icons-path: "../assets/icons/"
+);
+
 // Bundle all components
 @forward "./index";
 
 // Bundle foundation defaults
-@forward "@db-ux/core-foundations/build/styles/bundle";
+@forward "@db-ux/core-foundations/build/styles/bundle-content";
 
 // Bundle optionals
 @forward "component-animations";
