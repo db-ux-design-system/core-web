@@ -57,3 +57,13 @@
   - button "Test"
   - text: Remove me
   - button "Remove"
+  - text: Overridden
+  - button "Remove"
+  - link "Remove Button Tooltip"
+  - group "Remove Button Tooltip":
+    - text: (Default) Tooltip
+    - button "Remove"
+    - text: Strong Tooltip
+    - button "Remove"
+    - text: Tooltip Placement
+    - button "Remove"
