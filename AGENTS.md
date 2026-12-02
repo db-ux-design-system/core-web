@@ -6,7 +6,7 @@ DB UX Design System – Generation 3 Core Web is a monorepo containing CSS/SCSS 
 
 > **Naming convention:** In human-readable prose and naming, spell out the design-system generation as **"DB UX Design System – Generation 3"** (the current generation) and **"DB UX Design System – Generation 2"** (the previous one, formerly "DB UI"). Do not use the shorthand "v2" / "v3" / "version 2" / "version 3" in prose. On the **first** mention of Generation 2 in a document, add the clarifier **"(aka DB UI)"** once so readers who know the product as "DB UI" recognize the rename; keep later mentions short.
 >
-> The `v2` / `v3` tokens must be kept unchanged only where they are **not ours to rename**: external URLs, slugs, badge link URLs, semver migration-guide filenames (e.g. `v2.x.x-to-v3.0.0.md`), and third-party Action version pins (e.g. `# v3.2.0`). Rewriting those breaks links and tooling.
+> The `v2` / `v3` tokens must be kept unchanged only where they are **not ours to rename**: external URLs, slugs, badge link URLs, semver migration-guide filenames (e.g. `v2.x.x-to-v3.0.0.md`), and third-party Action version references (the tag in `uses: actions/checkout@v3.2.0`, or a `# v3.2.0` comment on a legacy SHA pin). Rewriting those breaks links and tooling.
 
 ## Working Effectively
 
@@ -14,6 +14,7 @@ DB UX Design System – Generation 3 Core Web is a monorepo containing CSS/SCSS 
 
 - **Node.js 26**: Check `.nvmrc` file. Use `node --version` to verify current version.
 - **pnpm**: Package manager for dependency management and build scripts.
+- **GitHub CLI with the `gh actions-lock` extension** (only needed when changing files in `.github/workflows/` or `.github/actions/`): regenerates the Actions lockfile in the pre-commit hook. Install it with `gh extension install github/gh-actions-lock --pin v0.2.0`. Without it, the hook skips with a warning and CI fixes a stale lockfile.
 
 ### Bootstrap and Setup
 
@@ -65,12 +66,21 @@ DB UX Design System – Generation 3 Core Web is a monorepo containing CSS/SCSS 
     **Interactive**: Will prompt to select frameworks (angular, react, vue, stencil, etc.). Default selection is react.
     **TIMING**: Takes ~30 seconds to start. Runs on <http://localhost:5173/>
 
-- **Start documentation site (Patternhub)**:
+- **Quick start (React showcase)**:
+
     ```bash
     pnpm run start
     ```
+
+    Same as `pnpm run dev` with React selected, without the prompt.
+    **TIMING**: Takes ~30 seconds to start. Runs on <http://localhost:5173/>
+
+- **Start the composition Storybook (documentation of all frameworks)**:
+    ```bash
+    pnpm --filter composition-storybook run storybook
+    ```
     **TIMING**: Takes ~2 minutes to start. NEVER CANCEL. Set timeout to 300+ seconds.
-    **ACCESS**: Runs on <http://localhost:3000> - full design system documentation and examples.
+    **ACCESS**: Runs on <http://localhost:6001>. The framework Storybooks are refs; start them with `pnpm --filter <name>-storybook run storybook` to see their pages.
 
 ## Validation
 
@@ -125,7 +135,7 @@ This repository uses [Changesets](https://github.com/changesets/changesets) to m
 
 Two reasons: the framework packages ship the `@db-ux/core-components` and `@db-ux/core-foundations` styles as a dependency, so consumers who reference only a framework package never read the CSS packages' changelogs. And there is no reliable "internal only" markup change — someone styling `db-input` with `label + input` is broken the moment the `<input>` moves inside the `<label>`, so an Angular user needs that entry as much as a CSS user does. Informing everyone costs one extra changelog line; guessing wrong costs a consumer a silent breakage.
 
-**A package's published artifacts are not the criterion.** `@db-ux/core-components` ships compiled CSS only, no templates — and is still listed for template changes, because its consumers write the component HTML themselves (copied from the Patternhub examples and the "view code" output of our Storybook stories) and have nothing in their build that would flag drifted markup. Judge by "who needs to know", not by which files land in the tarball.
+**A package's published artifacts are not the criterion.** `@db-ux/core-components` ships compiled CSS only, no templates — and is still listed for template changes, because its consumers write the component HTML themselves (copied from the "view code" output of our Storybook stories) and have nothing in their build that would flag drifted markup. Judge by "who needs to know", not by which files land in the tarball.
 
 **Scope the packages to what is actually affected.** The table above lists the _maximum_ set per row, because the four JS frameworks are not interchangeable. If a change only touches code that a single target consumes (e.g. `src/utils/react.ts`, `configs/plugins/react/`, `scripts/post-build/react.ts`), include only that framework package. Shared build code counts for every target it feeds, even when the change inside it was written for one of them (`scripts/post-build/index.ts`, `components.ts`, `configs/mitosis.config.cjs`) — list all framework packages whose output changes. See `packages/components/AGENTS.md` for the file-by-file breakdown.
 
@@ -146,12 +156,13 @@ The contract we version is the public API of the generated framework and web-com
 - **`minor`** when the change alters the rendered HTML a consumer can observe (elements, classes, attributes, or their nesting moved), **or** when a prop is added. A markup restructure is `minor` even when it is motivated by a bug fix, because a CSS-only consumer can still be broken by the moved structure.
 - **`patch`** only for a fix that leaves the rendered HTML structure intact (logic-only change, or a style/value fix).
 
-**When a change modifies the rendered HTML of a component, summarize the markup changes in a separated changeset for `@db-ux/core-components` node package** so CSS-only consumers and anyone who copied the markup from the Patternhub examples or a Storybook "view code" output know what moved — even when the bump itself is only `patch` or `minor`. Keep the summary focused on the elements, classes, and attributes that actually changed.
+**When a change modifies the rendered HTML of a component, summarize the markup changes in a separated changeset for `@db-ux/core-components` node package** so CSS-only consumers and anyone who copied the markup from a Storybook "view code" output know what moved — even when the bump itself is only `patch` or `minor`. Keep the summary focused on the elements, classes, and attributes that actually changed.
 
-**Write any further information after the initial one-liner summary as a flat bullet list, never a Markdown table or multi-paragraph prose.** The custom changelog formatter (`scripts/github/changesets/create-changelog.js`) turns the changeset body into list items: the first line becomes the top-level entry, and **every** subsequent non-empty line becomes its own bullet. A table's rows and its `| --- |` separator each become a separate broken bullet, and a wrapped paragraph is split into one bullet per source line. So:
+**Write any further information after the initial one-liner summary as a flat bullet list, never a Markdown table or multi-paragraph prose.** The custom changelog formatter (`scripts/github/changesets/create-changelog.js`) turns the changeset body into list items: the first line becomes the top-level entry, and **every** subsequent non-empty line becomes its own sub-item at one level of nesting (rendered as four spaces by prettier). A table's rows and its `| --- |` separator each become a separate broken bullet, and a hard-wrapped paragraph is split into one sub-item per source line. So:
 
 - Keep the first line as the conventional-commit summary (`type(scope): description`).
-- Put each distinct point on a **single, non-wrapped line**. A line starting with `-` / `*` / `+` is emitted as a nested sub-item (double-indented); any other line becomes a top-level sub-bullet. Phrase a "before -> after" change inline per bullet (e.g. "the clear button is now `<button class="db-custom-select-clear">` (previously positioned over the field)") instead of in table columns.
+- Put each distinct point on a **single, non-wrapped line**. Both plain-prose lines and a Markdown bullet list (lines starting with `-` / `*` / `+`) are accepted and render identically as four-space list sub-items — the formatter strips any leading marker, so you never get the deeper eight-space code-style indentation. Prefer the bullet-list form; it is the most readable in the raw changeset. Phrase a "before -> after" change inline per bullet (e.g. "the clear button is now `<button class="db-custom-select-clear">` (previously positioned over the field)") instead of in table columns.
+- **Never hard-wrap a single point across multiple lines.** The formatter cannot tell a wrapped sentence from two separate points, so each physical line becomes its own sub-item. Keep one point on one line, however long — let your editor soft-wrap it.
 - Verify the rendered result with `pnpm run ci:version`, inspect the generated `CHANGELOG.md`, then revert the version bump (`git checkout -- .` / restore the consumed changeset) before committing.
 
 ### How to Add a Changeset
@@ -223,7 +234,17 @@ Most `major` changeset entries indicate a breaking change that requires consumer
 - **Generate new component**: `pnpm run generate:component`
 - **Component build location**: `packages/components/build/`
 - **Framework outputs**: `output/react/`, `output/vue/`, `output/angular/`, `output/stencil/`
-- **Attribute pass-through**: All `data-*` and `aria-*` attributes are automatically forwarded to the element with the `_ref` on it (the component's root or primary element). **Do not create typed props for standard HTML attributes like `aria-label`, `aria-labelledby`, `aria-describedby`, etc.** — they work out of the box in every framework output.
+- **Attribute pass-through**: All `data-*` and `aria-*` attributes are automatically forwarded to the element with the `_ref` on it (the component's root or primary element). **Do not create typed props for standard HTML attributes like `aria-label`, `aria-labelledby`, `aria-describedby`, etc.** — they work out of the box in the React, Angular and Web Components outputs.
+    - **Exception – Vue:** the Vue output relies on Vue's default fallthrough attributes, which land on the component's root element. Where the root is not the `_ref` element (e.g. the wrapper `div` of `DBInput`, `DBSelect`, `DBCheckbox`), `aria-*`/`data-*` do not reach the native element.
+    - React keeps foundation attributes (`data-density`, `data-color`, `data-icon-variant`, …) on the component root via `getRootProps` (see `rootProps` in `packages/components/scripts/post-build/react.ts`).
+    - Angular/Stencil never forward `data-density`. The table sub-components forward only on mount and do not observe later host changes (see `configs/plugins/attribute-passing/index.cjs`).
+- **`id` is not forwarded, use `propOverrides.id` on Angular and Web Components**: `enableAttributePassing` moves `data-*` (except `data-density`, see above), `aria-*`, `role`, `title`, `style` and `class` from the custom-element host to the inner element, but never `id`. A consumer-provided `id` on `<db-heading-h-2 id="section">` therefore exists twice in the DOM (host and inner `<h2>`), and `document.getElementById` and fragment navigation (`<a href="#section">`) resolve to the host. The hosts are `display: contents` (always in Angular, in Web Components once `wc-workarounds.css` is loaded), have no layout box, so the browser cannot scroll to them. This is long-standing behavior across all components that render `id`, tracked in [#7729](https://github.com/db-ux-design-system/core-web/issues/7729).
+    - **React and Vue** have no custom-element host. `id` is a component prop and is rendered once, on the element the component binds it to. Use `id` there.
+    - **Angular and Web Components**: pass the id via `propOverrides` (`PropOverridesType`, currently only `id`, see `packages/components/src/shared/model.ts`) instead of `id`, e.g. `<db-heading-h-2 [propOverrides]="{ id: 'section' }">` (Angular) or `propOverrides={{ id: 'section' }}` / `.propOverrides=${{ id: 'section' }}` (Web Components). The component renders it on the inner element only, so the host stays free of an `id`.
+    - **In `.lite.tsx` templates always bind** `id={props.id ?? props.propOverrides?.id}`, or `id={state._id}` when `state._id` is derived from both (`props.id ?? props.propOverrides?.id ?? <fallback>`, as in `DBInput`), never `id={props.id}` alone. Otherwise the workaround does not work for that component.
+    - **Examples, showcases and docs** that reference a component id (permalink or skip links, `aria-labelledby` / `aria-describedby`, `label for`) must use `propOverrides={{ id }}` in the shared example. An example is a single `.lite.tsx` compiled to all outputs, so it cannot differ per framework. Otherwise the link silently does nothing on Angular and Web Components.
+    - The `propOverrides` property is documented in the generated properties tables like any other global prop, mention it when you describe an `id` in docs or migration notes (e.g. `docs/migration/db-ui/component-migration.md`).
+    - Components that derive an internal `_id` without a consumer `id` keep working, only the consumer-provided value is affected.
 
 ### Working with Figma Code Connect
 
@@ -243,6 +264,25 @@ Most `major` changeset entries indicate a breaking change that requires consumer
 - **Foundation styles**: `packages/foundations/`
 - **Component styles**: `packages/components/src/styles/`
 - **Build artifacts**: `packages/foundations/build/` and `packages/components/build/`
+
+### Where documentation lives
+
+The documentation is split between two places. They replace the former Patternhub; its old URLs redirect to the Storybook or the platform (`storybooks/_shared/patternhub-redirects.ts`).
+
+| Place                                                                              | Content                                                                                                                                                                                                                                                                                            | Language, versions                  |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| **Storybook** (generated from this repository)                                     | Everything technical: properties and attributes, examples with "Show code", a Getting Started entry page per framework, technical accessibility behaviour, migration, technical Foundations pages, the test table                                                                                  | English only, versioned per release |
+| **[Design System Platform](https://design-system.deutschebahn.com/documentation)** | Everything about content and design: guidelines with Do and Don't examples, when to use a component, the playground, design topics, the Learn articles (setup incl. installation, styles and DB Theme, example projects and guides such as router links, form validation, testing, own components) | German and English, current version |
+
+Rules:
+
+- **Technical → Storybook, content → Platform.** If a text explains how to use a component in code, it belongs in Storybook. If it explains when or why to use it, it belongs on the platform.
+- **One source per content.** Storybook pages are generated from files in this repository (`docs/*.md` of a component, `packages/foundations/docs/`, `packages/components/docs/`, the example stories). Edit the source, never the generated page. The generators and their sources are listed in `storybooks/_shared/overview/README.md`.
+- **Link, don't copy.** Storybook links to the platform guidelines, the platform links to the Storybook overview of each framework. Do not repeat content of the other place.
+- **Versions only in Storybook.** The platform describes the current release; older versions are reachable through the version dropdown of the composition Storybook.
+- **Setup and guides across components → Learn on the platform.** How-tos that are not tied to one component are Learn articles on the platform, also when they are technical: the setup per framework (installation, styles, DB Theme) and guides such as router links, form validation, testing your application, own components and backdrops. Storybook only links them, its Getting Started pages contain no setup steps.
+- **Foundations: reference in Storybook, implementation in Learn.** `packages/foundations/docs/*.md` is the reference (tokens, classes, variants of a version) and stays the source for the Foundations pages in Storybook and for the MCP server.
+  How to implement a topic (colors and modes, density, font sizes, spacing, icons, browsers, editor and build) is a Learn article on the platform; each Foundations page links it (`learn` in `storybooks/_shared/foundations/pages.ts`). When a foundation feature changes, update both. The platform article is the source. `packages/components/docs/router-usage.md`, `creating-custom-components.md`, `Validation.md`, `Backdrop.md` and `docs/how-to-test-with-db-ux-components.md` only remain for the Patternhub until it is shut down – change the Learn article instead.
 
 ### Key Repository Locations
 
@@ -266,7 +306,7 @@ Most `major` changeset entries indicate a breaking change that requires consumer
 ```bash
 # Development
 pnpm run dev                 # Interactive dev server (framework selection)
-pnpm run start              # Start Patternhub documentation site
+pnpm run start              # Quick start: React showcase (dev without the prompt)
 
 # Building
 pnpm run build              # Build core packages (~30 seconds)
@@ -433,7 +473,11 @@ pnpm exec tsx scripts/my-script.ts
 ### GitHub Actions / Pipelines
 
 - Use `!cancelled()` instead of `always()` for controlling the step execution in GitHub Actions. This ensures that steps are skipped if the workflow run has been cancelled, preventing unnecessary execution and resource usage.
-- **Pin all third-party Actions to full commit SHAs** (not tags) for supply-chain security. Dependabot manages updates. See `docs/dependency-update-strategy.md` for the full rationale.
+- **Pin third-party Actions via the lockfile, not inline SHAs.** Onboarded workflows reference Actions by **tag** (e.g. `actions/checkout@v7.0.1`); the commit each tag resolves to is recorded in [`.github/workflows/actions.lock`](.github/workflows/actions.lock) and enforced at job start, so a moved tag cannot change what runs.
+    - After adding, changing, or removing an Action reference, regenerate the lockfile with `gh actions-lock` and commit it alongside the workflow change. The self-healing validation step verifies (and, if stale, regenerates) it in CI.
+    - Do **not** rewrite existing tag references to inline SHAs — the lockfile already provides the immutability guarantee, so doing so only causes churn against it. Pre-existing inline SHA pins may stay as they are.
+    - Dependabot keeps both the tags and their lockfile entries up to date. See `docs/dependency-update-strategy.md` for the full rationale.
+- **Reference our own actions and reusable workflows with the self-repository `$/` syntax** (e.g. `uses: $/.github/actions/pnpm-cache`, `uses: $/.github/workflows/00-init.yml`), which is GitHubs new recommended way of how to reference same repository actions from workflows.
 
 ## Additional Resources
 

@@ -22,12 +22,25 @@ export default function DBAccordion(props: DBAccordionProps) {
 	// jscpd:ignore-start
 	const state = useStore<DBAccordionState>({
 		_name: '',
-		initialized: false,
-		_initOpenIndexDone: false
+		_hasMounted: false,
+		_initOpenIndexDone: false,
+		getItemDetails: () => {
+			if (!_ref) {
+				return [];
+			}
+			return Array.from<HTMLDetailsElement>(
+				_ref.getElementsByTagName('details')
+			).filter(
+				(details: HTMLDetailsElement) =>
+					details.parentElement?.classList.contains(
+						'db-accordion-item'
+					) && details.closest('.db-accordion') === _ref
+			);
+		}
 	});
 
 	onMount(() => {
-		state.initialized = true;
+		state._hasMounted = true;
 		state._initOpenIndexDone = true;
 	});
 	// jscpd:ignore-end
@@ -35,7 +48,7 @@ export default function DBAccordion(props: DBAccordionProps) {
 	onUpdate(() => {
 		// If we have a single behavior we first check for
 		// props.name otherwise for state_id
-		if (state.initialized && _ref) {
+		if (state._hasMounted && _ref) {
 			if (props.behavior === 'single') {
 				if (props.name) {
 					if (state._name !== props.name) {
@@ -48,20 +61,15 @@ export default function DBAccordion(props: DBAccordionProps) {
 				state._name = '';
 			}
 		}
-	}, [state.initialized, props.name, props.behavior]);
+	}, [state._hasMounted, props.name, props.behavior]);
 
 	onUpdate(() => {
 		if (_ref) {
-			const childDetails = _ref.getElementsByTagName('details');
-			if (childDetails) {
-				for (const details of Array.from<HTMLDetailsElement>(
-					childDetails
-				)) {
-					if (state._name === '') {
-						details.removeAttribute('name');
-					} else {
-						details.name = state._name ?? '';
-					}
+			for (const details of state.getItemDetails()) {
+				if (state._name === '') {
+					details.removeAttribute('name');
+				} else {
+					details.name = state._name ?? '';
 				}
 			}
 		}
@@ -70,21 +78,18 @@ export default function DBAccordion(props: DBAccordionProps) {
 	onUpdate(() => {
 		if (_ref && state._initOpenIndexDone) {
 			if (props?.initOpenIndex && props.initOpenIndex!.length > 0) {
-				const childDetails = _ref.getElementsByTagName('details');
-				if (childDetails) {
-					const initOpenIndex =
-						props.behavior === 'single' &&
-						props.initOpenIndex!.length > 1
-							? [props.initOpenIndex![0]] // use only one index for behavior=single
-							: props.initOpenIndex;
-					Array.from<HTMLDetailsElement>(childDetails).forEach(
-						(details: HTMLDetailsElement, index: number) => {
-							if (initOpenIndex?.includes(index)) {
-								details.open = true;
-							}
+				const initOpenIndex =
+					props.behavior === 'single' &&
+					props.initOpenIndex!.length > 1
+						? [props.initOpenIndex![0]] // use only one index for behavior=single
+						: props.initOpenIndex;
+				state
+					.getItemDetails()
+					.forEach((details: HTMLDetailsElement, index: number) => {
+						if (initOpenIndex?.includes(index)) {
+							details.open = true;
 						}
-					);
-				}
+					});
 			}
 			state._initOpenIndexDone = false;
 		}

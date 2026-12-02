@@ -67,6 +67,7 @@
       - group: Test 2 Test2
     - listitem:
       - group: Test 3 Test3
+  - text: true 1
   - link "Action"
   - list:
     - listitem:
@@ -75,3 +76,10 @@
       - group: Test 2
     - listitem:
       - group [disabled]: Test 3
+  - text: none none
+  - link "Nested"
+  - list:
+    - listitem:
+      - group: Select
+    - listitem:
+      - group: Other

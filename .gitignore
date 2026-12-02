@@ -25,6 +25,9 @@ packages/components/src/**/*.css.map
 
 /output/**/src
 /output/**/dist
+!/output/stencil/dist/
+/output/stencil/dist/*
+!/output/stencil/dist/.gitkeep
 /output/**/playwright*
 /output/**/test-results
 
@@ -38,7 +41,6 @@ packages/components/src/**/*.css.map
 **/playwright-report
 /.parcel-cache/
 /output/docs.json
-showcases/patternhub/public/iframe-resizer/*
 
 **/test-results/
 **/recordings/
@@ -63,7 +65,12 @@ showcases/patternhub/public/iframe-resizer/*
 /output/stencil/.stencil
 /output/stencil/loader
 /output/stencil/www
-/output/stencil/bundle/
+/output/stencil/bundle/*
+!/output/stencil/bundle/.gitkeep
+/output/stencil/bundle-slot-fixes/*
+!/output/stencil/bundle-slot-fixes/.gitkeep
+/output/stencil/dist-slot-fixes/*
+!/output/stencil/dist-slot-fixes/.gitkeep
 **/.angular
 **/.next
 **/.nuxt
@@ -84,3 +91,24 @@ packages/mcp-server/src/manifest.json
 showcases/next-showcase/.browserslistrc
 /.kiro/specs/
 /.kiro/settings/
+
+# Snippet files of the Storybook docs tests (storybooks/_shared/tests/snippets.spec.ts)
+storybooks/*/.snippet-check
+build-storybooks-serve
+# Test table of the composition Storybook, generated on every build
+storybooks/_storybook/src/generated
+# Overview and Getting Started pages of the framework Storybooks, generated on
+# every build and start (storybooks/_shared/overview/generate-overviews.ts).
+# The Getting Started page of the composition Storybook (_storybook) is not
+# generated.
+storybooks/*-storybook/src/overview/
+storybooks/*-storybook/src/index.mdx
+# Shared Storybook config, copied into every Storybook on every build and
+# start (storybooks/_shared/storybook-config/copy-config.ts).
+storybooks/*/.storybook/mode.ts
+storybooks/*/.storybook/theme.ts
+storybooks/*/.storybook/theme-values.json
+storybooks/*/.storybook/manager.ts
+storybooks/*/.storybook/docs-container.ts
+storybooks/*/.storybook/source-imports.ts
+storybooks/*/.storybook/autodocs-page.mdx

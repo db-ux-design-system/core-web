@@ -4,6 +4,7 @@
 @use "@db-ux/core-foundations/build/styles/icons";
 @use "@db-ux/core-foundations/build/styles/fonts";
 @use "../../styles/internal/form-components";
+@forward "../../styles/internal/form-components.properties";
 @use "../../styles/internal/component";
 @use "../../styles/internal/select-components";
 
@@ -31,7 +32,7 @@
 	select {
 		text-indent: select-components.$has-before-padding;
 
-		// Hide the placeholder once a non-placeholder option is selected
+		&:open ~ [id$="-placeholder"],
 		&:has(option:checked:not(.placeholder)) ~ [id$="-placeholder"] {
 			display: none;
 		}

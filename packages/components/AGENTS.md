@@ -52,8 +52,20 @@ configs/
 │   └── agent/                      # Agent documentation plugin
 scripts/
 ├── exec/                           # Per-framework post-Mitosis exec scripts
+├── css-properties.ts               # PostCSS plugin: documented CSS custom properties -> JSON
+├── write-css-properties.ts         # Build step that runs it over build/components
 └── post-build/                     # ⚠️ DEPRECATED — see note below
 ```
+
+## CSS custom properties (styling API)
+
+CSS custom properties that consumers may set are registered with `@property` and documented in a `/** */` comment right above it (description, optional `@default <value>`). Shared ones live in a `*.properties.scss` partial, e.g. `src/styles/internal/_form-components.properties.scss`. Each component that supports them loads it with `@forward "../../styles/internal/form-components.properties";` (`@forward` emits the CSS like `@use`, but creates no namespace that would clash with `form-components`).
+
+- Use `syntax: "*"` and `inherits: true`, so registering changes nothing at runtime.
+- **Never set `initial-value`.** The flatten plugin of `@db-ux/core-postcss-plugin` (used by consumers and the showcases) resolves every `var()` of a registered property to its initial value and removes the `@property` rule. Values set later, from JavaScript (`--db-loading-indicator-percentage`) or a `style` attribute, then no longer apply. Without an initial value the property stays unset, the `var(--property, fallback)` fallbacks keep working, and registering changes nothing at runtime.
+- Document the default with `@default` (also fixed ones like `auto`).
+- Start every properties file with `/* @css-properties <name> */` (the file name without `_` and `.properties.scss`) and keep only `@property` rules in it. A component documents only the properties files its own `<name>.scss` loads with `@forward`, because its CSS also contains the styles of nested components (DBShell includes DBDrawer). Component-specific properties go into `src/components/<name>/_<name>.properties.scss`, e.g. `--db-form-component-min-block-size` in `_textarea.properties.scss`.
+- `scripts/css-properties.ts` is a PostCSS plugin; the build step `build-style:03_css-properties` (`scripts/write-css-properties.ts`) runs it over the compiled CSS of every component and writes `build/components/<name>/<name>.css-properties.json` for every component with documented properties. Not in `postcss.config.cjs`: `build-style:02_postcss` only reaches `build/styles/`, because the shell expands `build/**/*.css` like `build/*/*.css`. The Storybook overview pages show the JSON as "CSS custom properties".
 
 ## Heading component family
 
@@ -255,9 +267,12 @@ When adding or modifying examples:
     - **Elements already hidden from the snippet** via `data-sb-ignore` (e.g. `<i class="line-break" data-sb-ignore="true" />`) — they never reach the code view, so their class is harmless.
     - **Shared showcase helpers reused across many examples** (e.g. `fit-content-container`). Converting these to repeated inline styles in every example only trades one problem for dozens of copies that drift; leave them in the shared stylesheet.
 
+    Write the object literal directly on the element, not as an imported variable (`style={myStyle}`): the web-component story serializer only converts object literals and would emit `style="myStyle"`. A custom property (`'--db-table-grid-template-columns': '…'`) needs a trailing `as any`, because React's `CSSProperties` rejects unknown keys; the serializer strips the cast.
+
     Inline `style` also only reaches the element it sits on — it cannot express descendant or pseudo-element rules. When a one-off demo needs those, prefer dropping the fine-tuning over reintroducing a mystery class; keep it in the shared stylesheet only if the layout genuinely depends on it.
 
 - Examples must be valid Mitosis components — they go through the same compilation pipeline
+- **Whenever you add a `<LinkWrapperShowcase>` block (or any example component) to a `*.showcase.lite.tsx`, add the matching `import` at the top of that file in the same edit.** Do the import first, then the JSX, and re-read the file's import block before finishing. A JSX usage without its import (or an import without usage) breaks the Mitosis compile.
 - **Every new example file MUST be wired into `showcase/<name>.showcase.lite.tsx` by hand**, in the same commit that adds the example: import the example's default export at the top (keep the existing alphabetical-by-import-path ordering), then add a `<LinkWrapperShowcase exampleName="...">` block for it **below all existing blocks**, right before the closing `</ContainerWrapperShowcase>`. Skipping this makes the example dead code that never renders in Patternhub, Storybook, or the e2e suite, and — if the import is skipped but the JSX usage is still added (or vice versa) — breaks the Mitosis compile entirely.
 
 ## Component tests (`showcases/e2e/**/*-interaction.spec.ts`)
@@ -314,7 +329,7 @@ The published outputs are ESM (`"type": "module"`), which requires relative impo
 
 This replaced the earlier `tsc-esm-fix` / Vite / post-tsc workaround. The React output's `tsconfig.json` uses `module`/`moduleResolution: "node16"` so any missing extension fails at compile time rather than at runtime.
 
-Consumers of the **raw** `output/react/src` (Patternhub and next-showcase via webpack) need `resolve.extensionAlias` mapping `.js → .ts/.tsx/.js`; Vite-based consumers (react-showcase) resolve this natively. Unit tests live in `configs/plugins/esm-extensions.spec.ts`.
+Consumers of the **raw** `output/react/src` (next-showcase via webpack) need `resolve.extensionAlias` mapping `.js → .ts/.tsx/.js`; Vite-based consumers (react-showcase) resolve this natively. Unit tests live in `configs/plugins/esm-extensions.spec.ts`.
 
 ## React Invoker Commands Types (`configs/plugins/react/invoker-commands.cjs`)
 
@@ -325,6 +340,109 @@ React's type definitions do not yet ship the [Invoker Commands API](https://deve
 - This is a temporary workaround — remove the plugin once React's type definitions support these attributes natively
 
 Unit tests live in `configs/plugins/react/invoker-commands.spec.ts`.
+
+## Angular/Stencil attribute removal (`configs/plugins/attribute-passing/index.cjs`)
+
+`enableAttributePassing` moves `data-*`, `aria-*`, `role`, `title` and `style`
+from the custom-element host onto the inner `_ref` element. Because the host no
+longer has them, a later `removeAttribute` from a framework binding (Angular
+`[attr.aria-label]="null"`, the Stencil virtual DOM) queues no MutationRecord. The
+observer can't see that removal (#6999).
+
+`patchHostAttributeRemoval` therefore overrides `removeAttribute` and
+`toggleAttribute(name, false)` **on the host instance** and mirrors the removal
+to the inner element:
+
+- Plugin code that moves attributes off the host must call
+  `HTMLElement.prototype.removeAttribute.call(parent, …)`, never
+  `parent.removeAttribute(…)`. The patch would otherwise delete the value that
+  was just forwarded.
+- Use `HTMLElement`, not `Element`, in generated code. Stencil imports its
+  `@Element` decorator as `Element` and shadows the global, which fails the
+  Rollup build.
+- Keep the allowlist in `isForwarded` in sync with the `code.post` replacements
+  of `enableAttributePassing`.
+- The patch is flagged (`dbAttributePassing`), applied once per instance and
+  removed again in `restoreHostAttributeRemoval` on unmount.
+
+Unit tests live in `configs/plugins/attribute-passing/index.spec.ts`, the runtime
+behavior is covered in `showcases/e2e/button/button-interaction.spec.ts`.
+
+## Consumer `id` is not forwarded: `propOverrides.id` ([#7729](https://github.com/db-ux-design-system/core-web/issues/7729))
+
+`enableAttributePassing` never moves `id`. On Angular and Web Components a consumer
+`id` set on the custom-element host therefore also renders on the inner element
+(`<db-heading-h-2 id="x"><h2 id="x">`): a duplicate id, and `getElementById` and
+fragment links resolve to the `display: contents` host, which has no box to scroll to.
+React and Vue have no custom-element host and are unaffected: `id` is a component prop, rendered once on the element the component binds it to.
+
+The supported workaround is `propOverrides.id` (`PropOverridesType` in
+`src/shared/model.ts`, introduced in [#6122](https://github.com/db-ux-design-system/core-web/pull/6122)). It sets the id on the inner element only, so the host stays free of it.
+
+- **Every `.lite.tsx` binds `id={props.id ?? props.propOverrides?.id}`** on the element carrying the id, and uses `props.id ?? props.propOverrides?.id ?? state._id` where a fallback id is generated. Binding `id={state._id}` is equally fine when `resetId` derives `state._id` from `props.id ?? props.propOverrides?.id ?? <fallback>` (checkbox, input, select, textarea, radio, switch, custom-select, tooltip, loading-indicator, control-panel-desktop), so do not rewrite it. A bare `id={props.id}` leaves that component without the workaround.
+- **Everything that derives from the id should read both** (`aria-labelledby`, `aria-describedby`, `htmlFor`, `resetId`, and the `onUpdate` dependencies `[props.id, props.propOverrides?.id]`), not only `props.id`. Known gaps: `navigation-item` (deprecated) derives `sub-nav-${props.id ?? uuid()}` and ignores `propOverrides.id`, and `loading-indicator` re-runs `resetIds()` only on `[props.id]`, so a runtime change of `propOverrides.id` is not picked up.
+- **Examples and docs for Angular and Web Components** that point at a component id (permalinks, skip links, `aria-labelledby`) must use `propOverrides={{ id }}` in the shared example. It is one `.lite.tsx` compiled to all outputs, so it cannot differ per framework. Otherwise the reference hits the host.
+- `propOverrides` is a global prop, so it shows up in every properties table. Describe the duplicate-id reason where `id` is explained in docs.
+- Do not "fix" this by moving the id in `enableAttributePassing` without a full `build-outputs` run and snapshot regeneration: ARIA snapshots contain ids, and the issue proposes it only as a future direction.
+
+## Stencil `onInit` -> `componentWillLoad` (`configs/plugins/stencil/index.cjs`)
+
+The Mitosis Stencil generator maps `onMount` to `componentDidLoad`, `onUnMount`
+to `disconnectedCallback` and `onUpdate` to `@Watch`/`componentDidUpdate`, but it
+never reads `json.hooks.onInit` — so any logic a component places in `onInit` is
+parsed into the Mitosis JSON and then **silently dropped** from the Stencil
+output (no warning, no build error). Every other target honors the hook (Angular
+emits it into `ngOnInit`).
+
+The Stencil plugin closes this gap in its `code.pre` phase: it reads
+`json.hooks.onInit.code` and injects a `componentWillLoad()` method — Stencil's
+run-once-before-first-render lifecycle, the semantic equivalent of `onInit` —
+directly before the generated `componentDidLoad() {` block. `code.pre` runs
+before the generator formats the class with prettier, so the injected method is
+formatted with the rest of the output; anchoring before `componentDidLoad() {`
+keeps the plugin's own `code.post` surgery (which also keys off that string)
+matching unchanged.
+
+Components relying on this: `DBPage`, `DBControlPanelDesktop`, `DBShell`,
+`DBShellSubNavigation`. Unit tests live in `configs/plugins/stencil/index.spec.ts`.
+
+## Stencil conditional slot assignment (`addDrawerHeaderSlot`)
+
+When a component passes **conditional** content to another component's named
+slot prop (e.g. `DBControlPanelMobile` passing the drawer header to `DBDrawer`'s
+`header` prop via a paired `<Show when={props.drawerHeaderText}>` / `<Show
+when={!props.drawerHeaderText}>`), Mitosis wraps the branches in a fragment. For
+Vue and Angular that fragment becomes a slot-assigning container (`<template
+v-slot:header>` / `<ng-container header>`), so every branch lands in the target
+slot. Web components have no such wrapper: Stencil emits each branch with **no
+`slot` attribute**, so both get projected into the host's default slot
+(`.db-drawer-content`) instead of the header, silently breaking existing usage.
+
+Two constraints shape the fix:
+
+- **The consumer slot is named `header`, not `drawerHeader`.** The Stencil
+  runtime cannot forward slotted content to a differently named slot
+  (`<slot name="a" slot="b">`). The slot forwards into `DBDrawer`'s `header`
+  slot, so the public slot (shared `DrawerHeaderSlotProps.header`) carries the
+  same name and the generated forward is the supported `<slot name="header"
+slot="header">`.
+- **The transform is gated to `DBControlPanelMobile` by component name.** It must
+  NOT run on `DBDrawer`, whose own `<slot name="header">` declaration would
+  otherwise become an invalid self-forwarding `<slot name="header"
+slot="header">`. `DBHeader` is intentionally skipped too: its entire
+  `<db-drawer>` is stripped from the Stencil output (the mobile drawer is handled
+  by `db-shell`), so its drawer header never ships as a web component.
+
+The Stencil plugin's `code.post` phase re-adds `slot="header"` to the two
+drawer-header branches (the internal `<db-drawer-header>` and the forwarding
+`<slot name="header">`) via `addDrawerHeaderSlot(code, json)`. Both replacements
+are guarded against an already-present `slot=`, so they are idempotent. Unit
+tests live in `configs/plugins/stencil/index.spec.ts`.
+
+**This kind of Stencil-only output surgery belongs in this plugin, not in the
+deprecated `scripts/post-build/`.** `post-build` (and its `components.ts`
+`overwrites`) is legacy; prefer a Mitosis plugin `code`/`json` phase for any new
+per-target transform so it runs as part of generation and is unit-testable.
 
 ## Storybook Generation
 
@@ -403,20 +521,22 @@ are always used inside a parent component. They do **not** have standalone:
 - E2E test files — covered by the parent's e2e tests
 - Router/navigation entries — no standalone showcase page exists
 
-They **do** still get:
-
-- Patternhub component parser entries (import, switch case, type) — needed to render inside parent examples
+They **do** still get the component files (source, model, styles, exports) and the framework docs (`docs/<Framework>.md`).
 
 When generating a sub-component with `pnpm run generate:component`, answer **Yes** to the
 "Is this a sub-component?" prompt. The generator's `subComponent` flag skips all of the above
-standalone files automatically while preserving the parser and docs metadata entries.
+standalone files automatically while preserving the docs metadata entries.
 
 **Examples of sub-components:** `accordion-item`, `navigation-item`, `tab-item`, `tab-panel`,
 `drawer-handle`, `split-button-menu`
 
 **Sub-component suffix convention:** The test-table generator
-(`showcases/patternhub/scripts/generate-test-table.js`) automatically excludes components ending
-in `-list`, `-panel`, `-item`, `-handle`, or `-menu` from the validation table.
+(`storybooks/_shared/foundations/generate-test-table.ts`) automatically excludes components ending
+in `-list`, `-panel`, `-item`, `-handle`, `-menu`, `-footer`, `-header`, `-head`, `-content`, `-sub-navigation`, `-cell`, `-row`, `-caption` or `-body` from the validation table, components
+starting with `control-panel-` (sub-components of `DBControlPanel`, which has no standalone
+element of its own) except the standalone variants `control-panel-desktop`, `control-panel-mobile`
+and `control-panel-flat-icon` (they have their own test suites), and any element without a `db-`
+prefix (example/showcase elements).
 
 ## Angular form value flow: user input never writes back to the DOM
 
@@ -805,6 +925,15 @@ The `scripts/post-build/` folder contains post-Mitosis transformations that run 
 > parallel implementations.
 >
 > Note: `scripts/post-build/react.ts` injects a `../../utils/react.js` import with a hardcoded `.js` extension. This runs **after** the `esm-extensions` plugin, so the extension is added manually on purpose. When this injection is migrated to a plugin, the manual `.js` should be removed.
+>
+> Note: React forwarded refs. `scripts/post-build/react.ts` wraps every component in `forwardRef` and receives the forwarded ref as the second argument `component`. The root ref is generated as
+>
+> ```tsx
+> const _internalRef = useRef<HTMLDivElement | any>(null);
+> const _ref = component || _internalRef;
+> ```
+>
+> `useRef` has to run on every render (rules of hooks). Do not shorten this back to `component || useRef(...)`: the `||` skips the hook whenever a ref is forwarded, so a parent switching `ref` between `null` and a ref object changes the hook order and React throws ([#7849](https://github.com/db-ux-design-system/core-web/issues/7849)). Passing `component` as the initial value of `useRef` does not help, the hook call itself is what is skipped. The replacement is `forwardedRefReplacement` and covered by `scripts/post-build/react.spec.ts`.
 
 ### Angular form components
 

@@ -9,9 +9,11 @@
 //   2 - Checks failed, fixes produced file changes
 
 import { spawn, type ChildProcess } from 'node:child_process';
+import { appendFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
+import { stripVTControlCharacters } from 'node:util';
 
 // ─── Interfaces ──────────────────────────────────────────────────────────────
 
@@ -31,6 +33,9 @@ export type CheckResult = {
 	passed: boolean;
 	timedOut: boolean;
 	duration: number;
+	// Combined stdout/stderr of the check command, used for the failure report.
+	output?: string;
+	exitCode?: number;
 };
 
 export type OrchestratorResult = {
@@ -108,6 +113,38 @@ export const checkFixMap: CheckConfig[] = [
 		name: 'lint:package-json',
 		checkCommand: { command: 'pnpm', args: ['run', 'lint:package-json'] },
 		fixCommands: []
+	},
+	{
+		// Copy of the platform's /api/components.json that the Storybook
+		// overview pages are built from. The check only warns when the
+		// platform is not reachable.
+		name: 'lint:platform-components',
+		checkCommand: {
+			command: 'pnpm',
+			args: ['run', 'lint:platform-components']
+		},
+		fixCommands: [
+			{
+				command: 'node',
+				args: [
+					'storybooks/_shared/overview/update-platform-components.ts'
+				]
+			}
+		]
+	},
+	{
+		// Committed Foundations pages of the composition Storybook.
+		name: 'lint:storybook-foundations',
+		checkCommand: {
+			command: 'pnpm',
+			args: ['run', 'lint:storybook-foundations']
+		},
+		fixCommands: [
+			{
+				command: 'node',
+				args: ['storybooks/_shared/foundations/generate-foundations.ts']
+			}
+		]
 	},
 	{
 		name: 'test:scripts',
@@ -221,6 +258,20 @@ export const checkFixMap: CheckConfig[] = [
 		fixCommands: []
 	},
 	{
+		// Server-side gate for the GitHub Actions dependency lockfile. The local
+		// pre-commit hook can be bypassed (--no-verify, the GitHub web editor,
+		// automation), so a workflow can be merged without a lockfile entry and
+		// run tag-based deps outside the pinned inventory. `--verify` writes
+		// nothing and fails when the lockfile is stale; the fix regenerates it,
+		// and the orchestrator's git-status check then auto-commits the result
+		// for review in the PR. A fix that errors or produces no change (e.g. a
+		// suspicious moved pin that needs --accept-moved) leaves the tree clean,
+		// so the orchestrator reports it as unfixable (exit 1).
+		name: 'check:actions-lockfile',
+		checkCommand: { command: 'gh', args: ['actions-lock', '--verify'] },
+		fixCommands: [{ command: 'gh', args: ['actions-lock'] }]
+	},
+	{
 		name: 'check:snapshot-newlines',
 		checkCommand: {
 			command: 'node',
@@ -264,12 +315,19 @@ function logError(message: string): void {
 export type SpawnCommandOptions = {
 	timeoutMs: number;
 	abortSignal?: AbortSignal;
+	// Buffer stdout/stderr and return it instead of streaming it. Parallel
+	// checks would otherwise interleave their output, so nobody could tell
+	// which check printed which line.
+	capture?: boolean;
 };
 
 export type CommandExecResult = {
 	exitCode: number | undefined;
 	timedOut: boolean;
+	output?: string;
 };
+
+const maxCapturedOutputLength = 1_000_000;
 
 // Spawns a command and returns a promise that resolves with the exit code.
 // Kills the process if it exceeds the timeout or if the abort signal fires.
@@ -282,16 +340,32 @@ export async function spawnCommand(
 		let child: ChildProcess;
 		let hasTimedOut = false;
 		let hasSettled = false;
+		let output = '';
 
 		try {
 			child = spawn(command, args, {
-				stdio: 'inherit',
+				stdio: options.capture
+					? ['inherit', 'pipe', 'pipe']
+					: 'inherit',
 				shell: true
 			});
-		} catch {
-			resolve({ exitCode: 1, timedOut: false });
+		} catch (error) {
+			resolve({
+				exitCode: 1,
+				timedOut: false,
+				output: `Failed to spawn: ${String(error)}`
+			});
 			return;
 		}
+
+		const collect = (data: Uint8Array) => {
+			if (output.length < maxCapturedOutputLength) {
+				output += new TextDecoder().decode(data);
+			}
+		};
+
+		child.stdout?.on('data', collect);
+		child.stderr?.on('data', collect);
 
 		const timeout = setTimeout(() => {
 			hasTimedOut = true;
@@ -322,14 +396,18 @@ export async function spawnCommand(
 			});
 		}
 
-		child.on('error', () => {
+		child.on('error', (error) => {
 			hasSettled = true;
 			clearTimeout(timeout);
 			if (options.abortSignal) {
 				options.abortSignal.removeEventListener('abort', onAbort);
 			}
 
-			resolve({ exitCode: 1, timedOut: false });
+			resolve({
+				exitCode: 1,
+				timedOut: false,
+				output: `${output}\n${String(error)}`
+			});
 		});
 
 		child.on('close', (code) => {
@@ -339,7 +417,11 @@ export async function spawnCommand(
 				options.abortSignal.removeEventListener('abort', onAbort);
 			}
 
-			resolve({ exitCode: code ?? undefined, timedOut: hasTimedOut });
+			resolve({
+				exitCode: code ?? undefined,
+				timedOut: hasTimedOut,
+				output
+			});
 		});
 	});
 }
@@ -361,30 +443,216 @@ async function runCheck(
 		config.checkCommand.args,
 		{
 			timeoutMs: cmdTimeout,
-			abortSignal
+			abortSignal,
+			capture: true
 		}
 	);
 
 	const duration = Date.now() - start;
+	const output = result.output ?? '';
+	const isPassed = !result.timedOut && result.exitCode === 0;
 
+	let headline = `✅ Check "${config.name}" passed (${Math.round(duration / 1000)}s)`;
 	if (result.timedOut) {
-		log(
-			`⏱️ Check "${config.name}" timed out after ${Math.round(duration / 1000)}s`
-		);
-		return { name: config.name, passed: false, timedOut: true, duration };
+		headline = `⏱️ Check "${config.name}" timed out after ${Math.round(duration / 1000)}s`;
+	} else if (!isPassed) {
+		headline = `❌ Check "${config.name}" failed with exit code ${result.exitCode} (${Math.round(duration / 1000)}s)`;
 	}
 
-	if (result.exitCode === 0) {
-		log(
-			`✅ Check "${config.name}" passed (${Math.round(duration / 1000)}s)`
-		);
-		return { name: config.name, passed: true, timedOut: false, duration };
+	// Print the buffered output as one block so it is attributable to the
+	// check. Passing checks are collapsed in GitHub Actions.
+	printCheckOutput(headline, output, !isPassed);
+
+	return {
+		name: config.name,
+		passed: isPassed,
+		timedOut: result.timedOut,
+		duration,
+		output,
+		exitCode: result.exitCode
+	};
+}
+
+const isGitHubActions = process.env.GITHUB_ACTIONS === 'true';
+
+const stripAnsi = stripVTControlCharacters;
+
+function printCheckOutput(
+	headline: string,
+	output: string,
+	shouldExpand: boolean
+): void {
+	const trimmed = output.trim();
+	if (isGitHubActions) {
+		log(`::group::${headline}`);
+		if (trimmed) {
+			log(trimmed);
+		}
+
+		log('::endgroup::');
+		if (shouldExpand) {
+			// Groups are collapsed by default, repeat the headline outside.
+			log(headline);
+		}
+
+		return;
 	}
 
-	log(
-		`❌ Check "${config.name}" failed with exit code ${result.exitCode} (${Math.round(duration / 1000)}s)`
-	);
-	return { name: config.name, passed: false, timedOut: false, duration };
+	log(headline);
+	if (trimmed && shouldExpand) {
+		log(trimmed);
+	}
+}
+
+// ─── Failure Report ──────────────────────────────────────────────────────────
+
+const reportTailLines = 25;
+const maxLineLength = 300;
+
+// Returns the last meaningful lines of a check's output.
+export function tailOutput(
+	output: string,
+	maxLines: number = reportTailLines
+): string {
+	const lines = stripAnsi(output)
+		.split(/\r?\n/)
+		.map((line) => line.trimEnd())
+		.filter((line) => line.trim().length > 0)
+		.map((line) =>
+			line.length > maxLineLength
+				? `${line.slice(0, maxLineLength)}…`
+				: line
+		);
+	return lines.slice(-maxLines).join('\n');
+}
+
+function escapeAnnotation(text: string): string {
+	return text
+		.replaceAll('%', '%25')
+		.replaceAll('\r', '%0D')
+		.replaceAll('\n', '%0A');
+}
+
+function escapeAnnotationProperty(text: string): string {
+	return escapeAnnotation(text).replaceAll(':', '%3A').replaceAll(',', '%2C');
+}
+
+// Matches `path/to/file.ext:line:col` (xo, stylelint, tsc, ...).
+const fileLocationPattern =
+	/^\s*((?:[a-z]:)?[^\s:()]+\.[a-z]{1,5}):(\d+)(?::(\d+))?/i;
+
+// Extracts file/line locations so GitHub can annotate them in the diff.
+export function extractLocations(
+	output: string
+): Array<{ file: string; line: number; column?: number }> {
+	const seen = new Set<string>();
+	const locations: Array<{ file: string; line: number; column?: number }> =
+		[];
+	for (const line of stripAnsi(output).split(/\r?\n/)) {
+		const match = fileLocationPattern.exec(line);
+		if (!match) {
+			continue;
+		}
+
+		const file = match[1].replaceAll('\\', '/');
+		const key = `${file}:${match[2]}:${match[3] ?? ''}`;
+		if (seen.has(key)) {
+			continue;
+		}
+
+		seen.add(key);
+		locations.push({
+			file,
+			line: Number(match[2]),
+			column: match[3] ? Number(match[3]) : undefined
+		});
+	}
+
+	return locations;
+}
+
+const maxLocationAnnotations = 10;
+
+// Prints which checks failed and why. In GitHub Actions this also emits
+// `::error` annotations and writes the job summary.
+export type FailureReportOptions = {
+	// Emit `::error` annotations (GitHub Actions only).
+	annotate?: boolean;
+	// Markdown job summary file ($GITHUB_STEP_SUMMARY).
+	summaryFile?: string;
+	// Plain-text copy of the report, so a later workflow step can print it
+	// again right where the job fails.
+	reportFile?: string;
+};
+
+export function printFailureReport(
+	results: CheckResult[],
+	options: FailureReportOptions = {}
+): void {
+	const failed = results.filter((r) => !r.passed);
+	if (failed.length === 0) {
+		return;
+	}
+
+	const headline = `❌ ${failed.length} check(s) failed:`;
+	const plain: string[] = [headline];
+	log(`\n${headline}`);
+	const summary: string[] = [
+		`## ❌ ${failed.length} check(s) failed`,
+		'',
+		'| Check | Reason |',
+		'| --- | --- |'
+	];
+	const details: string[] = [];
+
+	for (const result of failed) {
+		const reason = result.timedOut
+			? 'timed out'
+			: `exit code ${result.exitCode ?? 'unknown'}`;
+		const tail = tailOutput(result.output ?? '');
+		const title = `─── ${result.name} (${reason}) ───`;
+		log(`\n${title}`);
+		log(tail || '(no output)');
+		plain.push('', title, tail || '(no output)');
+
+		summary.push(`| \`${result.name}\` | ${reason} |`);
+		details.push(
+			`<details><summary><code>${result.name}</code> (${reason})</summary>\n\n\`\`\`text\n${tail || '(no output)'}\n\`\`\`\n\n</details>`
+		);
+
+		if (!options.annotate) {
+			continue;
+		}
+
+		log(
+			`::error title=${escapeAnnotationProperty(`Check failed: ${result.name}`)}::${escapeAnnotation(`${reason}\n${tail}`)}`
+		);
+		for (const location of extractLocations(result.output ?? '').slice(
+			0,
+			maxLocationAnnotations
+		)) {
+			const column = location.column ? `,col=${location.column}` : '';
+			log(
+				`::error file=${escapeAnnotationProperty(location.file)},line=${location.line}${column},title=${escapeAnnotationProperty(result.name)}::${escapeAnnotation(`See "${result.name}" output`)}`
+			);
+		}
+	}
+
+	// The summary and report files are a nicety, never fail the run because of them.
+	if (options.summaryFile) {
+		try {
+			appendFileSync(
+				options.summaryFile,
+				`${summary.join('\n')}\n\n${details.join('\n\n')}\n`
+			);
+		} catch {}
+	}
+
+	if (options.reportFile) {
+		try {
+			writeFileSync(options.reportFile, `${plain.join('\n')}\n`);
+		} catch {}
+	}
 }
 
 // ─── Fix Execution ───────────────────────────────────────────────────────────
@@ -502,6 +770,7 @@ export async function orchestrate(
 		totalTimeoutMs?: number;
 		spawnFn?: typeof spawnCommand;
 		detectChangesFn?: typeof hasFileChanges;
+		failureReport?: FailureReportOptions;
 	}
 ): Promise<OrchestratorResult> {
 	const timeout = options?.totalTimeoutMs ?? totalTimeoutMs;
@@ -595,6 +864,7 @@ export async function orchestrate(
 		if (!hasFilesChanged) {
 			log('❌ Fixes did not produce file changes. Exiting with code 1.');
 			printSummaryTable(results);
+			printFailureReport(results, options?.failureReport);
 			return {
 				exitCode: exitUnfixable,
 				checkResults: results,
@@ -605,6 +875,7 @@ export async function orchestrate(
 
 		log('✅ Fixes applied. Exiting with code 2.');
 		printSummaryTable(results);
+		printFailureReport(results, options?.failureReport);
 		return {
 			exitCode: exitFixedWithChanges,
 			checkResults: results,
@@ -624,7 +895,13 @@ const isDirectExecution = process.argv.some(
 );
 if (isDirectExecution) {
 	log('🏁 Self-Healing CI Orchestrator starting...');
-	const result = await orchestrate();
+	const result = await orchestrate(checkFixMap, {
+		failureReport: {
+			annotate: isGitHubActions,
+			summaryFile: process.env.GITHUB_STEP_SUMMARY,
+			reportFile: process.env.VALIDATION_REPORT_FILE
+		}
+	});
 	log(`🏁 Orchestrator finished with exit code ${result.exitCode}`);
 	// eslint-disable-next-line unicorn/no-process-exit
 	process.exit(result.exitCode);
