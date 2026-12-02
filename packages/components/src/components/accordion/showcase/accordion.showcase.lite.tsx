@@ -1,4 +1,3 @@
-import { PatternhubProps } from '../../../shared/model';
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
@@ -6,13 +5,12 @@ import AccordionBehavior from '../examples/behavior.example.lite';
 import AccordionDensity from '../examples/density.example.lite';
 import AccordionInteractionAction from '../examples/interaction-action.example.lite';
 import AccordionInteractionInitOpen from '../examples/interaction-init-open.example.lite';
+import AccordionInteractionNested from '../examples/interaction-nested.example.lite';
 import AccordionVariant from '../examples/variant.example.lite';
 
-export default function AccordionShowcase(props: PatternhubProps) {
+export default function AccordionShowcase() {
 	return (
-		<ContainerWrapperShowcase
-			title="DBAccordion"
-			isPatternhub={props.isPatternhub}>
+		<ContainerWrapperShowcase title="DBAccordion">
 			<LinkWrapperShowcase exampleName="Density">
 				<CardWrapperShowcase>
 					<AccordionDensity />
@@ -36,6 +34,11 @@ export default function AccordionShowcase(props: PatternhubProps) {
 			<LinkWrapperShowcase exampleName="Action">
 				<CardWrapperShowcase>
 					<AccordionInteractionAction />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Nested">
+				<CardWrapperShowcase>
+					<AccordionInteractionNested />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>
