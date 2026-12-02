@@ -45,5 +45,12 @@ import {
 `chevronPosition="start"` on `db-accordion` shows the chevron in front of the header for all items (default: `end`).
 
 ```html
-<db-accordion chevronPosition="start">…</db-accordion>
+<db-accordion chevronPosition="start">
+	<db-accordion-item text="Content 1">
+		<db-accordion-item-header
+			header
+			text="Item 1"
+		></db-accordion-item-header>
+	</db-accordion-item>
+</db-accordion>
 ```

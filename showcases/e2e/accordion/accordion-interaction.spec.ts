@@ -87,7 +87,9 @@ test.describe('DBAccordion', () => {
 			await expect(header).toHaveCount(1);
 			// The header is phrasing content inside the summary, the summary stays the first child of details
 			await expect(
-				header.locator('xpath=ancestor::summary[1]')
+				content.locator(
+					'details > summary:first-child .db-accordion-item-header'
+				)
 			).toHaveCount(1);
 
 			await expect(content.getByTestId('header-content')).toBeHidden();
@@ -117,6 +119,11 @@ test.describe('DBAccordion', () => {
 			expect(await chevronOrder('Start item')).toBe('-1');
 			expect(await chevronOrder('End item')).toBe('0');
 			expect(await chevronOrder('Items header')).toBe('-1');
+
+			// A nested accordion keeps its own (default) position
+			expect(await chevronOrder('Outer start')).toBe('-1');
+			await content.getByText('Outer start', { exact: true }).click();
+			expect(await chevronOrder('Nested default end')).toBe('0');
 
 			// Items with a header object render DBAccordionItemHeader
 			await expect(

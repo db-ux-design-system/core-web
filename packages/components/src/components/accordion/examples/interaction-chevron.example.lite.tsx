@@ -17,7 +17,9 @@ useMetadata({
  * The first accordion sets chevronPosition="start" for all items, the second
  * one uses the default ("end"). The RTL wrapper repeats both positions with
  * dir="rtl". The "Arrangement" item combines slots and icons in one header.
- * The last accordion uses the `items` property with a `header` object.
+ * The nested accordion inside "Outer start" must keep its own default
+ * position. The last accordion uses the `items` property with a `header`
+ * object.
  */
 export default function AccordionInteractionChevron() {
 	return (
@@ -64,6 +66,19 @@ export default function AccordionInteractionChevron() {
 						/>
 					}>
 					Content 5
+				</DBAccordionItem>
+			</DBAccordion>
+			<DBAccordion chevronPosition="start">
+				<DBAccordionItem
+					header={<DBAccordionItemHeader text="Outer start" />}>
+					<DBAccordion>
+						<DBAccordionItem
+							header={
+								<DBAccordionItemHeader text="Nested default end" />
+							}>
+							Content 6
+						</DBAccordionItem>
+					</DBAccordion>
 				</DBAccordionItem>
 			</DBAccordion>
 			<DBAccordion

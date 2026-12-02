@@ -8,4 +8,4 @@
 
 fix(DBAccordion): parse `initOpenIndex` passed as JSON string
 
-`initOpenIndex` set as an HTML attribute (e.g. `init-open-index="[0, 2]"` on Web Components) was compared character by character and opened wrong items. It now accepts an array or a JSON string, like `items`.
+`initOpenIndex` set as an HTML attribute (e.g. `init-open-index="[0, 2]"` on Web Components) was compared character by character and opened wrong items. It now accepts an array or a JSON string, like `items`, so its type is `number[] | string`.

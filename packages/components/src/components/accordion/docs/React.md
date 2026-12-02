@@ -30,7 +30,11 @@ export default App;
 `chevronPosition="start"` on `DBAccordion` shows the chevron in front of the header for all items (default: `end`), keeping its open/close rotation.
 
 ```tsx
-<DBAccordion chevronPosition="start">…</DBAccordion>
+<DBAccordion chevronPosition="start">
+	<DBAccordionItem header={<DBAccordionItemHeader text="Item 1" />}>
+		Content 1
+	</DBAccordionItem>
+</DBAccordion>
 ```
 
 ### With `items`

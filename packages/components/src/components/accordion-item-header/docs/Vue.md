@@ -21,7 +21,7 @@ import {
 		<template v-slot:header>
 			<DBAccordionItemHeader>
 				Title
-				<template v-slot:endSlot><DBBadge>New</DBBadge></template>
+				<template #end-slot><DBBadge>New</DBBadge></template>
 			</DBAccordionItemHeader>
 		</template>
 		Content

@@ -35,5 +35,11 @@ import {
 `chevronPosition="start"` on `DBAccordion` shows the chevron in front of the header for all items (default: `end`).
 
 ```vue
-<DBAccordion chevronPosition="start">…</DBAccordion>
+<DBAccordion chevronPosition="start">
+	<DBAccordionItem text="Content 1">
+		<template v-slot:header>
+			<DBAccordionItemHeader text="Item 1" />
+		</template>
+	</DBAccordionItem>
+</DBAccordion>
 ```
