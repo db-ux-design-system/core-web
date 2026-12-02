@@ -14,13 +14,13 @@
     "dev": "pnpm --filter @db-ux/wc-core-components run dev-build && vite --open",
     "preview": "npx http-server ../../build-showcases",
     "start": "vite",
-    "test:a11y-checker": "cross-env showcase=stencil-showcase npx playwright test --config=../playwright.a11y-checker.ts",
-    "test:aria-snapshots": "cross-env showcase=stencil-showcase npx playwright test --config=../playwright.aria-snapshots.ts",
-    "test:axe-core": "cross-env showcase=stencil-showcase npx playwright test --config=../playwright.axe-core.ts",
-    "test:e2e": "cross-env showcase=stencil-showcase npx playwright test --config=../playwright.config.ts",
+    "test:a11y-checker": "cross-env showcase=stencil-showcase pnpm exec playwright test --config=../playwright.a11y-checker.ts",
+    "test:aria-snapshots": "cross-env showcase=stencil-showcase pnpm exec playwright test --config=../playwright.aria-snapshots.ts",
+    "test:axe-core": "cross-env showcase=stencil-showcase pnpm exec playwright test --config=../playwright.axe-core.ts",
+    "test:e2e": "cross-env showcase=stencil-showcase pnpm exec playwright test --config=../playwright.config.ts",
     "test:interaction": "cross-env showcase=stencil-showcase pnpm exec playwright test --config=../playwright.interaction.ts",
-    "test:ui": "cross-env showcase=stencil-showcase npx playwright test --config=../playwright.config.ts --ui",
-    "test:visual-snapshots": "cross-env showcase=stencil-showcase npx playwright test --config=../playwright.visual-snapshots.ts"
+    "test:ui": "cross-env showcase=stencil-showcase pnpm exec playwright test --config=../playwright.config.ts --ui",
+    "test:visual-snapshots": "cross-env showcase=stencil-showcase pnpm exec playwright test --config=../playwright.visual-snapshots.ts"
   },
   "dependencies": {
     "@db-ux/core-components": "workspace:*",
