@@ -37,6 +37,7 @@
 		}
 
 		&[open]::details-content {
+			// stylelint-disable-next-line db-ux/use-border-color
 			border-block-start-color: adaptive.$db-border-decorative;
 		}
 	}

@@ -1,5 +1,6 @@
 @use "@db-ux/core-foundations/build/styles/variables.adaptive" as adaptive;
 @use "@db-ux/core-foundations/build/styles/screen-sizes";
+@use "@db-ux/core-foundations/build/styles/variables.adaptive" as adaptive;
 @use "../../styles/adaptive/component";
 
 [data-adaptive-coloring="true"] .db-table,
@@ -19,6 +20,7 @@
 	tbody th,
 	tfoot th,
 	:is(td, th)::before {
+		// stylelint-disable-next-line db-ux/use-border-color
 		border-color: adaptive.$db-border-decorative;
 	}
 
