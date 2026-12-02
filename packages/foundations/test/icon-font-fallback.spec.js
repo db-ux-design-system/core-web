@@ -161,8 +161,7 @@ test.describe('icon-font-fallback under CSP', () => {
  *
  * - foundations: `<root>/build/styles/bundle.css` -> `<root>/assets/...`
  * - components:  `<root>/build/styles/bundle.css` -> `<root>/build/assets/...`.
- *   `build/assets` is copied from foundations by the `prepack` step, so it is
- *   emulated here by mapping it to the foundations assets when not present.
+ *   `build/assets` is written by the `build-assets` script of components.
  */
 const foundationsRoot = fileURLToPath(new URL('..', import.meta.url));
 const componentsRoot = fileURLToPath(
@@ -177,20 +176,7 @@ const packages = [
 		assetsPrefix: '/build/assets/'
 	}
 ];
-const resolveFile = (pkg, pathname) => {
-	const direct = join(pkg.root, pathname);
-	if (existsSync(direct)) {
-		return direct;
-	}
-	if (pathname.startsWith(pkg.assetsPrefix)) {
-		return join(
-			foundationsRoot,
-			'assets',
-			pathname.slice(pkg.assetsPrefix.length)
-		);
-	}
-	return undefined;
-};
+const resolveFile = (pkg, pathname) => join(pkg.root, pathname);
 for (const pkg of packages) {
 	test.describe(`icon-font-fallback from ${pkg.name} bundle.css on disk`, () => {
 		test.skip(
