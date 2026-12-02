@@ -1,4 +1,3 @@
-import { PatternhubProps } from '../../../shared/model';
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
@@ -7,17 +6,16 @@ import CheckboxDensity from '../examples/density.example.lite';
 import CheckboxDisabled from '../examples/disabled.example.lite';
 import CheckboxExample from '../examples/example.example.lite';
 import CheckboxIndeterminate from '../examples/indeterminate.example.lite';
+import CheckboxInteraction from '../examples/interaction.example.lite';
 import CheckboxRequired from '../examples/required.example.lite';
 import CheckboxShowLabel from '../examples/show-label.example.lite';
 import CheckboxShowRequiredAsterisk from '../examples/show-required-asterisk.example.lite';
 import CheckboxSize from '../examples/size.example.lite';
 import CheckboxValidation from '../examples/validation.example.lite';
 
-export default function CheckboxShowcase(props: PatternhubProps) {
+export default function CheckboxShowcase() {
 	return (
-		<ContainerWrapperShowcase
-			title="DBCheckbox"
-			isPatternhub={props.isPatternhub}>
+		<ContainerWrapperShowcase title="DBCheckbox">
 			<LinkWrapperShowcase exampleName="Density">
 				<CardWrapperShowcase>
 					<CheckboxDensity />
@@ -66,6 +64,11 @@ export default function CheckboxShowcase(props: PatternhubProps) {
 			<LinkWrapperShowcase exampleName="Show Required Asterisk">
 				<CardWrapperShowcase>
 					<CheckboxShowRequiredAsterisk />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Interaction">
+				<CardWrapperShowcase>
+					<CheckboxInteraction />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

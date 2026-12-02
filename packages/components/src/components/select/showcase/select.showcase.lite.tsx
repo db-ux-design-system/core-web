@@ -1,4 +1,3 @@
-import { PatternhubProps } from '../../../shared/model';
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
@@ -7,6 +6,7 @@ import SelectDensity from '../examples/density.example.lite';
 import SelectDisabled from '../examples/disabled.example.lite';
 import SelectExamplesFloatingLabel from '../examples/examples-floating-label.example.lite';
 import SelectExamplesShowEmptyOption from '../examples/examples-show-empty-option.example.lite';
+import SelectInteraction from '../examples/interaction.example.lite';
 import SelectOptionGroups from '../examples/option-groups.example.lite';
 import SelectRequired from '../examples/required.example.lite';
 import SelectShowLabel from '../examples/show-label.example.lite';
@@ -16,11 +16,9 @@ import SelectState from '../examples/state.example.lite';
 import SelectValidation from '../examples/validation.example.lite';
 import SelectVariant from '../examples/variant.example.lite';
 
-export default function SelectShowcase(props: PatternhubProps) {
+export default function SelectShowcase() {
 	return (
-		<ContainerWrapperShowcase
-			title="DBSelect"
-			isPatternhub={props.isPatternhub}>
+		<ContainerWrapperShowcase title="DBSelect">
 			<LinkWrapperShowcase exampleName="Density">
 				<CardWrapperShowcase>
 					<SelectDensity />
@@ -84,6 +82,11 @@ export default function SelectShowcase(props: PatternhubProps) {
 			<LinkWrapperShowcase exampleName="Examples showEmptyOption property">
 				<CardWrapperShowcase>
 					<SelectExamplesShowEmptyOption />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Interaction">
+				<CardWrapperShowcase>
+					<SelectInteraction />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

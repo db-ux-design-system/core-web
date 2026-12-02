@@ -74,7 +74,7 @@ export type SemanticProps = {
 
 export type IconProps = {
 	/**
-	 * Define an icon by its identifier (like e.g. _user_, compare to [Icons](https://design-system.deutschebahn.com/core-web/review/main/foundations/icons/overview)) to get displayed in front of the elements content.
+	 * Define an icon by its identifier (like e.g. _user_, compare to [Icons](https://design-system.deutschebahn.com/documentation/icons)) to get displayed in front of the elements content.
 	 */
 	icon?: IconTypes;
 };
@@ -105,14 +105,14 @@ export type ShowIconTrailingProps = {
 
 export type IconLeadingProps = {
 	/**
-	 * Define an icon by its identifier (like e.g. _user_, compare to [Icons](https://design-system.deutschebahn.com/core-web/review/main/foundations/icons/overview)) to get displayed in front of the elements content.
+	 * Define an icon by its identifier (like e.g. _user_, compare to [Icons](https://design-system.deutschebahn.com/documentation/icons)) to get displayed in front of the elements content.
 	 */
 	iconLeading?: IconTypes;
 };
 
 export type IconTrailingProps = {
 	/**
-	 * Define an icon by its identifier (like e.g. _user_, compare to [Icons](https://design-system.deutschebahn.com/core-web/review/main/foundations/icons/overview)) to get displayed in front of the elements content.
+	 * Define an icon by its identifier (like e.g. _user_, compare to [Icons](https://design-system.deutschebahn.com/documentation/icons)) to get displayed in front of the elements content.
 	 */
 	iconTrailing?: IconTypes;
 };
@@ -237,6 +237,15 @@ export type WidthProps = {
 	 * Width of the component. Auto width based on children size, full width based on parent elements width.
 	 */
 	width?: WidthType | string;
+};
+
+export const HeightList = ['full', 'auto'] as const;
+export type HeightType = (typeof HeightList)[number];
+export type HeightProps = {
+	/**
+	 * Height of the component. Auto height based on children size, full height based on parent elements height.
+	 */
+	height?: HeightType;
 };
 
 export const MaxWidthList = ['full', 'medium', 'large', 'small'] as const;
@@ -418,7 +427,6 @@ export type FormTextProps = {
 
 	/**
 	 * Adds shrinkwrap for input and textarea: https://developer.mozilla.org/en-US/docs/Web/CSS/field-sizing
-	 * Note: Only supported in Chromium browsers so far
 	 */
 	fieldSizing?: FieldSizingType;
 };
@@ -579,7 +587,10 @@ export type FormState = {
 } & ResetIdState;
 
 export type InitializedState = {
-	initialized: boolean;
+	/**
+	 * Internal flag, set in `onMount`. Logic that needs the mounted component (e.g. the ref) checks it.
+	 */
+	_hasMounted: boolean;
 };
 
 export const LinkTargetList = ['_self', '_blank', '_parent', '_top'] as const;
@@ -785,6 +796,32 @@ export type InnerCloseButtonProps = {
 	closeButtonText?: string;
 };
 
+export type DrawerHeaderSlotProps = {
+	/**
+	 * Text to pass in a headline for the drawer header.
+	 */
+	drawerHeaderText?: string;
+
+	/**
+	 * Slot to fully replace the drawer header, e.g. to add action elements or a
+	 * subtitle next to the close button. Used as a fallback when `drawerHeaderText`
+	 * is not set. When this slot is used, you must provide the close button
+	 * yourself (e.g. via `DBDrawerHeader`), and `closeButtonId` / `closeButtonText`
+	 * have no effect.
+	 *
+	 * Named `header` so it matches the `DBDrawer` `header` slot it forwards into:
+	 * the Stencil runtime cannot forward slotted content to a differently named
+	 * slot (`<slot name="a" slot="b">`), so the names are kept consistent across
+	 * the forwarding chain.
+	 */
+	header?: any;
+
+	/**
+	 * Disables the default drawer header and enables you to pass in a custom DBDrawerHeader
+	 */
+	showDrawerHeaderSlot?: string | boolean;
+};
+
 export type NavigationBackButtonProps = {
 	/**
 	 * The backButtonId attribute changes the id inside the back button.
@@ -930,10 +967,13 @@ export type PopoverState = {
 	handleLeave: (event?: any, manualOpen?: boolean) => void;
 } & DocumentScrollState;
 
-// TODO: Remove this after we migrate to one-platform
+/**
+ * @deprecated The Patternhub has been removed and no component reads this
+ * property anymore. Will be removed with the next major version.
+ */
 export interface PatternhubProps {
 	/**
-	 * Used for Patternhub
+	 * @deprecated Has no effect anymore.
 	 */
 	isPatternhub?: boolean;
 }

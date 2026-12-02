@@ -85,6 +85,7 @@ referrerpolicy
 haspopup
 arialive
 screenreader
+spinbutton
 snackbars
 bday
 untick
@@ -121,6 +122,7 @@ screenreaders
 opionionated
 minireset
 jgthms
+dbneoscreenhead
 dbneoscreensans
 postbuild
 whitelabel
@@ -278,3 +280,17 @@ hrefs
 renderable
 frontmost
 unwired
+webcomponents
+codegen
+xlink
+rescans
+lockfiles
+autofilled
+novalidate
+formnovalidate
+Breaksand
+headingreset
+headingoffset
+rangegroup
+# GitHub Actions workflow commands
+endgroup

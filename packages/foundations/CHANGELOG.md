@@ -1,5 +1,114 @@
 # @db-ux/core-foundations
 
+## 6.5.0
+
+No changes in this release.
+
+## 6.4.1
+
+No changes in this release.
+
+## 6.4.0
+
+### Minor Changes
+
+- feat(layout): make the tablet and desktop breakpoints customizable - [see commit 78559f9](https://github.com/db-ux-design-system/core-web/commit/78559f9147423b1a243f3470f7868d0722496cf0):
+
+    - a single inheriting band token, `--db-breakpoint` (`"mobile"` / `"tablet"` / `"desktop"`), drives the layout switch; foundations resolve it from the viewport with two default media queries (tablet from `48em`/768px, desktop from `64em`/1024px) set on `:root` and `:host`
+    - non-deprecated components now switch via a container style query against `--db-breakpoint` instead of a fixed media query: `DBShell`, `DBControlPanelDesktop/Mobile/FlatIcon` and `DBControlPanelNavigation` switch at desktop; `DBBreadcrumb`, `DBPagination`, `DBFooterMeta`, `DBCustomSelect`, `DBPopover` and `DBTooltip` switch at the breakpoint matching their existing behavior
+    - a consumer moves a switch point by RE-DECLARING `--db-breakpoint` at any scope - their own `@media` on `:root`, `body` or a wrapper, or via JS - not by a length value; a style query reads an ancestor, so the override just needs to sit on an ancestor of the component
+    - set `--db-breakpoint: "mobile"` unconditionally to force the mobile layout on any viewport ("force mobile"), or `"desktop"` to force desktop - the force-mobile / force-desktop escape hatch
+    - the `DBShell`/`DBControlPanel` default switch is now `md` (1024px), aligned with `DBHeader` (was `sm`/768px); to restore the old 768px switch, add a consumer `@media (width >= 48em) { :root { --db-breakpoint: "desktop"; } }`
+    - the deprecated `DBPage`, `DBHeader`, `DBNavigation` and `DBNavigationItem` keep the old media-query mechanism (and `forceMobile`) unchanged
+    - styling-only, no rendered HTML changed, but CSS-only consumers pinned to the 768px switch should review the new default
+
+## 6.3.2
+
+### Patch Changes
+
+- docs: link the documentation in the IDE and the type descriptions to Storybook and the Design System Platform instead of the Patternhub - [see commit ead9061](https://github.com/db-ux-design-system/core-web/commit/ead9061209323b4282b04c11a28328956c49252e):
+
+    - `web-types.json` of the Web Components: every element links to its overview page in the Web Components Storybook, parts to their section on the page of the main component
+    - `icon` properties: the icons overview on the Design System Platform
+    - `@db-ux/core-foundations` README: the CSS, SCSS and Tailwind sections of the README itself
+
+## 6.3.1
+
+No changes in this release.
+
+## 6.3.0
+
+### Patch Changes
+
+- fix(icons): only generate the icon-font sizes that are actually used - [see commit 7f66983](https://github.com/db-ux-design-system/core-web/commit/7f669837a91e84d719ef16439abc7634dc592633):
+
+    - the icon-font build now passes the new `sizes` option of `@db-ux/icon-font-tools`, so it only generates the six weights that `scss/icons/relative.scss` loads (16, 20, 24, 32, 48, 64) plus the base `default` / `filled` folder
+    - the unused `all` output folder and the never-referenced `_12`, `_14` and `_28` folders (both variants) are no longer generated or shipped, shrinking the published `@db-ux/core-foundations` assets
+    - no consumer-facing output change: every `@font-face` and `data-icon-weight` rule and every font folder a consumer actually loads is unchanged; weights like 28, 40, 80, 96 and 120 keep rounding to the nearest generated weight at runtime as before
+
+## 6.2.1
+
+No changes in this release.
+
+## 6.2.0
+
+No changes in this release.
+
+## 6.1.1
+
+No changes in this release.
+
+## 6.1.0
+
+### Minor Changes
+
+- fix(foundations): resolve assets in `relative.css` from the package root - [see commit 1ef7e4a](https://github.com/db-ux-design-system/core-web/commit/1ef7e4a5bce0ffadbe56c186bc561cf69aaa8b41):
+
+    - The default asset path in `theme/relative.css`, `fonts/relative.css` and `icons/relative.css` changes from `../../assets/` to `../../../assets/`. The CSS now finds fonts and icon fonts directly in the package, e.g. when loaded from a CDN.
+    - **Action required** if you copy `build/styles/` and `assets/` side by side into your `public` folder: keep the package structure (`build/styles/` next to `assets/`) or override `$icons-path`, `$fonts-path` and `$images-path`.
+
+## 6.0.1
+
+No changes in this release.
+
+## 6.0.0
+
+### Major Changes
+
+- refactor(DBHeading): strip block spacing by default, remove `alignment` and `paragraphSpacing`, rename `size` to `visualSize` - [see commit 56cf6f9](https://github.com/db-ux-design-system/core-web/commit/56cf6f9ae9dba4d8e17c1f84d6deae994260c619):
+
+    - Block-level text elements (`h1`-`h6`, `p`) no longer carry a `margin-block` by default. Set `data-text-spacing="true"` on an ancestor or on the element itself to add the spacing (`calc(1lh / 2)`, derived from each element's own line height) back. The Heading `paragraphSpacing` and `alignment` properties were removed, and `size` was renamed to `visualSize`.
+
+- feat(DBStack): `overflow: auto` removed - a stack no longer scrolls - [see commit 6da172d](https://github.com/db-ux-design-system/core-web/commit/6da172d5ff05cd3c44b93c430c77664b43d25a5f):
+
+    - It clipped the focus ring of its children. Content that does not fit is now visible outside the
+    - stack instead of being scrollable; set `overflow` on the stack yourself if you relied on it.
+    - `wrap` keeps the scroll container, since wrapped items overflow by design.
+    - New `data-focus-container` / `.db-focus-container` helper reserves the room a focus ring needs
+    - inside any clipping container, for the cases where that combination is needed. It owns the
+    - padding and margin of the element it sits on, so it belongs on a container that brings no
+    - spacing of its own.
+
+### Minor Changes
+
+- feat(DBBreadcrumb): add breadcrumb (`DBBreadcrumb`, `DBBreadcrumbItem` and `DBBreadcrumbPopoverItem`) components with truncation - [see commit 592bf6a](https://github.com/db-ux-design-system/core-web/commit/592bf6aebb76bc58e9f8e05daf5d5f7bb04330de):
+
+    - Supports composition (slotted items) and options API (`items`), `size` and `separator` variants, disabled and icon-only (`noText`) items, automatic collapsing, and manual truncation via `DBBreadcrumbPopoverItem` which reveals the hidden items in a popover. Also refactors `DBAccordion` to reuse the shared `parseItems` utility.
+
+## 5.7.1
+
+### Patch Changes
+
+- fix(icons): make `data-icon-variant="filled"` work in themed projects - [see commit cab6ff5](https://github.com/db-ux-design-system/core-web/commit/cab6ff57916d5b986ef9ac6d39357494be9797b4):
+
+    - The generic `default` / `filled` variant names were only emitted in the foundations theme CSS and hard-coded the whitelabel `db-ux-*` font families. Themed projects load `@db-ux/db-theme` instead of the foundations theme CSS, so the selectors never shipped and `data-icon-variant="filled"` silently fell back to the default icon font. The mapping now lives in the always-loaded defaults bundle and resolves through the themeable `--db-icon-<variant>-font-family` custom property.
+
+## 5.7.0
+
+### Patch Changes
+
+- fix(icons): prevent layout shift while the icon font is loading in webkit - [see commit 6fba5a6](https://github.com/db-ux-design-system/core-web/commit/6fba5a6b128e5de8f98d84862a97c44490112a89)
+
 ## 5.6.2
 
 No changes in this release.

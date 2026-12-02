@@ -1,27 +1,28 @@
-import { PatternhubProps } from '../../../shared/model';
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
+import TableColumnCount from '../examples/column-count.example.lite';
 import TableComplex from '../examples/complex.example.lite';
 import TableContent from '../examples/content.example.lite';
 import TableDensity from '../examples/density.example.lite';
 import TableDivider from '../examples/divider.example.lite';
+import TableExpandableRow from '../examples/expandable-row.example.lite';
 import TableHorizontalAlignment from '../examples/horizontal-alignment.example.lite';
 import TableInteractiveRow from '../examples/interactive-row.example.lite';
+import TableMobileVariantListDivider from '../examples/mobile-variant-list-divider.example.lite';
 import TableMobileVariant from '../examples/mobile-variant.example.lite';
 import TableShowCaption from '../examples/show-caption.example.lite';
 import TableSize from '../examples/size.example.lite';
 import TableStickyHeader from '../examples/sticky-header.example.lite';
 import TableSubHeaderEmphasis from '../examples/sub-header-emphasis.example.lite';
+import TableText from '../examples/text.example.lite';
 import TableVariant from '../examples/variant.example.lite';
 import TableVerticalAlignment from '../examples/vertical-alignment.example.lite';
 import TableWidth from '../examples/width.example.lite';
 
-export default function TableShowcase(props: PatternhubProps) {
+export default function TableShowcase() {
 	return (
-		<ContainerWrapperShowcase
-			title="DBTable"
-			isPatternhub={props.isPatternhub}>
+		<ContainerWrapperShowcase title="DBTable">
 			<LinkWrapperShowcase exampleName="Density">
 				<CardWrapperShowcase>
 					<TableDensity />
@@ -90,6 +91,26 @@ export default function TableShowcase(props: PatternhubProps) {
 			<LinkWrapperShowcase exampleName="Complex Example">
 				<CardWrapperShowcase>
 					<TableComplex />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Column Count">
+				<CardWrapperShowcase>
+					<TableColumnCount />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Text">
+				<CardWrapperShowcase>
+					<TableText />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Expandable Row">
+				<CardWrapperShowcase>
+					<TableExpandableRow />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Mobile Variant List Divider">
+				<CardWrapperShowcase>
+					<TableMobileVariantListDivider />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

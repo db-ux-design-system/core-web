@@ -1,4 +1,3 @@
-import { PatternhubProps } from '../../../shared/model';
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
@@ -8,6 +7,7 @@ import TabsDisabled from '../examples/disabled.example.lite';
 import TabsExamples from '../examples/examples.example.lite';
 import TabsIcons from '../examples/icons.example.lite';
 import TabsInitialSelection from '../examples/initialSelection.example.lite';
+import TabsInteraction from '../examples/interaction.example.lite';
 import TabsNested from '../examples/nested.example.lite';
 import TabsOrientation from '../examples/orientation.example.lite';
 import TabsOverflow from '../examples/overflow.example.lite';
@@ -16,11 +16,9 @@ import TabsSlotWithBadge from '../examples/slotWithBadge.example.lite';
 import TabItemWidth from '../examples/tabItemWidth.example.lite';
 import TabsTruncation from '../examples/truncation.example.lite';
 
-export default function TabsShowcase(props: PatternhubProps) {
+export default function TabsShowcase() {
 	return (
-		<ContainerWrapperShowcase
-			title="DBTabs"
-			isPatternhub={props.isPatternhub}>
+		<ContainerWrapperShowcase title="DBTabs">
 			<LinkWrapperShowcase exampleName="Density">
 				<CardWrapperShowcase>
 					<TabsDensity />
@@ -84,6 +82,11 @@ export default function TabsShowcase(props: PatternhubProps) {
 			<LinkWrapperShowcase exampleName="Examples">
 				<CardWrapperShowcase>
 					<TabsExamples />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Interaction">
+				<CardWrapperShowcase>
+					<TabsInteraction />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

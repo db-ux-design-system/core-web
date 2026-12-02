@@ -1,4 +1,3 @@
-import { PatternhubProps } from '../../../shared/model';
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
@@ -6,6 +5,7 @@ import SwitchChecked from '../examples/checked.example.lite';
 import SwitchDensity from '../examples/density.example.lite';
 import SwitchDisabled from '../examples/disabled.example.lite';
 import SwitchExamples from '../examples/examples.example.lite';
+import SwitchInteraction from '../examples/interaction.example.lite';
 import SwitchRequired from '../examples/required.example.lite';
 import SwitchShowLabel from '../examples/show-label.example.lite';
 import SwitchShowMessage from '../examples/show-message.example.lite';
@@ -15,11 +15,9 @@ import SwitchValidation from '../examples/validation.example.lite';
 import SwitchVariant from '../examples/variant.example.lite';
 import SwitchVisualAid from '../examples/visual-aid.example.lite';
 
-export default function SwitchShowcase(props: PatternhubProps) {
+export default function SwitchShowcase() {
 	return (
-		<ContainerWrapperShowcase
-			title="DBSwitch"
-			isPatternhub={props.isPatternhub}>
+		<ContainerWrapperShowcase title="DBSwitch">
 			<LinkWrapperShowcase exampleName="Density">
 				<CardWrapperShowcase>
 					<SwitchDensity />
@@ -78,6 +76,11 @@ export default function SwitchShowcase(props: PatternhubProps) {
 			<LinkWrapperShowcase exampleName="Examples">
 				<CardWrapperShowcase>
 					<SwitchExamples />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Interaction">
+				<CardWrapperShowcase>
+					<SwitchInteraction />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

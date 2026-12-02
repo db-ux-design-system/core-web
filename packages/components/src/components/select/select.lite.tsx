@@ -46,7 +46,9 @@ import { DBSelectOptionType, DBSelectProps, DBSelectState } from './model';
 
 useMetadata({
 	angular: {
-		nativeAttributes: ['disabled', 'required', 'value'],
+		// `hidden` needs the native property binding: [attr.hidden]="false"
+		// would still hide the empty option.
+		nativeAttributes: ['disabled', 'required', 'value', 'hidden'],
 		signals: {
 			writeable: ['disabled', 'value']
 		}
@@ -66,7 +68,7 @@ export default function DBSelect(props: DBSelectProps) {
 		_placeholderId: '',
 		_descByIds: undefined,
 		_value: '',
-		initialized: false,
+		_hasMounted: false,
 		_voiceOverFallback: '',
 		abortController: undefined,
 		hasValidState: () => {
@@ -227,7 +229,7 @@ export default function DBSelect(props: DBSelectProps) {
 	});
 
 	onMount(() => {
-		state.initialized = true;
+		state._hasMounted = true;
 		state.resetIds();
 		state._invalidMessage = props.invalidMessage || DEFAULT_INVALID_MESSAGE;
 
@@ -253,7 +255,7 @@ export default function DBSelect(props: DBSelectProps) {
 	}, [_ref, props.invalidMessage]);
 
 	onUpdate(() => {
-		if (state._id && state.initialized) {
+		if (state._id && state._hasMounted) {
 			const messageId = state._id + DEFAULT_MESSAGE_ID_SUFFIX;
 			const placeholderId = state._id + DEFAULT_PLACEHOLDER_ID_SUFFIX;
 			state._messageId = messageId;
@@ -271,9 +273,9 @@ export default function DBSelect(props: DBSelectProps) {
 			}
 
 			state.handleValidation();
-			state.initialized = false;
+			state._hasMounted = false;
 		}
-	}, [state._id, state.initialized]);
+	}, [state._id, state._hasMounted]);
 
 	onUpdate(() => {
 		state._value = props.value;
@@ -365,10 +367,7 @@ export default function DBSelect(props: DBSelectProps) {
 					<option
 						class="placeholder"
 						value=""
-						data-show-empty-option={getBooleanAsString(
-							state.shouldShowEmptyOption(),
-							'showEmptyOption'
-						)}></option>
+						hidden={!state.shouldShowEmptyOption()}></option>
 				</Show>
 				<Show when={props.options?.length} else={props.children}>
 					<For each={props.options}>

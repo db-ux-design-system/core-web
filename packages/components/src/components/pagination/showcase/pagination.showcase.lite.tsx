@@ -1,21 +1,19 @@
-import { PatternhubProps } from '../../../shared/model';
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
 import PaginationCollapsing from '../examples/collapsing.example.lite';
 import PaginationControlled from '../examples/controlled.example.lite';
 import PaginationDensity from '../examples/density.example.lite';
+import PaginationInteraction from '../examples/interaction.example.lite';
 import PaginationLink from '../examples/link.example.lite';
 import PaginationPosition from '../examples/position.example.lite';
 import PaginationSize from '../examples/size.example.lite';
 import PaginationTruncation from '../examples/truncation.example.lite';
 import PaginationWrapping from '../examples/wrapping.example.lite';
 
-export default function PaginationShowcase(props: PatternhubProps) {
+export default function PaginationShowcase() {
 	return (
-		<ContainerWrapperShowcase
-			title="DBPagination"
-			isPatternhub={props.isPatternhub}>
+		<ContainerWrapperShowcase title="DBPagination">
 			<LinkWrapperShowcase exampleName="Density">
 				<CardWrapperShowcase>
 					<PaginationDensity />
@@ -54,6 +52,11 @@ export default function PaginationShowcase(props: PatternhubProps) {
 			<LinkWrapperShowcase exampleName="Size">
 				<CardWrapperShowcase>
 					<PaginationSize />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Interaction">
+				<CardWrapperShowcase>
+					<PaginationInteraction />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

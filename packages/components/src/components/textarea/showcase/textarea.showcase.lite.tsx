@@ -1,4 +1,3 @@
-import { PatternhubProps } from '../../../shared/model';
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
@@ -6,6 +5,7 @@ import TextareaDensity from '../examples/density.example.lite';
 import TextareaDisabled from '../examples/disabled.example.lite';
 import TextareaExamplesFloatingLabel from '../examples/examples-floating-label.example.lite';
 import TextareaFieldSizing from '../examples/field-sizing.example.lite';
+import TextareaInteraction from '../examples/interaction.example.lite';
 import TextareaReadonly from '../examples/readonly.example.lite';
 import TextareaRequired from '../examples/required.example.lite';
 import TextareaRows from '../examples/rows.example.lite';
@@ -17,11 +17,9 @@ import TextareaState from '../examples/state.example.lite';
 import TextareaValidation from '../examples/validation.example.lite';
 import TextareaVariant from '../examples/variant.example.lite';
 
-export default function TextareaShowcase(props: PatternhubProps) {
+export default function TextareaShowcase() {
 	return (
-		<ContainerWrapperShowcase
-			title="DBTextarea"
-			isPatternhub={props.isPatternhub}>
+		<ContainerWrapperShowcase title="DBTextarea">
 			<LinkWrapperShowcase exampleName="Density">
 				<CardWrapperShowcase>
 					<TextareaDensity />
@@ -90,6 +88,11 @@ export default function TextareaShowcase(props: PatternhubProps) {
 			<LinkWrapperShowcase exampleName="Examples Floating Label">
 				<CardWrapperShowcase>
 					<TextareaExamplesFloatingLabel />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Interaction">
+				<CardWrapperShowcase>
+					<TextareaInteraction />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

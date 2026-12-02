@@ -1,4 +1,3 @@
-import { PatternhubProps } from '../../../shared/model';
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
@@ -6,17 +5,16 @@ import RadioChecked from '../examples/checked.example.lite';
 import RadioDensity from '../examples/density.example.lite';
 import RadioDisabled from '../examples/disabled.example.lite';
 import RadioExamples from '../examples/examples.example.lite';
+import RadioInteraction from '../examples/interaction.example.lite';
 import RadioRequired from '../examples/required.example.lite';
 import RadioShowLabel from '../examples/show-label.example.lite';
 import RadioShowRequiredAsterisk from '../examples/show-required-asterisk.example.lite';
 import RadioSize from '../examples/size.example.lite';
 import RadioValidation from '../examples/validation.example.lite';
 
-export default function RadioShowcase(props: PatternhubProps) {
+export default function RadioShowcase() {
 	return (
-		<ContainerWrapperShowcase
-			title="DBRadio"
-			isPatternhub={props.isPatternhub}>
+		<ContainerWrapperShowcase title="DBRadio">
 			<LinkWrapperShowcase exampleName="Density">
 				<CardWrapperShowcase>
 					<RadioDensity />
@@ -60,6 +58,11 @@ export default function RadioShowcase(props: PatternhubProps) {
 			<LinkWrapperShowcase exampleName="Examples">
 				<CardWrapperShowcase>
 					<RadioExamples />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Interaction">
+				<CardWrapperShowcase>
+					<RadioInteraction />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

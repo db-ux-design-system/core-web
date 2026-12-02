@@ -1,9 +1,9 @@
 // TODO: Remove when https://github.com/BuilderIO/mitosis/pull/1792 is merged
 
-const dashCase = (str) =>
-	str
-		.replace(/[A-Z]/g, (m, i) => (i > 0 ? '-' : '') + m.toLowerCase())
-		.replace(/([a-z])([0-9])/g, '$1-$2');
+const { dashCase } = require('../utils.cjs');
+
+// Marks our host patches
+const HOST_PATCH_MARKER = 'dbAttributePassing';
 
 /**
  * @type {import('@builder.io/mitosis').MitosisPlugin}
@@ -41,7 +41,14 @@ module.exports = () => ({
 					json.hooks.onUnMount = { code: '' };
 				}
 				json.hooks.onUnMount = {
-					code: `${json.hooks.onUnMount.code};\nthis.observer${target === 'angular' ? '()' : ''}?.disconnect();`
+					code:
+						`${json.hooks.onUnMount.code};\nthis.observer${target === 'angular' ? '()' : ''}?.disconnect();` +
+						// Mitosis resolves `_ref` to the target's ref accessor
+						'\nthis.restoreHostAttributeRemoval(_ref);' +
+						// Reset so `connectedCallback` can re-attach the observer after a DOM move
+						(target === 'stencil'
+							? '\nthis.observer = undefined;'
+							: '')
 				};
 
 				if (!json.state) {
@@ -77,6 +84,55 @@ module.exports = () => ({
       attributes: true,
 	 		attributeOldValue: true,
     });
+
+    this.patchHostAttributeRemoval(element, parent as HTMLElement);
+  }`,
+					type: 'method',
+					typeParameter: 'any'
+				};
+				// Removing an already forwarded attribute triggers no mutation, so
+				// mirror the removal to the inner element
+				json.state.patchHostAttributeRemoval = {
+					// Stencil shadows `Element` with its decorator, use `HTMLElement`
+					code: `patchHostAttributeRemoval(element: HTMLElement, parent: HTMLElement) {
+    const host = parent as any;
+    if (host.removeAttribute?.${HOST_PATCH_MARKER}) return;
+
+    // Same allowlist as \`enableAttributePassing\`
+    const isForwarded = (name: string) => {
+      const attrName = String(name).toLowerCase();
+      return attrName !== "data-density" && (attrName.startsWith("data-") || attrName.startsWith("aria-") || ["role", "title", "style"].includes(attrName));
+    };
+
+    const removeAttribute = function (this: HTMLElement, name: string) {
+      if (isForwarded(name)) {
+        element.removeAttribute(name);
+      }
+      return HTMLElement.prototype.removeAttribute.call(this, name);
+    };
+    const toggleAttribute = function (this: HTMLElement, name: string, force?: boolean) {
+      if (force === false && isForwarded(name)) {
+        element.removeAttribute(name);
+      }
+      return HTMLElement.prototype.toggleAttribute.call(this, name, force);
+    };
+    (removeAttribute as any).${HOST_PATCH_MARKER} = true;
+    (toggleAttribute as any).${HOST_PATCH_MARKER} = true;
+    host.removeAttribute = removeAttribute;
+    host.toggleAttribute = toggleAttribute;
+  }`,
+					type: 'method',
+					typeParameter: 'any'
+				};
+				json.state.restoreHostAttributeRemoval = {
+					code: `restoreHostAttributeRemoval(element: HTMLElement | null | undefined) {
+    const host = element?.closest?.("${componentTagName}") as any;
+    if (!host) return;
+    for (const method of ["removeAttribute", "toggleAttribute"]) {
+      if (Object.prototype.hasOwnProperty.call(host, method) && host[method]?.${HOST_PATCH_MARKER}) {
+        delete host[method];
+      }
+    }
   }`,
 					type: 'method',
 					typeParameter: 'any'
@@ -127,6 +183,14 @@ module.exports = () => ({
 						'attr.name.startsWith("aria-") || attr.name === "role"'
 					)
 					.replace(
+						// Also forward the native `title` attribute. React forwards
+						// it via `reactHtmlAttributes` (see src/utils/react.ts), so
+						// the Angular/Stencil runtime allowlist has to match to keep
+						// attribute forwarding consistent across frameworks.
+						'attr.name.startsWith("aria-")',
+						'attr.name.startsWith("aria-") || attr.name === "title"'
+					)
+					.replace(
 						'element.setAttribute(attr.name, attr.value);\n' +
 							'          parent.removeAttribute(attr.name);',
 						// Remove attribute from child if value is empty, otherwise forward it
@@ -140,7 +204,32 @@ module.exports = () => ({
 					.replace(
 						'`${currentClass ? `${currentClass} ` : ""}${value}`',
 						'`${currentClass ? currentClass : ""}${value ? ` ${value}`: ""}`'
+					)
+					// Bypass our own host patch
+					.replaceAll(
+						'parent.removeAttribute(attr.name);',
+						'HTMLElement.prototype.removeAttribute.call(parent, attr.name);'
 					);
+			}
+
+			if (
+				target === 'stencil' &&
+				changedCode.includes('setupObserver(') &&
+				!/(?<!dis)connectedCallback\(\)/.test(changedCode) &&
+				changedCode.includes('disconnectedCallback() {')
+			) {
+				const componentTagName = `db-${dashCase(json.name.replace('DB', ''))}`;
+				// Re-run attribute passing after a DOM move, `componentDidLoad` runs only once
+				changedCode = changedCode.replace(
+					'disconnectedCallback() {',
+					`connectedCallback() {
+    if (this._ref) {
+      this.enableAttributePassing(this._ref, "${componentTagName}");
+      this.setupObserver(this._ref);
+    }
+  }
+  disconnectedCallback() {`
+				);
 			}
 
 			return changedCode;

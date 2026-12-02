@@ -1,6 +1,7 @@
 import {
 	onMount,
 	onUpdate,
+	Show,
 	Slot,
 	useDefaultProps,
 	useMetadata,
@@ -32,7 +33,7 @@ export default function DBHeader(props: DBHeaderProps) {
 	const _ref = useRef<HTMLDivElement | any>(null);
 	// jscpd:ignore-start
 	const state = useStore<DBHeaderState>({
-		initialized: false,
+		_hasMounted: false,
 		forcedToMobile: false,
 		handleToggle: (event?: any) => {
 			if (event && event.stopPropagation) {
@@ -45,15 +46,24 @@ export default function DBHeader(props: DBHeaderProps) {
 				props.onToggle(open);
 			}
 		},
+		handleClose: (event?: any) => {
+			if (event && event.stopPropagation) {
+				event.stopPropagation();
+			}
+
+			if (props.onToggle) {
+				props.onToggle(false);
+			}
+		},
 		handleNavigationItemClick: (event: unknown) => {
 			if (isEventTargetNavigationItem(event)) {
-				state.handleToggle();
+				state.handleClose();
 			}
 		}
 	});
 
 	onMount(() => {
-		state.initialized = true;
+		state._hasMounted = true;
 	});
 
 	// Adds/updates this attribute on all children to enable all styling which would have
@@ -64,7 +74,7 @@ export default function DBHeader(props: DBHeaderProps) {
 			getBoolean(props.forceMobile, 'forceMobile')
 		);
 		if (
-			state.initialized &&
+			state._hasMounted &&
 			_ref &&
 			(forceMobile || state.forcedToMobile)
 		) {
@@ -74,7 +84,7 @@ export default function DBHeader(props: DBHeaderProps) {
 			});
 			state.forcedToMobile = forceMobile;
 		}
-	}, [state.initialized, _ref, props.forceMobile]);
+	}, [state._hasMounted, _ref, props.forceMobile]);
 
 	// jscpd:ignore-end
 
@@ -119,16 +129,22 @@ export default function DBHeader(props: DBHeaderProps) {
 
 			<DBDrawer
 				header={
-					<DBDrawerHeader
-						closeButtonId={props.closeButtonId}
-						closeButtonText={props.closeButtonText}
-						text={props.drawerHeaderText}
-					/>
+					<>
+						<Show when={!getBoolean(props.showDrawerHeaderSlot)}>
+							<DBDrawerHeader
+								text={props.drawerHeaderText}
+								closeButtonText={props.closeButtonText}
+								closeButtonId={props.closeButtonId}
+							/>
+						</Show>
+						<Show when={getBoolean(props.showDrawerHeaderSlot)}>
+							<Slot name="header" />
+						</Show>
+					</>
 				}
 				className="db-header-drawer"
-				rounded
 				open={getBoolean(props.drawerOpen)}
-				onClose={() => state.handleToggle()}
+				onClose={(event) => state.handleClose(event)}
 				footer={
 					<DBDrawerFooter>
 						<div class="db-header-secondary-action">

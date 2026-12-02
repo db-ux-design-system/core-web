@@ -1,5 +1,290 @@
 # @db-ux/core-components
 
+## 6.5.0
+
+### Minor Changes
+
+- feat(DBTable): support expandable rows with `details` and `summary` - [see commit 0a6edf1](https://github.com/db-ux-design-system/core-web/commit/0a6edf193237f97372d1a5c94343a3cf0b166108):
+
+    - put a `<details>` into a cell of an interactive row and mark its `<summary>` with `data-table-row-trigger="true"`, the whole row then toggles the details
+    - the opened content spans the full row below the cells, for the default table layout and for `mobileVariant="list"`
+    - a `<summary>` with `data-icon="chevron_down"` rotates its icon while the details are open
+    - the opened content has the `level-2` background, for `variant="zebra"` it keeps the background color of its own row
+    - fix: a `noText` header cell no longer shows up as an empty item in the header row of `mobileVariant="list"`
+    - fix: cells of a `noText` column no longer show the header text as visual label in `mobileVariant="list"`
+
+- fix(DBTable): markup changes for `mobileVariant="list"` and expandable rows - [see commit 0a6edf1](https://github.com/db-ux-design-system/core-web/commit/0a6edf193237f97372d1a5c94343a3cf0b166108):
+
+    - cells of a column whose header cell has `data-no-text="true"` no longer get a `data-header` attribute, set `data-header` only for columns with a visible header text
+    - expandable row: `<td><details><summary data-table-row-trigger="true">…</summary><div>…</div></details></td>` inside a `<tr>` with `data-interactive="true"`, the cell and the `<details>` get `display: contents`
+
+### Patch Changes
+
+- fix(DBPopover): resolve the trigger independently of its child position - [see commit b32948e](https://github.com/db-ux-design-system/core-web/commit/b32948edd73c7268995cd7815e87157197218dcd):
+
+    - `getTrigger` now locates the slotted trigger host via `slot="trigger"` (web components), the `trigger` attribute (Angular), or the first child that is not `.db-popover-content`, instead of assuming it is `children[0]` with at least two children
+    - for a custom-element trigger host (e.g. `db-button`), the focusable control is now found with `querySelector` instead of `host.children`, so `aria-haspopup` and `aria-expanded` are still applied when the web-component build relocates slotted nodes
+    - fixes the controlled-mode popover trigger losing its `aria-expanded` state under the opt-in `experimentalSlotFixes` web-component build
+
+- fix(DBTable): improve divider rendering for `mobileVariant="list"` - [see commit 19587f4](https://github.com/db-ux-design-system/core-web/commit/19587f46b1e3124283dd0477ed54db2205ee70af):
+
+    - the vertical divider is now drawn by the label (`::before`) of the cell, the cell markup is unchanged
+    - a header row with interactive controls stays visible in the list layout
+    - a `thead` without controls is now only visually hidden in the list layout
+    - the colon after the label is removed, the label is rendered as `attr(data-header)` instead of `attr(data-header) ":"`
+    - new custom property `--db-table-mobile-variant-list-grid-columns` (default `40% 1fr`) sets the grid columns of header label and content, e.g. `30% 1fr`
+    - the cell padding of the selected `size` is preserved in the list layout
+
+- fix(DBTable): `mobileVariant="list"` no longer applies the spaced styles on wide screens - [see commit 0a6edf1](https://github.com/db-ux-design-system/core-web/commit/0a6edf193237f97372d1a5c94343a3cf0b166108):
+
+    - the row gap, the card border of the rows and the transparent header row of `variant="spaced"` now only apply to `mobileVariant="list"` below the `sm` breakpoint of the table
+
+## 6.4.1
+
+### Patch Changes
+
+- docs: document the CSS custom properties of the components - [see commit 0d3faa8](https://github.com/db-ux-design-system/core-web/commit/0d3faa8483e7e61dbf1d22df04983b9c9c0b7d89):
+
+    - The styling API (CSS custom properties consumers may set) is now registered with `@property` and documented for DBInput, DBSelect, DBCustomSelect, DBTextarea, DBCard, DBPopover, DBTooltip, DBDialog, DBDrawer, DBTable, DBLoadingIndicator, DBCustomSelectDropdown, DBControlPanelBrand, DBControlPanelDesktop and DBShellSubNavigation. Registering changes nothing at runtime: the properties have no `initial-value`, so the existing fallbacks still apply.
+    - The build writes the documented properties of a component to `build/components/<name>/<name>.css-properties.json`, shown as "CSS custom properties" on the overview pages in Storybook.
+
+## 6.4.0
+
+### Minor Changes
+
+- feat(layout): make the tablet and desktop breakpoints customizable - [see commit 78559f9](https://github.com/db-ux-design-system/core-web/commit/78559f9147423b1a243f3470f7868d0722496cf0):
+
+    - a single inheriting band token, `--db-breakpoint` (`"mobile"` / `"tablet"` / `"desktop"`), drives the layout switch; foundations resolve it from the viewport with two default media queries (tablet from `48em`/768px, desktop from `64em`/1024px) set on `:root` and `:host`
+    - non-deprecated components now switch via a container style query against `--db-breakpoint` instead of a fixed media query: `DBShell`, `DBControlPanelDesktop/Mobile/FlatIcon` and `DBControlPanelNavigation` switch at desktop; `DBBreadcrumb`, `DBPagination`, `DBFooterMeta`, `DBCustomSelect`, `DBPopover` and `DBTooltip` switch at the breakpoint matching their existing behavior
+    - a consumer moves a switch point by RE-DECLARING `--db-breakpoint` at any scope - their own `@media` on `:root`, `body` or a wrapper, or via JS - not by a length value; a style query reads an ancestor, so the override just needs to sit on an ancestor of the component
+    - set `--db-breakpoint: "mobile"` unconditionally to force the mobile layout on any viewport ("force mobile"), or `"desktop"` to force desktop - the force-mobile / force-desktop escape hatch
+    - the `DBShell`/`DBControlPanel` default switch is now `md` (1024px), aligned with `DBHeader` (was `sm`/768px); to restore the old 768px switch, add a consumer `@media (width >= 48em) { :root { --db-breakpoint: "desktop"; } }`
+    - the deprecated `DBPage`, `DBHeader`, `DBNavigation` and `DBNavigationItem` keep the old media-query mechanism (and `forceMobile`) unchanged
+    - styling-only, no rendered HTML changed, but CSS-only consumers pinned to the 768px switch should review the new default
+
+- feat(DBTable): add `text` property to DBTableDataCell and DBTableHeaderCell, update cell padding and selected interactive row styling - [see commit e873176](https://github.com/db-ux-design-system/core-web/commit/e873176a18d90fd09dbf357b56daf851c2062d9e):
+
+    - `DBTableDataCell` and `DBTableHeaderCell` gain an optional `text` property as an alternative to the default slot/children, matching the shared `TextProps` used by other components.
+    - Markup change: the `<td class="db-table-data-cell">` and `<th class="db-table-header-cell">` render `props.text` when it is set and fall back to their children otherwise, so the two are never rendered together.
+    - `DBTableRow` now forwards the `text` property of its `cells` entries to the rendered `DBTableDataCell` / `DBTableHeaderCell`, so the data-driven API renders `text` instead of silently ignoring it.
+    - Table cell padding now uses a smaller block value than inline for every size (block is one spacing step below inline): medium (default) `fixed-2xs`/`fixed-xs`, large `fixed-xs`/`fixed-sm`, small and x-small `fixed-3xs`/`fixed-2xs`.
+    - A selected interactive row now uses the `level-3` background tokens (default/hovered/pressed) instead of `level-2`, while keeping the informational color context.
+    - A selected interactive row now pins its divider `border-color` (row and cells) to the fixed neutral token (`neutral-on-bg-basic-emphasis-60`) so the border stays neutral instead of following the informational color context.
+
+- feat(DBTextarea): add `--db-form-component-min-block-size` styling API - [see commit 7c9b6e7](https://github.com/db-ux-design-system/core-web/commit/7c9b6e7aebf0de7b030afd56dbb1331733231a1e):
+
+    - Set the `--db-form-component-min-block-size` CSS Custom Property on a `.db-textarea` to give its textarea a minimum height, e.g. so a `fieldSizing="content"` textarea reserves room for a number of lines (`4lh`) even when empty or manually shrunk.
+    - Accepts any length; defaults to `auto` (no minimum), so the textarea is unchanged when the property is not set. Mirrors the existing `--db-form-component-min-inline-size`.
+
+## 6.3.2
+
+### Patch Changes
+
+- docs: link the documentation in the IDE and the type descriptions to Storybook and the Design System Platform instead of the Patternhub - [see commit ead9061](https://github.com/db-ux-design-system/core-web/commit/ead9061209323b4282b04c11a28328956c49252e):
+
+    - `web-types.json` of the Web Components: every element links to its overview page in the Web Components Storybook, parts to their section on the page of the main component
+    - `icon` properties: the icons overview on the Design System Platform
+    - `@db-ux/core-foundations` README: the CSS, SCSS and Tailwind sections of the README itself
+
+- fix(DBTable): support more than 20 columns via `--db-table-columns` - [see commit ca3a079](https://github.com/db-ux-design-system/core-web/commit/ca3a0799fbeb59d4f99e4938f7f384c5fc1670b9):
+
+    - The table detects up to 20 columns automatically. Wider tables fell back to a single grid track and stacked every cell. Set the column count with the new `--db-table-columns` custom property, e.g. `--db-table-columns: 25`. For custom tracks, `--db-table-grid-template-columns` now applies to any column count as well. The caption now spans all columns, including custom ones. In browsers with [typed `attr()` support](https://caniuse.com/css3-attr), `colspan` and `rowspan` values above 20 work, too. The column detection also generates less CSS.
+
+## 6.3.1
+
+### Patch Changes
+
+- fix(DBCustomSelect): align form field height of `selectedType="tag"` with the other selected types - [see commit 8a8fce9](https://github.com/db-ux-design-system/core-web/commit/8a8fce99ce9b6a9830edd9eedb8afb06f46ea3ba)
+- fix(DBNotification): keep the overlay height unchanged when a timestamp is shown - [see commit d13aa9d](https://github.com/db-ux-design-system/core-web/commit/d13aa9de25147c732e553196330a07c98a47c554)
+
+## 6.3.0
+
+### Minor Changes
+
+- fix(DBCustomSelect): stop tag removal from crashing the Web Component - [see commit 53b9283](https://github.com/db-ux-design-system/core-web/commit/53b928369a9e60eb4518a197799d55d7ce148ce0):
+
+    - Removing a selected tag (or clearing all) in a `multiple` + `selected-type="tag"` custom select no longer throws `TypeError: Cannot read properties of null (reading 'nodeType')` / `elm.remove is not a function` in the `@db-ux/wc-core-components` output.
+    - Root cause: each selected tag rendered as a `<db-tag>` custom element, a scoped-slot host; removing one from the shrinking tag list crashed Stencil's scoped-slot relocation runtime. The selected tags now render as the CSS-only `db-tag` markup directly, so there is no nested slot host to relocate.
+    - Markup change: a selected tag is now `<div class="db-tag" data-emphasis="strong">` containing the label and a `<button class="db-button db-tab-remove-button">` (previously a `<db-tag>` custom element). The remove button keeps its accessible name via the nested label tooltip, unchanged for consumers who style `.db-tag` / `.db-tab-remove-button`.
+    - Removing a tag while the dropdown is open no longer closes the dropdown: the remove button's click now stops propagating to the document click listener, which `DBTag` did before but the plain markup did not.
+
+### Patch Changes
+
+- fix(DBDivider): `variant="vertical"` now stretches to the height of its flex or grid container, also with `align-items: center` or `width="full"` - [see commit 980b5be](https://github.com/db-ux-design-system/core-web/commit/980b5be791fba4572038e6ea7e42269e47de6010)
+
+## 6.2.1
+
+### Patch Changes
+
+- fix(DBControlPanelNavigation): update overflow scroll buttons without a fixed delay and when the menu content changes size - [see commit e54e1dd](https://github.com/db-ux-design-system/core-web/commit/e54e1dd7424fabdcf33dc955e531edac1e86a650)
+- fix(DBCustomSelect): submit every selected value of a `multiple` custom select, including values preselected via `values`, and clear a `multiple` custom select without initial `values` on form reset instead of keeping the current selection - [see commit 0ff72da](https://github.com/db-ux-design-system/core-web/commit/0ff72da5d361eda02ad83f8dbd2b3a2a088cec1b)
+- fix(DBLoadingIndicator): remove stray whitespace and fix spinner size inside buttons - [see commit 7798947](https://github.com/db-ux-design-system/core-web/commit/7798947c65ad499f414c2dc5f59d31f1392832f4):
+
+    - removed the stray inline gap next to the spinner inside a button so it no longer resizes the button
+    - removed the stray gap below the progress bar when the label is hidden and no progress text is shown (`data-hide-label="true"` together with `data-show-progress-text="false"` or no progress span)
+    - a loading indicator inside a button now always matches the button's icon size (24px, and 20px for `size="small"` buttons) instead of requiring a manual `size="large"`; this overrides an explicit `size` on the indicator and the overlay spinner, so a default-button overlay spinner is now 24px (previously 20px)
+    - CSS-only consumers need to add the `db-loading-indicator-progress-text` class to the progress text `<span>` so the gap removal targets it correctly
+
+- fix(DBPagination): make the current page a non-interactive dead end - [see commit f43e369](https://github.com/db-ux-design-system/core-web/commit/f43e369f17b63312c6c2f82c73282be55baaa6ee):
+
+    - A click inside `db-pagination` no longer throws `TypeError: this.isModifiedLinkClick is not a function` in the Web Component output: the capture-phase `click` listener that lost its binding is gone.
+    - Instead, the current page control is taken out of play: it renders with `tabindex="-1"` and `pagination-item.scss` sets `pointer-events: none` on the filled control, so a pointer click cannot land on it and there is no link default to cancel.
+    - This also fixes a keyboard/screen-reader issue: the current page is no longer a tab stop that announces an actionable control which does nothing, while `aria-current="page"` still marks it as the current page.
+    - Because a pointer click can no longer reach the current link instead of being prevented after the fact, a composed router link (React Router `<Link>`, Vue `<RouterLink>`) no longer navigates to the current URL again - the earlier bubble-phase `preventDefault` ran after the router handler and was not seen.
+    - Markup change: the current page control (`a`/`button` inside `li[data-variant="filled"]`) now carries `tabindex="-1"`; non-current controls carry no `tabindex`.
+
+- fix(DBTabs): keep the active panel visible while mounting and clean up observers on unmount - [see commit 7a5894d](https://github.com/db-ux-design-system/core-web/commit/7a5894dfa86185d7baa61ca21772b5b4a64fbc1d)
+
+## 6.2.0
+
+### Minor Changes
+
+- feat(DBButton): forward native form submission attributes - [see commit 4e0662c](https://github.com/db-ux-design-system/core-web/commit/4e0662cee7bfe8bfef728fc2d6584032867dc1e5):
+
+    - Adds the native `<button>` form-submission attributes (`formAction`, `formEncType`, `formMethod`, `formNoValidate`, `formTarget`) as properties on `DBButton` and renders them on the inner `<button>`, so a submit button can override its owning `<form>` (most notably `formMethod="dialog"` to close a `<dialog>`). Previously these never reached the native button for the Angular and Web Component outputs, so `<db-button formmethod="dialog">` silently submitted the form normally. Each attribute accepts both the camelCase React DOM spelling and the native lowercase spelling.
+
+- feat(DBControlPanelMobile): expose the drawer header for customization - [see commit b8ec490](https://github.com/db-ux-design-system/core-web/commit/b8ec490fa423889b4140c76ccbf4968a11833946):
+
+    - add `closeButtonText` and `closeButtonId` properties, forwarded to the internal drawer header, so the close button tooltip is configurable (i18n)
+    - add a `header` slot that replaces the internal drawer header when `showDrawerHeaderSlot` is set, so action elements or a subtitle can be placed next to the close button (the consumer then provides the close button, e.g. via `DBDrawerHeader`)
+    - when `showDrawerHeaderSlot` is not set, the internal drawer header is rendered as before, so existing usage is unchanged
+
+- feat(DBHeader): add `header` slot to replace the internal drawer header - [see commit b8ec490](https://github.com/db-ux-design-system/core-web/commit/b8ec490fa423889b4140c76ccbf4968a11833946):
+
+    - the `header` slot replaces the internal drawer header when `showDrawerHeaderSlot` is set, so action elements or a subtitle can be placed next to the close button (the consumer then provides the close button, e.g. via `DBDrawerHeader`, and `closeButtonId` / `closeButtonText` have no effect)
+    - when `showDrawerHeaderSlot` is not set, the internal drawer header is rendered as before, so existing usage is unchanged
+    - note: `@db-ux/wc-core-components` strips the internal `db-drawer` from `db-header` (the mobile drawer is handled by `db-shell`), so the `header` slot has no effect there; use `db-control-panel-mobile` for the web-component mobile drawer header
+
+### Patch Changes
+
+- fix(DBSelect): hide placeholder overlay while the dropdown is open - [see commit 35e4713](https://github.com/db-ux-design-system/core-web/commit/35e47134cfc763285735f54f11b5bfb1878f1b9b)
+
+## 6.1.1
+
+### Patch Changes
+
+- fix(DBControlPanel): reveal drilldown sub-navigation on the web component output - [see commit 841ce66](https://github.com/db-ux-design-system/core-web/commit/841ce669f0e2f1892b6e0c7b9b66db921d601673):
+
+    - The previous-level slide-out transform was applied to the whole navigation item group element on the host-wrapped (web component) output, turning it into the open overlay's containing block and dragging the sub-navigation off-screen (sub-items collapsed to zero height).
+    - The slide-out now always targets the group's expand button, never the group element that wraps the overlay, so the drilldown overlay stays anchored to the scroll container across all framework outputs.
+
+- fix(DBTabs): wire up and select tabs added at runtime - [see commit b29e435](https://github.com/db-ux-design-system/core-web/commit/b29e435947b736fb108b4ffb77adcfbd9f653591)
+
+## 6.1.0
+
+### Minor Changes
+
+- fix(DBCustomSelect): remove nested-interactive violation for removable tags - [see commit 57cd3f1](https://github.com/db-ux-design-system/core-web/commit/57cd3f1ef22fd0553bdfaf194a95bcfe0e35142b):
+
+    - The removable tags in `selectedType="tag"` mode no longer render inside the interactive `<summary>`, resolving the `nested-interactive` accessibility violation (WCAG 4.1.2). The public API (props, events, custom-element tags) is unchanged — only the rendered HTML structure moved, so CSS-only consumers who copied the markup should update it:
+        - the field box is now a wrapping `<div class="db-custom-select-form-field">` around the `<details>` (previously the `<summary>` carried that class)
+        - the toggle is an empty `<summary class="db-custom-select-summary">`, with the selection rendered beside it instead of inside it
+        - selected labels now render in `<span class="db-custom-select-label">`
+        - tags now render in `<div class="db-custom-select-tags">`
+        - the clear button is now `<button class="db-custom-select-clear">` as a flex item inside the field (previously positioned over it)
+
+- feat(DBHeading): allow theme-overridable `fontWeight` values via `OverwriteHeadingFontWeights` - [see commit fe0dbd6](https://github.com/db-ux-design-system/core-web/commit/fe0dbd6b43a51c13b201d6ab362aa47678fda133)
+- fix(foundations): resolve assets in `relative.css` from the package root - [see commit 1ef7e4a](https://github.com/db-ux-design-system/core-web/commit/1ef7e4a5bce0ffadbe56c186bc561cf69aaa8b41):
+
+    - The default asset path in `theme/relative.css`, `fonts/relative.css` and `icons/relative.css` changes from `../../assets/` to `../../../assets/`. The CSS now finds fonts and icon fonts directly in the package, e.g. when loaded from a CDN.
+    - **Action required** if you copy `build/styles/` and `assets/` side by side into your `public` folder: keep the package structure (`build/styles/` next to `assets/`) or override `$icons-path`, `$fonts-path` and `$images-path`.
+
+## 6.0.1
+
+### Patch Changes
+
+- fix(DBCustomSelect): synchronize values autofilled into the native select - [see commit 6e43646](https://github.com/db-ux-design-system/core-web/commit/6e43646f7d369e91b56162a471ce67d3a8bc4ecf):
+
+    - Browser autofill and password managers write to the hidden backing `<select>` that carries the advertised `autocomplete`. Its `change` handler previously only stopped propagation, so the visible summary, the option states and `onOptionSelected` stayed stale while the submitted form value had already changed - and the next validation run silently overwrote the autofilled value again. The handler now mirrors the native selection back into the component state.
+
+- fix(DBHeader): always report the closed state when the drawer closes - [see commit 4f63880](https://github.com/db-ux-design-system/core-web/commit/4f638806a2955dd95c28690af2cc0da1a8f0bcbe):
+
+    - The drawer's close event was routed through the toggle handler, which derives its value by inverting `drawerOpen`. When the drawer was closed via the state (a navigation item click, or a consumer calling `setDrawerOpen(false)`), the dialog closed only after `drawerOpen` was already `false`, so the inverted value reported "open" and reopened the drawer immediately. `onToggle` now always receives `false` on close.
+
+## 6.0.0
+
+### Major Changes
+
+- feat(DBStack)!: add `width` and `height` properties and remove default `block-size: 100%` - [see commit 5d3c1d2](https://github.com/db-ux-design-system/core-web/commit/5d3c1d2956f3f88c25c67f80970573a4ec018b90):
+
+    - BREAKING CHANGE: `DBStack` no longer forces `block-size: 100%`. The default height is now `auto`, so a stack shrinks around its children instead of stretching to a definite-height parent. Add `height="full"` to any stack that relied on the previous full-height behavior (e.g. column `justifyContent`/`alignment` layouts). See the v5 ➡ v6 migration guide.
+
+- refactor(DBHeading): strip block spacing by default, remove `alignment` and `paragraphSpacing`, rename `size` to `visualSize` - [see commit 56cf6f9](https://github.com/db-ux-design-system/core-web/commit/56cf6f9ae9dba4d8e17c1f84d6deae994260c619):
+
+    - Block-level text elements (`h1`-`h6`, `p`) no longer carry a `margin-block` by default. Set `data-text-spacing="true"` on an ancestor or on the element itself to add the spacing (`calc(1lh / 2)`, derived from each element's own line height) back. The Heading `paragraphSpacing` and `alignment` properties were removed, and `size` was renamed to `visualSize`.
+
+- refactor(DBDialog)!: scope the native `dialog` element styles to the components - [see commit 08dabda](https://github.com/db-ux-design-system/core-web/commit/08dabda8e003c03ffef5b345ab899db183042e33):
+
+    - Breaking change: styling is no longer applied to the bare `dialog` element - only to `.db-dialog` and `.db-drawer`. If you relied on the design system styling native `<dialog>` elements that are not DB components, scope your own styles to those elements. The rendered output of `DBDialog` and `DBDrawer` themselves is unchanged.
+    - The `styles/dialog-init` Sass entry point was also removed. If you imported it for its global `dialog` reset, drop the import; if you used its `$backdrop-color-strong` / `$backdrop-color-weak` variables, they moved to the internal `styles/internal/dialog-components` partial (no stability guarantee - prefer defining your own tokens). See the [v5 → v6 migration guide](https://github.com/db-ux-design-system/core-web/blob/main/docs/migration/v5.x.x-to-v6.0.0.md).
+
+- feat(DBStack): `overflow: auto` removed - a stack no longer scrolls - [see commit 6da172d](https://github.com/db-ux-design-system/core-web/commit/6da172d5ff05cd3c44b93c430c77664b43d25a5f):
+
+    - It clipped the focus ring of its children. Content that does not fit is now visible outside the stack instead of being scrollable; set `overflow` on the stack yourself if you relied on it.
+      `wrap` keeps the scroll container, since wrapped items overflow by design.
+    - New `data-focus-container` / `.db-focus-container` helper reserves the room a focus ring needs inside any clipping container, for the cases where that combination is needed. It owns the padding and margin of the element it sits on, so it belongs on a container that brings no spacing of its own.
+
+### Minor Changes
+
+- feat(DBBreadcrumb): add breadcrumb (`DBBreadcrumb`, `DBBreadcrumbItem` and `DBBreadcrumbPopoverItem`) components with truncation - [see commit 592bf6a](https://github.com/db-ux-design-system/core-web/commit/592bf6aebb76bc58e9f8e05daf5d5f7bb04330de):
+
+    - Supports composition (slotted items) and options API (`items`), `size` and `separator` variants, disabled and icon-only (`noText`) items, automatic collapsing, and manual truncation via `DBBreadcrumbPopoverItem` which reveals the hidden items in a popover. Also refactors `DBAccordion` to reuse the shared `parseItems` utility.
+
+- refactor: remove roundness not controlled by `db-border-radius` variables in preparation for the new DB Theme - [see commit af0901e](https://github.com/db-ux-design-system/core-web/commit/af0901e2d01449b01210bc468e1296d721bc3b0e):
+
+        - `DBTooltip`: drop the hardcoded `border-radius` on the tooltip arrow
+        - `DBLoadingIndicator`: remove the rounded line caps (`stroke-linecap: round`) from the circular segment; the segment length is now driven by the true circumference so it still works with a percentage and shows a fixed 25% arc while indeterminate. **Visible change:** the indeterminate arc is now a fixed 25% for both orientations. The horizontal spinner is roughly unchanged, but the vertical spinner's arc grows from about 19% to 25% because the removed round line caps no longer add visual length to the segment.
+        - `DBDrawer`: deprecate the `rounded` property (`@deprecated`) and stop setting it internally in `DBHeader` and `DBControlPanelMobile`; the property still works for now. **Visible change:** the `DBHeader` and `DBControlPanelMobile` drawers lose their rounded corners (they no longer pass `rounded` to the drawer). Their corner radius is now governed by the `db-border-radius` tokens from the DB Theme instead of this hardcoded opt-in.
+
+- feat(DBParagraph): add beta Paragraph and TextGroup components - [see commit 600aa2d](https://github.com/db-ux-design-system/core-web/commit/600aa2dc2706f964a0f368bca2286e4f2811ed0f):
+
+    - `DBParagraph` renders a `p` for body copy and takes `size` (`lg`, `md`, `sm`). It has no default, so omitting it inherits from the surrounding typography, which in a default context is the medium step. There is no font-weight property: emphasis belongs to `strong`, and a presentational weight comes from the foundations' `data-font` annotation. Inline text is covered by a plain `span`, there is no component for it.
+    - `DBTextGroup` is a separate component in its own folder. It renders a presentational `div` that groups block-level text and takes `alignment` plus `textSpacing`. `textSpacing` renders the foundations' `data-text-spacing` attribute, which gives every `h1`-`h6` and `p` below it half a line height above and below, so plain markup and components share one rhythm. Omitting it inherits from an ancestor, `false` opts out.
+
+## 5.7.1
+
+### Patch Changes
+
+- fix(icons): make `data-icon-variant="filled"` work in themed projects - [see commit cab6ff5](https://github.com/db-ux-design-system/core-web/commit/cab6ff57916d5b986ef9ac6d39357494be9797b4):
+
+    - The generic `default` / `filled` variant names were only emitted in the foundations theme CSS and hard-coded the whitelabel `db-ux-*` font families. Themed projects load `@db-ux/db-theme` instead of the foundations theme CSS, so the selectors never shipped and `data-icon-variant="filled"` silently fell back to the default icon font. The mapping now lives in the always-loaded defaults bundle and resolves through the themeable `--db-icon-<variant>-font-family` custom property.
+
+- fix(DBTag): add accessible text to the removable tag button - [see commit 2956aab](https://github.com/db-ux-design-system/core-web/commit/2956aabbf2926c64d0a6fc7aff52f59e64999ae6):
+
+    - The removable tag button only rendered a `DBTooltip` with the remove label and had no text content of its own, leaving the button without an accessible name. This surfaced on the tags in `DBCustomSelect`. The remove label is now also rendered as the button's text content so the button has a reliable accessible name.
+
+## 5.7.0
+
+### Minor Changes
+
+- refactor(DBSelect): hide the empty option with the native `hidden` attribute - [see commit 6003ff8](https://github.com/db-ux-design-system/core-web/commit/6003ff8c007e6be1e97dcf1be6d1c62fd0c76ec7):
+
+    - The empty option of a `placeholder` or floating label select was hidden through CSS that reacted to `option[data-show-empty-option="false"]` combined with `:has()` and `:open`. It now carries the native `hidden` attribute instead, so the state lives in the markup rather than in a conditional style rule.
+    - Consumers who wrote the markup by hand and relied on `data-show-empty-option="false"` being hidden by our stylesheet need to set `hidden` on that option instead.
+
+- feat(DBTooltip): allow customizing the appear delay via `--db-animation-delay` - [see commit 0abcc96](https://github.com/db-ux-design-system/core-web/commit/0abcc96f3920f62918ceec67a35040631cbf807d)
+
+### Patch Changes
+
+- fix(DBPopover): align tooltip and popover gap distance to `sm` - [see commit 014af2c](https://github.com/db-ux-design-system/core-web/commit/014af2cbde7cae2a1a68257c701cc6fb5a17193c):
+
+    - The popover gap distance now matches the tooltip, using `$db-spacing-fixed-sm` for both instead of `$db-spacing-fixed-md` for the popover. This keeps the spacing consistent with the design.
+
+- fix(DBControlPanel): wrap full-width action groups instead of overflowing - [see commit f656073](https://github.com/db-ux-design-system/core-web/commit/f656073957338818d328947c26ed912574cde3ca):
+
+    - Full-width control panel action groups relied on the default `flex-wrap: nowrap`, so their items overflowed horizontally once they ran out of space. `flex-wrap: wrap` now lets them wrap onto the next line in the mobile drawer footer (`.db-control-panel-actions-2`) and in the desktop vertical orientation (`.db-control-panel-actions-1` / `.db-control-panel-actions-2`). The mobile `actions-1` group stays unwrapped because it lives in a `min-content` grid track, and the desktop horizontal orientation is unchanged.
+
+- fix(DBCustomSelect): skip group titles during keyboard navigation on all frameworks - [see commit 130f6dc](https://github.com/db-ux-design-system/core-web/commit/130f6dcddb9ee241edc8c4697ccb2d70d9f45461):
+
+    - Option-group keyboard navigation walked `<li>` siblings, which broke on the Angular and Stencil outputs where every list item is wrapped in a `db-custom-select-list-item` custom-element host and therefore has no sibling `<li>`. Navigation now iterates the flat list of option inputs, so arrow keys skip group titles consistently across React, Vue, Angular and Web Components (#4920).
+    - fix(DBDialogHeader): compose dialog aria-labelledby after attribute forwarding
+    - `DBDialogHeader` linked the surrounding dialog to its heading via `aria-labelledby` in `onMount`, which on the Angular and Web Component outputs ran before the attribute-passing observer forwarded a consumer `aria-label` / `aria-labelledby` from the `db-dialog` host onto the inner `<dialog>`. The two writes fell out of sync, so the heading token could be clobbered or a stale token could defeat a consumer `aria-label`. The composition is now deferred with `requestAnimationFrame` so it runs after forwarding has landed.
+
+- fix(icons): prevent layout shift while the icon font is loading in webkit - [see commit 6fba5a6](https://github.com/db-ux-design-system/core-web/commit/6fba5a6b128e5de8f98d84862a97c44490112a89)
+- fix(DBTabs): no stray vertical scrollbar in the tab list at fractional browser zoom - [see commit 12dcc47](https://github.com/db-ux-design-system/core-web/commit/12dcc474728aff834b9cb7a2130be0183d0ecf81):
+
+    - A vertical tab list nested inside a horizontal `DBTabs` no longer inherits the horizontal list's overflow and is no longer a scroll container, matching a standalone vertical tab list.
+
 ## 5.6.2
 
 ### Patch Changes

@@ -1,23 +1,27 @@
 import { getTsProgram } from 'cem-plugin-expanded-types';
 import { generateJetBrainsWebTypes } from 'custom-element-jet-brains-integration';
 import { generateVsCodeCustomElementData } from 'custom-element-vs-code-integration';
+import { getOverviewTarget } from '../../storybooks/_shared/overview/structure.ts';
 import { resolveTypesPlugin } from './scripts/resolveTypes.js';
 
 const outdir = './dist';
 
-const FAMILY_DOCUMENTATION_PATHS = new Map([
-	['db-heading-h-1', 'data-display/heading'],
-	['db-heading-h-2', 'data-display/heading'],
-	['db-heading-h-3', 'data-display/heading'],
-	['db-heading-h-4', 'data-display/heading'],
-	['db-heading-h-5', 'data-display/heading'],
-	['db-heading-h-6', 'data-display/heading'],
-	['db-custom-heading', 'data-display/heading'],
-	['db-pagination-item', 'navigation/pagination']
-]);
+/*
+ * Documentation link of every element in the IDE (web-types.json): the
+ * overview page of the Web Components Storybook of the latest release. Parts
+ * are documented on the page of their main component (`#dbtabitem` on the
+ * DBTabs page), resolved by the same module as the overview pages.
+ */
+const STORYBOOK =
+	'https://design-system.deutschebahn.com/core-web/version/latest/stencil-storybook';
 
-const getDocumentationPath = (tag) =>
-	FAMILY_DOCUMENTATION_PATHS.get(tag) ?? tag.replace('db-', '');
+const getDocumentationUrl = (tag) => {
+	// Examples of the showcases in a local build are no components.
+	const target = tag.startsWith('db-')
+		? getOverviewTarget(tag.slice('db-'.length))
+		: undefined;
+	return `${STORYBOOK}/?path=/docs/${target ?? 'getting-started--docs'}`;
+};
 
 const vsCodeOptions = {
 	outdir,
@@ -29,7 +33,7 @@ const intellijOptions = {
 	excludeCss: true,
 	referenceTemplate: (name, tag) => ({
 		name: 'Documentation',
-		url: `https://design-system.deutschebahn.com/core-web/review/main/components/${getDocumentationPath(tag)}/properties`
+		url: getDocumentationUrl(tag)
 	})
 };
 

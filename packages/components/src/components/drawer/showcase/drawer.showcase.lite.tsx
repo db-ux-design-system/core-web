@@ -1,4 +1,3 @@
-import { PatternhubProps } from '../../../shared/model';
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
@@ -6,16 +5,14 @@ import DrawerBackdrop from '../examples/backdrop.example.lite';
 import DrawerDensity from '../examples/density.example.lite';
 import DrawerDirection from '../examples/direction.example.lite';
 import DrawerExamples from '../examples/examples.example.lite';
+import DrawerInteraction from '../examples/interaction.example.lite';
 import DrawerPosition from '../examples/position.example.lite';
-import DrawerRounded from '../examples/rounded.example.lite';
 import DrawerShowSpacing from '../examples/show-spacing.example.lite';
 import DrawerSize from '../examples/size.example.lite';
 
-export default function DrawerShowcase(props: PatternhubProps) {
+export default function DrawerShowcase() {
 	return (
-		<ContainerWrapperShowcase
-			title="DBDrawer"
-			isPatternhub={props.isPatternhub}>
+		<ContainerWrapperShowcase title="DBDrawer">
 			<LinkWrapperShowcase exampleName="Density">
 				<CardWrapperShowcase>
 					<DrawerDensity />
@@ -29,11 +26,6 @@ export default function DrawerShowcase(props: PatternhubProps) {
 			<LinkWrapperShowcase exampleName="Show Spacing">
 				<CardWrapperShowcase>
 					<DrawerShowSpacing />
-				</CardWrapperShowcase>
-			</LinkWrapperShowcase>
-			<LinkWrapperShowcase exampleName="Rounded">
-				<CardWrapperShowcase>
-					<DrawerRounded />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 			<LinkWrapperShowcase exampleName="Backdrop">
@@ -54,6 +46,11 @@ export default function DrawerShowcase(props: PatternhubProps) {
 			<LinkWrapperShowcase exampleName="Examples">
 				<CardWrapperShowcase>
 					<DrawerExamples />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Interaction">
+				<CardWrapperShowcase>
+					<DrawerInteraction />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

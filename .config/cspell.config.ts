@@ -29,6 +29,8 @@ export default defineConfig({
 		'./showcases/screen-reader/translations.ts',
 		'storybooks/_storybook/src/welcome.mdx',
 		'storybooks/**/*.ts',
+		// Copy of the platform endpoint (remote content, partly German), see platform.ts.
+		'storybooks/_shared/overview/platform-components.json',
 		'playwright-report/**',
 		'showcases/shared/*.json',
 		'**/*.example.lite.tsx',
@@ -41,7 +43,6 @@ export default defineConfig({
 		'packages/mcp-server/docs/migration/db-ui-icon-migration.md',
 		'packages/mcp-server/docs/migration/db-ui-color-migration.md',
 		'output/**',
-		'showcases/patternhub/**',
 		'docs/migration/db-ui/color-migration.md',
 		'docs/migration/db-ui/icon-migration.md',
 		'packages/mcp-server/src/manifest.json',
@@ -49,9 +50,9 @@ export default defineConfig({
 		'packages/foundations/src/all-icons.ts',
 		// Examples
 		'showcases/react-showcase/src/components/form/index.tsx',
-		'showcases/patternhub/pages/foundations/densities/examples.tsx',
 		'showcases/angular-showcase/src/app/components/form/form.component.ts',
-		'.vscode/*.json'
+		'.vscode/*.json',
+		'packages/foundations/playwright-report'
 	],
 	dictionaries: [
 		'custom-words',

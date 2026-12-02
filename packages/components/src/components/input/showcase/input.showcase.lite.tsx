@@ -1,4 +1,3 @@
-import { PatternhubProps } from '../../../shared/model';
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
@@ -9,6 +8,7 @@ import InputExampleFloatingLabel from '../examples/example-floating-label.exampl
 import InputExampleLength from '../examples/example-length.example.lite';
 import InputExampleTypesFloatingLabel from '../examples/example-types-floating-label.example.lite';
 import InputExampleTypeswithminandmax from '../examples/example-types-with-min-and-max.example.lite';
+import InputInteraction from '../examples/interaction.example.lite';
 import InputReadonly from '../examples/readonly.example.lite';
 import InputRequired from '../examples/required.example.lite';
 import InputShowIconLeadingTrailing from '../examples/show-icon-leading-trailing.example.lite';
@@ -21,11 +21,9 @@ import InputState from '../examples/state.example.lite';
 import InputValidation from '../examples/validation.example.lite';
 import InputVariant from '../examples/variant.example.lite';
 
-export default function InputShowcase(props: PatternhubProps) {
+export default function InputShowcase() {
 	return (
-		<ContainerWrapperShowcase
-			title="DBInput"
-			isPatternhub={props.isPatternhub}>
+		<ContainerWrapperShowcase title="DBInput">
 			<LinkWrapperShowcase exampleName="Density">
 				<CardWrapperShowcase>
 					<InputDensity />
@@ -114,6 +112,11 @@ export default function InputShowcase(props: PatternhubProps) {
 			<LinkWrapperShowcase exampleName="Datalist / Typeahead Examples">
 				<CardWrapperShowcase>
 					<InputDatalistTypeaheadExamples />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Interaction">
+				<CardWrapperShowcase>
+					<InputInteraction />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

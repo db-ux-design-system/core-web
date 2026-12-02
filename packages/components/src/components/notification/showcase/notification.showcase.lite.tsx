@@ -1,4 +1,3 @@
-import { PatternhubProps } from '../../../shared/model';
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
@@ -7,6 +6,7 @@ import NotificationDensity from '../examples/density.example.lite';
 import NotificationExamplesVariantDocked from '../examples/examples-variant-docked.example.lite';
 import NotificationExamplesVariantOverlay from '../examples/examples-variant-overlay.example.lite';
 import NotificationExamplesVariantStandalone from '../examples/examples-variant-standalone.example.lite';
+import NotificationInteraction from '../examples/interaction.example.lite';
 import NotificationLinkVariant from '../examples/link-variant.example.lite';
 import NotificationSemantic from '../examples/semantic.example.lite';
 import NotificationShowHeadline from '../examples/show-headline.example.lite';
@@ -15,11 +15,9 @@ import NotificationShowTimestamp from '../examples/show-timestamp.example.lite';
 import NotificationVariant from '../examples/variant.example.lite';
 import NotificationVisual from '../examples/visual.example.lite';
 
-export default function NotificationShowcase(props: PatternhubProps) {
+export default function NotificationShowcase() {
 	return (
-		<ContainerWrapperShowcase
-			title="DBNotification"
-			isPatternhub={props.isPatternhub}>
+		<ContainerWrapperShowcase title="DBNotification">
 			<LinkWrapperShowcase exampleName="Density">
 				<CardWrapperShowcase>
 					<NotificationDensity />
@@ -78,6 +76,11 @@ export default function NotificationShowcase(props: PatternhubProps) {
 			<LinkWrapperShowcase exampleName="Examples - Variant:Overlay">
 				<CardWrapperShowcase>
 					<NotificationExamplesVariantOverlay />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Interaction">
+				<CardWrapperShowcase>
+					<NotificationInteraction />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>
