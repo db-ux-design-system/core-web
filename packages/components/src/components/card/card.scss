@@ -1,5 +1,6 @@
 @use "@db-ux/core-foundations/build/styles/helpers";
 @use "../../styles/internal/component";
+@forward "card.properties";
 
 :is(a[href], button) {
 	// Resetting button and link specific declarations

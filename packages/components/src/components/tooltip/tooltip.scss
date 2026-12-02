@@ -2,6 +2,7 @@
 @use "@db-ux/core-foundations/build/styles/variables";
 @use "@db-ux/core-foundations/build/styles/fonts";
 @use "../../styles/internal/popover-component";
+@forward "../../styles/internal/popover-component.properties";
 @use "../../styles/internal/component";
 
 .db-tooltip {

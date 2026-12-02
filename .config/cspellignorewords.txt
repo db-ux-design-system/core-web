@@ -311,3 +311,6 @@ unioned
 unioning
 malforms
 inlines
+rangegroup
+# GitHub Actions workflow commands
+endgroup

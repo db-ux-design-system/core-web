@@ -3,6 +3,7 @@
 @use "@db-ux/core-foundations/build/styles/density";
 @use "../../styles/internal/component";
 @use "../../styles/internal/control-panel-desktop";
+@forward "control-panel-desktop.properties";
 
 .db-control-panel-desktop {
 	display: grid;

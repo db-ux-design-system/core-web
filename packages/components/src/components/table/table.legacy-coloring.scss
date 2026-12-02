@@ -56,11 +56,21 @@
 	&[data-variant="zebra"] {
 		table {
 			background-color: colors.$db-adaptive-bg-basic-level-1-default;
-			border-inline-color: component.$component-border-color;
 		}
 
 		thead {
 			border-block-start-color: component.$component-border-color;
+		}
+
+		tr {
+			> :is(td, th):is(:first-child, :last-child),
+			> :is(db-table-header-cell, db-table-data-cell):is(
+					:first-child,
+					:last-child
+				)
+				> :is(td, th) {
+				border-inline-color: component.$component-border-color;
+			}
 		}
 	}
 
@@ -86,6 +96,32 @@
 	@container (inline-size < #{screen-sizes.$db-breakpoint-sm}) {
 		&[data-mobile-variant="list"] {
 			@extend %spaced-table-variant-colors;
+
+			// The label divider of a cell
+			:is(td, th)::before {
+				border-inline-end-color: component.$component-border-color;
+			}
+
+			// A header with interactive controls is shown as a card
+			thead tr:not([data-sub-header-emphasis]) {
+				background-color: colors.$db-adaptive-bg-basic-level-1-default;
+				border-color: component.$component-border-color;
+			}
+
+			&:not([data-divider]),
+			&[data-divider="both"],
+			&[data-divider="horizontal"] {
+				:is(tbody, tfoot) {
+					tr > :is(td, th):not(:last-child),
+					tr
+						> :is(db-table-header-cell, db-table-data-cell):not(
+							:last-child
+						)
+						> :is(td, th) {
+						border-block-end-color: component.$component-border-color;
+					}
+				}
+			}
 		}
 	}
 }

@@ -1,4 +1,5 @@
 @use "@db-ux/core-foundations/build/styles/variables.adaptive" as adaptive;
+@use "@db-ux/core-foundations/build/styles/screen-sizes";
 @use "../../styles/adaptive/component";
 
 [data-adaptive-coloring="true"] .db-table,
@@ -14,9 +15,18 @@
 	tr,
 	caption,
 	tr > :is(td, th),
+	tr > :is(db-table-header-cell, db-table-data-cell) > :is(td, th),
 	tbody th,
-	tfoot th {
+	tfoot th,
+	:is(td, th)::before {
 		border-color: adaptive.$db-border-decorative;
+	}
+
+	// List layout: a header with interactive controls is shown as a card
+	@container (inline-size < #{screen-sizes.$db-breakpoint-sm}) {
+		&[data-mobile-variant="list"] thead tr:not([data-sub-header-emphasis]) {
+			background-color: adaptive.$db-bg-default;
+		}
 	}
 
 	// Default / flat / zebra table surface (level-1 in the base).

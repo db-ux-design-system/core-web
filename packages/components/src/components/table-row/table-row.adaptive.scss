@@ -29,4 +29,15 @@
 			background-color: adaptive.$db-bg-pressed;
 		}
 	}
+
+	// Expandable row: colors of the details content
+	&:has(:is(td, th) > details) :is(td, th) > details {
+		&::details-content {
+			background-color: adaptive.$db-bg-default;
+		}
+
+		&[open]::details-content {
+			border-block-start-color: adaptive.$db-border-decorative;
+		}
+	}
 }

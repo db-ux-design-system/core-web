@@ -40,6 +40,18 @@ $component-border-color: colors.$db-adaptive-on-bg-basic-emphasis-60-default;
 	}
 }
 
+// Same as `component-border-structure` for ONE side, but the width can be
+// overridden by a custom property (e.g. `0px` switches the border off, as the
+// table list layout does). The fallback is the component border width.
+@mixin component-border-structure-var($side, $custom-property) {
+	// stylelint-disable-next-line db-ux/use-border-width
+	border-#{$side}-width: var(
+		#{$custom-property},
+		#{variables.$db-border-width-3xs}
+	);
+	border-#{$side}-style: solid;
+}
+
 // Border placeholders are split into a structure part (width + style, stays in
 // the base) and a `*-colors` color part (border-color, forwarded only into the
 // legacy bundle). The adaptive layer sets its own border-color, so the base
