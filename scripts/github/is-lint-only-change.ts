@@ -148,6 +148,41 @@ const checkLintCoveredFiles = (files: string[]): string | undefined => {
 };
 
 /**
+A reference to a file inside a `@db-ux/<package>/` (e.g. an import in a code
+block). `scripts/check-docs.js` validates those against the build output, which
+only exists in the build jobs, so a Markdown file with such a reference
+needs the full pipeline.
+*/
+const PACKAGE_FILE_REFERENCE = /@db-ux\/[^\/\s"'`]+\/[^\s"'`]/v;
+
+/**
+Returns `undefined` if no changed Markdown file contains a package file
+reference, otherwise the reason why not. Deleted files have no content to check.
+*/
+const checkDocumentationReferences = (): string | undefined => {
+	const existingFiles = git(
+		'diff',
+		'--name-only',
+		'--no-renames',
+		'--diff-filter=d',
+		'--end-of-options',
+		baseReference,
+		headReference,
+		'--'
+	)
+		.split('\n')
+		.map((file) => file.trim())
+		.filter((file) => file.endsWith('.md'));
+
+	const referencingFile = existingFiles.find((file) =>
+		PACKAGE_FILE_REFERENCE.test(readHead(file))
+	);
+	return referencingFile === undefined
+		? undefined
+		: `"${referencingFile}" references a @db-ux package file, check-docs needs the build output`;
+};
+
+/**
 Splits a lockfile into its top level blocks (key without colon -> lines).
 */
 const splitTopLevelBlocks = (lockfile: string): Map<string, string[]> => {
@@ -386,7 +421,10 @@ const classify = (): { lintOnly: boolean; reason: string } => {
 
 	const lintCoveredReason = checkLintCoveredFiles(changedFiles);
 	if (lintCoveredReason === undefined) {
-		return { lintOnly: true, reason: 'only lint-covered files changed' };
+		const referenceReason = checkDocumentationReferences();
+		return referenceReason === undefined
+			? { lintOnly: true, reason: 'only lint-covered files changed' }
+			: { lintOnly: false, reason: referenceReason };
 	}
 
 	const dependencyReason = checkDependencyBump(changedFiles);

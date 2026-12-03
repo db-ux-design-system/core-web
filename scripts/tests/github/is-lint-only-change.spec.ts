@@ -173,6 +173,28 @@ describe('is-lint-only-change', () => {
 			expect(run()).toBe('false');
 		});
 
+		test('markdown referencing a @db-ux package file is NOT lint-only (check-docs needs the build)', () => {
+			write(
+				'docs/new-guide.md',
+				"@import '@db-ux/core-components/nonexistent.css';"
+			);
+			commit('docs');
+			expect(exec()).toBe('false');
+		});
+
+		test('markdown mentioning only a @db-ux package name is lint-only', () => {
+			write('docs/new-guide.md', 'Install `@db-ux/core-components`.');
+			expect(run()).toBe('true');
+		});
+
+		test('deleting a markdown file is lint-only', () => {
+			write('docs/old.md', '# Old');
+			commit('add old doc');
+			baseCommit = git('rev-parse', 'HEAD').toString().trim();
+			rmSync(join(repository, 'docs/old.md'));
+			expect(run()).toBe('true');
+		});
+
 		test('a markdown file together with a source file is NOT lint-only', () => {
 			write('docs/new-guide.md', '# New guide');
 			write('src/index.ts', 'export const a = 2;');
