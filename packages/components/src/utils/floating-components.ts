@@ -22,9 +22,10 @@ export const supportsAnchorPositioning = (): boolean => {
 		}
 
 		anchorPositioningSupport =
-			CSS.supports('position-area: top') &&
-			CSS.supports('anchor-name: --db-anchor') &&
-			CSS.supports('anchor-scope: --db-anchor');
+			// The last of the used anchor positioning features which landed in
+			// browsers (Firefox 151), so it implies `anchor-name`,
+			// `anchor-scope` and `position-area`
+			CSS.supports('position-anchor: --db-anchor');
 	}
 
 	return anchorPositioningSupport;

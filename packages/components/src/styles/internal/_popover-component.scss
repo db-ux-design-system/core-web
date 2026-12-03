@@ -16,7 +16,7 @@ $popover-inset: calc(
 $popover-gap-inset: calc(-1 * #{$popover-gap-size});
 
 // Keep in sync with `supportsAnchorPositioning` in `utils/floating-components.ts`
-$anchor-positioning-supports: "(position-area: top) and (anchor-name: --db-anchor) and (anchor-scope: --db-anchor)";
+$anchor-positioning-supports: "(position-anchor: --db-anchor)";
 
 /*
  * Floating elements are positioned with CSS Anchor Positioning. Every

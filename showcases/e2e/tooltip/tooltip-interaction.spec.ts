@@ -31,11 +31,8 @@ test.describe('DBTooltip', () => {
 			// the tooltip, so no inline position may be written at all. The
 			// JavaScript fallback of other browsers writes them by design.
 			/* eslint-disable unicorn/isolated-functions -- CSS is available in the browser context */
-			const hasAnchorPositioning = await page.evaluate(
-				() =>
-					CSS.supports('position-area: top') &&
-					CSS.supports('anchor-name: --db-anchor') &&
-					CSS.supports('anchor-scope: --db-anchor')
+			const hasAnchorPositioning = await page.evaluate(() =>
+				CSS.supports('position-anchor: --db-anchor')
 			);
 			/* eslint-enable unicorn/isolated-functions */
 			const staleStyles = /inset|position|max-block-size/;

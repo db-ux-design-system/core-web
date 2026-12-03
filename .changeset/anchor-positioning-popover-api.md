@@ -10,7 +10,7 @@
 feat: position floating elements with CSS Anchor Positioning and show them in the top layer (Popover API)
 
 - Affects DBPopover, DBTooltip, DBCustomSelect (dropdown) and the first level of the DBControlPanelNavigationItemGroup popover menus
-- The JavaScript positioning is only used as a fallback if the browser does not support `position-area`, `anchor-name` and `anchor-scope`
+- The JavaScript positioning is only used as a fallback if the browser does not support `position-anchor` (the last of the used anchor positioning features, which implies `position-area`, `anchor-name` and `anchor-scope`)
 - While a DBPopover, DBTooltip or DBCustomSelect dropdown is open, the floating element gets `popover="manual"` and is rendered in the top layer, so it is no longer clipped by `overflow` of ancestors
 - The floating elements are anchored via `anchor-name: --db-anchor` and `anchor-scope: --db-anchor` on the trigger (`.db-popover`, `[data-has-tooltip]`, the custom select `details`, the group expand button)
 - With anchor positioning, closed DBPopover and DBTooltip elements are `display: none` (previously `visibility: hidden` only) and use `position: fixed`. Custom rules which show them by only setting `visibility` no longer work, and code which measures a closed element gets a size of 0, so measurements have to wait until the element is open
