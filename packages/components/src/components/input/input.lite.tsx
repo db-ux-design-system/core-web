@@ -81,6 +81,9 @@ export default function DBInput(props: DBInputProps) {
 		},
 		_refreshInvalidMessage: () => {
 			if (typeof window === 'undefined') {
+				/* Server rendering: no DOM and no animation frames, so only the explicit or default message can be set. */
+				state._invalidMessage =
+					props.invalidMessage || DEFAULT_INVALID_MESSAGE;
 				return;
 			}
 			requestAnimationFrame(() => {
