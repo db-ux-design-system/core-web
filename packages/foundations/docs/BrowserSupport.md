@@ -41,7 +41,7 @@ Popover is loosely depending on Anchor Positioning.
 | [CSS `@supports: at-rule()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@supports#at-rule) (planned)                                                                                                             | 148 (05.05.2026)        | 157 (29.09.2026) | 27.3 (xx.12.2026)      |
 | [CSS `@supports: named-feature()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@supports#at-rule) (planned)                                                                                                       | 150 (30.06.2026)        | _Nightly_        | 27.3 (xx.12.2026)      |
 | [native UI switch (`<input type="checkbox" switch />`)](https://github.com/whatwg/html/pull/9546) (planned)                                                                                                                               | _tbd_                   | _tbd_            | _tbd_                  |
-| [Interest invokers](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using_interest_invokers) (planned)                                                                                                                               | 142 (28.10.2025)                   | _tbd_            | _tbd_                  |
+| [Interest invokers](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using_interest_invokers) (planned)                                                                                                                       | 142 (28.10.2025)        | _tbd_            | _tbd_                  |
 
 ## Without graceful degradation
 
