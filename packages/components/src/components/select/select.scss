@@ -36,6 +36,13 @@
 		&:has(option:checked:not(.placeholder)) ~ [id$="-placeholder"] {
 			display: none;
 		}
+
+		// Displaying similar to Custom Select
+		&[multiple][size="1"] {
+			option {
+				align-items: stretch;
+			}
+		}
 	}
 
 	&[data-hide-label="true"] {
