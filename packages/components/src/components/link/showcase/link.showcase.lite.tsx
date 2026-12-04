@@ -1,6 +1,8 @@
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
+import LinkAdaptiveEmphasis from '../examples/adaptive-emphasis.example.lite';
+import LinkAdaptiveHoverColor from '../examples/adaptive-hover-color.example.lite';
 import LinkContent from '../examples/content.example.lite';
 import LinkDensity from '../examples/density.example.lite';
 import LinkDisabled from '../examples/disabled.example.lite';
@@ -51,6 +53,16 @@ export default function LinkShowcase() {
 			<LinkWrapperShowcase exampleName="Examples">
 				<CardWrapperShowcase>
 					<LinkExamples />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Hover Color">
+				<CardWrapperShowcase>
+					<LinkAdaptiveHoverColor />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Emphasis">
+				<CardWrapperShowcase>
+					<LinkAdaptiveEmphasis />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

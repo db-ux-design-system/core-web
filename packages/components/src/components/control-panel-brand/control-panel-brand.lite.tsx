@@ -5,7 +5,12 @@ import {
 	useMetadata,
 	useRef
 } from '@builder.io/mitosis';
-import { cls, getBooleanAsString } from '../../utils';
+import {
+	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBooleanAsString
+} from '../../utils';
 import { DBControlPanelBrandProps } from './model';
 
 useMetadata({});
@@ -19,6 +24,13 @@ export default function DBControlPanelBrand(props: DBControlPanelBrandProps) {
 		<div
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			class={cls('db-control-panel-brand', props.className)}>
 			<div
 				class="db-control-panel-brand-text-container"

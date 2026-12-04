@@ -681,8 +681,8 @@ const getLiteFile = (folder: string, title: string): string | undefined => {
 const toSlug = (title: string): string =>
 	title
 		.replace(/^DB/, '')
-		.replaceAll(/([\da-z])([A-Z])/g, '$1-$2')
-		.replaceAll(/([a-z])(\d)/gi, '$1-$2')
+		.replaceAll(/(?<=[\da-z])(?=[A-Z])/g, '-')
+		.replaceAll(/(?<=[a-z])(?=\d)/gi, '-')
 		.toLowerCase();
 
 /** Root element and class of the JSX of a `.lite.tsx`. */
@@ -793,6 +793,58 @@ const buildCssProperties = (folder: string, heading: string): string => {
 	return [heading, `<Markdown>{${JSON.stringify(table)}}</Markdown>`]
 		.filter(Boolean)
 		.join('\n\n');
+};
+
+type AltStateTrigger = {
+	/** `hover`, or `state` for a checked / active / read-only state. */
+	trigger: 'hover' | 'state';
+	/** The state that uses the alt state, e.g. "the checked state". */
+	state?: string;
+	note?: string;
+};
+
+/** Trigger of the adaptive-coloring alt state per component folder. */
+const ALT_STATE_TRIGGERS = JSON.parse(
+	readFileSync(join(import.meta.dirname, 'alt-state-triggers.json'), 'utf8')
+) as Record<string, AltStateTrigger>;
+
+const ALT_STATE_RULES =
+	'https://github.com/db-ux-design-system/core-web/blob/main/packages/components/docs/adaptive-coloring-alt-state.md';
+
+/**
+ * "Adaptive coloring" text of a component: what triggers its alternative
+ * state (`altState*`); empty for components without one.
+ */
+const buildAltState = (
+	folder: string,
+	title: string,
+	fw: Framework
+): string => {
+	const entry = ALT_STATE_TRIGGERS[folder];
+	if (!entry) {
+		return '';
+	}
+
+	const isHtml = fw.api === 'html';
+	const api = isHtml
+		? 'the `data-alt-state-*` attributes'
+		: 'the `altState*` properties';
+	const text =
+		entry.trigger === 'hover'
+			? [
+					`${title} switches to its alternative state (${api}) on **hover**.`,
+					`Without them, the hover uses its own colors.`,
+					isHtml
+						? 'Set `data-alt-state-material` to its own material to keep the material and only switch the color.'
+						: 'With only an alt-state color or vibrant content, the alt-state material defaults to its own material.'
+				].join(' ')
+			: [
+					`${title} uses its alternative state (${api}) for **${entry.state}**.`,
+					'The hover always uses its own colors.'
+				].join(' ');
+	const markdown = [text, entry.note].filter(Boolean).join(' ');
+	// A JSON string in the Markdown block: notes may contain markup.
+	return `<Markdown>{${JSON.stringify(markdown)}}</Markdown>`;
 };
 
 /** Text for a component without own attributes (e.g. DBDrawerFooter). */
@@ -1065,6 +1117,32 @@ const buildOverviewMdx = (
 			'## CSS custom properties',
 			'Set them on the component element to adjust its styling, e.g. with the `style` attribute.',
 			...cssProperties
+		);
+	}
+
+	/*
+	 * Adaptive coloring: the trigger of the alt state (component and parts).
+	 * The parts get no `### DBTabItem` heading: that heading and its anchor
+	 * belong to the part's properties; each text starts with the name.
+	 */
+	const altStates = isNoHtml
+		? []
+		: [
+				buildAltState(name, meta.title, fw),
+				...partFolders.map((folder) =>
+					buildAltState(
+						folder,
+						meta.parts.find((part) => part.name === folder)
+							?.title ?? folder,
+						fw
+					)
+				)
+			].filter(Boolean);
+	if (altStates.length > 0) {
+		sections.push(
+			'## Adaptive coloring',
+			...altStates,
+			`The rules for all components and for your own markup: [Adaptive coloring: modes and alt state](${ALT_STATE_RULES}).`
 		);
 	}
 

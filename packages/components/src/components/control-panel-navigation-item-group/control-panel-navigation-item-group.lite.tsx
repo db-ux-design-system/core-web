@@ -10,7 +10,15 @@ import {
 } from '@builder.io/mitosis';
 import { DEFAULT_BACK } from '../../shared/constants';
 import { ClickEvent, NavigationItemGroupVariantType } from '../../shared/model';
-import { cls, delay, getBoolean, getBooleanAsString, uuid } from '../../utils';
+import {
+	cls,
+	delay,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBoolean,
+	getBooleanAsString,
+	uuid
+} from '../../utils';
 import { handleDataOutside } from '../../utils/floating-components';
 import { IntersectionObserverListener } from '../../utils/intersection-observer-listener';
 import {
@@ -457,9 +465,35 @@ export default function DBControlPanelNavigationItemGroup(
 				state.navigationItemSafeTriangle?.followByMouseEvent(event)
 			}
 			onKeyDown={(event) => state.handleEscape(event)}
+			data-disabled={
+				getBoolean(props.disabled, 'disabled') ? 'true' : undefined
+			}
 			class={cls(
 				'db-control-panel-navigation-item-group',
 				props.className
+			)}
+			data-material={getAutoValue(props.material ?? 'transparent')}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
+			data-alt-state-material={
+				getAutoValue(props.altStateMaterial) ??
+				getAutoValue(props.material ?? 'transparent')
+			}
+			data-alt-state-adaptive-color={getAutoValue(
+				props.altStateColor ?? props.color
+			)}
+			data-alt-state-vibrant-content={getAutoBooleanAsString(
+				props.altStateVibrantContent,
+				'altStateVibrantContent'
+			)}
+			data-alt-state-emphasis={getAutoValue(props.altStateEmphasis)}
+			data-show-indicator={getBooleanAsString(
+				props.showIndicator,
+				'showIndicator'
 			)}
 			data-active={getBooleanAsString(props.active, 'active')}
 			aria-disabled={getBooleanAsString(props.disabled, 'disabled')}>
@@ -489,6 +523,7 @@ export default function DBControlPanelNavigationItemGroup(
 
 			<menu
 				ref={_menuRef}
+				data-material="filled-1"
 				class="db-control-panel-navigation-item-group-menu"
 				data-initialized={getBooleanAsString(state._hasMounted)}
 				data-force-close={getBooleanAsString(state.autoClose)}

@@ -2,10 +2,12 @@ import {
 	Show,
 	useDefaultProps,
 	useMetadata,
-	useRef
+	useRef,
+	useStore
 } from '@builder.io/mitosis';
-import { cls } from '../../utils';
-import { DBFooterMetaProps } from './model';
+import { MaterialType } from '../../shared/model';
+import { cls, getAutoBooleanAsString, getAutoValue } from '../../utils';
+import { DBFooterMetaProps, DBFooterMetaState } from './model';
 
 useMetadata({});
 useDefaultProps<DBFooterMetaProps>({});
@@ -13,12 +15,24 @@ useDefaultProps<DBFooterMetaProps>({});
 export default function DBFooterMeta(props: DBFooterMetaProps) {
 	// This is used as forwardRef
 	const _ref = useRef<HTMLDivElement | any>(null);
+	const state = useStore<DBFooterMetaState>({
+		_getMaterial: (): MaterialType | undefined => {
+			return props.material ?? 'filled-2';
+		}
+	});
 
 	return (
 		<div
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
-			class={cls('db-footer-meta', props.className)}>
+			class={cls('db-footer-meta', props.className)}
+			data-material={getAutoValue(state._getMaterial())}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}>
 			<div class="db-footer-container">
 				<Show when={props.copyright}>
 					{/*

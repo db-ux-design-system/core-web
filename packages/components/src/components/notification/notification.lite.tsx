@@ -7,9 +7,11 @@ import {
 	useStore
 } from '@builder.io/mitosis';
 import { DEFAULT_CLOSE_BUTTON } from '../../shared/constants';
-import { ClickEvent } from '../../shared/model';
+import { ClickEvent, ColorType, MaterialType } from '../../shared/model';
 import {
 	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
 	getBoolean,
 	getBooleanAsString,
 	getNotificationRole,
@@ -26,6 +28,32 @@ export default function DBNotification(props: DBNotificationProps) {
 	const _ref = useRef<HTMLDivElement | any>(null);
 	// jscpd:ignore-start
 	const state = useStore<DBNotificationState>({
+		_getMaterial: (): MaterialType | undefined => {
+			return props.material ?? 'filled-2';
+		},
+		_getColor: (): ColorType | undefined => {
+			if (props.color) {
+				return props.color;
+			}
+
+			if (props.semantic === 'informational') {
+				return 'informational';
+			}
+
+			if (props.semantic === 'critical') {
+				return 'critical';
+			}
+
+			if (props.semantic === 'warning') {
+				return 'warning';
+			}
+
+			if (props.semantic === 'successful') {
+				return 'successful';
+			}
+
+			return undefined;
+		},
 		handleClose: (event?: ClickEvent<HTMLButtonElement> | void) => {
 			if (!event) return;
 
@@ -42,6 +70,13 @@ export default function DBNotification(props: DBNotificationProps) {
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
 			class={cls('db-notification', props.className)}
+			data-material={getAutoValue(state._getMaterial())}
+			data-adaptive-color={getAutoValue(state._getColor())}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			role={getNotificationRole({
 				semantic: props.semantic,
 				role: props.role,

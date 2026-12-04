@@ -1,0 +1,38 @@
+@use "@db-ux/core-foundations/build/styles/variables.adaptive" as adaptive;
+@use "../../styles/adaptive/component";
+@use "../../styles/internal/navigation-item";
+
+[data-adaptive-coloring="true"] .db-control-panel-navigation-item-group,
+.db-control-panel-navigation-item-group[data-adaptive-coloring="true"] {
+	/*
+	 * The alt state is triggered by the active item: the expand button is
+	 * transparent at rest (via the `transparent` material) and hovers with its
+	 * own tokens.
+	 */
+	.db-control-panel-navigation-item-group-expand-button {
+		@extend %adaptive-coloring-own-interactive-container;
+	}
+
+	// A group with an active item uses the alt-state tokens, like a selected tab.
+	@include navigation-item.active-navigation-item {
+		> .db-control-panel-navigation-item-group-expand-button {
+			@extend %adaptive-coloring-alt-state-interactive-container;
+		}
+	}
+
+	.db-control-panel-navigation-item-group-menu {
+		@extend %adaptive-coloring-container;
+	}
+
+	.db-control-panel-navigation-item-group-back-button {
+		@extend %adaptive-coloring-container;
+
+		span {
+			color: adaptive.$db-text-default;
+		}
+	}
+
+	&[aria-disabled="true"] {
+		@extend %disabled;
+	}
+}

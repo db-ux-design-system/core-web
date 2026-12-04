@@ -17,13 +17,43 @@ export default function LinkWrapperShowcase(props: Props) {
 		if (typeof window !== 'undefined') {
 			const hash = window.location.hash;
 			const basePath = hash.includes('?') ? hash.split('?')[0] : hash;
-			return `${basePath}?page=${getPage()}`;
+			const queryString = hash.includes('?') ? hash.split('?')[1] : '';
+			/*
+			 * Keep the current settings (coloring, density, color, ...), so the
+			 * example opens in the same mode - an adaptive-only example would
+			 * be hidden otherwise.
+			 */
+			const params = new URLSearchParams(
+				queryString || window.location.search
+			);
+			params.set('page', getPage() ?? '');
+			return `${basePath}?${params.toString()}`;
 		}
 
 		return '';
 	}
 
 	const [pageParam, setPageParam] = useState<string | null>(null);
+	const [href, setHref] = useState<string>('');
+
+	/*
+	 * The showcases write their settings (coloring, density, ...) into the URL
+	 * after this example rendered and without re-rendering it, so a href
+	 * computed while rendering would be stale. Refresh it right before the link
+	 * is used (pointer over the example, or a key press inside it) and also
+	 * write it to the anchor directly, as some frameworks re-render too late
+	 * for the following click.
+	 */
+	function updateHref(event?: any) {
+		const nextHref = getHref();
+		setHref(nextHref);
+		if (pageParam === null) {
+			const link = event?.currentTarget?.querySelector?.('a.db-link');
+			if (link) {
+				link.setAttribute('href', nextHref);
+			}
+		}
+	}
 
 	onMount(() => {
 		if (typeof window !== 'undefined') {
@@ -43,6 +73,7 @@ export default function LinkWrapperShowcase(props: Props) {
 					: null;
 
 				setPageParam(normalizedPage);
+				setHref(getHref());
 			}, 1);
 		}
 	});
@@ -50,14 +81,17 @@ export default function LinkWrapperShowcase(props: Props) {
 	return (
 		<Fragment>
 			<Show when={pageParam === null || pageParam === getPage()}>
-				<div data-example={getPage()}>
+				<div
+					data-example={getPage()}
+					onMouseOver={(event) => updateHref(event)}
+					onKeyDown={(event) => updateHref(event)}>
 					<Show when={pageParam === null}>
 						<DBDivider></DBDivider>
 						<DBLink
 							content="external"
 							class="link-headline"
 							target="_blank"
-							href={getHref()}>
+							href={href}>
 							{props.exampleName}
 						</DBLink>
 					</Show>

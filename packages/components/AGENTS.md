@@ -505,10 +505,335 @@ This keeps id logic in one place, avoids drift between the `id` and its `htmlFor
 6. **Check `src/styles/internal/` first** before writing new SCSS — the style may already exist as a shared internal mixin/placeholder (see Shared Styles section below)
 7. Edit the `.scss` for style changes
 8. Add or update examples in `src/components/[name]/examples/`
-9. Run `pnpm run build` to verify
-10. Add a changeset for `@db-ux/core-components` **and** all four framework output packages — always all five, whether SCSS, `model.ts` or the template changed (see Changeset Rules below)
+9. **Alt state:** if the component (new or changed) renders `data-alt-state-*` or changes its alt-state trigger or defaults, add or update its entry in `storybooks/_shared/overview/alt-state-triggers.json` (the "Adaptive coloring" section of the Storybook overview page) and the component tables in `docs/adaptive-coloring-alt-state.md`; remove the entry when the alt state is removed (see "Alt state: hover and checked / active" below)
+10. Run `pnpm run build` to verify
+11. Add a changeset for `@db-ux/core-components` **and** all four framework output packages — always all five, whether SCSS, `model.ts` or the template changed (see Changeset Rules below)
+
+> **⚠️ Always keep imports in sync with the symbols you use.** When you add a
+> type to a Props/State intersection in `model.ts`, add a store method, or
+> reference a type/value in a `.lite.tsx` (e.g. `MaterialProps`, `MaterialState`,
+> `ColorState`, `MaterialType`, `ColorType`, `onMount`, `onUpdate`,
+> `MutationObserver`), **add the matching `import` in the same edit** — and
+> conversely remove imports that are no longer used. A type referenced but not
+> imported compiles to a `Cannot find name` / `is not defined` error that only
+> surfaces at build time. After editing any `.ts`/`.tsx` file, re-read its import
+> block and confirm every newly used symbol is imported and every removed symbol
+> is dropped. Shared types come from `../../shared/model`; Mitosis lifecycle/
+> store helpers from `@builder.io/mitosis`.
 
 **Do NOT manually edit showcase files** — they are generated from examples via Mitosis.
+
+### Every component must expose `material`, `color`, `vibrantContent` and `emphasis`
+
+Every component — not just the obviously "colored" ones — **must** accept a
+`material`, a `color`, a `vibrantContent` and an `emphasis` prop so a consumer
+can opt it into adaptive coloring. These come from the shared `MaterialProps`
+type; do not redeclare them per component (text-only components pick
+`Pick<MaterialProps, 'color' | 'vibrantContent' | 'emphasis'>`; `DBBadge`,
+`DBTag`, `DBDivider` and `DBTooltip` use `Omit<MaterialProps, 'emphasis'>`
+because they keep their own `emphasis` prop with `weak` / `strong`).
+
+All of them accept `auto`: the component renders **no** attribute and takes
+the value of the surrounding element. Never render `data-material="auto"` —
+the generated theme selects on the presence of the attributes. Wrap every
+binding in `getAutoValue(...)` (`getAutoBooleanAsString(...)` for the
+booleans).
+
+Wire them in every component:
+
+1. **`model.ts`** — intersect the props with `MaterialProps`. A component on the
+   adaptive `size` scale uses `AdaptiveDefaultProps` (which already bundles
+   `MaterialProps`) instead of adding `MaterialProps` directly — do not add both.
+
+    ```ts
+    export type DBExampleProps = DBExampleDefaultProps &
+    	GlobalProps &
+    	MaterialProps;
+    ```
+
+2. **`.lite.tsx`** — bind the props on the element carrying the `_ref` (the root):
+
+    ```tsx
+    data-material={getAutoValue(props.material)}
+    data-adaptive-color={getAutoValue(props.color)}
+    data-vibrant-content={getAutoBooleanAsString(props.vibrantContent, 'vibrantContent')}
+    data-emphasis={getAutoValue(props.emphasis)}
+    ```
+
+#### Alt state: hover and checked / active
+
+The full rules (also for hand-written markup) are in
+[`docs/adaptive-coloring-alt-state.md`](docs/adaptive-coloring-alt-state.md).
+The trigger per component is listed in
+[`storybooks/_shared/overview/alt-state-triggers.json`](../../storybooks/_shared/overview/alt-state-triggers.json),
+which writes the "Adaptive coloring" section of the Storybook overview pages.
+Update both when a component gets an alt state or changes its trigger or
+defaults. In the `.lite.tsx`, keep the adaptive attributes together: the modes
+first (`data-material`, `data-adaptive-color`, `data-vibrant-content`,
+`data-emphasis`), then the alt state in the same order. Comments between JSX
+attributes break the Mitosis output (`/* */` and `//` alike; `{/* */}` is no
+valid JSX there).
+
+The `--db-alt-state-*` tokens come from `data-alt-state-material`,
+`data-alt-state-adaptive-color`, `data-alt-state-emphasis` and
+`data-alt-state-vibrant-content` (`AltStateMaterialProps`). The theme resolves
+them **only** against `data-alt-state-material` (no fallback to
+`data-material`; an alt-state color alone uses `filled-1`).
+
+- **Non-interactive** elements only use the 4 modes. They may use the alt state
+  for a permanent second surface (current breadcrumb, table sub-headers).
+- **Every interactive element has exactly one trigger:**
+    - **`:hover`** (button, custom-button button/link, link, interactive card,
+      accordion(-item), input, textarea): the hover switches to the alt-state
+      material and color, but only when the element itself carries alt-state
+      attributes (`$alt-state-attributes`, `interactive-hover-colors`, for the
+      value fields `field-hover-colors`); otherwise it hovers with its own
+      `-hovered` tokens. A read-only input / textarea uses no alt state: a
+      transparent background, no hover and only the divider on the
+      inline-start (`field-materials(..., $read-only: true)`). These components render no alt
+      state by default; `getAltStateMaterial` (`src/utils`) defaults
+      `altStateMaterial` to the own material as soon as `altStateColor` /
+      `altStateVibrantContent` is set. `DBLink` always has an alt state
+      (`informational`, `primary` for brand, `altStateVibrantContent`), its
+      `altStateMaterial` defaults to the `material` prop.
+    - **`:checked` / active** (tab item, navigation items, breadcrumb item,
+      interactive table row, tag, custom-button toggle, custom-select option,
+      checkbox, radio, switch): the hover always stays on the own tokens
+      (`%adaptive-coloring-own-interactive-container`), the checked / active
+      state uses `%adaptive-coloring-alt-state-(interactive-)container`. They
+      always render an alt-state material (own material, `DBTabs`
+      `transparent`, or a checked material).
+- Only the checked / active state applies the alt-state emphasis (`high` =
+  bold, `alt-state-emphasis` mixin); a bold hover would shift the text.
+- The tab items inherit the alt state of `DBTabs` (they are `auto`),
+  `DBTabItem` defaults to `altStateEmphasis="high"`.
+
+#### Adaptive-only examples
+
+Examples whose `exampleName` starts with "Adaptive" (`data-example="adaptive+…"`)
+are hidden by `showcases/showcase-styles.css` unless the showcase runs in an
+adaptive coloring mode. Standalone components (button, link, infotext, badge,
+tag, form controls, heading, paragraph, ...) have an "Adaptive Emphasis"
+example (`examples/adaptive-emphasis.example.lite.tsx`: auto / low / high);
+layout and container components (card, drawer, dialog, shell, ...) have none,
+the content emphasis is not meant for them. Components
+with an "Adaptive Matrix" render it twice (`vibrantContent` auto and `true`, via
+`AdaptiveMatrixProps` from `shared/examples`). No `false` matrix: none of the
+matrix components is tinted by default, so it would equal the auto one.
+
+#### Disabled: `data-disabled="true"`
+
+The disabled look is a theme mode, separate from the behavior. Every component
+with a `disabled` prop keeps the native `disabled` / `aria-disabled` for the
+behavior and renders `data-disabled="true"` on its root while it is set (only
+then: `data-disabled="false"` is the opt-out, which `DBTooltip` always
+renders so it stays readable inside a disabled element). The generated theme
+points the regular tokens of the disabled element and everything inside it to
+the precomputed `--db-text-disabled` / `--db-bg-disabled` tokens (32%; icons
+use the disabled text, the border the 16% decorative border), so slotted
+content needs no own selectors. There is no `--db-adaptive-transparency`
+anymore.
+
+- `%disabled` (`styles/adaptive/_component.scss`) resets the legacy `opacity`
+  and applies the same remap (`disabled-tokens` mixin) for an element that is
+  only disabled natively (custom-button toggle, form-field wrappers via
+  `:has(:disabled)`, the internal pagination buttons). Extend it in the
+  adaptive SCSS wherever the base fades a disabled element with `opacity`,
+  also on inner elements (e.g. the `<details>` of an accordion item).
+- A new component with a `disabled` prop renders `data-disabled` on its root
+  the same way: `data-disabled={getBoolean(props.disabled, 'disabled') ? 'true' : undefined}`.
+
+#### Material inheritance when components are nested
+
+The adaptive tokens are inherited: an element with `data-material` /
+`data-adaptive-color` / `data-vibrant-content` / `data-emphasis` (or the
+alt-state attributes) puts **everything inside it** into that scope, including
+slotted content and nested components with `auto`. This has caused bugs every
+time components are stacked (accordion content became `transparent`, the
+labels of checkbox / radio / switch sat in the `inverted` / `vibrant` alt
+state, dividers vanished on transparent surfaces). Check it for every new or
+changed component:
+
+- **Set a material only on the element that paints the surface**, never on a
+  wrapper that also holds slotted content, unless that content is meant to sit
+  on the surface (a card and its content). Put it on the part instead: the
+  accordion `summary` (divider) or item (card), the `<input>` of a check
+  element, the field of a form component.
+- **Alt state on the control, not on the wrapper:** the alt-state tokens
+  of a checked / active state belong on the element that shows it, so labels
+  and slots keep the own tokens.
+- **A nested surface sets its own material** when it must not take the
+  surrounding one (e.g. the `custom-select` dropdown sets `filled-1`, a
+  tooltip renders `data-disabled="false"` inside a disabled element).
+- **No token that is 0% in some materials for content.** Decorative borders
+  of the transparent materials are 0%; content such as dividers uses the text
+  color mix instead (see below).
+- Test the component inside other components (card, accordion, dialog, form
+  fields with slots) and in the adaptive matrix, not only on its own.
+
+#### Borders: decorative everywhere, regular only for validation
+
+All components use the decorative border (`--db-border-decorative`, 16%;
+the alt-state surfaces `--db-alt-state-border-decorative`): the container
+placeholders in `styles/adaptive/_component.scss` (card, dialog, popover,
+tooltip, notification, badge, tag, button, accordion item, navigation
+items, ...) and the form controls (input, textarea, select, custom-select
+field, checkbox, radio, switch, `styles/adaptive/_form-components.scss`),
+also on hover and active: the hover changes the background, the decorative
+border has no hovered variant. Exceptions:
+
+- A valid / invalid form control uses `--db-border-default`: only that
+  border is tinted (red / green) by vibrant content.
+- A checked checkbox / switch / radio paints its border in the alt-state
+  background (one filled control).
+
+#### Dividers and the accordion material
+
+- `helpers.divider()` (foundations) draws the divider in the text color at
+  16% (`color-mix(in srgb, var(--db-text-default) 16%, transparent)`), in
+  high contrast with `--db-border-decorative`. It must not use
+  `--db-border-decorative` directly: the transparent materials have a 0%
+  decorative border (their surface has no frame), but a divider on them must
+  stay visible. Legacy falls back to `--db-divider-legacy-color`, because the
+  `color-mix()` is invalid without `--db-text-default`.
+- `DBAccordion` renders no default material on its root, so the item content
+  stays on the surrounding material. `_syncItemMaterials` sets the variant
+  material on the items instead: `filled-1` on the item (`li`) for `card`
+  (the whole card), `transparent` on the `summary` for `divider`. An item
+  with an own `material` keeps it. Hand-written markup sets the attributes
+  itself.
+
+#### `showIndicator`
+
+`DBTabItem`, `DBNavigationItem`, `DBControlPanelNavigationItem` and
+`DBControlPanelNavigationItemGroup` take `ShowIndicatorProps` (default `true`),
+rendered as `data-show-indicator`. `%indicator` (and `%navigation-item` for
+the `> a` / expand-button indicators) hide the `::after` for `"false"`.
+
+#### `vibrantContent`: tinted text, icons and borders
+
+`data-vibrant-content="true"` makes the generated theme overwrite
+`--db-text-*`, `--db-visual-*` and `--db-border-default` (plus the tinted
+`--db-border-hovered`) with the
+tinted colors of the current material and color (neutral colors and high
+contrast are not tinted). There are no `-vibrant` role tokens: **never style a
+part with a tinted color in SCSS — set the attribute instead.**
+`[data-emphasis="low"]` wins over it with precomputed low-emphasis colors.
+
+`--db-text-hovered` is the text on a **hovered background**: wherever a
+component switches its background to `$db-bg-hovered`, it also sets
+`color: adaptive.$db-text-hovered` (`%adaptive-coloring-interactive-container`
+does both, with the alt-state tokens). It only differs from `--db-text-default`
+with vibrant content. The `-hovered` tokens are reserved for a hovered
+background: a text-only element without one (`%adaptive-coloring-interactive-text`,
+e.g. a link) switches to `--db-alt-state-text-default` on hover / active
+(`interactive-text-hover-color` mixin). The adaptive link (all variants, also
+inside a notification) hides the shared underline of `%db-default-link` with
+`text-decoration-color: transparent` and fades it in on hover
+(`%adaptive-coloring-link`); the inline variant also thickens it to 2px.
+`text-decoration-line` is discrete, so toggling it cannot transition.
+
+A component that should be tinted by default (or in some states) derives the
+attribute in a `_getVibrantContent` store method (`VibrantContentState`); an
+explicit `vibrantContent` prop always wins:
+
+```tsx
+_getVibrantContent: () => {
+	if (props.vibrantContent !== undefined) {
+		return getBooleanAsString(props.vibrantContent, "vibrantContent");
+	}
+
+	return props.variant === "brand" ? "true" : undefined;
+};
+```
+
+Current defaults: `true` for `infotext` and `loading-indicator`; `link` with
+`variant="brand"`; `divider` with `emphasis="strong"`; `table-row` with
+`subHeaderEmphasis="weak"`; `custom-select-list-item` group titles; and the value
+fields (`input`, `textarea`, `select`, `custom-select`) while they have a
+validation state (the same condition that colors them green / red). The check
+elements (`checkbox`, `radio`, `switch`) render the modes and the alt state on
+the `<input>`, not the root, so the label and slotted content never sit in the
+alt-state scope. The label gets `outlined` (`_getLabelMaterial`) plus the
+color (`_getColor`) and `_getVibrantContent` of the input. A validation state
+tints the label and the unchecked control (`_getVibrantContent`: the regular
+border of a color is its max-contrast color, only the tinted border is
+red / green) and shows the checked control in the vibrant alt state
+(`_getAltStateMaterial` = `vibrant` instead of the default `inverted`, the
+validation wins over `altStateMaterial`; `_getAltStateVibrantContent` =
+`"false"`). This is the CSS equivalent of switching the input to
+`material="vibrant"` + `vibrant-content="false"` on `:checked`, without
+tracking the checked state in JavaScript. All form components fall back
+to the `outlined` material on the field (`props.material ?? 'outlined'`; for
+`custom-select` on the root, its dropdown sets `filled-1`), the floating label
+of the value fields too. A value field (`input`, `textarea`, `select`,
+`custom-select`) with a validation state switches to `filled-1`
+(`_getMaterial`, the validation wins over `material`), like the check
+elements switch their alt state to `vibrant`. The attribute tints the whole element,
+so a component that only needs a tinted part (e.g. the `notification` icon)
+does not set it by default.
+
+**Only add a `_getMaterial` / `_getColor` store method (and the matching
+`MaterialState` / `ColorState` on the state type) when the component actually
+derives the value** — i.e. it needs a default or maps another prop onto it.
+A pure passthrough does not need a getter; binding `props.material` /
+`props.color` directly is clearer and avoids a no-op store method. Example where
+a getter _is_ warranted — `card` maps `elevationLevel` onto the material:
+
+```tsx
+_getMaterial: (): MaterialType | undefined => {
+	if (props.material) return props.material;
+	if (props.elevationLevel === "2") return "filled-2";
+	if (props.elevationLevel === "3") return "filled-3";
+	return "filled-1";
+};
+```
+
+```tsx
+data-material={state._getMaterial()}
+```
+
+`card` still binds `data-adaptive-color={props.color}` directly, because it does
+not derive the color — so it carries `MaterialState` but not `ColorState`.
+
+The scaffold produced by `pnpm run generate:component` wires the direct
+passthrough form (no getters). The adaptive SCSS (`<name>.adaptive.scss`, gated
+by `[data-adaptive-coloring="true"]`) then reads the resulting `--db-*` tokens.
+
+#### Prefer the adaptive SCSS variables over bare `var(--db-*)`
+
+Adaptive `--db-*` tokens are also exposed as Sass variables in
+[`packages/foundations/scss/_variables.adaptive.scss`](../foundations/scss/_variables.adaptive.scss)
+(`$db-bg-default`, `$db-text-default`, `$db-border-default`, the `$db-alt-state-*`
+variants, etc.). In adaptive SCSS, **reference the Sass variable, not a bare
+`var(--db-*)` string**, whenever the value is used on its own:
+
+```scss
+@use "@db-ux/core-foundations/build/styles/variables.adaptive" as adaptive;
+
+.db-example {
+	// a value used on its own -> use the Sass variable
+	color: adaptive.$db-text-default;
+	background-color: adaptive.$db-bg-default;
+}
+```
+
+The **only** time a raw `var(--db-*)` is correct is when the token is **not used
+on its own** — i.e. it is wrapped inside another expression such as another
+`var()` fallback, a `color-mix()`, or a `linear-gradient()`:
+
+```scss
+// wrapped inside another var() fallback -> keep the raw custom property
+--db-icon-color: var(--db-pride-red, var(--db-visual-default));
+
+// composed inside color-mix / gradients -> keep the raw custom property
+background: color-mix(in srgb, var(--db-bg-default) 50%, transparent);
+```
+
+Rule of thumb: if you would write exactly `property: var(--db-x);`, write
+`property: adaptive.$db-x;` instead. Only drop to the raw `var(--db-x)` when it
+is nested in a larger value. Prefer the Sass variable for sharability and so a
+token rename surfaces as a Sass compile error rather than a silent typo.
 
 ### Sub-Components
 
@@ -776,9 +1101,46 @@ Before writing new SCSS for a component, **always check `src/styles/internal/`**
 | `_custom-elements.scss`   | Custom element host/shadow styles                                                                                                                                                                      |
 | `_component.scss`         | Base component resets and defaults                                                                                                                                                                     |
 | `_indicator.scss`         | Indicator animation                                                                                                                                                                                    |
-| `_scrollbar.scss`         | Scrollbar styling                                                                                                                                                                                      |
+| `_scrollbar.scss`         | Scrollbar styling + the shared **overflow-scroll-button** pattern (see below)                                                                                                                          |
 
 If a new component visually resembles an existing one (e.g. looks like a ghost button, a form field, or a tag), **use the shared internal styles** rather than duplicating the CSS. If a pattern appears in multiple components but has no shared file yet, **create a new `_[pattern].scss`** in `src/styles/internal/` and refactor the existing components to use it.
+
+### Overflow scroll buttons (always share the pattern)
+
+Any horizontally scrolling list that shows "scroll left / right" buttons over its
+edges (`DBTabs` arrow mode, `DBControlPanelNavigation`) **must** use the shared
+pattern in [`_scrollbar.scss`](src/styles/internal/_scrollbar.scss) — do not
+hand-roll per-component button backgrounds. The pattern keeps the buttons from
+letting the scrolling content show through, and makes the backing follow
+adaptive coloring automatically.
+
+Each button is wrapped in a positioned **container** div that carries the opaque
+background. The wrapper (rather than a backing on the button's own `::before`) is
+required because an adaptive consumer may set the button material to
+`transparent`, which would make `--db-bg-default` transparent on the button
+element itself — the container has no material, so it keeps the ambient surface.
+
+**Markup (`.lite.tsx`):** for each side render a wrapper div around a `DBButton`:
+
+- wrapper `class="overflow-scroll-left-button-container"` /
+  `"overflow-scroll-right-button-container"`,
+- button `class="overflow-scroll-left-button"` / `"overflow-scroll-right-button"`,
+  `noText`, chevron via `icon` (leading), e.g. `icon="chevron_left"`.
+
+**Styling (`.scss`):** on the positioned, non-scrolling element that holds the
+containers, `@include scrollbar.set-overflow-scroll-buttons;`. It positions both
+containers and gives them an opaque `background-color: var(--db-bg-default,
+<legacy level-1>)`. Tune placement with `--db-overflow-scroll-button-inset-block`
+/ `--db-overflow-scroll-button-inset-inline-start`; layer component-specific
+sizing on the `.overflow-scroll-*-button-container` (position/size) or
+`.overflow-scroll-*-button` (button-internal) selectors after the include.
+
+**Adaptive:** because the container background already uses
+`var(--db-bg-default, …)`, the `*.adaptive.scss` needs **no** re-point for the
+buttons — only for unrelated chrome (e.g. the tab track line).
+
+The mixin also owns the RTL chevron flip (via `--db-icon`), so a consumer never
+writes a per-side `:dir(rtl)` swap itself.
 
 ## Shared Utils (`src/utils/dialog/`)
 
@@ -881,6 +1243,9 @@ Before adding a new prop to a component's `model.ts`, **always check `src/shared
 - `ShowIconProps` / `ShowIconLeadingProps` / `ShowIconTrailingProps` — icon visibility toggles
 - `SpacingProps` / `MarginProps` / `GapSpacingProps` — spacing and gap
 - `SizeProps` — `size` (small, medium)
+- `MaterialProps` — `material`, `color`, `vibrantContent` and `emphasis`; **required on every component** (see "Every component must expose `material`, `color`, `vibrantContent` and `emphasis`" above).
+- `AltStateMaterialProps` — `altStateMaterial`, `altStateColor`, `altStateVibrantContent` (hover and checked / active state) and `altStateEmphasis` (checked / active state only)
+- `ShowIndicatorProps` — `showIndicator` (active-item indicator) `AdaptiveDefaultProps` bundles these with the adaptive `size` scale.
 - `EmphasisProps` — `emphasis` (weak, strong)
 - `OrientationProps` — `orientation` (horizontal, vertical)
 - `WidthProps` / `ContainerWidthProps` — width variants

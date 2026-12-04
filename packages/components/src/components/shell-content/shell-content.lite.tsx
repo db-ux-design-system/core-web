@@ -5,7 +5,7 @@ import {
 	useRef
 } from '@builder.io/mitosis';
 import { MAIN_CONTENT_ID } from '../../shared/constants';
-import { cls } from '../../utils';
+import { cls, getAutoBooleanAsString, getAutoValue } from '../../utils';
 import { DBShellContentProps } from './model';
 
 useMetadata({});
@@ -22,6 +22,13 @@ export default function DBShellContent(props: DBShellContentProps) {
 		<div
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			class={cls('db-shell-content', props.className)}
 			data-variant={props.variant}>
 			<Slot name="startSlot" />

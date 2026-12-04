@@ -1,7 +1,9 @@
 import type {
 	AlignmentType,
+	AltStateMaterialProps,
 	GlobalProps,
 	InitializedState,
+	MaterialProps,
 	OrientationProps,
 	WidthType
 } from '../../shared/model';
@@ -113,6 +115,8 @@ export type DBTabsEventProps = {
 
 export type DBTabsProps = DBTabsDefaultProps &
 	GlobalProps &
+	MaterialProps &
+	AltStateMaterialProps &
 	OrientationProps &
 	TabItemAlignmentProps &
 	DBTabsEventProps;

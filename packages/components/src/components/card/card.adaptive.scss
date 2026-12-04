@@ -1,0 +1,25 @@
+@use "@db-ux/core-foundations/build/styles/helpers";
+@use "../../styles/adaptive/component";
+
+[data-adaptive-coloring="true"] .db-card,
+.db-card[data-adaptive-coloring="true"] {
+	@extend %adaptive-coloring-container;
+
+	/*
+	 * Triggers the alt state with the hover: own tokens, or the alt-state
+	 * tokens when the card carries an alt state.
+	 */
+	&[data-behavior="interactive"] {
+		@include component.interactive-transition;
+
+		@include helpers.not-disabled {
+			@include helpers.hover {
+				@include component.interactive-hover-colors;
+			}
+
+			@include helpers.active {
+				@include component.interactive-hover-colors;
+			}
+		}
+	}
+}

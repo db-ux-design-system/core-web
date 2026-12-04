@@ -8,7 +8,13 @@ import {
 	useTarget
 } from '@builder.io/mitosis';
 import { ChangeEvent } from '../../shared/model';
-import { cls, getBoolean, getBooleanAsString } from '../../utils';
+import {
+	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBoolean,
+	getBooleanAsString
+} from '../../utils';
 import {
 	handleFrameworkEventAngular,
 	handleFrameworkEventVue
@@ -59,6 +65,17 @@ export default function DBCustomSelectListItem(
 				return getBoolean(props.checked, 'checked')
 					? 'check'
 					: 'x_placeholder';
+			},
+			_getVibrantContent: () => {
+				if (props.vibrantContent !== undefined) {
+					return getAutoBooleanAsString(
+						props.vibrantContent,
+						'vibrantContent'
+					);
+				}
+
+				// A group title uses the tinted text color.
+				return props.isGroupTitle ? 'true' : undefined;
 			}
 		});
 
@@ -72,6 +89,13 @@ export default function DBCustomSelectListItem(
 		<li
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={state._getVibrantContent()}
+			data-emphasis={getAutoValue(props.emphasis)}
+			data-disabled={
+				getBoolean(props.disabled, 'disabled') ? 'true' : undefined
+			}
 			class={cls('db-custom-select-list-item', props.className, {
 				'db-checkbox': props.type === 'checkbox' && !props.isGroupTitle,
 				'db-radio': props.type !== 'checkbox' && !props.isGroupTitle
@@ -79,7 +103,11 @@ export default function DBCustomSelectListItem(
 			data-divider={getBooleanAsString(state.hasDivider, 'hasDivider')}>
 			<Show
 				when={!props.isGroupTitle}
-				else={<span>{props.groupTitle}</span>}>
+				else={
+					<span class="db-custom-select-list-item-group-title">
+						{props.groupTitle}
+					</span>
+				}>
 				<label
 					data-icon={
 						props.type !== 'checkbox' && props.icon
@@ -89,6 +117,10 @@ export default function DBCustomSelectListItem(
 					data-show-icon={getBooleanAsString(
 						props.showIcon,
 						'showIcon'
+					)}
+					data-material="filled-1"
+					data-alt-state-material={getAutoValue(
+						props.type === 'checkbox' ? 'inverted' : 'filled-1'
 					)}
 					data-icon-trailing={state.getIconTrailing()}>
 					<input

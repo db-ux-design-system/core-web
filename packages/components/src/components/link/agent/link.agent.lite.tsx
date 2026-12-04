@@ -32,8 +32,8 @@ export default function Link() {
 			</DBLink>
 
 			<h2>6. Link Variants</h2>
-			<DBLink href="https://example.com" variant="adaptive">
-				Adaptive Variant
+			<DBLink href="https://example.com" variant="auto">
+				Auto Variant
 			</DBLink>
 			<DBLink href="https://example.com" variant="brand">
 				Brand Variant

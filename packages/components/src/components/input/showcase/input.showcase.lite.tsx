@@ -1,6 +1,8 @@
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
+import InputAdaptiveEmphasis from '../examples/adaptive-emphasis.example.lite';
+import InputAdaptiveMatrix from '../examples/adaptive-matrix.example.lite';
 import InputDatalistTypeaheadExamples from '../examples/datalist-typeahead-examples.example.lite';
 import InputDensity from '../examples/density.example.lite';
 import InputDisabled from '../examples/disabled.example.lite';
@@ -117,6 +119,21 @@ export default function InputShowcase() {
 			<LinkWrapperShowcase exampleName="Interaction">
 				<CardWrapperShowcase>
 					<InputInteraction />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Matrix">
+				<CardWrapperShowcase>
+					<InputAdaptiveMatrix />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Matrix Vibrant Content">
+				<CardWrapperShowcase>
+					<InputAdaptiveMatrix vibrantContent={true} />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Emphasis">
+				<CardWrapperShowcase>
+					<InputAdaptiveEmphasis />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

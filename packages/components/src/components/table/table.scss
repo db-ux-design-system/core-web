@@ -1,5 +1,4 @@
 @use "@db-ux/core-foundations/build/styles/variables";
-@use "@db-ux/core-foundations/build/styles/colors";
 @use "@db-ux/core-foundations/build/styles/fonts";
 @use "@db-ux/core-foundations/build/styles/helpers";
 @use "@db-ux/core-foundations/build/styles/screen-sizes";
@@ -26,7 +25,8 @@
 	&[data-divider="vertical"] {
 		:is(td, th)::before {
 			padding-inline-end: #{$inline};
-			border-inline-end: component.$component-border;
+
+			@include component.component-border-structure(inline-end);
 		}
 	}
 }
@@ -82,7 +82,7 @@
 %divider {
 	&:is([data-divider="none"], [data-divider="vertical"]) {
 		table {
-			border-block-end: component.$component-border;
+			@include component.component-border-structure(block-end);
 		}
 	}
 
@@ -96,11 +96,9 @@
 							:last-child
 						)
 						:is(td, th) {
-						// The fallback is the component border token; the list layout switches it off
-						// stylelint-disable-next-line db-ux/use-border-width, db-ux/use-border-color
-						border-inline-end: var(
-							--db-table-divider-inline-end,
-							#{component.$component-border}
+						@include component.component-border-structure-var(
+							inline-end,
+							--db-table-divider-inline-end
 						);
 					}
 				}
@@ -111,7 +109,7 @@
 		&[data-divider="both"],
 		&[data-divider="horizontal"] {
 			tr {
-				border-block-end: component.$component-border;
+				@include component.component-border-structure(block-end);
 			}
 		}
 	}
@@ -180,10 +178,16 @@
 	}
 }
 
-// Same declarations as %default-card, as mixin to be usable inside @container
+// Same declarations as %default-card, as mixin to be usable inside @container.
+// Structure only, the border color comes from the coloring layers.
 @mixin table-card {
-	// stylelint-disable-next-line db-ux/use-border-width, db-ux/use-border-color
-	border: component.$component-border;
+	@include component.component-border-structure(
+		block-start,
+		block-end,
+		inline-start,
+		inline-end
+	);
+
 	// stylelint-disable-next-line db-ux/use-border-radius
 	border-radius: var(
 		--default-card-border-radius,
@@ -229,53 +233,36 @@
 	&:not([data-variant]),
 	&[data-variant="flat"],
 	&[data-variant="zebra"] {
-		table {
-			background-color: colors.$db-adaptive-bg-basic-level-1-default;
-		}
-
 		thead {
-			border-block-start: component.$component-border;
+			@include component.component-border-structure(block-start);
 		}
 
+		/*
+		 * The inline frame sits on the first and last cell instead of the
+		 * table, so the list layout can switch it off.
+		 */
 		tr {
 			> :is(td, th):last-child,
 			> :is(db-table-header-cell, db-table-data-cell):last-child
 				> :is(td, th) {
-				// The fallback is the component border token; the list layout switches it off
-				// stylelint-disable-next-line db-ux/use-border-width, db-ux/use-border-color
-				border-inline-end: var(
-					--db-table-divider-inline-end,
-					#{component.$component-border}
+				@include component.component-border-structure-var(
+					inline-end,
+					--db-table-divider-inline-end
 				);
 			}
 
 			> :is(td, th):first-child,
 			> :is(db-table-header-cell, db-table-data-cell):first-child
 				> :is(td, th) {
-				// The fallback is the component border token; the list layout switches it off
-				// stylelint-disable-next-line db-ux/use-border-width, db-ux/use-border-color
-				border-inline-start: var(
-					--db-table-divider-inline-start,
-					#{component.$component-border}
+				@include component.component-border-structure-var(
+					inline-start,
+					--db-table-divider-inline-start
 				);
 			}
 		}
 	}
 
 	&[data-variant="zebra"] {
-		tbody {
-			> db-table-row:nth-child(odd) > tr,
-			> tr:nth-child(odd) {
-				background-color: colors.$db-adaptive-bg-basic-level-2-default;
-			}
-		}
-
-		thead {
-			tr[data-sub-header-emphasis="weak"] {
-				@extend %sub-header-strong;
-			}
-		}
-
 		// Expandable row: the details content is a grid item of the row,
 		// a transparent background shows the zebra color of its own row.
 		:is(tfoot, tbody) :is(td, th) > details::details-content {
@@ -398,9 +385,14 @@
 
 					// The spaced variant makes a header row transparent, but the
 					// toolbar is shown as a card like the rows below it
+					// (surface and border colors: see the coloring layers)
 					&:not([data-sub-header-emphasis]) {
-						background-color: colors.$db-adaptive-bg-basic-level-1-default;
-						border-color: colors.$db-adaptive-on-bg-basic-emphasis-60-default;
+						@include component.component-border-structure(
+							block-start,
+							block-end,
+							inline-start,
+							inline-end
+						);
 					}
 				}
 
@@ -425,7 +417,9 @@
 							:last-child
 						)
 						> :is(td, th) {
-						border-block-end: component.$component-border;
+						@include component.component-border-structure(
+							block-end
+						);
 					}
 				}
 
@@ -449,9 +443,6 @@
 			position: sticky;
 			inset-block-start: calc(-1 * #{variables.$db-border-width-xs});
 			z-index: 4;
-
-			// Background needed so underlying elements don't show through when scrolling
-			background-color: colors.$db-adaptive-bg-basic-level-1-default;
 		}
 
 		&[data-variant="spaced"] {
@@ -469,8 +460,8 @@
 				position: sticky;
 				inset-inline-start: calc(-1 * #{variables.$db-border-width-xs});
 				z-index: 3;
-				border-inline-end: component.$component-border;
-				background-color: colors.$db-adaptive-bg-basic-level-1-default;
+
+				@include component.component-border-structure(inline-end);
 			}
 		}
 
@@ -540,6 +531,9 @@
 			grid-column: 1 / -1;
 			padding: variables.$db-spacing-fixed-xs
 				variables.$db-spacing-fixed-sm;
+
+			@include component.component-border-structure(block-start);
+
 			font-weight: bold;
 			text-align: start;
 		}

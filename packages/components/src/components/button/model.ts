@@ -1,17 +1,25 @@
-import type { LooseAutocomplete } from '@db-ux/core-foundations';
+import { LooseAutocomplete } from '@db-ux/core-foundations';
 import type {
+	AltStateColorState,
+	AltStateMaterialProps,
+	AltStateMaterialState,
 	ClickEventProps,
+	ColorState,
+	EndSlotProps,
 	GlobalProps,
 	GlobalState,
 	IconLeadingProps,
 	IconProps,
 	IconTrailingProps,
 	LinkTargetType,
+	MaterialProps,
+	MaterialState,
 	NoTextProps,
 	ShowIconLeadingProps,
 	ShowIconProps,
 	ShowIconTrailingProps,
 	SizeProps,
+	StartSlotProps,
 	TextProps,
 	WidthProps,
 	WrapProps
@@ -21,7 +29,8 @@ export const ButtonVariantList = [
 	'outlined',
 	'brand',
 	'filled',
-	'ghost'
+	'ghost',
+	'auto'
 ] as const;
 export type ButtonVariantType = (typeof ButtonVariantList)[number];
 
@@ -30,7 +39,7 @@ export type ButtonTypeType = (typeof ButtonTypeList)[number];
 
 export type DBButtonSharedProps = {
 	/**
-	 * Variant of the button. Only use one primary button as a CTA on a page; otherwise, use one of the adaptive buttons.
+	 * Variant of the button. Only use one primary button as a CTA on a page; otherwise, use one of the adaptive buttons. `auto` sets no material and takes the one of the surrounding element.
 	 */
 	variant?: ButtonVariantType | string;
 };
@@ -134,6 +143,8 @@ export type DBButtonDefaultProps = {
 export type DBButtonProps = DBButtonDefaultProps &
 	DBButtonSharedProps &
 	GlobalProps &
+	MaterialProps &
+	AltStateMaterialProps &
 	ClickEventProps<HTMLButtonElement> &
 	IconProps &
 	WidthProps &
@@ -145,10 +156,17 @@ export type DBButtonProps = DBButtonDefaultProps &
 	IconLeadingProps &
 	IconTrailingProps &
 	WrapProps &
-	NoTextProps;
+	NoTextProps &
+	EndSlotProps &
+	StartSlotProps;
 
 export type DBButtonDefaultState = {
 	getButtonType: () => ButtonTypeType;
 };
 
-export type DBButtonState = DBButtonDefaultState & GlobalState;
+export type DBButtonState = DBButtonDefaultState &
+	GlobalState &
+	MaterialState &
+	ColorState &
+	AltStateMaterialState &
+	AltStateColorState;

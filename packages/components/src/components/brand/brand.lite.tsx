@@ -6,7 +6,12 @@ import {
 	useStore
 } from '@builder.io/mitosis';
 import { DEFAULT_ICON } from '../../shared/constants';
-import { cls, getBooleanAsString } from '../../utils';
+import {
+	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBooleanAsString
+} from '../../utils';
 import { DBBrandProps, DBBrandState } from './model';
 
 useMetadata({});
@@ -25,6 +30,12 @@ export default function DBBrand(props: DBBrandProps) {
 	return (
 		<div
 			ref={_ref}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			data-icon={props.hideLogo ? 'none' : (props.icon ?? DEFAULT_ICON)}
 			data-show-icon={getBooleanAsString(props.showIcon, 'showIcon')}
 			id={props.id ?? props.propOverrides?.id}

@@ -19,10 +19,19 @@ import {
 	DEFAULT_VALID_MESSAGE,
 	DEFAULT_VALID_MESSAGE_ID_SUFFIX
 } from '../../shared/constants';
-import { ChangeEvent, InputEvent, InteractionEvent } from '../../shared/model';
+import {
+	ChangeEvent,
+	ColorType,
+	InputEvent,
+	InteractionEvent,
+	MaterialType
+} from '../../shared/model';
 import {
 	cls,
 	delay,
+	getAltStateMaterial,
+	getAutoBooleanAsString,
+	getAutoValue,
 	getBoolean,
 	getHideProp,
 	getNumber,
@@ -32,6 +41,7 @@ import {
 } from '../../utils';
 import {
 	addValueResetEventListener,
+	getValidationState,
 	handleFrameworkEventAngular,
 	handleFrameworkEventVue
 } from '../../utils/form-components';
@@ -62,6 +72,70 @@ export default function DBTextarea(props: DBTextareaProps) {
 		_value: '',
 		_voiceOverFallback: '',
 		abortController: undefined,
+		_getVibrantContent: () => {
+			if (props.vibrantContent !== undefined) {
+				return getAutoBooleanAsString(
+					props.vibrantContent,
+					'vibrantContent'
+				);
+			}
+			/* A validation state tints the field: label, border and message. */
+			const validationState = getValidationState({
+				validation: props.validation,
+				validMessage: props.validMessage,
+				element: _ref
+			});
+			return validationState === 'valid' || validationState === 'invalid'
+				? 'true'
+				: undefined;
+		},
+		_getColor: () => {
+			const validationState = getValidationState({
+				validation: props.validation,
+				validMessage: props.validMessage,
+				element: _ref
+			});
+
+			if (validationState === 'valid') {
+				return 'successful';
+			}
+
+			if (validationState === 'invalid') {
+				return 'critical';
+			}
+
+			if (props.color) {
+				return props.color;
+			}
+
+			return undefined;
+		},
+		_getLabelColor: (): ColorType | undefined => {
+			return props.variant === 'floating' ? state._getColor() : 'neutral';
+		},
+		/*
+		 * The field material: `filled-1` with a validation state (like the
+		 * vibrant alt state of the check elements; it wins over `material`),
+		 * otherwise `material` or `outlined`.
+		 */
+		_getMaterial: (): MaterialType | undefined => {
+			const validationState = getValidationState({
+				validation: props.validation,
+				validMessage: props.validMessage,
+				element: _ref
+			});
+
+			if (validationState === 'valid' || validationState === 'invalid') {
+				return 'filled-1';
+			}
+
+			return props.material ?? 'outlined';
+		},
+		_getLabelMaterial: (): MaterialType | undefined => {
+			return props.variant === 'floating'
+				? state._getMaterial()
+				: 'filled-1';
+		},
 		hasValidState: () => {
 			return !!(props.validMessage ?? props.validation === 'valid');
 		},
@@ -261,13 +335,41 @@ export default function DBTextarea(props: DBTextareaProps) {
 
 	return (
 		<div
+			data-disabled={
+				getBoolean(props.disabled, 'disabled') ? 'true' : undefined
+			}
 			class={cls('db-textarea', props.className)}
 			data-variant={props.variant}
 			data-hide-asterisk={getHideProp(props.showRequiredAsterisk)}
 			data-hide-label={getHideProp(props.showLabel)}>
-			<label htmlFor={state._id}>{props.label ?? DEFAULT_LABEL}</label>
+			<label
+				data-material={getAutoValue(state._getLabelMaterial())}
+				data-adaptive-color={getAutoValue(state._getLabelColor())}
+				data-vibrant-content={state._getVibrantContent()}
+				data-emphasis={getAutoValue(props.emphasis)}
+				htmlFor={state._id}>
+				{props.label ?? DEFAULT_LABEL}
+			</label>
 
 			<textarea
+				data-material={getAutoValue(state._getMaterial())}
+				data-adaptive-color={getAutoValue(state._getColor())}
+				data-vibrant-content={state._getVibrantContent()}
+				data-emphasis={getAutoValue(props.emphasis)}
+				data-alt-state-material={getAltStateMaterial(
+					props.altStateMaterial,
+					state._getMaterial(),
+					props.altStateColor,
+					props.altStateVibrantContent
+				)}
+				data-alt-state-adaptive-color={getAutoValue(
+					props.altStateColor
+				)}
+				data-alt-state-vibrant-content={getAutoBooleanAsString(
+					props.altStateVibrantContent,
+					'altStateVibrantContent'
+				)}
+				data-alt-state-emphasis={getAutoValue(props.altStateEmphasis)}
 				aria-invalid={props.validation === 'invalid'}
 				data-custom-validity={props.validation}
 				data-field-sizing={props.fieldSizing}

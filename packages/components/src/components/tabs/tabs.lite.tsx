@@ -10,6 +10,8 @@ import {
 } from '@builder.io/mitosis';
 import {
 	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
 	getBoolean,
 	getBooleanAsString,
 	hasFocusgroupSupport,
@@ -965,6 +967,22 @@ export default function DBTabs(props: DBTabsProps) {
 		<div
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id ?? state._id}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
+			data-alt-state-material={
+				getAutoValue(props.altStateMaterial) ?? 'transparent'
+			}
+			data-alt-state-adaptive-color={getAutoValue(props.altStateColor)}
+			data-alt-state-vibrant-content={getAutoBooleanAsString(
+				props.altStateVibrantContent,
+				'altStateVibrantContent'
+			)}
+			data-alt-state-emphasis={getAutoValue(props.altStateEmphasis)}
 			class={cls('db-tabs', props.className)}
 			data-orientation={props.orientation}
 			data-scroll-behavior={props.behavior}
@@ -975,15 +993,17 @@ export default function DBTabs(props: DBTabsProps) {
 			onClick={(event) => state.handleClick(event)}
 			onKeyDown={(event) => state.handleKeyDown(event)}>
 			<Show when={state.showScrollStart}>
-				<DBButton
-					class="tabs-scroll-start"
-					variant="ghost"
-					icon="chevron_left"
-					type="button"
-					noText
-					onClick={() => state.scroll(true)}>
-					{props.scrollStartLabel}
-				</DBButton>
+				<div class="overflow-scroll-left-button-container">
+					<DBButton
+						class="overflow-scroll-left-button"
+						variant="ghost"
+						icon="chevron_left"
+						type="button"
+						noText
+						onClick={() => state.scroll(true)}>
+						{props.scrollStartLabel}
+					</DBButton>
+				</div>
 			</Show>
 			<Show when={state.getTabs().length} else={props.children}>
 				<DBTabList
@@ -1021,14 +1041,16 @@ export default function DBTabs(props: DBTabsProps) {
 				</For>
 			</Show>
 			<Show when={state.showScrollEnd}>
-				<DBButton
-					class="tabs-scroll-end"
-					variant="ghost"
-					icon="chevron_right"
-					noText
-					onClick={() => state.scroll(false)}>
-					{props.scrollEndLabel}
-				</DBButton>
+				<div class="overflow-scroll-right-button-container">
+					<DBButton
+						class="overflow-scroll-right-button"
+						variant="ghost"
+						icon="chevron_right"
+						noText
+						onClick={() => state.scroll(false)}>
+						{props.scrollEndLabel}
+					</DBButton>
+				</div>
 			</Show>
 		</div>
 	);

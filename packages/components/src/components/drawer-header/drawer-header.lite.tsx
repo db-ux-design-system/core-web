@@ -12,7 +12,7 @@ import {
 	DEFAULT_CLOSE_BUTTON,
 	DEFAULT_HEADING_ID_SUFFIX
 } from '../../shared/constants';
-import { cls, uuid } from '../../utils';
+import { cls, getAutoBooleanAsString, getAutoValue, uuid } from '../../utils';
 import {
 	removeDialogAriaLabelledBy,
 	resolveClosestDialog,
@@ -79,6 +79,13 @@ export default function DBDrawerHeader(props: DBDrawerHeaderProps) {
 		<header
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			class={cls('db-drawer-header', props.className)}>
 			<Slot name="startSlot" />
 			<div id={state._headingId} class="db-drawer-header-content">

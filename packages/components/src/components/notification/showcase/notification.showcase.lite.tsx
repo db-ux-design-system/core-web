@@ -1,6 +1,7 @@
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
+import NotificationAdaptiveMatrix from '../examples/adaptive-matrix.example.lite';
 import NotificationCloseable from '../examples/closeable.example.lite';
 import NotificationDensity from '../examples/density.example.lite';
 import NotificationExamplesVariantDocked from '../examples/examples-variant-docked.example.lite';
@@ -81,6 +82,16 @@ export default function NotificationShowcase() {
 			<LinkWrapperShowcase exampleName="Interaction">
 				<CardWrapperShowcase>
 					<NotificationInteraction />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Matrix">
+				<CardWrapperShowcase>
+					<NotificationAdaptiveMatrix />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Matrix Vibrant Content">
+				<CardWrapperShowcase>
+					<NotificationAdaptiveMatrix vibrantContent={true} />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

@@ -8,7 +8,13 @@ import {
 	useRef,
 	useStore
 } from '@builder.io/mitosis';
-import { cls, getBooleanAsString } from '../../utils';
+import {
+	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBoolean,
+	getBooleanAsString
+} from '../../utils';
 import DBTooltip from '../tooltip/tooltip.lite';
 import { DBBreadcrumbItemProps, DBBreadcrumbItemState } from './model';
 
@@ -100,10 +106,32 @@ export default function DBBreadcrumbItem(props: DBBreadcrumbItemProps) {
 		<li
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
+			data-material={getAutoValue(props.material ?? 'transparent')}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
+			data-alt-state-material={
+				getAutoValue(props.altStateMaterial) ??
+				getAutoValue(props.material ?? 'transparent')
+			}
+			data-alt-state-adaptive-color={getAutoValue(
+				props.altStateColor ?? props.color
+			)}
+			data-alt-state-vibrant-content={getAutoBooleanAsString(
+				props.altStateVibrantContent,
+				'altStateVibrantContent'
+			)}
+			data-alt-state-emphasis={getAutoValue(props.altStateEmphasis)}
 			data-icon={props.iconLeading ?? props.icon}
 			data-show-icon={
 				getBooleanAsString(props.showIconLeading, 'showIconLeading') ||
 				getBooleanAsString(props.showIcon, 'showIcon')
+			}
+			data-disabled={
+				getBoolean(props.disabled, 'disabled') ? 'true' : undefined
 			}
 			class={cls('db-breadcrumb-item', props.className)}
 			data-no-text={getBooleanAsString(props.noText, 'noText')}>

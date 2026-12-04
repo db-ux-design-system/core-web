@@ -1,6 +1,10 @@
-import type {
+import {
+	AltStateColorState,
+	AltStateMaterialProps,
+	AltStateMaterialState,
 	ChangeEventProps,
 	ChangeEventState,
+	ColorState,
 	FocusEventProps,
 	FocusEventState,
 	FormCheckProps,
@@ -14,8 +18,11 @@ import type {
 	IconLeadingProps,
 	IconProps,
 	IconTrailingProps,
+	LabelAdaptiveState,
 	LabelVariantHorizontalType,
-	SizeProps
+	MaterialProps,
+	SizeProps,
+	VibrantContentState
 } from '../../shared/model';
 
 export type DBSwitchDefaultProps = {
@@ -31,6 +38,8 @@ export type DBSwitchDefaultProps = {
 };
 
 export type DBSwitchProps = GlobalProps &
+	MaterialProps &
+	AltStateMaterialProps &
 	ChangeEventProps<HTMLInputElement> &
 	FocusEventProps<HTMLInputElement> &
 	FormProps &
@@ -42,12 +51,17 @@ export type DBSwitchProps = GlobalProps &
 	IconLeadingProps &
 	DBSwitchDefaultProps;
 
-export type DBSwitchDefaultState = {
-	handleKeyDown: (event: GeneralKeyboardEvent<HTMLInputElement>) => void;
-};
+export type DBSwitchDefaultState = AltStateMaterialState &
+	VibrantContentState &
+	Pick<LabelAdaptiveState, '_getLabelMaterial'> & {
+		_getAltStateVibrantContent: () => string | undefined;
+		handleKeyDown: (event: GeneralKeyboardEvent<HTMLInputElement>) => void;
+	};
 
 export type DBSwitchState = DBSwitchDefaultState &
 	GlobalState &
+	ColorState &
+	AltStateColorState &
 	ChangeEventState<HTMLInputElement> &
 	FocusEventState<HTMLInputElement> &
 	FormState &

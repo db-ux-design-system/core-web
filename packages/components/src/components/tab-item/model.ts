@@ -1,5 +1,7 @@
 import {
 	ActiveProps,
+	AltStateEmphasisState,
+	AltStateMaterialProps,
 	EndSlotProps,
 	GlobalProps,
 	GlobalState,
@@ -7,9 +9,11 @@ import {
 	IconProps,
 	IconTrailingProps,
 	InitializedState,
+	MaterialProps,
 	ShowIconLeadingProps,
 	ShowIconProps,
 	ShowIconTrailingProps,
+	ShowIndicatorProps,
 	WidthProps
 } from '../../shared/model';
 
@@ -41,6 +45,9 @@ export type DBTabItemDefaultProps = {
 
 export type DBTabItemProps = DBTabItemDefaultProps &
 	Omit<GlobalProps, 'id' | 'propOverrides'> &
+	MaterialProps &
+	AltStateMaterialProps &
+	ShowIndicatorProps &
 	IconProps &
 	ShowIconProps &
 	IconTrailingProps &
@@ -64,4 +71,5 @@ export type DBTabItemDefaultState = {
 
 export type DBTabItemState = DBTabItemDefaultState &
 	GlobalState &
+	AltStateEmphasisState &
 	InitializedState;

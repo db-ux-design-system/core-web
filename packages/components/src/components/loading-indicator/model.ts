@@ -1,12 +1,16 @@
 import {
+	ColorState,
 	DelayProps,
 	GlobalProps,
 	GlobalState,
 	InitializedState,
+	MaterialProps,
+	MaterialState,
 	OrientationProps,
 	PropOverridesType,
 	ShowLabelProps,
-	SizeType
+	SizeType,
+	VibrantContentState
 } from '../../shared/model';
 
 export const LoadingIndicatorVariantList = ['bar', 'circular'] as const;
@@ -99,6 +103,7 @@ export type DBLoadingIndicatorDefaultProps = {
 
 export type DBLoadingIndicatorProps = DBLoadingIndicatorDefaultProps &
 	GlobalProps &
+	MaterialProps &
 	ShowLabelProps &
 	OrientationProps &
 	DelayProps & {
@@ -110,7 +115,7 @@ export type DBLoadingIndicatorProps = DBLoadingIndicatorDefaultProps &
 		};
 	};
 
-export type DBLoadingIndicatorDefaultState = {
+export type DBLoadingIndicatorDefaultState = VibrantContentState & {
 	_loadingState?: LoadingIndicatorStateType | string;
 	_previousLoadingState?: LoadingIndicatorStateType | string;
 	_labelId?: string;
@@ -136,4 +141,6 @@ export type DBLoadingIndicatorDefaultState = {
 
 export type DBLoadingIndicatorState = DBLoadingIndicatorDefaultState &
 	GlobalState &
-	InitializedState;
+	InitializedState &
+	MaterialState &
+	ColorState;

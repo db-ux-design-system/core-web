@@ -9,7 +9,13 @@ import {
 	useRef,
 	useStore
 } from '@builder.io/mitosis';
-import { cls, getBoolean, getBooleanAsString } from '../../utils';
+import {
+	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBoolean,
+	getBooleanAsString
+} from '../../utils';
 import DBTooltip from '../tooltip/tooltip.lite';
 import type { DBTabItemProps, DBTabItemState } from './model';
 
@@ -36,6 +42,10 @@ export default function DBTabItem(props: DBTabItemProps) {
 		_mutationObserver: null,
 		_setupRafId: null,
 		_unmounted: false,
+		// The hovered / selected tab is bold unless the consumer sets another emphasis.
+		_getAltStateEmphasis: () => {
+			return getAutoValue(props.altStateEmphasis ?? 'high');
+		},
 		// Removes only the truncation tooltip ID from aria-describedby,
 		// preserving any consumer-provided IDs in the space-separated list.
 		_cleanupTooltipAria: () => {
@@ -191,8 +201,29 @@ export default function DBTabItem(props: DBTabItemProps) {
 	return (
 		<button
 			ref={_ref}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
+			data-alt-state-material={getAutoValue(props.altStateMaterial)}
+			data-alt-state-adaptive-color={getAutoValue(props.altStateColor)}
+			data-alt-state-vibrant-content={getAutoBooleanAsString(
+				props.altStateVibrantContent,
+				'altStateVibrantContent'
+			)}
+			data-alt-state-emphasis={state._getAltStateEmphasis()}
+			data-show-indicator={getBooleanAsString(
+				props.showIndicator,
+				'showIndicator'
+			)}
 			type="button"
 			role="tab"
+			data-disabled={
+				getBoolean(props.disabled, 'disabled') ? 'true' : undefined
+			}
 			class={cls('db-tab-item', props.className)}
 			disabled={getBoolean(props.disabled, 'disabled') ? true : undefined}
 			// Initial selection state rendered declaratively so SSR/no-JS output

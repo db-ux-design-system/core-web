@@ -1,6 +1,7 @@
 import type {
 	BaseFormProps,
 	CloseEventState,
+	ColorState,
 	CustomFormProps,
 	DocumentScrollState,
 	FormMessageProps,
@@ -12,11 +13,15 @@ import type {
 	IconProps,
 	InputEvent,
 	InteractionEvent,
+	LabelAdaptiveState,
+	MaterialProps,
+	MaterialState,
 	PlacementVerticalType,
 	RequiredProps,
 	ShowIconProps,
 	ShowLabelProps,
 	ValidationType,
+	VibrantContentState,
 	WidthType
 } from '../../shared/model';
 import type { CustomSelectDropdownWidthType } from '../custom-select-dropdown/model';
@@ -239,6 +244,7 @@ export type DBCustomSelectDefaultProps = {
 };
 
 export type DBCustomSelectProps = GlobalProps &
+	MaterialProps &
 	CustomFormProps &
 	BaseFormProps &
 	RequiredProps &
@@ -250,7 +256,7 @@ export type DBCustomSelectProps = GlobalProps &
 	ShowIconProps &
 	ShowLabelProps;
 
-export type DBCustomSelectDefaultState = {
+export type DBCustomSelectDefaultState = VibrantContentState & {
 	_validity?: ValidationType;
 	_values?: string[];
 	_options?: CustomSelectOptionType[];
@@ -321,4 +327,7 @@ export type DBCustomSelectState = DBCustomSelectDefaultState &
 	FormState &
 	FromValidState &
 	CloseEventState<InteractionEvent<HTMLDetailsElement>> &
-	DocumentScrollState;
+	DocumentScrollState &
+	ColorState &
+	MaterialState &
+	LabelAdaptiveState;

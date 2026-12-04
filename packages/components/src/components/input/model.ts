@@ -1,6 +1,8 @@
 import type {
+	AltStateMaterialProps,
 	ChangeEventProps,
 	ChangeEventState,
+	ColorState,
 	FocusEventProps,
 	FocusEventState,
 	FormMessageProps,
@@ -16,11 +18,15 @@ import type {
 	IconTrailingProps,
 	InputEventProps,
 	InputEventState,
+	LabelAdaptiveState,
+	MaterialProps,
+	MaterialState,
 	ShowIconLeadingProps,
 	ShowIconProps,
 	ShowIconTrailingProps,
 	SizeType,
-	ValueLabelType
+	ValueLabelType,
+	VibrantContentState
 } from '../../shared/model';
 
 export const InputTypeList = [
@@ -114,6 +120,8 @@ export type DBInputDefaultProps = {
 
 export type DBInputProps = DBInputDefaultProps &
 	GlobalProps &
+	MaterialProps &
+	AltStateMaterialProps &
 	FormTextProps &
 	InputEventProps<HTMLInputElement> &
 	ChangeEventProps<HTMLInputElement> &
@@ -128,13 +136,16 @@ export type DBInputProps = DBInputDefaultProps &
 	ShowIconTrailingProps &
 	FormSizeProps;
 
-export type DBInputDefaultState = {
+export type DBInputDefaultState = VibrantContentState & {
 	_dataListId?: string;
 	getDataList: () => ValueLabelType[];
 };
 
 export type DBInputState = DBInputDefaultState &
 	GlobalState &
+	ColorState &
+	MaterialState &
+	LabelAdaptiveState &
 	InputEventState<HTMLInputElement> &
 	ChangeEventState<HTMLInputElement> &
 	FocusEventState<HTMLInputElement> &

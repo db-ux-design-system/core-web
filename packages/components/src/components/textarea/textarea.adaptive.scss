@@ -1,0 +1,65 @@
+@use "@db-ux/core-foundations/build/styles/variables.adaptive" as adaptive;
+@use "../../styles/adaptive/component";
+@use "../../styles/adaptive/form-components";
+
+[data-adaptive-coloring="true"] .db-textarea,
+.db-textarea[data-adaptive-coloring="true"] {
+	@include form-components.field-materials(textarea, $read-only: true);
+	@include form-components.field-validity(textarea);
+
+	/*
+	 * Floating variant: the `::before`/`::after` pseudo elements cover the
+	 * scroll area behind the floating label. Re-point their fill and border to
+	 * the adaptive tokens (the `textarea` itself is handled by field-materials).
+	 */
+	&[data-variant="floating"] {
+		&:has(textarea:is(:focus-within, :not(:placeholder-shown))) {
+			&::before {
+				background-color: adaptive.$db-bg-default;
+			}
+
+			&::after {
+				background-color: adaptive.$db-bg-default;
+				border-color: adaptive.$db-border-decorative;
+			}
+
+			&:has(
+					textarea:not(:disabled, [readonly]):is(:hover, :focus)
+				)::after {
+				background-color: adaptive.$db-bg-hovered;
+			}
+
+			// The hover of a textarea with an own alt state (hover trigger).
+			&:has(
+					textarea:is(#{component.$alt-state-attributes}):not(
+							:disabled,
+							[readonly]
+						):is(:hover, :focus)
+				)::after {
+				background-color: adaptive.$db-alt-state-bg-hovered;
+			}
+
+			/*
+			 * Read-only (but not disabled) textarea has no surface, so the cover
+			 * is transparent and only keeps the inline-start divider.
+			 */
+			&:has(textarea[readonly]:not(:disabled)) {
+				&::before {
+					background-color: transparent;
+				}
+
+				&::after {
+					background-color: transparent !important;
+					// stylelint-disable-next-line db-ux/use-border-color
+					border-color: transparent;
+					// stylelint-disable-next-line db-ux/use-border-color
+					border-inline-start-color: color-mix(
+						in srgb,
+						var(--db-text-default) 16%,
+						transparent
+					);
+				}
+			}
+		}
+	}
+}

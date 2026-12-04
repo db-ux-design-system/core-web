@@ -1,0 +1,296 @@
+@use "@db-ux/core-foundations/build/styles/helpers";
+@use "@db-ux/core-foundations/build/styles/variables.adaptive" as adaptive;
+@use "component";
+@use "../internal/form-components";
+
+// Shared next-gen materials for form components. Two shapes of form control
+// share these helpers:
+//   * check elements (checkbox, radio, switch) - a styled `input` with a
+//     checked/active state, driving both the default roles (`--db-bg-*`,
+//     `--db-text-*`) and the alt-state roles (`--db-alt-state-bg-*`,
+//     `--db-alt-state-text-*`).
+//   * value fields (input, textarea, select) - a text/value element with no
+//     checked state, driving only the default roles.
+
+// Shared base for check elements (checkbox, radio, switch). The input renders
+// the box/track, so the default roles drive `:not(:checked)` and the active
+// roles drive `:checked`. Hover/pressed are applied to the *unchecked* state
+// here; the checked-state hover/pressed is added only by components whose
+// checked state is interactive (see `%check-element-materials`).
+%check-element-base {
+	&:is(label),
+	> label {
+		color: adaptive.$db-text-default;
+	}
+
+	input {
+		&:not(:checked) {
+			background-color: adaptive.$db-bg-default;
+			color: adaptive.$db-text-default;
+			border-color: adaptive.$db-border-decorative;
+
+			&::before {
+				color: adaptive.$db-text-default;
+			}
+		}
+
+		&:checked {
+			background-color: adaptive.$db-alt-state-bg-default;
+			color: adaptive.$db-alt-state-text-default;
+			border-color: adaptive.$db-alt-state-border-decorative;
+
+			&::before {
+				color: adaptive.$db-alt-state-text-default;
+			}
+		}
+	}
+
+	&:not(:has(input:disabled)) {
+		@include helpers.hover {
+			&:is(label),
+			> label {
+				color: var(
+					--db-check-element-label-color,
+					#{adaptive.$db-text-hovered}
+				);
+			}
+
+			input:not(:checked) {
+				background-color: adaptive.$db-bg-hovered;
+			}
+		}
+
+		@include helpers.active {
+			&:is(label),
+			> label {
+				color: var(
+					--db-check-element-label-color,
+					#{adaptive.$db-text-hovered}
+				);
+			}
+
+			input:not(:checked) {
+				background-color: adaptive.$db-bg-hovered;
+			}
+		}
+	}
+}
+
+// Check elements whose checked state is interactive and can be toggled back
+// (checkbox, switch): the checked background also reacts to hover/pressed.
+%check-element-materials {
+	@extend %check-element-base;
+
+	&:not(:has(input:disabled)) {
+		@include helpers.hover {
+			input:checked {
+				background-color: adaptive.$db-alt-state-bg-hovered;
+			}
+		}
+
+		@include helpers.active {
+			input:checked {
+				background-color: adaptive.$db-alt-state-bg-hovered;
+			}
+		}
+	}
+}
+
+// Check elements whose checked state is NOT interactive (radio): selecting the
+// control can only move the selection, never toggle it off, so the checked
+// state has no hover/pressed background of its own. Use the base only.
+%radio-check-element-materials {
+	@extend %check-element-base;
+}
+
+// Validity + disabled wiring for check elements. `$selector` is the validity
+// keyword understood by `form-components.get-validity` (`check`, `radio`,
+// `switch`).
+@mixin check-element-validity($selector) {
+	/*
+	 * Only the unchecked control: the checked one is colored by the alt state
+	 * (`vibrant` material with a validation state, see the components'
+	 * `_getAltStateMaterial`). The border is decorative at rest; a validation
+	 * state uses `--db-border-default`, the only border tinted (red / green)
+	 * by vibrant content.
+	 */
+	@include form-components.get-validity($selector) {
+		&:is(label),
+		> label {
+			color: adaptive.$db-text-default;
+		}
+
+		input:not(:checked) {
+			border-color: adaptive.$db-border-default;
+		}
+
+		&:has(.db-infotext[data-semantic="successful"]) {
+			@include form-components.get-validity-message("valid");
+		}
+	}
+
+	@include form-components.get-validity($selector, "invalid") {
+		&:is(label),
+		> label {
+			color: adaptive.$db-text-default;
+		}
+
+		input:not(:checked) {
+			border-color: adaptive.$db-border-default;
+		}
+
+		@include form-components.get-validity-message("invalid");
+	}
+
+	/*
+	 * The label (`filled-1`) and the input (own modes plus the alt
+	 * state) carry their own attributes, which redeclare the tokens there.
+	 * Point them to the disabled tokens as well.
+	 */
+	&:has(input:disabled) {
+		@extend %disabled;
+
+		> label {
+			@include component.disabled-tokens;
+		}
+	}
+
+	input:disabled {
+		@include component.disabled-tokens;
+	}
+}
+
+@mixin field-content($include-label: true) {
+	@if $include-label {
+		&::before,
+		&::after,
+		[id$="-placeholder"],
+		> label {
+			@content;
+		}
+		/* stylelint-disable-next-line at-rule-empty-line-before */
+	} @else {
+		&::before,
+		&::after,
+		[id$="-placeholder"] {
+			@content;
+		}
+	}
+}
+
+// Hover / pressed colors of a value field: the own `-hovered` tokens, or the
+// alt-state ones when the field itself carries an alt state (hover trigger).
+// The border stays (decorative or the validation border).
+@mixin field-hover-colors {
+	background-color: adaptive.$db-bg-hovered;
+	color: adaptive.$db-text-hovered;
+
+	&:is(#{component.$alt-state-attributes}) {
+		background-color: adaptive.$db-alt-state-bg-hovered;
+		color: adaptive.$db-alt-state-text-hovered;
+	}
+}
+
+/*
+ * Appearance for value fields (input, textarea, select). `$selector` is the
+ * inner element (`input`, `textarea`, `select`). Text fields keep the text
+ * cursor on hover (`$revert-cursor: true`); select is pointer-driven and also
+ * gets a pressed state (`$pressed: true`).
+ * The alt state of a value field is triggered by the hover.
+ * `$read-only: true` (input, textarea): a read-only field has no surface, a
+ * transparent background without hover and only the divider on the
+ * inline-start (the text color at 16%, like `helpers.divider()`).
+ */
+@mixin field-materials(
+	$selector,
+	$revert-cursor: true,
+	$pressed: false,
+	$read-only: false
+) {
+	@include field-content {
+		color: adaptive.$db-text-default;
+	}
+
+	#{$selector} {
+		background-color: adaptive.$db-bg-default;
+		color: adaptive.$db-text-default;
+		border-color: adaptive.$db-border-decorative;
+
+		@if $revert-cursor {
+			caret-color: adaptive.$db-text-default;
+		}
+
+		@include helpers.not-disabled {
+			@if $revert-cursor {
+				@include helpers.hover(revert) {
+					@include field-hover-colors;
+				}
+				/* stylelint-disable-next-line at-rule-empty-line-before */
+			} @else {
+				@include helpers.hover {
+					@include field-hover-colors;
+				}
+			}
+
+			@if $pressed {
+				@include helpers.active {
+					@include field-hover-colors;
+				}
+			}
+		}
+
+		@if $read-only {
+			/*
+			 * `[readonly]`, not `:read-only`: the pseudo-class also matches
+			 * fields that cannot be edited by type (`type="file"`, `color`,
+			 * `range`, ...), which keep their surface. `:hover` / `:focus`
+			 * too: the read-only field does not change its surface (the focus
+			 * outline stays).
+			 */
+			&[readonly]:not(:disabled) {
+				&,
+				&:hover,
+				&:focus {
+					background-color: transparent;
+					color: adaptive.$db-text-default;
+					// stylelint-disable-next-line db-ux/use-border-color
+					border-color: transparent;
+					// stylelint-disable-next-line db-ux/use-border-color
+					border-inline-start-color: color-mix(
+						in srgb,
+						var(--db-text-default) 16%,
+						transparent
+					);
+				}
+			}
+		}
+	}
+}
+
+/*
+ * Validity + disabled wiring for value fields. `$selector` is the inner element
+ * (`input`, `textarea`, `select`). The field border is decorative at rest; a
+ * validation state uses `--db-border-default`, because only that border is
+ * tinted (red / green) by vibrant content.
+ */
+@mixin field-validity($selector) {
+	@include form-components.get-validity($selector) {
+		#{$selector} {
+			border-color: adaptive.$db-border-default;
+		}
+
+		@include form-components.get-validity-message("valid");
+	}
+
+	@include form-components.get-validity($selector, "invalid") {
+		#{$selector} {
+			border-color: adaptive.$db-border-default;
+		}
+
+		@include form-components.get-validity-message("invalid");
+	}
+
+	&:has(#{$selector}:disabled) {
+		@extend %disabled;
+	}
+}

@@ -15,8 +15,11 @@ import {
 	DEFAULT_LOADING_TIMEOUT_ACTIVE,
 	DEFAULT_PROGRESS_ID_SUFFIX
 } from '../../shared/constants';
+import { ColorType, MaterialType } from '../../shared/model';
 import {
 	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
 	getBoolean,
 	getBooleanAsString,
 	getHideProp,
@@ -52,6 +55,31 @@ export default function DBLoadingIndicator(props: DBLoadingIndicatorProps) {
 		// concurrent work that must not be cleared).
 		_didSetAriaBusy: false,
 		_hasMounted: false,
+		_getMaterial: (): MaterialType | undefined => {
+			return props.material;
+		},
+		_getVibrantContent: () => {
+			// The indicator segment, its label and the state icon are tinted by default.
+			return getAutoBooleanAsString(
+				props.vibrantContent ?? true,
+				'vibrantContent'
+			);
+		},
+		_getColor: (): ColorType | undefined => {
+			if (props.color) {
+				return props.color;
+			}
+
+			if (state._loadingState === 'successful') {
+				return 'successful';
+			}
+
+			if (state._loadingState === 'critical') {
+				return 'critical';
+			}
+
+			return undefined;
+		},
 		resetIds: () => {
 			const mId =
 				props.id ||
@@ -454,6 +482,10 @@ export default function DBLoadingIndicator(props: DBLoadingIndicatorProps) {
 			id={state._id}
 			class={cls('db-loading-indicator', props.className)}
 			role={state.getRole()}
+			data-material={getAutoValue(state._getMaterial())}
+			data-adaptive-color={getAutoValue(state._getColor())}
+			data-vibrant-content={state._getVibrantContent()}
+			data-emphasis={getAutoValue(props.emphasis)}
 			data-indeterminate={getBooleanAsString(props.indeterminate)}
 			data-size={props.size}
 			data-variant={props.variant}

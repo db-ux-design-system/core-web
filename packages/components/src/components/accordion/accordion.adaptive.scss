@@ -1,0 +1,13 @@
+@use "@db-ux/core-foundations/build/styles/variables.adaptive" as adaptive;
+
+[data-adaptive-coloring="true"] .db-accordion,
+.db-accordion[data-adaptive-coloring="true"] {
+	/*
+	 * The card frame lives on the item's `::after` (see accordion.scss) and
+	 * uses the decorative border of the card surface (`filled-1`, set on the
+	 * item by DBAccordion).
+	 */
+	&[data-variant="card"] .db-accordion-item::after {
+		border-color: adaptive.$db-border-decorative;
+	}
+}

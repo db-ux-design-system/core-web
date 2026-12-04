@@ -3,6 +3,7 @@ import type {
 	ChangeEventState,
 	ClickEventProps,
 	ClickEventState,
+	ColorState,
 	FocusEventProps,
 	FocusEventState,
 	FormMessageProps,
@@ -16,7 +17,11 @@ import type {
 	InitializedState,
 	InputEventProps,
 	InputEventState,
-	ShowIconProps
+	LabelAdaptiveState,
+	MaterialProps,
+	MaterialState,
+	ShowIconProps,
+	VibrantContentState
 } from '../../shared/model';
 
 export type DBSelectDefaultProps = {
@@ -74,6 +79,7 @@ export type DBSelectOptionType = {
 };
 
 export type DBSelectProps = GlobalProps &
+	MaterialProps &
 	ClickEventProps<HTMLSelectElement> &
 	ChangeEventProps<HTMLSelectElement> &
 	FocusEventProps<HTMLSelectElement> &
@@ -85,7 +91,7 @@ export type DBSelectProps = GlobalProps &
 	ShowIconProps &
 	FormSizeProps;
 
-export type DBSelectDefaultState = {
+export type DBSelectDefaultState = VibrantContentState & {
 	_placeholderId: string;
 	getOptionLabel: (option: DBSelectOptionType) => string;
 	shouldShowEmptyOption: () => boolean;
@@ -93,6 +99,9 @@ export type DBSelectDefaultState = {
 
 export type DBSelectState = DBSelectDefaultState &
 	GlobalState &
+	ColorState &
+	MaterialState &
+	LabelAdaptiveState &
 	ClickEventState<HTMLSelectElement> &
 	ChangeEventState<HTMLSelectElement> &
 	FocusEventState<HTMLSelectElement> &

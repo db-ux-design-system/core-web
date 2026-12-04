@@ -1,0 +1,70 @@
+@use "@db-ux/core-foundations/build/styles/helpers";
+@use "@db-ux/core-foundations/build/styles/variables.adaptive" as adaptive;
+@use "../../styles/adaptive/component";
+
+[data-adaptive-coloring="true"] .db-custom-button,
+.db-custom-button[data-adaptive-coloring="true"] {
+	/*
+	 * The icon is rendered by ::before of the host, so it does not inherit
+	 * the color of the interactive child: it uses the own visual color.
+	 */
+	--db-icon-color: #{adaptive.$db-visual-default};
+
+	/*
+	 * A plain button / link (or a label without a toggle) triggers the alt
+	 * state with the hover: it hovers with the own tokens, or with the
+	 * alt-state tokens when the custom-button root carries an alt state.
+	 */
+	:is(button, a),
+	label:not(:has(input)) {
+		@extend %adaptive-coloring-own-interactive-container;
+	}
+
+	&:is(#{component.$alt-state-attributes}) {
+		:is(button, a),
+		label:not(:has(input)) {
+			@extend %adaptive-coloring-alt-state-hover-container;
+		}
+	}
+
+	/*
+	 * A toggle (`<label><input type="checkbox|radio">`) uses its alt state for
+	 * the checked surface, so the unchecked hover stays on the own tokens.
+	 */
+	label:has(input) {
+		@extend %adaptive-coloring-own-interactive-container;
+	}
+
+	/*
+	 * When the custom-button wraps a checked toggle, the label surface switches
+	 * to the alt-state interactive roles - the same checked treatment the
+	 * native checkbox/radio/switch use for their box.
+	 */
+	label:has(input:checked) {
+		@extend %adaptive-coloring-alt-state-interactive-container;
+	}
+
+	// The icon of a checked toggle follows the alt-state surface of the label.
+	&:has(label input:checked) {
+		--db-icon-color: #{adaptive.$db-alt-state-visual-default};
+	}
+
+	/*
+	 * Not bold by default: the font weight follows the content emphasis
+	 * (`--db-font-weight`, bold with `emphasis="high"` on the custom-button or
+	 * an ancestor). `[data-size]` matches the specificity of the small size.
+	 */
+	&,
+	&[data-size] {
+		:is(label, button, a) {
+			font-weight: var(--db-font-weight, normal);
+		}
+	}
+
+	&:has(
+		:is(input, button):disabled,
+		:is(input, button, a)[aria-disabled="true"]
+	) {
+		@extend %disabled;
+	}
+}

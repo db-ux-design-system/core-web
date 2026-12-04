@@ -10,22 +10,50 @@
 	}
 }
 
-// Workaround until we get Relative Color Syntax
-// https://codepen.io/bramus/pen/VwMZOQK
-// https://bugs.chromium.org/p/chromium/issues/detail?id=1274133
-// https://github.com/WebKit/WebKit/commit/1890bfb551da24735804cb1a3d5f14b210f7c7b8
+/*
+ * Workaround until we get Relative Color Syntax
+ * https://codepen.io/bramus/pen/VwMZOQK
+ * https://bugs.chromium.org/p/chromium/issues/detail?id=1274133
+ * https://github.com/WebKit/WebKit/commit/1890bfb551da24735804cb1a3d5f14b210f7c7b8
+ *
+ * Adaptive coloring: the divider is the text color at 16% (like the decorative
+ * border of the filled materials). Not `--db-border-decorative` itself: the
+ * transparent materials have a 0% decorative border (their own surface has no
+ * frame), but a divider on them must stay visible. Declared on the element, so
+ * `var(--db-text-default)` resolves there. In high contrast the (stronger)
+ * decorative border of the theme is used.
+ * Legacy coloring: without the adaptive theme `--db-text-default` is undefined,
+ * so `--db-divider-bg-color` is invalid at computed-value time and the
+ * `var()` fallback takes `--db-divider-legacy-color`.
+ */
 @mixin divider($position: "top", $slot: "before") {
-	--db-divider-bg-color: #{colors.$db-adaptive-on-bg-basic-emphasis-60-default};
+	--db-divider-legacy-color: #{colors.$db-adaptive-on-bg-basic-emphasis-60-default};
+	--db-divider-bg-color: color-mix(
+		in srgb,
+		var(--db-text-default) 16%,
+		transparent
+	);
 
 	position: var(--db-tooltip-parent-position, relative);
 
+	@media (prefers-contrast: more) {
+		--db-divider-bg-color: var(--db-border-decorative);
+	}
+
+	:where([data-contrast="more"]) & {
+		--db-divider-bg-color: var(--db-border-decorative);
+	}
+
 	&[data-emphasis="strong"] {
-		--db-divider-bg-color: #{colors.$db-adaptive-on-bg-basic-emphasis-70-default};
+		--db-divider-legacy-color: #{colors.$db-adaptive-on-bg-basic-emphasis-70-default};
 	}
 
 	&::#{$slot} {
 		content: "";
-		background-color: var(--db-divider-bg-color);
+		background-color: var(
+			--db-divider-bg-color,
+			var(--db-divider-legacy-color)
+		);
 		position: absolute;
 
 		/* jscpd:ignore-start */
@@ -37,7 +65,7 @@
 			@include forced-color {
 				/* stylelint-disable-next-line db-ux/use-border-color */
 				border-block-start: variables.$db-border-width-3xs solid
-					var(--db-divider-bg-color);
+					var(--db-divider-bg-color, var(--db-divider-legacy-color));
 			}
 			/* stylelint-disable-next-line at-rule-empty-line-before */
 		} @else if $position == "bottom" {
@@ -48,7 +76,7 @@
 			@include forced-color {
 				/* stylelint-disable-next-line db-ux/use-border-color */
 				border-block-end: variables.$db-border-width-3xs solid
-					var(--db-divider-bg-color);
+					var(--db-divider-bg-color, var(--db-divider-legacy-color));
 			}
 			/* stylelint-disable-next-line at-rule-empty-line-before */
 		} @else if $position == "left" {
@@ -59,7 +87,7 @@
 			@include forced-color {
 				/* stylelint-disable-next-line db-ux/use-border-color */
 				border-inline-start: variables.$db-border-width-3xs solid
-					var(--db-divider-bg-color);
+					var(--db-divider-bg-color, var(--db-divider-legacy-color));
 			}
 			/* stylelint-disable-next-line at-rule-empty-line-before */
 		} @else if $position == "right" {
@@ -70,7 +98,7 @@
 			@include forced-color {
 				/* stylelint-disable-next-line db-ux/use-border-color */
 				border-inline-end: variables.$db-border-width-3xs solid
-					var(--db-divider-bg-color);
+					var(--db-divider-bg-color, var(--db-divider-legacy-color));
 			}
 		}
 

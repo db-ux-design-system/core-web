@@ -1,6 +1,4 @@
 @use "@db-ux/core-foundations/build/styles/variables";
-@use "@db-ux/core-foundations/build/styles/colors";
-@use "@db-ux/core-foundations/build/styles/helpers";
 @use "../../styles/internal/button-components";
 @use "../../styles/internal/icon-passing";
 
@@ -36,57 +34,20 @@ $icon-padding-custom-button: calc(
 		opacity: variables.$db-opacity-md;
 	}
 
-	// The icon is rendered by ::before of the host, so it can't inherit the
-	// icon variables set on the interactive child. Set them on the host too.
+	/*
+	 * The icon is rendered by ::before of the host, so it can't inherit the
+	 * icon variables set on the interactive child. Set them on the host too.
+	 * Its color is part of the coloring (legacy / adaptive companion).
+	 */
 	@extend %db-component-variables-md;
-
-	// Same color as the interactive child, so the icon doesn't inherit the ancestor's color
-	--db-icon-color: #{colors.$db-adaptive-on-bg-basic-emphasis-100-default};
 
 	&[data-size="small"] {
 		@extend %db-component-variables-sm;
 	}
 
-	// Labels keep the ghost colors in brand, so only a/button get the brand icon color
-	&[data-variant="brand"]:has(> :is(a, button), > * > :is(a, button)) {
-		--db-icon-color: #{colors.$db-brand-on-origin-default};
-	}
-
-	&[data-variant="brand"] {
-		label {
-			@extend %button-outlined-ghost-colors;
-		}
-
-		:is(a, button) {
-			@extend %button-brand-colors;
-		}
-	}
-
 	&[data-no-text="true"] {
 		--db-icon-passing-inset-inline-start: calc(50% - 0.5em);
 		--db-icon-passing-padding-inline-start: 0;
-	}
-
-	// The icon on the host has to follow the inverted colors of a checked label
-	&:has(label input:checked) {
-		--db-icon-color: #{colors.$db-adaptive-on-bg-inverted-default};
-	}
-
-	label:has(input:checked) {
-		color: colors.$db-adaptive-on-bg-inverted-default;
-		background-color: colors.$db-adaptive-bg-inverted-contrast-max-default;
-	}
-
-	label:has(input[type="checkbox"]:checked) {
-		@include helpers.not-disabled {
-			@include helpers.hover {
-				background-color: colors.$db-adaptive-bg-inverted-contrast-max-hovered;
-			}
-
-			@include helpers.active {
-				background-color: colors.$db-adaptive-bg-inverted-contrast-max-pressed;
-			}
-		}
 	}
 
 	a[tabindex="-1"] {

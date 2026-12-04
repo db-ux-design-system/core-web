@@ -7,7 +7,13 @@ import {
 	useRef,
 	useStore
 } from '@builder.io/mitosis';
-import { cls, getBooleanAsString, hasCssFlag } from '../../utils';
+import {
+	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBooleanAsString,
+	hasCssFlag
+} from '../../utils';
 import { ResizeObserverListener } from '../../utils/resize-observer-listener';
 import {
 	DBControlPanelFlatIconProps,
@@ -73,6 +79,13 @@ export default function DBControlPanelFlatIcon(
 		<header
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			data-no-text={getBooleanAsString(props.noText, 'noText')}
 			class={cls('db-control-panel-flat-icon', props.className)}>
 			<Slot name="skipNavigation" />

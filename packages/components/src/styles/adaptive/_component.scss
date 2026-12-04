@@ -1,0 +1,312 @@
+@use "@db-ux/core-foundations/build/styles/helpers";
+@use "@db-ux/core-foundations/build/styles/variables";
+@use "@db-ux/core-foundations/build/styles/variables.adaptive" as adaptive;
+
+/*
+ * The default transition (`%default-transition`) animates the background and
+ * border but not the text color, so with a different hover color the text
+ * snapped to the new color while the background was still fading. An
+ * interactive surface transitions its text color with the same timing.
+ * Only on the element itself: its content inherits the animated color, an own
+ * `color` transition on every descendant would lag behind.
+ */
+// jscpd:ignore-start - `%default-transition` plus `color`, see above
+@mixin interactive-transition {
+	@media (prefers-reduced-motion: no-preference) {
+		transition:
+			outline #{variables.$db-transition-duration-extra-fast},
+			box-shadow #{variables.$db-transition-duration-extra-fast},
+			border-color #{variables.$db-transition-straight-emotional},
+			background-color #{variables.$db-transition-straight-emotional},
+			color #{variables.$db-transition-straight-emotional};
+	}
+}
+
+// jscpd:ignore-end
+
+/*
+ * Points the regular tokens of both token sets (incl. the hovered ones) to
+ * the precomputed disabled tokens of the generated theme. The theme does the
+ * same for `[data-disabled="true"]` and everything inside it (also elements
+ * with an own material); this mixin covers an element that is only disabled
+ * natively (`:disabled`, `aria-disabled`), e.g. the toggle of a custom button.
+ */
+@mixin disabled-tokens {
+	// The icons use the disabled text, the border the decorative border (16%).
+	$targets: (
+		text: text-disabled,
+		visual: text-disabled,
+		bg: bg-disabled,
+		border: border-decorative
+	);
+
+	@each $prefix in "", "alt-state-" {
+		@each $token, $target in $targets {
+			--db-#{$prefix}#{$token}-default: var(--db-#{$prefix}#{$target});
+			--db-#{$prefix}#{$token}-hovered: var(--db-#{$prefix}#{$target});
+		}
+	}
+}
+
+/*
+ * The disabled state with adaptive coloring: the disabled tokens instead of
+ * the legacy `opacity` (reset to 1, so it does not fade twice).
+ */
+%disabled {
+	@include disabled-tokens;
+
+	opacity: 1;
+}
+
+/*
+ * The alt-state emphasis (`data-alt-state-emphasis="high"` on the element or
+ * an ancestor, unless the element sets its own) makes the checked / active
+ * state bold. Not on hover: a weight change on hover shifts the text. Applied
+ * with a selector, not a variable, so a component keeps its own font weight
+ * otherwise.
+ */
+@mixin alt-state-emphasis {
+	&:is(
+		[data-alt-state-emphasis="high"],
+		[data-alt-state-emphasis="high"] :not([data-alt-state-emphasis])
+	) {
+		font-weight: 700;
+	}
+}
+
+/*
+ * An element "has an alt state" when it carries one of these attributes. A
+ * component whose alt state is triggered by the hover (button, link, card,
+ * ...) only switches to the alt-state tokens on hover when it has one;
+ * otherwise it hovers with its own `-hovered` tokens. Only the element itself
+ * counts: the alt-state tokens are inherited, so an ancestor's alt state must
+ * not change the hover of every interactive element inside it.
+ * See `packages/components/docs/adaptive-coloring-alt-state.md`.
+ */
+$alt-state-attributes: "[data-alt-state-material], [data-alt-state-adaptive-color], [data-alt-state-vibrant-content]";
+
+/*
+ * Hover / `:active` colors with the own tokens (hovered background). The
+ * border stays decorative (the decorative border has no hovered variant).
+ */
+@mixin own-hover-colors {
+	background-color: adaptive.$db-bg-hovered;
+	border-color: adaptive.$db-border-decorative;
+	color: adaptive.$db-text-hovered;
+}
+
+// Hover / `:active` colors with the alt-state tokens (hovered background).
+@mixin alt-state-hover-colors {
+	background-color: adaptive.$db-alt-state-bg-hovered;
+	border-color: adaptive.$db-alt-state-border-decorative;
+	color: adaptive.$db-alt-state-text-hovered;
+}
+
+/*
+ * Hover / `:active` colors of an interactive surface whose alt state is
+ * triggered by the hover: the own `-hovered` tokens, or the alt-state
+ * `-hovered` tokens when the element itself has an alt state. Include it
+ * inside the hover / active selector. For a part whose component root carries
+ * the alt-state attributes (custom-button, accordion header, breadcrumb link)
+ * select the root with `$alt-state-attributes` and use
+ * `alt-state-hover-colors` / `%adaptive-coloring-alt-state-hover-container`.
+ */
+@mixin interactive-hover-colors {
+	@include own-hover-colors;
+
+	&:is(#{$alt-state-attributes}) {
+		@include alt-state-hover-colors;
+	}
+}
+
+/*
+ * Hover / `:active` color of an interactive text without a hovered background
+ * (links): with an alt state the alt-state `-default` text, otherwise the own
+ * text. The `-hovered` tokens are reserved for a hovered background.
+ */
+@mixin interactive-text-hover-color {
+	&:is(#{$alt-state-attributes}) {
+		color: adaptive.$db-alt-state-text-default;
+	}
+}
+
+/*
+ * Full surface: background, text and border. Static (no hover/active).
+ * Surfaces (card, dialog, badge, button, ...) have the decorative border
+ * (16%), also on hover. Form controls (input, select, checkbox, ...) set
+ * `--db-border-default` themselves, a control needs that contrast.
+ */
+%adaptive-coloring-container {
+	background-color: adaptive.$db-bg-default;
+	color: adaptive.$db-text-default;
+	border-color: adaptive.$db-border-decorative;
+}
+
+/*
+ * Interactive surface whose alt state is triggered by the hover (button,
+ * custom-button, card, ...). Without alt-state attributes it hovers with its
+ * own tokens; with them (`data-alt-state-material` /
+ * `data-alt-state-adaptive-color` / `data-alt-state-vibrant-content` on the
+ * element) it switches to the alt-state tokens (`interactive-hover-colors`).
+ * The alt-state emphasis never applies to a hover. There is no pressed state:
+ * `:active` uses the hovered colors.
+ */
+%adaptive-coloring-interactive-container {
+	@extend %adaptive-coloring-container;
+	@include interactive-transition;
+
+	@include helpers.not-disabled {
+		@include helpers.hover {
+			@include interactive-hover-colors;
+		}
+
+		@include helpers.active {
+			@include interactive-hover-colors;
+		}
+	}
+}
+
+/*
+ * Interactive surface whose alt state is triggered by `:checked` / active
+ * (tab item, navigation items, tag, custom-select option, custom-button
+ * toggle, ...): the hover always stays on the own tokens, the checked /
+ * active state uses `%adaptive-coloring-alt-state-interactive-container`.
+ */
+%adaptive-coloring-own-interactive-container {
+	@extend %adaptive-coloring-container;
+	@include interactive-transition;
+
+	@include helpers.not-disabled {
+		@include helpers.hover {
+			@include own-hover-colors;
+		}
+
+		@include helpers.active {
+			@include own-hover-colors;
+		}
+	}
+}
+
+/*
+ * A part of a hover-triggered component whose root carries the alt state
+ * (e.g. `.db-custom-button:is(#{$alt-state-attributes}) button`): hovers with
+ * the alt-state tokens.
+ */
+%adaptive-coloring-alt-state-hover-container {
+	@extend %adaptive-coloring-container;
+	@include interactive-transition;
+
+	@include helpers.not-disabled {
+		@include helpers.hover {
+			@include alt-state-hover-colors;
+		}
+
+		@include helpers.active {
+			@include alt-state-hover-colors;
+		}
+	}
+}
+
+// Text color only, no background or border. Static (no hover/active).
+%adaptive-coloring-text {
+	color: adaptive.$db-text-default;
+}
+
+/*
+ * Text-only color whose alt state is triggered by the hover (links, ...).
+ * With an alt state on the element it switches to
+ * `--db-alt-state-text-default` on hover / active (there is no hovered
+ * background, and the `-hovered` tokens are reserved for one).
+ */
+%adaptive-coloring-interactive-text {
+	@extend %adaptive-coloring-text;
+
+	@include helpers.not-disabled {
+		@include helpers.hover {
+			@include interactive-text-hover-color;
+		}
+
+		@include helpers.active {
+			@include interactive-text-hover-color;
+		}
+	}
+}
+
+/*
+ * Adaptive link underline (all variants, also inline): hidden at rest, shown
+ * on hover. The underline of `%db-default-link` stays in place and only its
+ * color fades in (`text-decoration-line` is discrete and cannot transition).
+ * The inline variant also grows the underline to twice its thickness.
+ */
+%adaptive-coloring-link {
+	text-decoration-color: transparent;
+
+	@media (prefers-reduced-motion: no-preference) {
+		transition:
+			outline #{variables.$db-transition-duration-extra-fast},
+			box-shadow #{variables.$db-transition-duration-extra-fast},
+			color #{variables.$db-transition-straight-emotional},
+			text-decoration-color #{variables.$db-transition-straight-emotional},
+			text-decoration-thickness
+				#{variables.$db-transition-straight-emotional};
+	}
+
+	@include helpers.not-disabled {
+		@include helpers.hover {
+			text-decoration-color: currentcolor;
+
+			&[data-variant="inline"] {
+				text-decoration-thickness: helpers.px-to-rem($pxValue: 2);
+			}
+		}
+	}
+}
+
+/*
+ * Alternative-state roles: the checked / active state (checked checkbox,
+ * active tab, current navigation item, ...) and non-interactive parts that
+ * need a second surface (current breadcrumb, table sub-headers), driven by
+ * the `--db-alt-state-*` tokens. Only these states use the alt-state emphasis.
+ */
+
+// Full alt-state surface: background, text and border. Static (no hover/active).
+%adaptive-coloring-alt-state-container {
+	background-color: adaptive.$db-alt-state-bg-default;
+	color: adaptive.$db-alt-state-text-default;
+	border-color: adaptive.$db-alt-state-border-decorative;
+
+	@include alt-state-emphasis;
+}
+
+// Alt-state surface that reacts to hover/active on its background.
+%adaptive-coloring-alt-state-interactive-container {
+	@extend %adaptive-coloring-alt-state-container;
+	@include interactive-transition;
+
+	@include helpers.not-disabled {
+		@include helpers.hover {
+			@include alt-state-hover-colors;
+		}
+
+		@include helpers.active {
+			@include alt-state-hover-colors;
+		}
+	}
+}
+
+// Alt-state text color only, no background or border. Static (no hover/active).
+%adaptive-coloring-alt-state-text {
+	color: adaptive.$db-alt-state-text-default;
+
+	@include alt-state-emphasis;
+}
+
+/*
+ * Alt-state text-only color of an interactive element (e.g. a checked link).
+ * Without a hovered background the text keeps `--db-alt-state-text-default`
+ * on hover / active too (the `-hovered` tokens are reserved for a hovered
+ * background).
+ */
+%adaptive-coloring-alt-state-interactive-text {
+	@extend %adaptive-coloring-alt-state-text;
+}

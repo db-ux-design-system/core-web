@@ -6,7 +6,15 @@ import {
 	useRef,
 	useStore
 } from '@builder.io/mitosis';
-import { cls, getBooleanAsString, uuid } from '../../utils';
+import { ColorType, MaterialType } from '../../shared/model';
+import {
+	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBoolean,
+	getBooleanAsString,
+	uuid
+} from '../../utils';
 import DBLink from '../link/link.lite';
 import DBTableDataCell from '../table-data-cell/table-data-cell.lite';
 import { DBTableHeaderCellProps } from '../table-header-cell/model';
@@ -30,6 +38,56 @@ export default function DBTableRow(props: DBTableRowProps) {
 			}
 
 			return undefined;
+		},
+		_getMaterial: (): MaterialType | undefined => {
+			if (props.material) {
+				return props.material;
+			}
+
+			if (props.subHeaderEmphasis === 'weak') {
+				return 'filled-3';
+			}
+
+			return undefined;
+		},
+		_getAltStateMaterial: (): MaterialType | undefined => {
+			if (props.altStateMaterial) {
+				return props.altStateMaterial;
+			}
+
+			// An interactive (selectable) row renders its checked state as the
+			// alt-state surface.
+			if (getBoolean(props.interactive, 'interactive')) {
+				return 'filled-2';
+			}
+
+			if (props.subHeaderEmphasis === 'weak') {
+				return 'filled-3';
+			}
+
+			return undefined;
+		},
+		_getAltStateColor: (): ColorType | undefined => {
+			if (props.altStateColor) {
+				return props.altStateColor;
+			}
+
+			if (getBoolean(props.interactive, 'interactive')) {
+				return 'informational';
+			}
+
+			return undefined;
+		},
+		_getVibrantContent: () => {
+			if (props.vibrantContent !== undefined) {
+				return getAutoBooleanAsString(
+					props.vibrantContent,
+					'vibrantContent'
+				);
+			}
+
+			// A weak sub-header row uses the tinted text color.
+			return props.subHeaderEmphasis === 'weak' ? 'true' : undefined;
 		}
 	});
 
@@ -39,6 +97,19 @@ export default function DBTableRow(props: DBTableRowProps) {
 		<tr
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
+			data-material={getAutoValue(state._getMaterial())}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={state._getVibrantContent()}
+			data-emphasis={getAutoValue(props.emphasis)}
+			data-alt-state-material={getAutoValue(state._getAltStateMaterial())}
+			data-alt-state-adaptive-color={getAutoValue(
+				state._getAltStateColor()
+			)}
+			data-alt-state-vibrant-content={getAutoBooleanAsString(
+				props.altStateVibrantContent,
+				'altStateVibrantContent'
+			)}
+			data-alt-state-emphasis={getAutoValue(props.altStateEmphasis)}
 			class={cls('db-table-row', props.className)}
 			data-interactive={getBooleanAsString(props.interactive)}
 			data-sub-header-emphasis={props.subHeaderEmphasis}>

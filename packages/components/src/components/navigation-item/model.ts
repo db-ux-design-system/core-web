@@ -1,4 +1,5 @@
 import type {
+	AltStateMaterialProps,
 	ClickEvent,
 	ClickEventProps,
 	ClickEventState,
@@ -6,9 +7,11 @@ import type {
 	GlobalState,
 	IconProps,
 	InitializedState,
+	MaterialProps,
 	NavigationBackButtonProps,
 	NavigationBehaviorState,
 	ShowIconProps,
+	ShowIndicatorProps,
 	TextProps,
 	WidthProps,
 	WrapProps
@@ -45,6 +48,9 @@ export type DBNavigationItemDefaultProps = {
 
 export type DBNavigationItemProps = DBNavigationItemDefaultProps &
 	GlobalProps &
+	MaterialProps &
+	AltStateMaterialProps &
+	ShowIndicatorProps &
 	ClickEventProps<HTMLButtonElement> &
 	IconProps &
 	WidthProps &

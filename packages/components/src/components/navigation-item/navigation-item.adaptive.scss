@@ -1,0 +1,31 @@
+@use "../../styles/adaptive/component";
+
+[data-adaptive-coloring="true"] .db-navigation-item,
+.db-navigation-item[data-adaptive-coloring="true"] {
+	/*
+	 * The alt state is triggered by the active item: the item surfaces (link
+	 * + expand button) are transparent at rest (via the `transparent`
+	 * material) and hover with their own tokens.
+	 */
+	a,
+	.db-navigation-item-expand-button:is(button),
+	.db-navigation-item-expand-button > button {
+		@extend %adaptive-coloring-own-interactive-container;
+	}
+
+	// The active item uses the alt-state tokens, like a selected tab.
+	&:is([aria-current="page"], [data-active="true"]) > :is(a, button),
+	> :is(a, button):is([aria-current="page"], [data-active="true"]) {
+		@extend %adaptive-coloring-alt-state-interactive-container;
+	}
+
+	// The sub-navigation popover and the mobile back row are base surfaces.
+	.db-sub-navigation,
+	.db-mobile-navigation-back {
+		@extend %adaptive-coloring-container;
+	}
+
+	&[aria-disabled="true"] {
+		@extend %disabled;
+	}
+}

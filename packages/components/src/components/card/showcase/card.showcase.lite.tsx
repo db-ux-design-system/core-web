@@ -1,6 +1,8 @@
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
+import CardAdaptiveHoverColor from '../examples/adaptive-hover-color.example.lite';
+import CardAdaptiveMatrix from '../examples/adaptive-matrix.example.lite';
 import CardBehavior from '../examples/behavior.example.lite';
 import CardDensity from '../examples/density.example.lite';
 import CardElevationLevel from '../examples/elevation-level.example.lite';
@@ -33,6 +35,21 @@ export default function CardShowcase() {
 			<LinkWrapperShowcase exampleName="Example">
 				<CardWrapperShowcase>
 					<CardExample />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Matrix">
+				<CardWrapperShowcase>
+					<CardAdaptiveMatrix />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Matrix Vibrant Content">
+				<CardWrapperShowcase>
+					<CardAdaptiveMatrix vibrantContent={true} />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Hover Color">
+				<CardWrapperShowcase>
+					<CardAdaptiveHoverColor />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

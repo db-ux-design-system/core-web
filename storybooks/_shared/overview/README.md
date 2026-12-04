@@ -25,6 +25,7 @@ What belongs in Storybook and what on the Design System Platform is described in
 | Accessibility review                                    | `storybooks/_shared/overview/accessibility-review.json`                                                                                              |
 | Summary, status, link to the guidelines                 | `/api/components.json` of the Design System Platform (see below)                                                                                     |
 | Accessibility, migration                                | `packages/components/src/components/<component>/docs/*.md`                                                                                           |
+| Adaptive coloring (trigger of the alt state)            | `storybooks/_shared/overview/alt-state-triggers.json`, rules in `packages/components/docs/adaptive-coloring-alt-state.md`                            |
 | Usage (the examples; "Show code" includes the imports)  | the generated example stories, `../storybook-config/source-imports.ts`                                                                               |
 | Usage notes (e.g. Angular forms, DBDialog return value) | `<component>/docs/<Framework>.md` (`React`, `Angular`, `Vue`, `HTML`, `WebComponents`) without the basic snippets                                    |
 | Properties (React, Angular, Vue)                        | Storybook docgen                                                                                                                                     |

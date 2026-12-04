@@ -9,7 +9,13 @@ import {
 	useRef,
 	useStore
 } from '@builder.io/mitosis';
-import { cls, getBoolean, getBooleanAsString } from '../../utils';
+import {
+	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBoolean,
+	getBooleanAsString
+} from '../../utils';
 import DBTooltip from '../tooltip/tooltip.lite';
 import {
 	DBControlPanelNavigationItemProps,
@@ -123,6 +129,32 @@ export default function DBControlPanelNavigationItem(
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
 			role={state._role}
+			data-material={getAutoValue(props.material ?? 'transparent')}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
+			data-alt-state-material={
+				getAutoValue(props.altStateMaterial) ??
+				getAutoValue(props.material ?? 'transparent')
+			}
+			data-alt-state-adaptive-color={getAutoValue(
+				props.altStateColor ?? props.color
+			)}
+			data-alt-state-vibrant-content={getAutoBooleanAsString(
+				props.altStateVibrantContent,
+				'altStateVibrantContent'
+			)}
+			data-alt-state-emphasis={getAutoValue(props.altStateEmphasis)}
+			data-show-indicator={getBooleanAsString(
+				props.showIndicator,
+				'showIndicator'
+			)}
+			data-disabled={
+				getBoolean(props.disabled, 'disabled') ? 'true' : undefined
+			}
 			class={cls('db-control-panel-navigation-item', props.className)}
 			data-icon={props.icon}
 			data-show-icon={getBooleanAsString(props.showIcon, 'showIcon')}

@@ -1,0 +1,17 @@
+@use "../../styles/adaptive/component";
+
+/*
+ * On hover a link switches to the alt-state text (default: `informational`
+ * with vibrant content, a brand link keeps its own color). The underline is
+ * hidden at rest for every variant and fades in on hover
+ * (`%adaptive-coloring-link`).
+ */
+[data-adaptive-coloring="true"] .db-link,
+.db-link[data-adaptive-coloring="true"] {
+	@extend %adaptive-coloring-interactive-text;
+	@extend %adaptive-coloring-link;
+
+	&[aria-disabled="true"] {
+		@extend %disabled;
+	}
+}

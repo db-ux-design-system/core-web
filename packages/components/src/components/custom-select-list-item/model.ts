@@ -5,8 +5,10 @@ import type {
 	FormCheckProps,
 	GlobalProps,
 	IconProps,
+	MaterialProps,
 	ShowIconProps,
-	ValueProps
+	ValueProps,
+	VibrantContentState
 } from '../../shared/model';
 
 export const CustomSelectListItemTypeList = ['checkbox', 'radio'] as const;
@@ -38,13 +40,14 @@ export type DBCustomSelectListItemDefaultProps = {
 
 export type DBCustomSelectListItemProps = DBCustomSelectListItemDefaultProps &
 	GlobalProps &
+	MaterialProps &
 	BaseFormProps &
 	ValueProps &
 	FormCheckProps &
 	ChangeEventProps<HTMLInputElement> &
 	DBCustomSelectListItemExtraProps;
 
-export type DBCustomSelectListItemDefaultState = {
+export type DBCustomSelectListItemDefaultState = VibrantContentState & {
 	getIconTrailing: () => string | undefined;
 	hasDivider?: boolean;
 };

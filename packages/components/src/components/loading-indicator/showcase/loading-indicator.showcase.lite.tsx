@@ -1,6 +1,7 @@
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
+import LoadingIndicatorAdaptiveEmphasis from '../examples/adaptive-emphasis.example.lite';
 import LoadingIndicatorButton from '../examples/button.example.lite';
 import LoadingIndicatorDelay from '../examples/delay.example.lite';
 import LoadingIndicatorDensity from '../examples/density.example.lite';
@@ -81,6 +82,11 @@ export default function LoadingIndicatorShowcase() {
 			<LinkWrapperShowcase exampleName="Interaction">
 				<CardWrapperShowcase>
 					<LoadingIndicatorInteraction />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Emphasis">
+				<CardWrapperShowcase>
+					<LoadingIndicatorAdaptiveEmphasis />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

@@ -8,9 +8,11 @@ import {
 	useRef,
 	useStore
 } from '@builder.io/mitosis';
-import { ClickEvent } from '../../shared/model';
+import { ClickEvent, MaterialType } from '../../shared/model';
 import {
 	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
 	getBoolean,
 	getBooleanAsString,
 	delay as utilsDelay,
@@ -44,6 +46,17 @@ export default function DBTooltip(props: DBTooltipProps) {
 		_attachedId: undefined,
 		_activeTriggerCount: 0,
 		_boundListeners: [],
+		_getMaterial: (): MaterialType | undefined => {
+			if (props.material) {
+				return props.material;
+			}
+
+			if (props.emphasis === 'strong') {
+				return 'vibrant';
+			}
+
+			return 'filled-1';
+		},
 		handleClick: (event: ClickEvent<HTMLElement>) => {
 			event.stopPropagation();
 		},
@@ -358,7 +371,14 @@ export default function DBTooltip(props: DBTooltipProps) {
 			ref={_ref}
 			class={cls('db-tooltip', props.className)}
 			id={state._id}
+			data-material={getAutoValue(state._getMaterial())}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
 			data-emphasis={props.emphasis}
+			data-disabled="false"
 			data-wrap={getBooleanAsString(props.wrap, 'wrap')}
 			data-animation={getBooleanAsString(
 				props.animation ?? true,

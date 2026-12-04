@@ -112,3 +112,35 @@ storybooks/*/.storybook/manager.ts
 storybooks/*/.storybook/docs-container.ts
 storybooks/*/.storybook/source-imports.ts
 storybooks/*/.storybook/autodocs-page.mdx
+/adaptive-colors/Color/Blue.tokens.json
+/adaptive-colors/Color/Burgundy.tokens.json
+/adaptive-colors/Color/Critical.tokens.json
+/adaptive-colors/Color/Cyan.tokens.json
+/adaptive-colors/Color/Green.tokens.json
+/adaptive-colors/Color/Grey.tokens.json
+/adaptive-colors/Color/Informational.tokens.json
+/adaptive-colors/Color/Lilac.tokens.json
+/adaptive-colors/Color/Neutral.tokens.json
+/adaptive-colors/Color/Orange.tokens.json
+/adaptive-colors/Color/Pink.tokens.json
+/adaptive-colors/Color/Primary.tokens.json
+/adaptive-colors/Color/Red.tokens.json
+/adaptive-colors/Color/Successful.tokens.json
+/adaptive-colors/Color/Turquoise.tokens.json
+/adaptive-colors/Color/Violet.tokens.json
+/adaptive-colors/Color/Warning.tokens.json
+/adaptive-colors/Color/Yellow.tokens.json
+/adaptive-colors/Contrast/Less (AA).tokens.json
+/adaptive-colors/Contrast/More (AAA+).tokens.json
+/adaptive-colors/Emphasis/Default.tokens.json
+/adaptive-colors/Emphasis/High.tokens.json
+/adaptive-colors/Emphasis/Low.tokens.json
+/adaptive-colors/Vibrant Content/False.tokens.json
+/adaptive-colors/Vibrant Content/True.tokens.json
+/adaptive-colors/theme.tokens.json
+/adaptive-colors/🌐 Contrast.zip
+/adaptive-colors/🎨 Color.zip
+/adaptive-colors/🎨 Emphasis.zip
+/adaptive-colors/🎨 Vibrant Content.zip
+/adaptive-colors/Material/
+/adaptive-colors/🎨 Material.zip

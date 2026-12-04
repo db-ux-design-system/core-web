@@ -4,7 +4,7 @@ import {
 	useMetadata,
 	useRef
 } from '@builder.io/mitosis';
-import { cls } from '../../utils';
+import { cls, getAutoBooleanAsString, getAutoValue } from '../../utils';
 import { DBHeadingH2Props } from './model';
 
 useMetadata({});
@@ -18,6 +18,12 @@ export default function DBHeadingH2(props: DBHeadingH2Props) {
 		<h2
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			class={cls('db-heading', props.className)}
 			data-visual-size={props.visualSize}
 			data-font-weight={props.fontWeight}>

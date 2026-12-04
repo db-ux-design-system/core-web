@@ -1,0 +1,53 @@
+@use "component";
+
+// Generic opt-in selectors: a consumer can apply any adaptive-coloring role to
+// an arbitrary element via `data-adaptive-coloring="<role>"`. Component styles
+// extend the placeholders in `_component.scss` directly; these cover ad-hoc
+// usage. Emitted once from the `components-adaptive` bundle (not per component)
+// to avoid duplicating the rules across every component output.
+[data-adaptive-coloring="container"] {
+	@extend %adaptive-coloring-container;
+}
+
+[data-adaptive-coloring="interactive-container"] {
+	@extend %adaptive-coloring-interactive-container;
+}
+
+// Interactive surface with a `:checked` / active trigger: hovers on the own tokens.
+[data-adaptive-coloring="own-interactive-container"] {
+	@extend %adaptive-coloring-own-interactive-container;
+}
+
+[data-adaptive-coloring="text"] {
+	@extend %adaptive-coloring-text;
+}
+
+[data-adaptive-coloring="interactive-text"] {
+	@extend %adaptive-coloring-interactive-text;
+}
+
+[data-adaptive-coloring="alt-state-container"] {
+	@extend %adaptive-coloring-alt-state-container;
+}
+
+[data-adaptive-coloring="alt-state-interactive-container"] {
+	@extend %adaptive-coloring-alt-state-interactive-container;
+}
+
+[data-adaptive-coloring="alt-state-text"] {
+	@extend %adaptive-coloring-alt-state-text;
+}
+
+[data-adaptive-coloring="alt-state-interactive-text"] {
+	@extend %adaptive-coloring-alt-state-interactive-text;
+}
+
+/*
+ * The disabled colors come from the generated theme
+ * (`[data-disabled="true"]`); this only resets the legacy `opacity` of a
+ * disabled DB UX component.
+ */
+[data-adaptive-coloring="true"][data-disabled="true"],
+[data-adaptive-coloring="true"] [data-disabled="true"] {
+	opacity: 1;
+}

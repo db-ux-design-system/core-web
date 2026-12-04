@@ -9,7 +9,14 @@ import {
 	useStore
 } from '@builder.io/mitosis';
 import { ClickEvent, GeneralEvent } from '../../shared/model';
-import { cls, getBoolean, getBooleanAsString, uuid } from '../../utils';
+import {
+	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBoolean,
+	getBooleanAsString,
+	uuid
+} from '../../utils';
 import { connectCloseButton, syncDialogOpenState } from '../../utils/dialog';
 // BEGIN: dialog ponyfill
 import {
@@ -152,6 +159,13 @@ export default function DBDrawer(props: DBDrawerProps) {
 			id={props.id ?? props.propOverrides?.id ?? state._id}
 			ref={_ref}
 			class="db-drawer"
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			onCancel={(event: Event) => state.handleCancel(event)}
 			onClose={(event) => state.handleClose(event)}
 			// BEGIN: dialog ponyfill

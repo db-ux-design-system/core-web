@@ -1,6 +1,7 @@
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
+import HeadingAdaptiveEmphasis from '../examples/adaptive-emphasis.example.lite';
 import HeadingAsSize from '../examples/as-size.example.lite';
 import HeadingAttributeForwarding from '../examples/attribute-forwarding.example.lite';
 import HeadingDensity from '../examples/density.example.lite';
@@ -55,6 +56,11 @@ export default function HeadingShowcase() {
 					</CardWrapperShowcase>
 				</LinkWrapperShowcase>
 			</div>
+			<LinkWrapperShowcase exampleName="Adaptive Emphasis">
+				<CardWrapperShowcase>
+					<HeadingAdaptiveEmphasis />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>
 	);
 }

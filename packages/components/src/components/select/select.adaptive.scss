@@ -1,0 +1,24 @@
+@use "../../styles/adaptive/form-components";
+
+[data-adaptive-coloring="true"] .db-select,
+.db-select[data-adaptive-coloring="true"] {
+	@include form-components.field-materials(
+		select,
+		$revert-cursor: false,
+		$pressed: true
+	);
+	@include form-components.field-validity(select);
+
+	/*
+	 * The native option list is browser UI with its own surface. It can't
+	 * inherit the field surface (`outlined` is transparent), and slotted
+	 * options carry no material, so it uses the system colors of the current
+	 * color scheme. The base `select.scss` sets legacy colors, which are not
+	 * defined with adaptive coloring.
+	 */
+	option,
+	optgroup {
+		background-color: Canvas;
+		color: CanvasText;
+	}
+}

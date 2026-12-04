@@ -7,7 +7,13 @@ import {
 	useRef,
 	useStore
 } from '@builder.io/mitosis';
-import { cls, getBooleanAsString, parseItems } from '../../utils';
+import {
+	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBooleanAsString,
+	parseItems
+} from '../../utils';
 import DBBreadcrumbItem from '../breadcrumb-item/breadcrumb-item.lite';
 import { DBBreadcrumbItemDefaultProps } from '../breadcrumb-item/model';
 import DBTooltip from '../tooltip/tooltip.lite';
@@ -125,6 +131,13 @@ export default function DBBreadcrumb(props: DBBreadcrumbProps) {
 		<nav
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			class={cls('db-breadcrumb', props.className)}
 			data-size={props.size ?? 'small'}
 			data-separator={props.separator}
@@ -166,6 +179,7 @@ export default function DBBreadcrumb(props: DBBreadcrumbProps) {
 						type="button"
 						className="db-button db-breadcrumb-auto-truncation-item-button"
 						data-variant="ghost"
+						data-material="transparent"
 						data-size={props.size ?? 'small'}
 						aria-label={props.expandText}
 						onClick={() => state.handleExpand()}>

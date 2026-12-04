@@ -8,7 +8,15 @@ import {
 	useRef,
 	useStore
 } from '@builder.io/mitosis';
-import { cls, parseItems, uuid } from '../../utils';
+import { MaterialType } from '../../shared/model';
+import {
+	cls,
+	getAltStateMaterial,
+	getAutoBooleanAsString,
+	getAutoValue,
+	parseItems,
+	uuid
+} from '../../utils';
 import DBAccordionItem from '../accordion-item/accordion-item.lite';
 import { DBAccordionItemDefaultProps } from '../accordion-item/model';
 import { DBAccordionProps, DBAccordionState } from './model';
@@ -24,6 +32,52 @@ export default function DBAccordion(props: DBAccordionProps) {
 		_name: '',
 		_hasMounted: false,
 		_initOpenIndexDone: false,
+		/*
+		 * The material of the item surface: the card (item) or the divider
+		 * header (summary). The accordion itself and the item content stay on
+		 * the surrounding material.
+		 */
+		_getMaterial: (): MaterialType | undefined => {
+			if (props.material) {
+				return props.material;
+			}
+
+			if (props.variant === 'card') {
+				return 'filled-1';
+			}
+
+			return 'transparent';
+		},
+		_syncItemMaterials: () => {
+			const material = getAutoValue(state._getMaterial());
+			for (const details of state.getItemDetails()) {
+				const item = details.parentElement;
+				const summary = details.querySelector(':scope > summary');
+				// An item with an own material (not set by us) keeps it.
+				const ownMaterial =
+					item?.dataset['material'] !== undefined &&
+					item?.dataset['accordionMaterial'] !== 'true';
+				const targets: [HTMLElement | null | undefined, boolean][] = [
+					[item, props.variant === 'card'],
+					[summary as HTMLElement | null, props.variant !== 'card']
+				];
+				for (const [element, active] of targets) {
+					if (!element) {
+						continue;
+					}
+
+					if (active && material && !ownMaterial) {
+						element.dataset['material'] = material;
+						element.dataset['accordionMaterial'] = 'true';
+					} else if (
+						element.dataset['accordionMaterial'] === 'true'
+					) {
+						delete element.dataset['material'];
+						delete element.dataset['accordionMaterial'];
+					}
+				}
+			}
+		},
 		getItemDetails: () => {
 			if (!_ref) {
 				return [];
@@ -76,6 +130,12 @@ export default function DBAccordion(props: DBAccordionProps) {
 	}, [_ref, state._name]);
 
 	onUpdate(() => {
+		if (_ref && state._hasMounted) {
+			state._syncItemMaterials();
+		}
+	}, [_ref, state._hasMounted, props.variant, props.material, props.items]);
+
+	onUpdate(() => {
 		if (_ref && state._initOpenIndexDone) {
 			if (props?.initOpenIndex && props.initOpenIndex!.length > 0) {
 				const initOpenIndex =
@@ -100,6 +160,25 @@ export default function DBAccordion(props: DBAccordionProps) {
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
 			class={cls('db-accordion', props.className)}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
+			data-alt-state-material={getAltStateMaterial(
+				props.altStateMaterial,
+				state._getMaterial(),
+				props.altStateColor,
+				props.altStateVibrantContent
+			)}
+			data-alt-state-adaptive-color={getAutoValue(props.altStateColor)}
+			data-alt-state-vibrant-content={getAutoBooleanAsString(
+				props.altStateVibrantContent,
+				'altStateVibrantContent'
+			)}
+			data-alt-state-emphasis={getAutoValue(props.altStateEmphasis)}
 			data-variant={props.variant}>
 			<Show when={props.items} else={props.children}>
 				<For each={parseItems(props.items)}>

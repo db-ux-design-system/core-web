@@ -1,6 +1,10 @@
-import type {
+import {
+	AltStateColorState,
+	AltStateMaterialProps,
+	AltStateMaterialState,
 	ChangeEventProps,
 	ChangeEventState,
+	ColorState,
 	FocusEventProps,
 	FocusEventState,
 	FormCheckProps,
@@ -11,13 +15,18 @@ import type {
 	InitializedState,
 	InputEventProps,
 	InputEventState,
-	SizeProps
+	LabelAdaptiveState,
+	MaterialProps,
+	SizeProps,
+	VibrantContentState
 } from '../../shared/model';
 
 export type DBRadioDefaultProps = {};
 
 export type DBRadioProps = DBRadioDefaultProps &
 	GlobalProps &
+	MaterialProps &
+	AltStateMaterialProps &
 	InputEventProps<HTMLInputElement> &
 	ChangeEventProps<HTMLInputElement> &
 	FocusEventProps<HTMLInputElement> &
@@ -25,10 +34,16 @@ export type DBRadioProps = DBRadioDefaultProps &
 	FormCheckProps &
 	SizeProps;
 
-export type DBRadioDefaultState = {};
+export type DBRadioDefaultState = AltStateMaterialState &
+	VibrantContentState &
+	Pick<LabelAdaptiveState, '_getLabelMaterial'> & {
+		_getAltStateVibrantContent: () => string | undefined;
+	};
 
 export type DBRadioState = DBRadioDefaultState &
 	GlobalState &
+	ColorState &
+	AltStateColorState &
 	InputEventState<HTMLInputElement> &
 	ChangeEventState<HTMLInputElement> &
 	FocusEventState<HTMLInputElement> &

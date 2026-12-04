@@ -1,8 +1,11 @@
 import type {
+	AltStateMaterialProps,
 	ClickEventProps,
 	ClickEventState,
 	GlobalProps,
 	GlobalState,
+	MaterialProps,
+	MaterialState,
 	SpacingProps
 } from '../../shared/model';
 
@@ -26,6 +29,8 @@ export type DBCardDefaultProps = {
 
 export type DBCardProps = DBCardDefaultProps &
 	GlobalProps &
+	MaterialProps &
+	AltStateMaterialProps &
 	ClickEventProps<HTMLElement> &
 	SpacingProps;
 
@@ -33,4 +38,5 @@ export type DBCardDefaultState = {};
 
 export type DBCardState = DBCardDefaultState &
 	GlobalState &
+	MaterialState &
 	ClickEventState<HTMLElement>;
