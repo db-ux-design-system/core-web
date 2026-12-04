@@ -1,0 +1,79 @@
+{
+	"$comment": "Trigger of the adaptive-coloring alternative state per component folder, rendered as 'Adaptive coloring' on the overview pages. trigger: 'hover' or 'state' (then 'state' names it). Rules: packages/components/docs/adaptive-coloring-alt-state.md",
+	"accordion": {
+		"trigger": "hover",
+		"note": "It applies to the headers of the accordion items."
+	},
+	"accordion-item": {
+		"trigger": "hover",
+		"note": "It applies to the header."
+	},
+	"breadcrumb-item": {
+		"trigger": "state",
+		"state": "the current page (`aria-current=\"page\"`)"
+	},
+	"button": { "trigger": "hover" },
+	"card": {
+		"trigger": "hover",
+		"note": "Only with `behavior=\"interactive\"`."
+	},
+	"checkbox": {
+		"trigger": "state",
+		"state": "the checked state",
+		"note": "The alternative state is set on the `<input>`; the label stays `outlined`. A valid / invalid state tints the label and the unchecked control and shows the checked control in the `vibrant` material."
+	},
+	"control-panel-navigation-item": {
+		"trigger": "state",
+		"state": "the active item (`aria-current=\"page\"` or `active`)"
+	},
+	"control-panel-navigation-item-group": {
+		"trigger": "state",
+		"state": "a group with an active item"
+	},
+	"custom-button": {
+		"trigger": "hover",
+		"note": "A custom button with a toggle (`<label><input>`) uses it for the checked state instead; its hover keeps the own colors."
+	},
+	"custom-select-list-item": {
+		"trigger": "state",
+		"state": "the checked option"
+	},
+	"input": { "trigger": "state", "state": "the read-only state" },
+	"link": {
+		"trigger": "hover",
+		"note": "A link always has an alternative state: `informational` (`primary` with `variant=\"brand\"`) with tinted text."
+	},
+	"navigation-item": {
+		"trigger": "state",
+		"state": "the active item (`aria-current=\"page\"` or `active`)"
+	},
+	"radio": {
+		"trigger": "state",
+		"state": "the checked state",
+		"note": "The alternative state is set on the `<input>`; the label stays `outlined`. A valid / invalid state tints the label and the unchecked control and shows the checked control in the `vibrant` material."
+	},
+	"switch": {
+		"trigger": "state",
+		"state": "the checked state",
+		"note": "The alternative state is set on the `<input>`; the label stays `outlined`. A valid / invalid state tints the label and the unchecked control and shows the checked control in the `vibrant` material."
+	},
+	"tab-item": {
+		"trigger": "state",
+		"state": "the selected tab (`aria-selected=\"true\"`)",
+		"note": "The tab items take the alternative state of `DBTabs`."
+	},
+	"table-row": {
+		"trigger": "state",
+		"state": "the checked row of an `interactive` row",
+		"note": "A row with `subHeaderEmphasis=\"weak\"` uses it permanently."
+	},
+	"tabs": {
+		"trigger": "state",
+		"state": "the selected tab item (`aria-selected=\"true\"`)"
+	},
+	"tag": {
+		"trigger": "state",
+		"state": "the checked state of a tag with a checkbox or radio"
+	},
+	"textarea": { "trigger": "state", "state": "the read-only state" }
+}

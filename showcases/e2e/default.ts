@@ -33,7 +33,7 @@ export type DefaultSnapshotTestType = {
 	/**
 	 Mark the screenshot test as slow (triples Playwright's per-test timeout).
 	 Use for pages that are legitimately heavy to render and screenshot - e.g.
-	 the custom-select adaptive matrix renders 96 comboboxes, which exceeds the
+	 the custom-select adaptive matrix renders 48 comboboxes, which exceeds the
 	 default 30s on the slower webkit engine under parallel CI workers.
 	 */
 	slow?: boolean;

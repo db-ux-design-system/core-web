@@ -337,18 +337,20 @@ app-nav-item {
 }
 
 /*
- * Adaptive color x material matrix examples. These only make sense while
- * adaptive coloring is active, so the whole example block is hidden by default
- * and revealed only inside a `[data-adaptive-coloring="true"]` subtree (the
- * showcase sets that on the shell / fullscreen root in adaptive mode). This
- * keeps them out of the legacy screenshots while showing the full matrix in the
+ * Adaptive-only examples: every example whose name starts with "Adaptive"
+ * (`data-example="adaptive+..."`, e.g. the color x material matrix, the hover
+ * colors and the alt states). These only make sense while adaptive coloring is
+ * active, so the whole example block is hidden by default and revealed only
+ * inside a `[data-adaptive-coloring="true"]` subtree (the showcase sets that on
+ * the shell / fullscreen root in the "adaptive" and "legacy + adaptive" modes).
+ * This keeps them out of the legacy screenshots while showing them in the
  * adaptive ones - including the section's divider + headline.
  */
-[data-example="adaptive+matrix"] {
+[data-example^="adaptive+"] {
 	display: none;
 }
 
-[data-adaptive-coloring="true"] [data-example="adaptive+matrix"] {
+[data-adaptive-coloring="true"] [data-example^="adaptive+"] {
 	display: block;
 }
 

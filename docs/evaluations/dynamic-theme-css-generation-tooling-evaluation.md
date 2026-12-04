@@ -30,7 +30,7 @@ points.
   `packages/components/src/shared/model.ts`).
 - **No PostCSS flatten stage in the new pipeline:** the generator **pre-flattens**
   its output (concrete hex, collapsed `light-dark()`); only runtime-dynamic tokens
-  (`--db-adaptive-*`, `--db-emphasis-transparency`, `--db-pride-*`) stay as
+  (`--db-adaptive-*`, `--db-pride-*`) stay as
   `var()`. The existing `@db-ux/core-vite-plugin` and `@db-ux/core-postcss-plugin`
   **stay standalone** for the legacy coloring model, which coexists and migrates
   gradually — the new work is **additive**.
@@ -181,9 +181,10 @@ different axes:
 
 There is also a hard limit on how far flattening could ever go: our output
 **intentionally keeps some tokens dynamic** and they must stay as `var()`:
-`--db-adaptive-transparency` and `--db-emphasis-transparency` (driven by
-`[data-emphasis]` / `%disabled`), the `--db-pride-*` stops (driven by
-`[data-pride="true"]`), and the whole `--db-adaptive-*` family — which is exactly
+the `--db-pride-*` stops (driven by `[data-pride="true"]`), the disabled and
+content-mode switches (`[data-disabled="true"]` points the regular tokens to the
+precomputed `-disabled` tokens via `var()`), and the whole `--db-adaptive-*`
+family — which is exactly
 why `dbUxFlatten` has a `dynamicPrefixes` option and never resolves them. So even
 with flatten enabled the file is never fully static.
 
@@ -215,8 +216,9 @@ and what must stay dynamic:
     - Avoid introducing any intermediate `--db-*` token that exists only to be
       resolved away; compute it in TypeScript and emit the result.
 - **Must stay as `var()` (never flatten, by anyone):** the runtime-dynamic tokens
-  the consumer flips at runtime — `--db-adaptive-transparency` /
-  `--db-emphasis-transparency` (driven by `[data-emphasis]` / `%disabled`), the
+  the consumer flips at runtime — the `var(--db-*-disabled)` remap of
+  `[data-disabled="true"]` (the disabled colors themselves are precomputed;
+  there is no runtime transparency anymore), the
   `--db-pride-*` stops (driven by `[data-pride="true"]`), and the whole
   `--db-adaptive-*` family. The per-`[data-material][data-adaptive-color]`
   re-declaration of the role tokens is also intentional and stays.
@@ -636,7 +638,7 @@ not three separate packages.
     - **Pre-flatten the output as far as possible**: emit concrete hex (no
       `@property`/`var()` indirection to resolve), collapse `light-dark(a, b)`
       when `a === b`, and keep only the genuinely runtime-dynamic tokens
-      (`--db-adaptive-*`, `--db-emphasis-transparency`, `--db-pride-*`) as
+      (`--db-adaptive-*`, `--db-pride-*`) as
       `var()`. This makes a separate PostCSS flatten pass unnecessary for the
       adaptive output (see "The generator should pre-flatten its output").
     - Pin the default output to the current `generated-colors.css` via a snapshot
@@ -767,7 +769,7 @@ unplugin packages do. The `cli` entry has no bundler peer at all.
    intermediate `var()` to resolve later). Land this as a **separate** change on
    top of step 3 — it is value-equivalent but updates the snapshot deliberately —
    while keeping the runtime-dynamic tokens (`--db-adaptive-*`,
-   `--db-emphasis-transparency`, `--db-pride-*`) as `var()`.
+   `--db-pride-*`) as `var()`.
 5. Add a `theme.json` loader + schema validation (Style-Dictionary/DTCG-aligned
    where practical) — the format the Theme-Builder emits.
 6. Make the required baseline explicit in the generator and add a single
@@ -879,7 +881,7 @@ default theme for a provably non-breaking migration.
 - **Flatten at generation, not after**: the core pre-flattens its output
   (concrete hex, collapsed `light-dark()`), so the adaptive CSS needs no PostCSS
   flatten pass. What remains as `var()` is only the runtime-dynamic set
-  (`--db-adaptive-*`, `--db-emphasis-transparency`, `--db-pride-*`) — which must
+  (`--db-adaptive-*`, `--db-pride-*`) — which must
   stay dynamic, so if flatten is ever run over the output those prefixes must be
   in `dynamicPrefixes` and are never resolved.
 - A standalone **CLI** (cosmiconfig + `init`) — **recommended and

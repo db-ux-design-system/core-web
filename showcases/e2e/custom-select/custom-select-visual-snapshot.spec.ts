@@ -33,7 +33,7 @@ const preScreenShot = async (page: Page) => {
 };
 
 test.describe('DBCustomSelect', () => {
-	// The adaptive matrix renders 96 comboboxes (8 materials x 12 colors), which
+	// The adaptive matrix renders 48 comboboxes (8 materials x 6 semantic colors), which
 	// exceeds the default 30s screenshot timeout on webkit under parallel CI
 	// workers. Mark the screenshot test slow so it gets the tripled timeout.
 	getDefaultScreenshotTest({ path, preScreenShot, slow: true });
