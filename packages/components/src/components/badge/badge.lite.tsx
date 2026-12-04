@@ -24,7 +24,7 @@ useDefaultProps<DBBadgeProps>({});
 export default function DBBadge(props: DBBadgeProps) {
 	const _ref = useRef<HTMLSpanElement | any>(null);
 	const state = useStore<DBBadgeState>({
-		initialized: false,
+		_hasMounted: false,
 		_getMaterial: (): MaterialType | undefined => {
 			if (props.material) {
 				return props.material;
@@ -62,11 +62,11 @@ export default function DBBadge(props: DBBadgeProps) {
 	});
 
 	onMount(() => {
-		state.initialized = true;
+		state._hasMounted = true;
 	});
 
 	onUpdate(() => {
-		if (_ref && state.initialized) {
+		if (_ref && state._hasMounted) {
 			if (props.placement?.startsWith('corner')) {
 				let parent = _ref.parentElement;
 
@@ -80,7 +80,7 @@ export default function DBBadge(props: DBBadgeProps) {
 				}
 			}
 		}
-	}, [_ref, state.initialized]);
+	}, [_ref, state._hasMounted]);
 
 	return (
 		<span

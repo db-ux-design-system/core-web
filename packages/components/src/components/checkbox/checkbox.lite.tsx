@@ -62,7 +62,7 @@ export default function DBCheckbox(props: DBCheckboxProps) {
 	const _ref = useRef<HTMLInputElement | any>(null);
 	// jscpd:ignore-start
 	const state = useStore<DBCheckboxState>({
-		initialized: false,
+		_hasMounted: false,
 		_id: undefined,
 		_messageId: undefined,
 		_validMessageId: undefined,
@@ -254,7 +254,7 @@ export default function DBCheckbox(props: DBCheckboxProps) {
 	});
 
 	onMount(() => {
-		state.initialized = true;
+		state._hasMounted = true;
 		state.resetIds();
 		state._invalidMessage = props.invalidMessage || DEFAULT_INVALID_MESSAGE;
 	});
@@ -298,15 +298,15 @@ export default function DBCheckbox(props: DBCheckboxProps) {
 	}, [_ref, props.indeterminate]);
 
 	onUpdate(() => {
-		if (state.initialized && _ref) {
+		if (state._hasMounted && _ref) {
 			// in angular this must be set via native element
 			if (props.checked != undefined) {
 				_ref.checked = !!getBoolean(props.checked);
 			}
 
-			state.initialized = false;
+			state._hasMounted = false;
 		}
-	}, [state.initialized, _ref, props.checked]);
+	}, [state._hasMounted, _ref, props.checked]);
 
 	onUpdate(() => {
 		if (_ref) {

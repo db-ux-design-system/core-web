@@ -26,7 +26,7 @@ useDefaultProps<DBTagProps>({});
 export default function DBTag(props: DBTagProps) {
 	const _ref = useRef<HTMLDivElement | any>(null);
 	const state = useStore<DBTagState>({
-		initialized: false,
+		_hasMounted: false,
 		_hasInput: false,
 		_inputObserver: undefined,
 		_material: 'filled-1',
@@ -98,13 +98,13 @@ export default function DBTag(props: DBTagProps) {
 	});
 
 	onMount(() => {
-		state.initialized = true;
+		state._hasMounted = true;
 		state._checkForInput();
 		state._syncMaterials();
 	});
 
 	onUpdate(() => {
-		if (!state.initialized || !_ref || state._inputObserver) return;
+		if (!state._hasMounted || !_ref || state._inputObserver) return;
 
 		const observer = new MutationObserver(() => {
 			state._checkForInput();
@@ -113,7 +113,7 @@ export default function DBTag(props: DBTagProps) {
 		state._inputObserver = observer;
 
 		state._checkForInput();
-	}, [_ref, state.initialized]);
+	}, [_ref, state._hasMounted]);
 
 	// Recompute the resolved materials into state whenever an input is detected
 

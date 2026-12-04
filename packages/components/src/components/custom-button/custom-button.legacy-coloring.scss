@@ -9,9 +9,17 @@
  * adaptive bundle colors it via `custom-button.adaptive.scss`.
  */
 .db-custom-button {
+	// Same color as the interactive child, so the icon doesn't inherit the ancestor's color
+	--db-icon-color: #{colors.$db-adaptive-on-bg-basic-emphasis-100-default};
+
 	@include button-components.set-basic-button-colors(
 		icon-passing.$interactive-button-selectors
 	);
+
+	// Labels keep the ghost colors in brand, so only a/button get the brand icon color
+	&[data-variant="brand"]:has(> :is(a, button), > * > :is(a, button)) {
+		--db-icon-color: #{colors.$db-brand-on-origin-default};
+	}
 
 	// `set-basic-button-colors` only wires the brand variant for the `&`
 	// selector (plain button), so custom-button colors its brand variant
@@ -25,6 +33,11 @@
 		:is(a, button) {
 			@extend %button-brand-colors;
 		}
+	}
+
+	// The icon on the host has to follow the inverted colors of a checked label
+	&:has(label input:checked) {
+		--db-icon-color: #{colors.$db-adaptive-on-bg-inverted-default};
 	}
 
 	label:has(input:checked) {

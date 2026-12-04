@@ -25,7 +25,7 @@ export default function DBCustomButton(props: DBCustomButtonProps) {
 	const _ref = useRef<HTMLDivElement | null>(null);
 
 	const state = useStore<DBCustomButtonState>({
-		initialized: false,
+		_hasMounted: false,
 		_material: undefined,
 		_color: undefined,
 		_hasInput: false,
@@ -66,11 +66,11 @@ export default function DBCustomButton(props: DBCustomButtonProps) {
 	});
 
 	onMount(() => {
-		state.initialized = true;
+		state._hasMounted = true;
 	});
 
 	onUpdate(() => {
-		if (state.initialized) {
+		if (state._hasMounted) {
 			const hasInput = !!_ref?.querySelector('input');
 			state._hasInput = hasInput;
 
@@ -102,7 +102,7 @@ export default function DBCustomButton(props: DBCustomButtonProps) {
 		// Re-derive when any resolver input changes, not just on init: material,
 		// color and variant all feed _material/_color above, so omitting them
 		// leaves stale data-* attributes after a prop update.
-	}, [_ref, state.initialized, props.material, props.color, props.variant]);
+	}, [_ref, state._hasMounted, props.material, props.color, props.variant]);
 
 	return (
 		<div

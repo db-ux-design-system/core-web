@@ -35,7 +35,7 @@ export default function DBNavigationItem(props: DBNavigationItemProps) {
 
 	// jscpd:ignore-start
 	const state = useStore<DBNavigationItemState>({
-		initialized: false,
+		_hasMounted: false,
 		hasAreaPopup: false,
 		hasSubNavigation: true,
 		isSubNavigationExpanded: false,
@@ -68,7 +68,7 @@ export default function DBNavigationItem(props: DBNavigationItemProps) {
 	});
 
 	onMount(() => {
-		state.initialized = true;
+		state._hasMounted = true;
 
 		const subNavId = `sub-nav-${props.id ?? uuid()}`;
 		state.subNavigationId = subNavId;
@@ -85,7 +85,7 @@ export default function DBNavigationItem(props: DBNavigationItemProps) {
 	}, [props.subNavigationExpanded]);
 
 	onUpdate(() => {
-		if (state.initialized && _ref) {
+		if (state._hasMounted && _ref) {
 			const subNavigationSlot = _ref.querySelector('menu');
 
 			if (subNavigationSlot) {
@@ -104,7 +104,7 @@ export default function DBNavigationItem(props: DBNavigationItemProps) {
 				}
 			}
 		}
-	}, [state.initialized, _ref]);
+	}, [state._hasMounted, _ref]);
 	// jscpd:ignore-end
 
 	return (

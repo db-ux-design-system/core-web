@@ -12,15 +12,15 @@
   "scripts": {
     "build": "vite build",
     "dev": "vite --open",
-    "preview": "npx http-server ../../build-showcases",
+    "preview": "pnpm exec http-server ../../build-showcases",
     "start": "vite",
-    "test:a11y-checker": "cross-env showcase=vue-showcase npx playwright test --config=../playwright.a11y-checker.ts",
-    "test:aria-snapshots": "cross-env showcase=vue-showcase npx playwright test --config=../playwright.aria-snapshots.ts",
-    "test:axe-core": "cross-env showcase=vue-showcase npx playwright test --config=../playwright.axe-core.ts",
-    "test:e2e": "cross-env showcase=vue-showcase npx playwright test --config=../playwright.config.ts",
+    "test:a11y-checker": "cross-env showcase=vue-showcase pnpm exec playwright test --config=../playwright.a11y-checker.ts",
+    "test:aria-snapshots": "cross-env showcase=vue-showcase pnpm exec playwright test --config=../playwright.aria-snapshots.ts",
+    "test:axe-core": "cross-env showcase=vue-showcase pnpm exec playwright test --config=../playwright.axe-core.ts",
+    "test:e2e": "cross-env showcase=vue-showcase pnpm exec playwright test --config=../playwright.config.ts",
     "test:interaction": "cross-env showcase=vue-showcase pnpm exec playwright test --config=../playwright.interaction.ts",
-    "test:ui": "cross-env showcase=vue-showcase npx playwright test --config=../playwright.config.ts --ui",
-    "test:visual-snapshots": "cross-env showcase=vue-showcase npx playwright test --config=../playwright.visual-snapshots.ts"
+    "test:ui": "cross-env showcase=vue-showcase pnpm exec playwright test --config=../playwright.config.ts --ui",
+    "test:visual-snapshots": "cross-env showcase=vue-showcase pnpm exec playwright test --config=../playwright.visual-snapshots.ts"
   },
   "dependencies": {
     "@db-ux/core-components": "workspace:*",
@@ -29,7 +29,7 @@
     "@db-ux/db-theme-fonts": "2.2.0",
     "@db-ux/db-theme-icons": "4.5.1",
     "vue": "3.5.46",
-    "vue-router": "5.5.3"
+    "vue-router": "5.6.0"
   },
   "devDependencies": {
     "@db-ux/core-postcss-plugin": "workspace:*",
@@ -37,7 +37,7 @@
     "cross-env": "10.1.0",
     "http-server": "14.1.1",
     "typescript": "5.9.3",
-    "vite": "8.3.8",
+    "vite": "8.4.0",
     "vue-tsc": "3.3.14"
   }
 }

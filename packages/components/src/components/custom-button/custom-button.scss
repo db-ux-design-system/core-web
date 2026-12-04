@@ -34,6 +34,17 @@ $icon-padding-custom-button: calc(
 		opacity: variables.$db-opacity-md;
 	}
 
+	/*
+	 * The icon is rendered by ::before of the host, so it can't inherit the
+	 * icon variables set on the interactive child. Set them on the host too.
+	 * Its color is part of the coloring (legacy / adaptive companion).
+	 */
+	@extend %db-component-variables-md;
+
+	&[data-size="small"] {
+		@extend %db-component-variables-sm;
+	}
+
 	&[data-no-text="true"] {
 		--db-icon-passing-inset-inline-start: calc(50% - 0.5em);
 		--db-icon-passing-padding-inline-start: 0;

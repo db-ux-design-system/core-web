@@ -74,7 +74,7 @@ export type DBTagDefaultState = {
 	getRemoveButtonText: () => string;
 	handleRemove: (event?: ClickEvent<HTMLButtonElement> | void) => void;
 
-	initialized?: boolean;
+	_hasMounted?: boolean;
 
 	/**
 	 * Whether the tag wraps an `<input>` (checkbox/radio). A MutationObserver

@@ -49,7 +49,7 @@ export default function DBControlPanelNavigationItemGroup(
 		isSubNavigationExpanded: false,
 		autoClose: false,
 		_variant: undefined,
-		initialized: false,
+		_hasMounted: false,
 		_role: undefined,
 		_attributeObserver: undefined,
 		_variantObserver: undefined,
@@ -364,13 +364,13 @@ export default function DBControlPanelNavigationItemGroup(
 	// jscpd:ignore-end
 
 	onMount(() => {
-		state.initialized = true;
+		state._hasMounted = true;
 	});
 
 	// Observe role attribute set imperatively by the parent navigation
 	// and persist it in state so frameworks re-apply it after reconciliation.
 	onUpdate(() => {
-		if (!state.initialized || !_ref || state._attributeObserver) return;
+		if (!state._hasMounted || !_ref || state._attributeObserver) return;
 
 		// Read initial role value synchronously in case parent set it before mount
 		const initialRole =
@@ -395,7 +395,7 @@ export default function DBControlPanelNavigationItemGroup(
 			attributeFilter: ['role']
 		});
 		state._attributeObserver = observer;
-	}, [_ref, state.initialized]);
+	}, [_ref, state._hasMounted]);
 
 	onUnMount(() => {
 		state._teardownPopover();
@@ -421,7 +421,7 @@ export default function DBControlPanelNavigationItemGroup(
 	// its data-variant attribute to derive popover/drilldown state
 	// without relying on CSS flags (avoids framework race conditions).
 	onUpdate(() => {
-		if (_ref && _menuRef && state.initialized) {
+		if (_ref && _menuRef && state._hasMounted) {
 			requestAnimationFrame(() => {
 				requestAnimationFrame(() => {
 					state._update();
@@ -446,7 +446,7 @@ export default function DBControlPanelNavigationItemGroup(
 				}
 			}
 		}
-	}, [_ref, _menuRef, state.initialized]);
+	}, [_ref, _menuRef, state._hasMounted]);
 
 	onUpdate(() => {
 		state._update();
@@ -525,7 +525,7 @@ export default function DBControlPanelNavigationItemGroup(
 				ref={_menuRef}
 				data-material="filled-1"
 				class="db-control-panel-navigation-item-group-menu"
-				data-initialized={getBooleanAsString(state.initialized)}
+				data-initialized={getBooleanAsString(state._hasMounted)}
 				data-force-close={getBooleanAsString(state.autoClose)}
 				id={props.menuId ?? state._itemGroupMenuId}
 				onScroll={() => state.onScroll()}

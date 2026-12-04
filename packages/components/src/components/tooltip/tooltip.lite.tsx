@@ -19,7 +19,11 @@ import {
 	uuid
 } from '../../utils';
 import { DocumentScrollListener } from '../../utils/document-scroll-listener';
-import { handleFixedPopover } from '../../utils/floating-components';
+import {
+	handleFixedPopover,
+	hideFloating,
+	showFloating
+} from '../../utils/floating-components';
 import { IntersectionObserverListener } from '../../utils/intersection-observer-listener';
 import { ResizeObserverListener } from '../../utils/resize-observer-listener';
 import { DBTooltipProps, DBTooltipState } from './model';
@@ -32,7 +36,7 @@ export default function DBTooltip(props: DBTooltipProps) {
 	// jscpd:ignore-start
 	const state = useStore<DBTooltipState>({
 		_id: undefined,
-		initialized: false,
+		_hasMounted: false,
 		_documentScrollListenerCallbackId: undefined,
 		_intersectionObserverCallbackId: undefined,
 		_resizeObserverCallbackId: undefined,
@@ -118,6 +122,11 @@ export default function DBTooltip(props: DBTooltipProps) {
 				return;
 			}
 
+			// Remove the tooltip from the top layer
+			if (_ref) {
+				hideFloating(_ref);
+			}
+
 			if (state._documentScrollListenerCallbackId) {
 				new DocumentScrollListener().removeCallback(
 					state._documentScrollListenerCallbackId!
@@ -152,6 +161,9 @@ export default function DBTooltip(props: DBTooltipProps) {
 			// trigger; a second enter (e.g. focusin after mouseenter) must not
 			// orphan the first callback.
 			state._activeTriggerCount = (state._activeTriggerCount ?? 0) + 1;
+			// Top layer via Popover API, avoids clipping by overflow of ancestors.
+			// Idempotent, so it is safe to call for every active trigger.
+			showFloating(_ref);
 			if (state._activeTriggerCount === 1) {
 				state._documentScrollListenerCallbackId =
 					new DocumentScrollListener().addCallback((event) =>
@@ -233,6 +245,7 @@ export default function DBTooltip(props: DBTooltipProps) {
 			}
 
 			state._activeTriggerCount = 0;
+			hideFloating(_ref);
 
 			const bound = state._boundListeners ?? [];
 			bound.forEach((entry) => {
@@ -282,7 +295,7 @@ export default function DBTooltip(props: DBTooltipProps) {
 
 	onMount(() => {
 		state.resetIds();
-		state.initialized = true;
+		state._hasMounted = true;
 	});
 
 	onUpdate(() => {
@@ -292,7 +305,7 @@ export default function DBTooltip(props: DBTooltipProps) {
 	}, [props.id, props.propOverrides?.id]);
 
 	onUpdate(() => {
-		if (_ref && state.initialized && state._id) {
+		if (_ref && state._hasMounted && state._id) {
 			const parent = state.getParent();
 			if (parent) {
 				state.handleAutoPlacement(parent);
@@ -339,9 +352,9 @@ export default function DBTooltip(props: DBTooltipProps) {
 				state._attachedId = state._id;
 			}
 
-			state.initialized = false;
+			state._hasMounted = false;
 		}
-	}, [_ref, state.initialized, state._id]);
+	}, [_ref, state._hasMounted, state._id]);
 
 	// Remove parent listeners/observers on unmount so stale closures do not fire after the tooltip is gone.
 	onUnMount(() => {

@@ -30,7 +30,7 @@ export default function DBAccordion(props: DBAccordionProps) {
 	// jscpd:ignore-start
 	const state = useStore<DBAccordionState>({
 		_name: '',
-		initialized: false,
+		_hasMounted: false,
 		_initOpenIndexDone: false,
 		_getMaterial: (): MaterialType | undefined => {
 			if (props.material) {
@@ -59,7 +59,7 @@ export default function DBAccordion(props: DBAccordionProps) {
 	});
 
 	onMount(() => {
-		state.initialized = true;
+		state._hasMounted = true;
 		state._initOpenIndexDone = true;
 	});
 	// jscpd:ignore-end
@@ -67,7 +67,7 @@ export default function DBAccordion(props: DBAccordionProps) {
 	onUpdate(() => {
 		// If we have a single behavior we first check for
 		// props.name otherwise for state_id
-		if (state.initialized && _ref) {
+		if (state._hasMounted && _ref) {
 			if (props.behavior === 'single') {
 				if (props.name) {
 					if (state._name !== props.name) {
@@ -80,7 +80,7 @@ export default function DBAccordion(props: DBAccordionProps) {
 				state._name = '';
 			}
 		}
-	}, [state.initialized, props.name, props.behavior]);
+	}, [state._hasMounted, props.name, props.behavior]);
 
 	onUpdate(() => {
 		if (_ref) {

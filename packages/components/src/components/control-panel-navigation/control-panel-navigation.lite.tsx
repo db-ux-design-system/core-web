@@ -44,7 +44,7 @@ export default function DBControlPanelNavigation(
 		showScrollLeft: false,
 		showScrollRight: false,
 		_variant: undefined,
-		initialized: false,
+		_hasMounted: false,
 		_resizeObserverCallbackId: undefined,
 		_singleBehaviorObserver: undefined,
 		_shellObserver: undefined,
@@ -752,7 +752,7 @@ export default function DBControlPanelNavigation(
 	});
 
 	onMount(() => {
-		state.initialized = true;
+		state._hasMounted = true;
 	});
 
 	onUnMount(() => {
@@ -775,7 +775,7 @@ export default function DBControlPanelNavigation(
 	// data-control-panel-desktop-position attribute to derive state
 	// without relying on CSS flags (avoids framework race conditions).
 	onUpdate(() => {
-		if (_ref && menuRef && state.initialized) {
+		if (_ref && menuRef && state._hasMounted) {
 			requestAnimationFrame(() => {
 				state._update();
 
@@ -802,7 +802,7 @@ export default function DBControlPanelNavigation(
 				}
 			}
 		}
-	}, [_ref, menuRef, state.initialized]);
+	}, [_ref, menuRef, state._hasMounted]);
 
 	onUpdate(() => {
 		if (props.variant) {
