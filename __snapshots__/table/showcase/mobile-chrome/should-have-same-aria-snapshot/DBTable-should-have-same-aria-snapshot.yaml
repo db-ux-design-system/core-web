@@ -2954,3 +2954,21 @@
       - row "Footer 1 Footer 2":
         - rowheader "Footer 1"
         - cell "Footer 2"
+  - link "Table in Drawer"
+  - table "Outer table":
+    - caption: Outer table
+    - rowgroup:
+      - row "Number Details":
+        - columnheader "Number"
+        - columnheader "Details"
+    - rowgroup:
+      - row "34621 234 Show details":
+        - cell "34621 234"
+        - cell "Show details":
+          - button "Show details"
+      - row "34621 235 No details":
+        - cell "34621 235"
+        - cell "No details"
+      - row "34621 236 No details":
+        - cell "34621 236"
+        - cell "No details"

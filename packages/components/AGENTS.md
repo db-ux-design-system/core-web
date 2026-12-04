@@ -969,3 +969,34 @@ Only these package-specific details are added on top:
     Only if that stays inconclusive, verify empirically: regenerate with `pnpm run build` (not `build-outputs`, which does not re-run Mitosis) and diff `output/*/src` against a copy taken before your change — `output/**/src` is git-ignored, so `git diff output/` shows nothing.
 
 - **Examples do not determine bump type** — changes in `src/components/*/examples/` do not inherently require a `minor` bump. The bump type is determined by the underlying change the example demonstrates (e.g. a bug fix with a new regression example is still `patch`; an example for a newly added prop is `minor` because the prop itself is the feature).
+
+## DBTable: `@scope` and nested tables
+
+The structure rules of `table.scss` live in `@scope (.db-table) to (.db-table)`, so the rules of a table never reach a table nested in a cell (e.g. in a drawer). Keep these in mind when editing it:
+
+- **No `@extend` inside the scope.** Sass moves the extending selector to the placeholder, outside of the `@scope`, and nothing reports it. Use a mixin (`table-components.sub-header-strong`, `helpers.a11y-visually-hidden`).
+- **`:has()` is not limited by the scope.** Select the cells of the table itself with `table-components.own-cells()`, never with a descendant selector like `tr > td`.
+- **Custom properties are inherited through the scope.** A nested table is reset in `:where(.db-table .db-table)`. Add every new `--db-table-*` property that the outer table sets on `table`, `tr` or `.db-table` to that reset.
+- `@scope` needs Firefox 146 or newer. If the oldest Firefox in `.browserslistrc` is older, either add an unscoped fallback or raise the browser support, do not ship the scope as it is.
+
+## Object and array props in examples: always go through `useStore`
+
+Never pass an object or array literal directly as a prop in an example (or any `.lite.tsx` template), e.g. `columnSizes={{ 0: '1fr', 1: '3fr' }}`. Mitosis copies the literal verbatim into every target. React, Vue and Stencil accept it, but the **Angular** template parser fails with `NG5002: Parser Error: Unexpected token 0, expected identifier, keyword, or string` for numeric keys (and followed by a misleading `TS2353`). It only shows up in `pnpm --filter angular-showcase run build`, not in `pnpm run build` or `build-outputs`.
+
+Declare the value in `useStore` and bind the state field instead. All frameworks then get a class field or state entry, which is valid everywhere:
+
+```tsx
+const state = useStore({
+	columnSizes: { 0: "1fr", 1: "3fr" }
+});
+
+return <DBTable columnSizes={state.columnSizes} />;
+```
+
+Existing references: `table/examples/expandable-row.example.lite.tsx`, `complex.example.lite.tsx`, `table-in-drawer.example.lite.tsx`. Inline `style={{ ... }}` object literals with string keys are fine (see the Examples section), the problem is specific to non-identifier keys such as numbers.
+
+Always verify example changes with `pnpm run build`, `pnpm run build-outputs` and `pnpm --filter angular-showcase run build`.
+
+## Keep this file current
+
+Whenever you find a solution, workaround or pattern for the components that is not documented yet (build failures that only appear in one framework, Mitosis quirks, generator behavior, conventions you had to discover), add it to this file yourself in the same change. Do not wait to be asked. Describe the symptom, the root cause and the fix, and link to a reference file.
