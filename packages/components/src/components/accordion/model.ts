@@ -57,6 +57,12 @@ export type DBAccordionDefaultState = {
 	 * class of the item's `li`, keep it when changing the item markup.
 	 */
 	getItemDetails: () => HTMLDetailsElement[];
+	/**
+	 * Sets the material of the variant on the items (adaptive coloring):
+	 * `card` on the item (`li`), `divider` on its `summary`. An item with an
+	 * own `material` keeps it.
+	 */
+	_syncItemMaterials: () => void;
 };
 
 export type DBAccordionState = DBAccordionDefaultState &

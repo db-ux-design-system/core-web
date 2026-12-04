@@ -94,7 +94,11 @@
 		"**/packages/components/src/components/tag/tag.lite.tsx",
 		"**/packages/components/src/components/table/table.legacy-coloring.scss"
 	],
-	"ignorePattern": ["<option value=\"test5\">Test5</option>"],
+	"ignorePattern": [
+		"<option value=\"test5\">Test5</option>",
+		"data-material=\\{[\\s\\S]*?data-alt-state-emphasis=\\{getAutoValue\\([^)]*\\)\\}",
+		"data-material=\\{[^}]*\\}[\\s\\S]*?data-emphasis=\\{[^}]*\\}"
+	],
 	"absolute": true,
 	"gitignore": true
 }

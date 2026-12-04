@@ -10,6 +10,7 @@
  * Only on the element itself: its content inherits the animated color, an own
  * `color` transition on every descendant would lag behind.
  */
+// jscpd:ignore-start - `%default-transition` plus `color`, see above
 @mixin interactive-transition {
 	@media (prefers-reduced-motion: no-preference) {
 		transition:
@@ -20,6 +21,8 @@
 			color #{variables.$db-transition-straight-emotional};
 	}
 }
+
+// jscpd:ignore-end
 
 /*
  * Points the regular tokens of both token sets (incl. the hovered ones) to
@@ -82,17 +85,20 @@
  */
 $alt-state-attributes: "[data-alt-state-material], [data-alt-state-adaptive-color], [data-alt-state-vibrant-content]";
 
-// Hover / `:active` colors with the own tokens (hovered background).
+/*
+ * Hover / `:active` colors with the own tokens (hovered background). The
+ * border stays decorative (the decorative border has no hovered variant).
+ */
 @mixin own-hover-colors {
 	background-color: adaptive.$db-bg-hovered;
-	border-color: adaptive.$db-border-hovered;
+	border-color: adaptive.$db-border-decorative;
 	color: adaptive.$db-text-hovered;
 }
 
 // Hover / `:active` colors with the alt-state tokens (hovered background).
 @mixin alt-state-hover-colors {
 	background-color: adaptive.$db-alt-state-bg-hovered;
-	border-color: adaptive.$db-alt-state-border-hovered;
+	border-color: adaptive.$db-alt-state-border-decorative;
 	color: adaptive.$db-alt-state-text-hovered;
 }
 
@@ -124,11 +130,16 @@ $alt-state-attributes: "[data-alt-state-material], [data-alt-state-adaptive-colo
 	}
 }
 
-// Full surface: background, text and border. Static (no hover/active).
+/*
+ * Full surface: background, text and border. Static (no hover/active).
+ * Surfaces (card, dialog, badge, button, ...) have the decorative border
+ * (16%), also on hover. Form controls (input, select, checkbox, ...) set
+ * `--db-border-default` themselves, a control needs that contrast.
+ */
 %adaptive-coloring-container {
 	background-color: adaptive.$db-bg-default;
 	color: adaptive.$db-text-default;
-	border-color: adaptive.$db-border-default;
+	border-color: adaptive.$db-border-decorative;
 }
 
 /*
@@ -262,7 +273,7 @@ $alt-state-attributes: "[data-alt-state-material], [data-alt-state-adaptive-colo
 %adaptive-coloring-alt-state-container {
 	background-color: adaptive.$db-alt-state-bg-default;
 	color: adaptive.$db-alt-state-text-default;
-	border-color: adaptive.$db-alt-state-border-default;
+	border-color: adaptive.$db-alt-state-border-decorative;
 
 	@include alt-state-emphasis;
 }

@@ -38,7 +38,10 @@
 		"trigger": "state",
 		"state": "the checked option"
 	},
-	"input": { "trigger": "state", "state": "the read-only state" },
+	"input": {
+		"trigger": "hover",
+		"note": "A read-only input has no surface: a transparent background and only a divider on the inline-start."
+	},
 	"link": {
 		"trigger": "hover",
 		"note": "A link always has an alternative state: `informational` (`primary` with `variant=\"brand\"`) with tinted text."
@@ -75,5 +78,8 @@
 		"trigger": "state",
 		"state": "the checked state of a tag with a checkbox or radio"
 	},
-	"textarea": { "trigger": "state", "state": "the read-only state" }
+	"textarea": {
+		"trigger": "hover",
+		"note": "A read-only textarea has no surface: a transparent background and only a divider on the inline-start."
+	}
 }

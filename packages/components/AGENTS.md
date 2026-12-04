@@ -584,10 +584,13 @@ them **only** against `data-alt-state-material` (no fallback to
   for a permanent second surface (current breadcrumb, table sub-headers).
 - **Every interactive element has exactly one trigger:**
     - **`:hover`** (button, custom-button button/link, link, interactive card,
-      accordion(-item)): the hover switches to the alt-state material and
-      color, but only when the element itself carries alt-state attributes
-      (`$alt-state-attributes`, `interactive-hover-colors`); otherwise it
-      hovers with its own `-hovered` tokens. These components render no alt
+      accordion(-item), input, textarea): the hover switches to the alt-state
+      material and color, but only when the element itself carries alt-state
+      attributes (`$alt-state-attributes`, `interactive-hover-colors`, for the
+      value fields `field-hover-colors`); otherwise it hovers with its own
+      `-hovered` tokens. A read-only input / textarea uses no alt state: a
+      transparent background, no hover and only the divider on the
+      inline-start (`field-materials(..., $read-only: true)`). These components render no alt
       state by default; `getAltStateMaterial` (`src/utils`) defaults
       `altStateMaterial` to the own material as soon as `altStateColor` /
       `altStateVibrantContent` is set. `DBLink` always has an alt state
@@ -639,6 +642,66 @@ anymore.
   also on inner elements (e.g. the `<details>` of an accordion item).
 - A new component with a `disabled` prop renders `data-disabled` on its root
   the same way: `data-disabled={getBoolean(props.disabled, 'disabled') ? 'true' : undefined}`.
+
+#### Material inheritance when components are nested
+
+The adaptive tokens are inherited: an element with `data-material` /
+`data-adaptive-color` / `data-vibrant-content` / `data-emphasis` (or the
+alt-state attributes) puts **everything inside it** into that scope, including
+slotted content and nested components with `auto`. This has caused bugs every
+time components are stacked (accordion content became `transparent`, the
+labels of checkbox / radio / switch sat in the `inverted` / `vibrant` alt
+state, dividers vanished on transparent surfaces). Check it for every new or
+changed component:
+
+- **Set a material only on the element that paints the surface**, never on a
+  wrapper that also holds slotted content, unless that content is meant to sit
+  on the surface (a card and its content). Put it on the part instead: the
+  accordion `summary` (divider) or item (card), the `<input>` of a check
+  element, the field of a form component.
+- **Alt state on the control, not on the wrapper:** the alt-state tokens
+  of a checked / active state belong on the element that shows it, so labels
+  and slots keep the own tokens.
+- **A nested surface sets its own material** when it must not take the
+  surrounding one (e.g. the `custom-select` dropdown sets `filled-1`, a
+  tooltip renders `data-disabled="false"` inside a disabled element).
+- **No token that is 0% in some materials for content.** Decorative borders
+  of the transparent materials are 0%; content such as dividers uses the text
+  color mix instead (see below).
+- Test the component inside other components (card, accordion, dialog, form
+  fields with slots) and in the adaptive matrix, not only on its own.
+
+#### Borders: decorative everywhere, regular only for validation
+
+All components use the decorative border (`--db-border-decorative`, 16%;
+the alt-state surfaces `--db-alt-state-border-decorative`): the container
+placeholders in `styles/adaptive/_component.scss` (card, dialog, popover,
+tooltip, notification, badge, tag, button, accordion item, navigation
+items, ...) and the form controls (input, textarea, select, custom-select
+field, checkbox, radio, switch, `styles/adaptive/_form-components.scss`),
+also on hover and active: the hover changes the background, the decorative
+border has no hovered variant. Exceptions:
+
+- A valid / invalid form control uses `--db-border-default`: only that
+  border is tinted (red / green) by vibrant content.
+- A checked checkbox / switch / radio paints its border in the alt-state
+  background (one filled control).
+
+#### Dividers and the accordion material
+
+- `helpers.divider()` (foundations) draws the divider in the text color at
+  16% (`color-mix(in srgb, var(--db-text-default) 16%, transparent)`), in
+  high contrast with `--db-border-decorative`. It must not use
+  `--db-border-decorative` directly: the transparent materials have a 0%
+  decorative border (their surface has no frame), but a divider on them must
+  stay visible. Legacy falls back to `--db-divider-legacy-color`, because the
+  `color-mix()` is invalid without `--db-text-default`.
+- `DBAccordion` renders no default material on its root, so the item content
+  stays on the surrounding material. `_syncItemMaterials` sets the variant
+  material on the items instead: `filled-1` on the item (`li`) for `card`
+  (the whole card), `transparent` on the `summary` for `divider`. An item
+  with an own `material` keeps it. Hand-written markup sets the attributes
+  itself.
 
 #### `showIndicator`
 
@@ -703,7 +766,10 @@ validation wins over `altStateMaterial`; `_getAltStateVibrantContent` =
 tracking the checked state in JavaScript. All form components fall back
 to the `outlined` material on the field (`props.material ?? 'outlined'`; for
 `custom-select` on the root, its dropdown sets `filled-1`), the floating label
-of the value fields too. The attribute tints the whole element,
+of the value fields too. A value field (`input`, `textarea`, `select`,
+`custom-select`) with a validation state switches to `filled-1`
+(`_getMaterial`, the validation wins over `material`), like the check
+elements switch their alt state to `vibrant`. The attribute tints the whole element,
 so a component that only needs a tinted part (e.g. the `notification` icon)
 does not set it by default.
 

@@ -1,5 +1,6 @@
 @use "@db-ux/core-foundations/build/styles/helpers";
 @use "@db-ux/core-foundations/build/styles/variables";
+@use "@db-ux/core-foundations/build/styles/variables.adaptive" as adaptive;
 @use "../../styles/adaptive/component";
 @use "../../styles/internal/form-components";
 
@@ -24,6 +25,13 @@
 		 * alt-state tokens when the item or its accordion carries an alt state.
 		 */
 		.db-accordion-item-header {
+			/*
+			 * In the divider variant the header carries the material of the
+			 * accordion (`transparent`, set by DBAccordion), the content stays
+			 * on the surrounding material.
+			 */
+			color: adaptive.$db-text-default;
+
 			@include component.interactive-transition;
 
 			@include helpers.hover {

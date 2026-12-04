@@ -16,6 +16,7 @@ import type {
 	InputEventState,
 	LabelAdaptiveState,
 	MaterialProps,
+	MaterialState,
 	VibrantContentState
 } from '../../shared/model';
 
@@ -80,5 +81,6 @@ export type DBTextareaState = DBTextareaDefaultState &
 	FormState &
 	GlobalState &
 	ColorState &
+	MaterialState &
 	LabelAdaptiveState &
 	FromValidState;

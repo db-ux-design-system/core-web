@@ -26,11 +26,13 @@ import {
 	ColorType,
 	InputEvent,
 	InteractionEvent,
+	MaterialType,
 	ValueLabelType
 } from '../../shared/model';
 import {
 	cls,
 	delay,
+	getAltStateMaterial,
 	getAutoBooleanAsString,
 	getAutoValue,
 	getBoolean,
@@ -121,9 +123,27 @@ export default function DBInput(props: DBInputProps) {
 		_getLabelColor: (): ColorType | undefined => {
 			return props.variant === 'floating' ? state._getColor() : 'neutral';
 		},
-		_getLabelMaterial: () => {
+		/*
+		 * The field material: `filled-1` with a validation state (like the
+		 * vibrant alt state of the check elements; it wins over `material`),
+		 * otherwise `material` or `outlined`.
+		 */
+		_getMaterial: (): MaterialType | undefined => {
+			const validationState = getValidationState({
+				validation: props.validation,
+				validMessage: props.validMessage,
+				element: _ref
+			});
+
+			if (validationState === 'valid' || validationState === 'invalid') {
+				return 'filled-1';
+			}
+
+			return props.material ?? 'outlined';
+		},
+		_getLabelMaterial: (): MaterialType | undefined => {
 			return props.variant === 'floating'
-				? (props.material ?? 'outlined')
+				? state._getMaterial()
 				: 'filled-1';
 		},
 		hasValidState: () => {
@@ -377,12 +397,15 @@ export default function DBInput(props: DBInputProps) {
 				{props.label ?? DEFAULT_LABEL}
 			</label>
 			<input
-				data-material={getAutoValue(props.material ?? 'outlined')}
+				data-material={getAutoValue(state._getMaterial())}
 				data-adaptive-color={getAutoValue(state._getColor())}
 				data-vibrant-content={state._getVibrantContent()}
 				data-emphasis={getAutoValue(props.emphasis)}
-				data-alt-state-material={getAutoValue(
-					props.altStateMaterial ?? 'inverted'
+				data-alt-state-material={getAltStateMaterial(
+					props.altStateMaterial,
+					state._getMaterial(),
+					props.altStateColor,
+					props.altStateVibrantContent
 				)}
 				data-alt-state-adaptive-color={getAutoValue(
 					props.altStateColor

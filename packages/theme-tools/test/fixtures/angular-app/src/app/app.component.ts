@@ -10,7 +10,7 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
  * these tags and unions in the colors/materials each component can emit:
  *
  *   - `db-notification` -> blue/green/red/yellow + filled-2
- *   - `db-badge`        -> grey/blue/green/red/yellow + filled-1/vibrant
+ *   - `db-badge`        -> grey/blue/green/red/yellow + filled-3/vibrant
  *   - `db-button`       -> brand + filled-1/origin/semi-transparent/transparent
  *
  * plus the literal `data-adaptive-color="violet"` / `data-material="filled-3"`.

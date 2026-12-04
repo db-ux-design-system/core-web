@@ -54,9 +54,11 @@ const DEFAULT_COLOR =
 const DEFAULT_MATERIAL =
 	/props\.(?:material|altStateMaterial)\s*\?\?\s*['"]([\w-]+)['"]/g;
 /* Generic `return 'literal';` inside a _getColor/_getMaterial getter (also
- * covers the `semantic === '…' return '…'` branches). */
+ * covers the `semantic === '…' return '…'` branches). Only the getter
+ * definitions (`_getColor: () => {`), not a call such as `state._getColor()`:
+ * a call would read the body of the next getter as this one. */
 const GETTER_BLOCK =
-	/_get(?:AltState)?(Color|Material)[^{]*\{([\s\S]*?)\n\t\t\}/g;
+	/_get(?:AltState)?(Color|Material)\s*:[^{]*\{([\s\S]*?)\n\t\t\}/g;
 const RETURN_LITERAL = /return\s*['"]([\w-]+)['"]/g;
 
 const VALID_MATERIALS = new Set([

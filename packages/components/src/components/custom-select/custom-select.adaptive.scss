@@ -28,7 +28,7 @@
 	.db-custom-select-form-field {
 		background-color: adaptive.$db-bg-default;
 		color: adaptive.$db-text-default;
-		border-color: adaptive.$db-border-default;
+		border-color: adaptive.$db-border-decorative;
 	}
 
 	&:not(:has(summary:disabled, summary[aria-disabled="true"])) {

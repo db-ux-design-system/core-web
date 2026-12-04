@@ -7,8 +7,6 @@
 .db-tag[data-adaptive-coloring="true"] {
 	@extend %adaptive-coloring-container;
 
-	border-color: adaptive.$db-border-decorative;
-
 	@include tag-components.get-interactive-selectors {
 		@extend %adaptive-coloring-own-interactive-container;
 	}

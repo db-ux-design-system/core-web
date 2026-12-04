@@ -45,7 +45,9 @@ The hover switches to the alt-state material and color.
 - Only the attributes of the element itself count. An alt state on an ancestor does not change the hover.
 - The alt-state emphasis does not apply to the hover. A bold hover would shift the text.
 
-Components: `DBButton`, `DBCustomButton` (button or link), `DBLink`, `DBCard` with `behavior="interactive"`, `DBAccordion` and `DBAccordionItem`.
+Components: `DBButton`, `DBCustomButton` (button or link), `DBLink`, `DBCard` with `behavior="interactive"`, `DBAccordion`, `DBAccordionItem`, `DBInput` and `DBTextarea`.
+
+A read-only `DBInput` / `DBTextarea` has no alt state and no surface: a transparent background, no hover and only a divider on the inline-start (the text color at 16%).
 
 - These components render no alt state by default.
 - With `altStateColor` or `altStateVibrantContent` they default `altStateMaterial` to their own material.

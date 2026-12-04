@@ -56,7 +56,7 @@ export const COMPONENT_REQUIREMENTS: Readonly<
 			'successful',
 			'warning'
 		],
-		materials: ['filled-1', 'vibrant']
+		materials: ['filled-3', 'vibrant']
 	},
 	breadcrumb: { colors: [], materials: ['transparent'] },
 	'breadcrumb-item': { colors: [], materials: ['transparent'] },
@@ -80,7 +80,7 @@ export const COMPONENT_REQUIREMENTS: Readonly<
 	'custom-button': { colors: [], materials: ['inverted'] },
 	'custom-select': {
 		colors: ['critical', 'successful'],
-		materials: ['outlined', 'transparent']
+		materials: ['filled-1', 'outlined', 'transparent']
 	},
 	'custom-select-list-item': { colors: [], materials: ['filled-1'] },
 	'footer-meta': { colors: [], materials: ['filled-2'] },
@@ -97,7 +97,7 @@ export const COMPONENT_REQUIREMENTS: Readonly<
 	},
 	input: {
 		colors: ['critical', 'successful'],
-		materials: ['inverted', 'outlined']
+		materials: ['filled-1', 'outlined']
 	},
 	link: { colors: ['informational', 'neutral', 'primary'], materials: [] },
 	'loading-indicator': { colors: ['critical', 'successful'], materials: [] },
@@ -110,7 +110,10 @@ export const COMPONENT_REQUIREMENTS: Readonly<
 		colors: ['critical', 'successful'],
 		materials: ['inverted', 'outlined', 'vibrant']
 	},
-	select: { colors: ['critical', 'successful'], materials: ['outlined'] },
+	select: {
+		colors: ['critical', 'successful'],
+		materials: ['filled-1', 'outlined']
+	},
 	'shell-sub-navigation': { colors: [], materials: ['transparent'] },
 	switch: {
 		colors: ['critical', 'successful'],
@@ -128,7 +131,7 @@ export const COMPONENT_REQUIREMENTS: Readonly<
 	},
 	textarea: {
 		colors: ['critical', 'successful'],
-		materials: ['inverted', 'outlined']
+		materials: ['filled-1', 'outlined']
 	},
 	tooltip: { colors: [], materials: ['filled-1', 'vibrant'] }
 };

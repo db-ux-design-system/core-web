@@ -27,7 +27,7 @@
 		&:not(:checked) {
 			background-color: adaptive.$db-bg-default;
 			color: adaptive.$db-text-default;
-			border-color: adaptive.$db-border-default;
+			border-color: adaptive.$db-border-decorative;
 
 			&::before {
 				color: adaptive.$db-text-default;
@@ -37,7 +37,7 @@
 		&:checked {
 			background-color: adaptive.$db-alt-state-bg-default;
 			color: adaptive.$db-alt-state-text-default;
-			border-color: adaptive.$db-alt-state-border-default;
+			border-color: adaptive.$db-alt-state-border-decorative;
 
 			&::before {
 				color: adaptive.$db-alt-state-text-default;
@@ -110,7 +110,9 @@
 	/*
 	 * Only the unchecked control: the checked one is colored by the alt state
 	 * (`vibrant` material with a validation state, see the components'
-	 * `_getAltStateMaterial`).
+	 * `_getAltStateMaterial`). The border is decorative at rest; a validation
+	 * state uses `--db-border-default`, the only border tinted (red / green)
+	 * by vibrant content.
 	 */
 	@include form-components.get-validity($selector) {
 		&:is(label),
@@ -176,40 +178,43 @@
 	}
 }
 
-// Appearance for value fields (input, textarea, select). `$selector` is the
-// inner element (`input`, `textarea`, `select`). Text fields keep the text
-// cursor on hover (`$revert-cursor: true`); select is pointer-driven and also
-// gets a pressed state (`$pressed: true`).
+// Hover / pressed colors of a value field: the own `-hovered` tokens, or the
+// alt-state ones when the field itself carries an alt state (hover trigger).
+// The border stays (decorative or the validation border).
+@mixin field-hover-colors {
+	background-color: adaptive.$db-bg-hovered;
+	color: adaptive.$db-text-hovered;
+
+	&:is(#{component.$alt-state-attributes}) {
+		background-color: adaptive.$db-alt-state-bg-hovered;
+		color: adaptive.$db-alt-state-text-hovered;
+	}
+}
+
+/*
+ * Appearance for value fields (input, textarea, select). `$selector` is the
+ * inner element (`input`, `textarea`, `select`). Text fields keep the text
+ * cursor on hover (`$revert-cursor: true`); select is pointer-driven and also
+ * gets a pressed state (`$pressed: true`).
+ * The alt state of a value field is triggered by the hover.
+ * `$read-only: true` (input, textarea): a read-only field has no surface, a
+ * transparent background without hover and only the divider on the
+ * inline-start (the text color at 16%, like `helpers.divider()`).
+ */
 @mixin field-materials(
 	$selector,
 	$revert-cursor: true,
 	$pressed: false,
-	$read-only-alt-state: false
+	$read-only: false
 ) {
 	@include field-content {
 		color: adaptive.$db-text-default;
 	}
 
-	@if $read-only-alt-state {
-		/*
-		 * Read-only field content sits on the alt-state surface, so the
-		 * placeholder text and icons use the alt-state text color. The label is
-		 * deliberately excluded here: for the "above" variant it sits outside
-		 * the field box and must keep the default text color. Only the
-		 * "floating" variant - where the label overlaps the read-only surface -
-		 * gets the alt-state label color, handled by the dedicated rule below.
-		 */
-		&:has(#{$selector}:read-only:not(:disabled)) {
-			@include field-content($include-label: false) {
-				color: adaptive.$db-alt-state-text-default;
-			}
-		}
-	}
-
 	#{$selector} {
 		background-color: adaptive.$db-bg-default;
 		color: adaptive.$db-text-default;
-		border-color: adaptive.$db-border-default;
+		border-color: adaptive.$db-border-decorative;
 
 		@if $revert-cursor {
 			caret-color: adaptive.$db-text-default;
@@ -218,69 +223,56 @@
 		@include helpers.not-disabled {
 			@if $revert-cursor {
 				@include helpers.hover(revert) {
-					background-color: adaptive.$db-bg-hovered;
-					color: adaptive.$db-text-hovered;
+					@include field-hover-colors;
 				}
 				/* stylelint-disable-next-line at-rule-empty-line-before */
 			} @else {
 				@include helpers.hover {
-					background-color: adaptive.$db-bg-hovered;
-					color: adaptive.$db-text-hovered;
+					@include field-hover-colors;
 				}
 			}
 
 			@if $pressed {
 				@include helpers.active {
-					background-color: adaptive.$db-bg-hovered;
-					color: adaptive.$db-text-hovered;
+					@include field-hover-colors;
 				}
 			}
 		}
 
-		@if $read-only-alt-state {
-			--db-#{$selector}-read-only: #{adaptive.$db-alt-state-bg-default};
-
-			&::placeholder {
-				color: adaptive.$db-text-default;
-			}
-
-			&:read-only:not(:disabled) {
-				/*
-				 * The read-only field renders on the alt-state surface. In the
-				 * legacy bundle a `background-color: var(--db-#{$selector}-read-only)`
-				 * rule consumes the custom property above; the adaptive bundle
-				 * does not ship that rule, so the alt-state background has to be
-				 * applied here directly.
-				 */
-				background-color: adaptive.$db-alt-state-bg-default;
-				color: adaptive.$db-alt-state-text-default;
-				border-color: adaptive.$db-alt-state-border-default;
-
-				&::placeholder {
-					color: adaptive.$db-alt-state-text-default;
-				}
-
-				@if $revert-cursor {
-					caret-color: adaptive.$db-alt-state-text-default;
+		@if $read-only {
+			/*
+			 * `[readonly]`, not `:read-only`: the pseudo-class also matches
+			 * fields that cannot be edited by type (`type="file"`, `color`,
+			 * `range`, ...), which keep their surface. `:hover` / `:focus`
+			 * too: the read-only field does not change its surface (the focus
+			 * outline stays).
+			 */
+			&[readonly]:not(:disabled) {
+				&,
+				&:hover,
+				&:focus {
+					background-color: transparent;
+					color: adaptive.$db-text-default;
+					// stylelint-disable-next-line db-ux/use-border-color
+					border-color: transparent;
+					// stylelint-disable-next-line db-ux/use-border-color
+					border-inline-start-color: color-mix(
+						in srgb,
+						var(--db-text-default) 16%,
+						transparent
+					);
 				}
 			}
-		}
-	}
-
-	/*
-	 * Floating variant: the label sits on top of the field, so over a read-only
-	 * (alt-state) surface it has to use the alt-state text color too.
-	 */
-	@if $read-only-alt-state {
-		&[data-variant="floating"]:has(#{$selector}:read-only:not(:disabled))
-			> label {
-			color: adaptive.$db-alt-state-text-default;
 		}
 	}
 }
 
-// Validity + disabled wiring for value fields. `$selector` is the inner element
-// (`input`, `textarea`, `select`).
+/*
+ * Validity + disabled wiring for value fields. `$selector` is the inner element
+ * (`input`, `textarea`, `select`). The field border is decorative at rest; a
+ * validation state uses `--db-border-default`, because only that border is
+ * tinted (red / green) by vibrant content.
+ */
 @mixin field-validity($selector) {
 	@include form-components.get-validity($selector) {
 		#{$selector} {

@@ -158,6 +158,25 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 		_getLabelColor: (): ColorType | undefined => {
 			return props.variant === 'floating' ? state._getColor() : 'neutral';
 		},
+		/*
+		 * The field material (on the root, the dropdown sets its own
+		 * `filled-1`): `filled-1` with a validation state (like the vibrant
+		 * alt state of the check elements; it wins over `material`),
+		 * otherwise `material` or `outlined`.
+		 */
+		_getMaterial: (): MaterialType | undefined => {
+			const validationState = getValidationState({
+				validation: props.validation,
+				validMessage: props.validMessage,
+				element: selectRef
+			});
+
+			if (validationState === 'valid' || validationState === 'invalid') {
+				return 'filled-1';
+			}
+
+			return props.material ?? 'outlined';
+		},
 		_getLabelMaterial: (): MaterialType | undefined => {
 			return props.variant === 'floating' ? undefined : 'filled-1';
 		},
@@ -1164,7 +1183,7 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 		<div
 			id={state._id}
 			ref={_ref}
-			data-material={getAutoValue(props.material ?? 'outlined')}
+			data-material={getAutoValue(state._getMaterial())}
 			data-adaptive-color={getAutoValue(state._getColor())}
 			data-vibrant-content={state._getVibrantContent()}
 			data-emphasis={getAutoValue(props.emphasis)}

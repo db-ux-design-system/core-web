@@ -20,6 +20,7 @@ import type {
 	InputEventState,
 	LabelAdaptiveState,
 	MaterialProps,
+	MaterialState,
 	ShowIconLeadingProps,
 	ShowIconProps,
 	ShowIconTrailingProps,
@@ -143,6 +144,7 @@ export type DBInputDefaultState = VibrantContentState & {
 export type DBInputState = DBInputDefaultState &
 	GlobalState &
 	ColorState &
+	MaterialState &
 	LabelAdaptiveState &
 	InputEventState<HTMLInputElement> &
 	ChangeEventState<HTMLInputElement> &

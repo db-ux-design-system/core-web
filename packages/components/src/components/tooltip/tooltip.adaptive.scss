@@ -12,6 +12,6 @@
 	// Keep the arrow in sync with the adaptive surface.
 	&::after {
 		background-color: adaptive.$db-bg-default;
-		border-color: adaptive.$db-border-default;
+		border-color: adaptive.$db-border-decorative;
 	}
 }

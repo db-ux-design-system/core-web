@@ -15,6 +15,7 @@ import type {
 	InteractionEvent,
 	LabelAdaptiveState,
 	MaterialProps,
+	MaterialState,
 	PlacementVerticalType,
 	RequiredProps,
 	ShowIconProps,
@@ -328,4 +329,5 @@ export type DBCustomSelectState = DBCustomSelectDefaultState &
 	CloseEventState<InteractionEvent<HTMLDetailsElement>> &
 	DocumentScrollState &
 	ColorState &
+	MaterialState &
 	LabelAdaptiveState;

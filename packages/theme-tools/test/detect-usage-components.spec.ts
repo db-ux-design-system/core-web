@@ -65,7 +65,7 @@ describe('detectUsage — component-aware detection', () => {
 
 		const { colors, materials } = await detectUsage(root, ['**/*.html']);
 
-		// Badge can emit every semantic color but primary and filled-1/vibrant.
+		// Badge can emit every semantic color but primary and filled-3/vibrant.
 		expect([...colors].sort()).toEqual([
 			'critical',
 			'informational',
@@ -73,7 +73,7 @@ describe('detectUsage — component-aware detection', () => {
 			'successful',
 			'warning'
 		]);
-		expect([...materials].sort()).toEqual(['filled-1', 'vibrant']);
+		expect([...materials].sort()).toEqual(['filled-3', 'vibrant']);
 	});
 
 	it('detects a named import from a framework package', async () => {

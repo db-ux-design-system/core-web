@@ -34,7 +34,8 @@ export default function DBBadge(props: DBBadgeProps) {
 				return 'vibrant';
 			}
 
-			return 'filled-1';
+			// `emphasis="weak"` (default)
+			return 'filled-3';
 		},
 		_getColor: (): ColorType | undefined => {
 			if (props.color) {

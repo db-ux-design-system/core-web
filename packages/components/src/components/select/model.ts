@@ -19,6 +19,7 @@ import type {
 	InputEventState,
 	LabelAdaptiveState,
 	MaterialProps,
+	MaterialState,
 	ShowIconProps,
 	VibrantContentState
 } from '../../shared/model';
@@ -99,6 +100,7 @@ export type DBSelectDefaultState = VibrantContentState & {
 export type DBSelectState = DBSelectDefaultState &
 	GlobalState &
 	ColorState &
+	MaterialState &
 	LabelAdaptiveState &
 	ClickEventState<HTMLSelectElement> &
 	ChangeEventState<HTMLSelectElement> &

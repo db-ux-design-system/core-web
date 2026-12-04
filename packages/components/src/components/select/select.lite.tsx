@@ -24,7 +24,8 @@ import {
 	ClickEvent,
 	ColorType,
 	InputEvent,
-	InteractionEvent
+	InteractionEvent,
+	MaterialType
 } from '../../shared/model';
 import {
 	cls,
@@ -116,9 +117,27 @@ export default function DBSelect(props: DBSelectProps) {
 		_getLabelColor: (): ColorType | undefined => {
 			return props.variant === 'floating' ? state._getColor() : 'neutral';
 		},
-		_getLabelMaterial: () => {
+		/*
+		 * The field material: `filled-1` with a validation state (like the
+		 * vibrant alt state of the check elements; it wins over `material`),
+		 * otherwise `material` or `outlined`.
+		 */
+		_getMaterial: (): MaterialType | undefined => {
+			const validationState = getValidationState({
+				validation: props.validation,
+				validMessage: props.validMessage,
+				element: _ref
+			});
+
+			if (validationState === 'valid' || validationState === 'invalid') {
+				return 'filled-1';
+			}
+
+			return props.material ?? 'outlined';
+		},
+		_getLabelMaterial: (): MaterialType | undefined => {
 			return props.variant === 'floating'
-				? (props.material ?? 'outlined')
+				? state._getMaterial()
 				: 'filled-1';
 		},
 		hasValidState: () => {
@@ -387,7 +406,7 @@ export default function DBSelect(props: DBSelectProps) {
 				{props.label ?? DEFAULT_LABEL}
 			</label>
 			<select
-				data-material={getAutoValue(props.material ?? 'outlined')}
+				data-material={getAutoValue(state._getMaterial())}
 				data-adaptive-color={getAutoValue(state._getColor())}
 				data-vibrant-content={state._getVibrantContent()}
 				data-emphasis={getAutoValue(props.emphasis)}
