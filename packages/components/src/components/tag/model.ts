@@ -59,7 +59,7 @@ export type DBTagDefaultProps = {
 
 export type DBTagProps = DBTagDefaultProps &
 	GlobalProps &
-	MaterialProps &
+	Omit<MaterialProps, 'emphasis'> &
 	AltStateMaterialProps &
 	IconProps &
 	SemanticProps &

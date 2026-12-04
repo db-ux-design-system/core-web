@@ -11,7 +11,12 @@ import {
 } from '@builder.io/mitosis';
 import { DEFAULT_REMOVE } from '../../shared/constants';
 import { ClickEvent, ColorType } from '../../shared/model';
-import { cls, getBooleanAsString } from '../../utils';
+import {
+	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBooleanAsString
+} from '../../utils';
 import DBTooltip from '../tooltip/tooltip.lite';
 import { DBTagProps, DBTagState } from './model';
 
@@ -54,19 +59,19 @@ export default function DBTag(props: DBTagProps) {
 			}
 
 			if (props.semantic === 'informational') {
-				return 'blue';
+				return 'informational';
 			}
 
 			if (props.semantic === 'critical') {
-				return 'red';
+				return 'critical';
 			}
 
 			if (props.semantic === 'warning') {
-				return 'yellow';
+				return 'warning';
 			}
 
 			if (props.semantic === 'successful') {
-				return 'green';
+				return 'successful';
 			}
 
 			return undefined;
@@ -128,15 +133,26 @@ export default function DBTag(props: DBTagProps) {
 
 	return (
 		<div
-			data-material={state._material}
-			data-adaptive-color={state._getColor()}
-			data-alt-state-material={state._altStateMaterial}
-			data-alt-state-adaptive-color={state._getAltStateColor()}
+			data-material={getAutoValue(state._material)}
+			data-adaptive-color={getAutoValue(state._getColor())}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={props.emphasis}
+			data-alt-state-material={getAutoValue(state._altStateMaterial)}
+			data-alt-state-adaptive-color={getAutoValue(
+				state._getAltStateColor()
+			)}
+			data-alt-state-vibrant-content={getAutoBooleanAsString(
+				props.altStateVibrantContent,
+				'altStateVibrantContent'
+			)}
+			data-alt-state-emphasis={getAutoValue(props.altStateEmphasis)}
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
 			class={cls('db-tag', props.className)}
 			data-semantic={props.semantic}
-			data-emphasis={props.emphasis}
 			data-icon={props.icon}
 			data-show-check-state={getBooleanAsString(
 				props.showCheckState ?? true,

@@ -28,6 +28,8 @@ import {
 import {
 	cls,
 	delay,
+	getAutoBooleanAsString,
+	getAutoValue,
 	getBoolean,
 	getHideProp,
 	getNumber,
@@ -68,6 +70,23 @@ export default function DBTextarea(props: DBTextareaProps) {
 		_value: '',
 		_voiceOverFallback: '',
 		abortController: undefined,
+		_getVibrantContent: () => {
+			if (props.vibrantContent !== undefined) {
+				return getAutoBooleanAsString(
+					props.vibrantContent,
+					'vibrantContent'
+				);
+			}
+			/* A validation state tints the field: label, border and message. */
+			const validationState = getValidationState({
+				validation: props.validation,
+				validMessage: props.validMessage,
+				element: _ref
+			});
+			return validationState === 'valid' || validationState === 'invalid'
+				? 'true'
+				: undefined;
+		},
 		_getColor: () => {
 			const validationState = getValidationState({
 				validation: props.validation,
@@ -76,11 +95,11 @@ export default function DBTextarea(props: DBTextareaProps) {
 			});
 
 			if (validationState === 'valid') {
-				return 'green';
+				return 'successful';
 			}
 
 			if (validationState === 'invalid') {
-				return 'red';
+				return 'critical';
 			}
 
 			if (props.color) {
@@ -90,10 +109,12 @@ export default function DBTextarea(props: DBTextareaProps) {
 			return undefined;
 		},
 		_getLabelColor: (): ColorType | undefined => {
-			return props.variant === 'floating' ? state._getColor() : 'grey';
+			return props.variant === 'floating' ? state._getColor() : 'neutral';
 		},
 		_getLabelMaterial: () => {
-			return props.variant === 'floating' ? props.material : 'filled-1';
+			return props.variant === 'floating'
+				? (props.material ?? 'outlined')
+				: 'filled-1';
 		},
 		hasValidState: () => {
 			return !!(props.validMessage ?? props.validation === 'valid');
@@ -294,22 +315,38 @@ export default function DBTextarea(props: DBTextareaProps) {
 
 	return (
 		<div
+			data-disabled={
+				getBoolean(props.disabled, 'disabled') ? 'true' : undefined
+			}
 			class={cls('db-textarea', props.className)}
 			data-variant={props.variant}
 			data-hide-asterisk={getHideProp(props.showRequiredAsterisk)}
 			data-hide-label={getHideProp(props.showLabel)}>
 			<label
-				data-adaptive-color={state._getLabelColor()}
-				data-material={state._getLabelMaterial()}
+				data-material={getAutoValue(state._getLabelMaterial())}
+				data-adaptive-color={getAutoValue(state._getLabelColor())}
+				data-vibrant-content={state._getVibrantContent()}
+				data-emphasis={getAutoValue(props.emphasis)}
 				htmlFor={state._id}>
 				{props.label ?? DEFAULT_LABEL}
 			</label>
 
 			<textarea
-				data-material={props.material}
-				data-adaptive-color={state._getColor()}
-				data-alt-state-material={props.altStateMaterial ?? 'inverted'}
-				data-alt-state-adaptive-color={props.altStateColor}
+				data-material={getAutoValue(props.material ?? 'outlined')}
+				data-adaptive-color={getAutoValue(state._getColor())}
+				data-vibrant-content={state._getVibrantContent()}
+				data-emphasis={getAutoValue(props.emphasis)}
+				data-alt-state-material={getAutoValue(
+					props.altStateMaterial ?? 'inverted'
+				)}
+				data-alt-state-adaptive-color={getAutoValue(
+					props.altStateColor
+				)}
+				data-alt-state-vibrant-content={getAutoBooleanAsString(
+					props.altStateVibrantContent,
+					'altStateVibrantContent'
+				)}
+				data-alt-state-emphasis={getAutoValue(props.altStateEmphasis)}
 				aria-invalid={props.validation === 'invalid'}
 				data-custom-validity={props.validation}
 				data-field-sizing={props.fieldSizing}

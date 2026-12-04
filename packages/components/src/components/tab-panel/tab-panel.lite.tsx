@@ -1,5 +1,5 @@
 import { Show, useRef } from '@builder.io/mitosis';
-import { cls } from '../../utils';
+import { cls, getAutoBooleanAsString, getAutoValue } from '../../utils';
 import { DBTabPanelProps } from './model';
 
 export default function DBTabPanel(props: DBTabPanelProps) {
@@ -8,8 +8,13 @@ export default function DBTabPanel(props: DBTabPanelProps) {
 	return (
 		<div
 			ref={_ref}
-			data-material={props.material}
-			data-adaptive-color={props.color}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			class={cls('db-tab-panel', props.className)}
 			role="tabpanel"
 			hidden={props.hidden}

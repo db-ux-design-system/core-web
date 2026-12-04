@@ -15,7 +15,8 @@ import type {
 	InputEventProps,
 	InputEventState,
 	LabelAdaptiveState,
-	MaterialProps
+	MaterialProps,
+	VibrantContentState
 } from '../../shared/model';
 
 export const TextareaResizeList = [
@@ -70,7 +71,7 @@ export type DBTextareaProps = DBTextareaDefaultProps &
 	FormTextProps &
 	FormMessageProps;
 
-export type DBTextareaDefaultState = {};
+export type DBTextareaDefaultState = VibrantContentState & {};
 
 export type DBTextareaState = DBTextareaDefaultState &
 	ChangeEventState<HTMLTextAreaElement> &

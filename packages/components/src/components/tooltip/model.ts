@@ -33,7 +33,7 @@ export type DBTooltipDefaultProps = {
 
 export type DBTooltipProps = DBTooltipDefaultProps &
 	GlobalProps &
-	MaterialProps &
+	Omit<MaterialProps, 'emphasis'> &
 	EmphasisProps &
 	PlacementProps &
 	PopoverProps &

@@ -62,16 +62,23 @@ export const MaterialList = [
 	'vibrant',
 	'origin',
 	'inverted',
+	'outlined',
 	'semi-transparent',
 	'transparent',
-	'adaptive'
+	'auto'
 ] as const;
 export type MaterialType = (typeof MaterialList)[number];
 
-export const ColorList = [
+/**
+ * `auto`: the component sets no value of its own and takes it from the
+ * surrounding element (the attribute is not rendered).
+ */
+export type AutoType = 'auto';
+
+/** The concrete (palette) colors of the adaptive theme. */
+export const BaseColorList = [
 	'grey',
 	'red',
-	'brand',
 	'green',
 	'yellow',
 	'orange',
@@ -82,6 +89,22 @@ export const ColorList = [
 	'cyan',
 	'turquoise'
 ] as const;
+
+/**
+ * Semantic colors every theme maps onto one of the base colors (e.g.
+ * `primary` -> `red`). There is no `brand` color: a theme picks its brand
+ * color by mapping `primary`.
+ */
+export const SemanticColorList = [
+	'neutral',
+	'primary',
+	'informational',
+	'successful',
+	'warning',
+	'critical'
+] as const;
+
+export const ColorList = [...BaseColorList, ...SemanticColorList] as const;
 
 /** The built-in adaptive color names. */
 export type BaseColorType = (typeof ColorList)[number];
@@ -105,7 +128,17 @@ type InternalColors = Assign<
  * autocomplete, while any custom color string (from a consumer's theme) is
  * still accepted via `LooseAutocomplete`. Uses the same pattern as `IconTypes`.
  */
-export type ColorType = InternalColors['types'];
+export type ColorType = InternalColors['types'] | AutoType;
+
+/**
+ * Content emphasis of the adaptive coloring (`data-emphasis`): `low` uses the
+ * low-emphasis text color, `high` a bold font weight, `auto` inherits.
+ */
+export const ContentEmphasisList = ['low', 'high', 'auto'] as const;
+export type ContentEmphasisType = (typeof ContentEmphasisList)[number];
+
+/** `true` / `false` or `auto` (inherit) for the vibrant-content mode. */
+export type VibrantContentType = boolean | AutoType | string;
 
 export type GlobalState = {
 	_id?: string;
@@ -116,6 +149,13 @@ export type MaterialState = {
 };
 export type ColorState = {
 	_getColor: () => ColorType | undefined;
+};
+/**
+ * For components whose `data-vibrant-content` has a default (derived from
+ * other props or states); returns the attribute value.
+ */
+export type VibrantContentState = {
+	_getVibrantContent: () => string | undefined;
 };
 export type AltStateMaterialState = {
 	_getAltStateMaterial: () => MaterialType | undefined;
@@ -134,15 +174,40 @@ export type LabelAdaptiveState = {
 };
 export type AltStateMaterialProps = {
 	/**
-	 * The material of the alternative state (e.g. the checked state of a
-	 * checkbox, radio or switch).
+	 * The material of the alternative state. A component triggers it either
+	 * with the hover (e.g. a button) or with the checked / active state (e.g.
+	 * the active tab or a checked checkbox). Without an alt-state material the
+	 * alt-state tokens use `filled-1`, so components default it to their own
+	 * material where needed; `auto` renders none.
 	 */
 	altStateMaterial?: MaterialType;
 	/**
-	 * The color of the alternative state (e.g. the checked state of a
-	 * checkbox, radio or switch).
+	 * The color of the alternative state (hover or checked / active, depending
+	 * on the component).
 	 */
 	altStateColor?: ColorType;
+	/**
+	 * The content emphasis of the checked / active state, e.g. `high` for a
+	 * bold active tab. The hover keeps the font weight.
+	 */
+	altStateEmphasis?: ContentEmphasisType;
+	/**
+	 * The vibrant-content mode of the alternative state (hover and checked /
+	 * active).
+	 */
+	altStateVibrantContent?: VibrantContentType;
+};
+
+export type AltStateEmphasisState = {
+	_getAltStateEmphasis: () => ContentEmphasisType | undefined;
+};
+
+export type ShowIndicatorProps = {
+	/**
+	 * Shows the indicator of the active item. Set it to `false` to mark the
+	 * active item by its colors only.
+	 */
+	showIndicator?: boolean | string;
 };
 
 export const SemanticList = [
@@ -413,8 +478,26 @@ export type SizeProps = {
  * which bundles `size` with these props.
  */
 export type MaterialProps = {
+	/** The adaptive material; `auto` (or unset) takes it from the surrounding element. */
 	material?: MaterialType;
+	/** The adaptive color; `auto` (or unset) takes it from the surrounding element. */
 	color?: ColorType;
+	/**
+	 * Switches the text, icon and border colors to the tinted (vibrant) colors
+	 * of the current `color`, bound as `data-vibrant-content`. Has no effect on
+	 * neutral colors and in high contrast mode. The default depends on the
+	 * component (e.g. `true` for an infotext or a field with a validation
+	 * state); `auto` takes it from the surrounding element.
+	 */
+	vibrantContent?: VibrantContentType;
+	/**
+	 * The content emphasis (`data-emphasis`): `low` for the low-emphasis text
+	 * color (wins over `vibrantContent`), `high` for a bold font weight, `auto`
+	 * (or unset) takes it from the surrounding element. `DBBadge`, `DBTag`,
+	 * `DBDivider` and `DBTooltip` keep their own `emphasis` prop; wrap them in
+	 * an element with `data-emphasis` instead.
+	 */
+	emphasis?: ContentEmphasisType;
 };
 
 export const EmphasisList = ['weak', 'strong'] as const;

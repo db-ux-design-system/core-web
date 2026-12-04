@@ -4,7 +4,12 @@ import {
 	useMetadata,
 	useRef
 } from '@builder.io/mitosis';
-import { cls, getNumber } from '../../utils';
+import {
+	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getNumber
+} from '../../utils';
 import { DBTableDataCellProps } from './model';
 
 useMetadata({});
@@ -18,8 +23,13 @@ export default function DBTableDataCell(props: DBTableDataCellProps) {
 		<td
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
-			data-material={props.material}
-			data-adaptive-color={props.color}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			class={cls('db-table-data-cell', props.className)}
 			data-horizontal-alignment={props.horizontalAlignment}
 			data-vertical-alignment={props.verticalAlignment}

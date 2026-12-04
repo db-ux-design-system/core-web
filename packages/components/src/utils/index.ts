@@ -138,6 +138,51 @@ export const getBooleanAsString = (
 	return String(originBool);
 };
 
+/**
+ * The attribute value of an adaptive prop: `auto` renders no attribute, so the
+ * value is taken from the surrounding element.
+ */
+export const getAutoValue = <T>(value?: T | 'auto' | null): T | undefined =>
+	value === 'auto' || value === null ? undefined : value;
+
+/**
+ * `getBooleanAsString` for an adaptive boolean prop: `auto` renders no
+ * attribute, so the value is taken from the surrounding element.
+ */
+export const getAutoBooleanAsString = (
+	originBool?: boolean | string,
+	propertyName?: string
+): any =>
+	originBool === 'auto'
+		? undefined
+		: getBooleanAsString(originBool, propertyName);
+
+/**
+ * The alt-state material of a component: the explicit `altStateMaterial`, or
+ * the own material as soon as another alt-state prop (`altStateColor`,
+ * `altStateVibrantContent`) is set. The generated theme resolves the
+ * alt-state tokens against `data-alt-state-material` only, so without it an
+ * alt-state color would use the default material (`filled-1`). Without any
+ * alt-state prop it returns `undefined`: the component renders no alt state.
+ */
+export const getAltStateMaterial = <T>(
+	altStateMaterial?: T | 'auto' | null,
+	ownMaterial?: T | 'auto' | null,
+	altStateColor?: unknown,
+	altStateVibrantContent?: boolean | string
+): T | undefined => {
+	const explicit = getAutoValue(altStateMaterial);
+	if (explicit !== undefined) {
+		return explicit;
+	}
+
+	const hasAltState =
+		getAutoValue(altStateColor) !== undefined ||
+		getAutoBooleanAsString(altStateVibrantContent) !== undefined;
+
+	return hasAltState ? getAutoValue(ownMaterial) : undefined;
+};
+
 export const getBoolean = (
 	originBool?: boolean | string,
 	propertyName?: string

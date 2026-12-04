@@ -1,5 +1,6 @@
 import type {
 	AlignmentType,
+	AltStateMaterialProps,
 	GlobalProps,
 	InitializedState,
 	MaterialProps,
@@ -115,6 +116,7 @@ export type DBTabsEventProps = {
 export type DBTabsProps = DBTabsDefaultProps &
 	GlobalProps &
 	MaterialProps &
+	AltStateMaterialProps &
 	OrientationProps &
 	TabItemAlignmentProps &
 	DBTabsEventProps;

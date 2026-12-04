@@ -1,6 +1,7 @@
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
+import TabsAdaptiveAltState from '../examples/adaptive-alt-state.example.lite';
 import TabsControlled from '../examples/controlled.example.lite';
 import TabsDensity from '../examples/density.example.lite';
 import TabsDisabled from '../examples/disabled.example.lite';
@@ -87,6 +88,11 @@ export default function TabsShowcase() {
 			<LinkWrapperShowcase exampleName="Interaction">
 				<CardWrapperShowcase>
 					<TabsInteraction />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Alt State">
+				<CardWrapperShowcase>
+					<TabsAdaptiveAltState />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

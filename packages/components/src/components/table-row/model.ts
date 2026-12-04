@@ -5,7 +5,8 @@ import type {
 	GlobalProps,
 	GlobalState,
 	MaterialProps,
-	MaterialState
+	MaterialState,
+	VibrantContentState
 } from '../../shared/model';
 import type { DBLinkProps } from '../link/model';
 import type { DBTableDataCellProps } from '../table-data-cell/model';
@@ -46,7 +47,7 @@ export type DBTableRowProps = DBTableRowDefaultProps &
 	MaterialProps &
 	AltStateMaterialProps;
 
-export type DBTableRowDefaultState = {
+export type DBTableRowDefaultState = VibrantContentState & {
 	getHeaderCell: (cell: DBTableRowCell) => DBTableHeaderCellProps | undefined;
 };
 

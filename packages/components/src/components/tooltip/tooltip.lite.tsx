@@ -11,6 +11,8 @@ import {
 import { ClickEvent, MaterialType } from '../../shared/model';
 import {
 	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
 	getBoolean,
 	getBooleanAsString,
 	delay as utilsDelay,
@@ -356,9 +358,14 @@ export default function DBTooltip(props: DBTooltipProps) {
 			ref={_ref}
 			class={cls('db-tooltip', props.className)}
 			id={state._id}
-			data-material={state._getMaterial()}
-			data-adaptive-color={props.color}
+			data-material={getAutoValue(state._getMaterial())}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
 			data-emphasis={props.emphasis}
+			data-disabled="false"
 			data-wrap={getBooleanAsString(props.wrap, 'wrap')}
 			data-animation={getBooleanAsString(
 				props.animation ?? true,

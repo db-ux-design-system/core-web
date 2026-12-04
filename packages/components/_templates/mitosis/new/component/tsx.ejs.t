@@ -3,7 +3,7 @@ to: src/components/<%= name %>/<%= name %>.lite.tsx
 ---
 import { Show, useMetadata, useStore, useRef, useDefaultProps } from "@builder.io/mitosis";
 import { DB<%= h.changeCase.pascal(name) %>State, DB<%= h.changeCase.pascal(name) %>Props } from "./model";
-import { cls } from "../../utils";
+import { cls, getBooleanAsString } from "../../utils";
 <% if(formValue!=="no"){   -%>
 import {ChangeEvent, InteractionEvent} from "../../shared/model";
 import { handleFrameworkEventAngular, handleFrameworkEventVue } from "../../utils/form-components";
@@ -92,6 +92,7 @@ export default function DB<%= h.changeCase.pascal(name) %>(props: DB<%= h.change
     	class={cls('db-<%= name %>', props.className)}
     	data-material={props.material}
     	data-adaptive-color={props.color}
+    	data-vibrant-content={getBooleanAsString(props.vibrantContent, 'vibrantContent')}
 <% if(formValue!=="no"){   -%>
 		onChange={(event: ChangeEvent<HTMLInputElement>) => state.handleChange(event)}
 		onBlur={(event: InteractionEvent<HTMLInputElement>) => state.handleBlur(event)}

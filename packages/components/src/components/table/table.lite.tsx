@@ -8,7 +8,13 @@ import {
 	useRef,
 	useStore
 } from '@builder.io/mitosis';
-import { cls, delay, getBooleanAsString } from '../../utils';
+import {
+	cls,
+	delay,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBooleanAsString
+} from '../../utils';
 import DBTableBody from '../table-body/table-body.lite';
 import DBTableFooter from '../table-footer/table-footer.lite';
 import DBTableHead from '../table-head/table-head.lite';
@@ -177,8 +183,13 @@ export default function DBTable(props: DBTableProps) {
 			<table
 				ref={_ref}
 				id={props.id ?? props.propOverrides?.id}
-				data-material={props.material}
-				data-adaptive-color={props.color}>
+				data-material={getAutoValue(props.material)}
+				data-adaptive-color={getAutoValue(props.color)}
+				data-vibrant-content={getAutoBooleanAsString(
+					props.vibrantContent,
+					'vibrantContent'
+				)}
+				data-emphasis={getAutoValue(props.emphasis)}>
 				<Show when={props.captionPlain} else={<Slot name="caption" />}>
 					<caption>{props.captionPlain}</caption>
 				</Show>
