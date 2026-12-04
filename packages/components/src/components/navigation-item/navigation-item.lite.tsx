@@ -10,7 +10,15 @@ import {
 } from '@builder.io/mitosis';
 import { DEFAULT_BACK } from '../../shared/constants';
 import { ClickEvent } from '../../shared/model';
-import { cls, delay, getBoolean, getBooleanAsString, uuid } from '../../utils';
+import {
+	cls,
+	delay,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBoolean,
+	getBooleanAsString,
+	uuid
+} from '../../utils';
 import { NavigationItemSafeTriangle } from '../../utils/navigation';
 import DBButton from '../button/button.lite';
 import { DBNavigationItemProps, DBNavigationItemState } from './model';
@@ -110,9 +118,33 @@ export default function DBNavigationItem(props: DBNavigationItemProps) {
 			onMouseMove={(event: MouseEvent) =>
 				state.navigationItemSafeTriangle?.followByMouseEvent(event)
 			}
+			data-disabled={
+				getBoolean(props.disabled, 'disabled') ? 'true' : undefined
+			}
 			class={cls('db-navigation-item', props.className)}
-			data-material={props.material ?? 'transparent'}
-			data-adaptive-color={props.color}
+			data-material={getAutoValue(props.material ?? 'transparent')}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
+			data-alt-state-material={
+				getAutoValue(props.altStateMaterial) ??
+				getAutoValue(props.material ?? 'transparent')
+			}
+			data-alt-state-adaptive-color={getAutoValue(
+				props.altStateColor ?? props.color
+			)}
+			data-alt-state-vibrant-content={getAutoBooleanAsString(
+				props.altStateVibrantContent,
+				'altStateVibrantContent'
+			)}
+			data-alt-state-emphasis={getAutoValue(props.altStateEmphasis)}
+			data-show-indicator={getBooleanAsString(
+				props.showIndicator,
+				'showIndicator'
+			)}
 			data-width={props.width}
 			data-icon={props.icon}
 			data-show-icon={getBooleanAsString(props.showIcon, 'showIcon')}

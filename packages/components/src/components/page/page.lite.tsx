@@ -8,7 +8,12 @@ import {
 	useRef,
 	useStore
 } from '@builder.io/mitosis';
-import { cls, getBooleanAsString } from '../../utils';
+import {
+	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBooleanAsString
+} from '../../utils';
 import { DBPageProps, DBPageState } from './model';
 
 useMetadata({});
@@ -66,8 +71,13 @@ export default function DBPage(props: DBPageProps) {
 		<div
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
-			data-material={props.material}
-			data-adaptive-color={props.color}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			class={cls('db-page', props.className)}
 			data-variant={props.variant}
 			data-fade-in={getBooleanAsString(props.fadeIn, 'fadeIn')}

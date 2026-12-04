@@ -19,7 +19,8 @@ import type {
 	InputEventState,
 	LabelAdaptiveState,
 	MaterialProps,
-	ShowIconProps
+	ShowIconProps,
+	VibrantContentState
 } from '../../shared/model';
 
 export type DBSelectDefaultProps = {
@@ -89,7 +90,7 @@ export type DBSelectProps = GlobalProps &
 	ShowIconProps &
 	FormSizeProps;
 
-export type DBSelectDefaultState = {
+export type DBSelectDefaultState = VibrantContentState & {
 	_placeholderId: string;
 	getOptionLabel: (option: DBSelectOptionType) => string;
 	shouldShowEmptyOption: () => boolean;

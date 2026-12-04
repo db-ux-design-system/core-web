@@ -4,7 +4,7 @@ import {
 	useRef,
 	useStore
 } from '@builder.io/mitosis';
-import { cls } from '../../utils';
+import { cls, getAutoBooleanAsString, getAutoValue } from '../../utils';
 import { DBNavigationProps, DBNavigationState } from './model';
 
 useMetadata({});
@@ -25,8 +25,13 @@ export default function DBNavigation(props: DBNavigationProps) {
 		<nav
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
-			data-material={props.material}
-			data-adaptive-color={props.color}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			class={cls('db-navigation', props.className)}>
 			<menu>{props.children}</menu>
 		</nav>

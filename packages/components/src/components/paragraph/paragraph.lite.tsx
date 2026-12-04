@@ -1,5 +1,5 @@
 import { useDefaultProps, useMetadata, useRef } from '@builder.io/mitosis';
-import { cls } from '../../utils';
+import { cls, getAutoBooleanAsString, getAutoValue } from '../../utils';
 import { DBParagraphProps } from './model';
 
 useMetadata({});
@@ -13,7 +13,12 @@ export default function DBParagraph(props: DBParagraphProps) {
 		<p
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
-			data-adaptive-color={props.color}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			class={cls('db-paragraph', props.className)}
 			data-size={props.size}>
 			{props.children}

@@ -8,7 +8,14 @@ import {
 	useTarget
 } from '@builder.io/mitosis';
 import { DEFAULT_COLLAPSE, DEFAULT_EXPAND } from '../../shared/constants';
-import { cls, getBoolean, getBooleanAsString, uuid } from '../../utils';
+import {
+	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBoolean,
+	getBooleanAsString,
+	uuid
+} from '../../utils';
 import DBTooltip from '../tooltip/tooltip.lite';
 import { DBShellSubNavigationProps, DBShellSubNavigationState } from './model';
 
@@ -71,8 +78,13 @@ export default function DBShellSubNavigation(props: DBShellSubNavigationProps) {
 		<aside
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id ?? state._id}
-			data-material={props.material}
-			data-adaptive-color={props.color}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			data-open={getBooleanAsString(state._open)}
 			class={cls('db-shell-sub-navigation', props.className)}>
 			{props.children}

@@ -10,6 +10,8 @@ import { DEFAULT_CLOSE_BUTTON } from '../../shared/constants';
 import { ClickEvent, ColorType, MaterialType } from '../../shared/model';
 import {
 	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
 	getBoolean,
 	getBooleanAsString,
 	getNotificationRole,
@@ -35,19 +37,19 @@ export default function DBNotification(props: DBNotificationProps) {
 			}
 
 			if (props.semantic === 'informational') {
-				return 'blue';
+				return 'informational';
 			}
 
 			if (props.semantic === 'critical') {
-				return 'red';
+				return 'critical';
 			}
 
 			if (props.semantic === 'warning') {
-				return 'yellow';
+				return 'warning';
 			}
 
 			if (props.semantic === 'successful') {
-				return 'green';
+				return 'successful';
 			}
 
 			return undefined;
@@ -68,8 +70,13 @@ export default function DBNotification(props: DBNotificationProps) {
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
 			class={cls('db-notification', props.className)}
-			data-material={state._getMaterial()}
-			data-adaptive-color={state._getColor()}
+			data-material={getAutoValue(state._getMaterial())}
+			data-adaptive-color={getAutoValue(state._getColor())}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			role={getNotificationRole({
 				semantic: props.semantic,
 				role: props.role,

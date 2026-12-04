@@ -1,6 +1,7 @@
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
+import SwitchAdaptiveEmphasis from '../examples/adaptive-emphasis.example.lite';
 import SwitchAdaptiveMatrix from '../examples/adaptive-matrix.example.lite';
 import SwitchChecked from '../examples/checked.example.lite';
 import SwitchDensity from '../examples/density.example.lite';
@@ -87,6 +88,16 @@ export default function SwitchShowcase() {
 			<LinkWrapperShowcase exampleName="Adaptive Matrix">
 				<CardWrapperShowcase>
 					<SwitchAdaptiveMatrix />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Matrix Vibrant Content">
+				<CardWrapperShowcase>
+					<SwitchAdaptiveMatrix vibrantContent={true} />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Emphasis">
+				<CardWrapperShowcase>
+					<SwitchAdaptiveEmphasis />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

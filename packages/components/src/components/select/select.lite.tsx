@@ -29,6 +29,8 @@ import {
 import {
 	cls,
 	delay,
+	getAutoBooleanAsString,
+	getAutoValue,
 	getBoolean,
 	getBooleanAsString,
 	getHideProp,
@@ -73,6 +75,23 @@ export default function DBSelect(props: DBSelectProps) {
 		initialized: false,
 		_voiceOverFallback: '',
 		abortController: undefined,
+		_getVibrantContent: () => {
+			if (props.vibrantContent !== undefined) {
+				return getAutoBooleanAsString(
+					props.vibrantContent,
+					'vibrantContent'
+				);
+			}
+			/* A validation state tints the field: label, border and message. */
+			const validationState = getValidationState({
+				validation: props.validation,
+				validMessage: props.validMessage,
+				element: _ref
+			});
+			return validationState === 'valid' || validationState === 'invalid'
+				? 'true'
+				: undefined;
+		},
 		_getColor: () => {
 			const validationState = getValidationState({
 				validation: props.validation,
@@ -81,11 +100,11 @@ export default function DBSelect(props: DBSelectProps) {
 			});
 
 			if (validationState === 'valid') {
-				return 'green';
+				return 'successful';
 			}
 
 			if (validationState === 'invalid') {
-				return 'red';
+				return 'critical';
 			}
 
 			if (props.color) {
@@ -95,10 +114,12 @@ export default function DBSelect(props: DBSelectProps) {
 			return undefined;
 		},
 		_getLabelColor: (): ColorType | undefined => {
-			return props.variant === 'floating' ? state._getColor() : 'grey';
+			return props.variant === 'floating' ? state._getColor() : 'neutral';
 		},
 		_getLabelMaterial: () => {
-			return props.variant === 'floating' ? props.material : 'filled-1';
+			return props.variant === 'floating'
+				? (props.material ?? 'outlined')
+				: 'filled-1';
 		},
 		hasValidState: () => {
 			return !!(props.validMessage ?? props.validation === 'valid');
@@ -348,6 +369,9 @@ export default function DBSelect(props: DBSelectProps) {
 
 	return (
 		<div
+			data-disabled={
+				getBoolean(props.disabled, 'disabled') ? 'true' : undefined
+			}
 			class={cls('db-select', props.className)}
 			data-variant={props.variant}
 			data-hide-label={getHideProp(props.showLabel)}
@@ -355,14 +379,18 @@ export default function DBSelect(props: DBSelectProps) {
 			data-icon={props.icon}
 			data-show-icon={getBooleanAsString(props.showIcon, 'showIcon')}>
 			<label
-				data-adaptive-color={state._getLabelColor()}
-				data-material={state._getLabelMaterial()}
+				data-material={getAutoValue(state._getLabelMaterial())}
+				data-adaptive-color={getAutoValue(state._getLabelColor())}
+				data-vibrant-content={state._getVibrantContent()}
+				data-emphasis={getAutoValue(props.emphasis)}
 				htmlFor={state._id}>
 				{props.label ?? DEFAULT_LABEL}
 			</label>
 			<select
-				data-material={props.material}
-				data-adaptive-color={state._getColor()}
+				data-material={getAutoValue(props.material ?? 'outlined')}
+				data-adaptive-color={getAutoValue(state._getColor())}
+				data-vibrant-content={state._getVibrantContent()}
+				data-emphasis={getAutoValue(props.emphasis)}
 				aria-invalid={props.validation === 'invalid'}
 				data-custom-validity={props.validation}
 				ref={_ref}

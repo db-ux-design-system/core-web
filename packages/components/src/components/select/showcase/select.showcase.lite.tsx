@@ -1,6 +1,7 @@
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
+import SelectAdaptiveEmphasis from '../examples/adaptive-emphasis.example.lite';
 import SelectAdaptiveMatrix from '../examples/adaptive-matrix.example.lite';
 import SelectContent from '../examples/content.example.lite';
 import SelectDensity from '../examples/density.example.lite';
@@ -93,6 +94,16 @@ export default function SelectShowcase() {
 			<LinkWrapperShowcase exampleName="Adaptive Matrix">
 				<CardWrapperShowcase>
 					<SelectAdaptiveMatrix />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Matrix Vibrant Content">
+				<CardWrapperShowcase>
+					<SelectAdaptiveMatrix vibrantContent={true} />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Emphasis">
+				<CardWrapperShowcase>
+					<SelectAdaptiveEmphasis />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

@@ -1,5 +1,5 @@
 import { useDefaultProps, useMetadata, useRef } from '@builder.io/mitosis';
-import { cls } from '../../utils';
+import { cls, getAutoBooleanAsString, getAutoValue } from '../../utils';
 import { DBSectionProps } from './model';
 
 useMetadata({});
@@ -12,8 +12,13 @@ export default function DBSection(props: DBSectionProps) {
 		<section
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
-			data-material={props.material}
-			data-adaptive-color={props.color}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			class={cls('db-section', props.className)}
 			data-spacing={props.spacing || 'medium'}
 			data-width={props.width}>

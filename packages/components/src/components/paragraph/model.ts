@@ -13,7 +13,7 @@ export type DBParagraphDefaultProps = {
 };
 export type DBParagraphProps = DBParagraphDefaultProps &
 	GlobalProps &
-	Pick<MaterialProps, 'color'>;
+	Pick<MaterialProps, 'color' | 'vibrantContent' | 'emphasis'>;
 
 export type DBParagraphDefaultState = {};
 export type DBParagraphState = DBParagraphDefaultState & GlobalState;

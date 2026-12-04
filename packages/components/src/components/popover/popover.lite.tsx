@@ -10,6 +10,8 @@ import {
 } from '@builder.io/mitosis';
 import {
 	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
 	getBoolean,
 	getBooleanAsString,
 	delay as utilsDelay
@@ -290,8 +292,13 @@ export default function DBPopover(props: DBPopoverProps) {
 		<div
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
-			data-material={props.material}
-			data-adaptive-color={props.color}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			class={cls('db-popover', props.className)}>
 			<Slot name="trigger" />
 			<article
