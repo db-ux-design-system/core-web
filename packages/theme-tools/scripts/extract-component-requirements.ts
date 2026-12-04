@@ -66,6 +66,7 @@ const VALID_MATERIALS = new Set([
 	'vibrant',
 	'origin',
 	'inverted',
+	'outlined',
 	'semi-transparent',
 	'transparent'
 ]);

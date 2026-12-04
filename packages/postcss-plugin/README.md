@@ -171,16 +171,11 @@ tokens stay as `var()` references while the legacy tokens flatten:
 
 ```ts
 dbUxFlatten({
-	dynamicPrefixes: [
-		"--db-adaptive-",
-		"--db-emphasis-transparency",
-		"--db-pride-"
-	]
+	dynamicPrefixes: ["--db-adaptive-", "--db-pride-"]
 });
 ```
 
 - `--db-adaptive-` — adaptive semantic color tokens (the default prefix).
-- `--db-emphasis-transparency` — runtime transparency tokens.
 - `--db-pride-` — Pride theme tokens.
 
 Any of these prefixes you omit is still left unresolved rather than flattened

@@ -27,53 +27,78 @@ npm install @db-ux/core-theme-tools --save-dev
 
 ## The theme
 
-Every surface reads the same input: a [Style Dictionary](https://styledictionary.com/) / [DTCG](https://www.designtokens.org/) token file (`theme.tokens.json`). Colors live under the fixed `colors` group; each color carries the 15 palette steps `0`–`14`, an `origin` (`base` + `light`/`dark` `default`/`hovered`/`pressed`), and an `on.origin` (`light`/`dark` `default`). Every leaf is a DTCG token (`{ "$type": "color", "$value": "#hex" }`). You supply the color **values**; the generator derives the light/dark variants and emits the adaptive CSS.
+Every surface reads the same input: a [Style Dictionary](https://styledictionary.com/) / [DTCG](https://www.designtokens.org/) token file (`theme.tokens.json`). Colors live under the fixed `colors` group; each color carries the 15 palette steps `0`–`14`, an `origin` (`light`/`dark` `default`/`hovered`), a `vibrant` surface (`default`/`hovered`), and the content colors `on.origin` (`light`/`dark` `default`) and `on.vibrant` (`default`). Every leaf is a DTCG token (`{ "$type": "color", "$value": "#hex" }`). You supply the color **values**; the generator derives the light/dark variants and emits the adaptive CSS.
+
+The semantic colors `neutral`, `primary`, `informational`, `successful`, `warning` and `critical` are **required**. Map each one onto one of your colors in the top-level `semanticColors` group (exported by the Theme Builder): every entry is a regular DTCG color alias onto a token of the mapped color, usually its origin (`{colors.red.origin.base}`), so any DTCG tool resolves it. Alternatively, alias the whole color with Style Dictionary references under `colors`. `primary` is your brand color (there is no separate `brand` color):
 
 ```jsonc
 {
 	"$description": "…",
 	"colors": {
-		"neutral": {
-			"0": { "$type": "color", "$value": "#000000" },
+		"red": {
+			"0": { "$type": "color", "$value": "#280001" },
 			/* … steps 1–13 … */
-			"14": { "$type": "color", "$value": "#ffffff" },
+			"14": { "$type": "color", "$value": "#fff8f8" },
 			"origin": {
-				"base": { "$type": "color", "$value": "#646973" },
 				"light": {
-					"default": { "$type": "color", "$value": "#646973" },
-					"hovered": { "$type": "color", "$value": "#545861" },
-					"pressed": { "$type": "color", "$value": "#464a51" }
+					"default": { "$type": "color", "$value": "#ec0016" },
+					"hovered": { "$type": "color", "$value": "#b6000e" }
 				},
-				"dark": {
-					"default": { "$type": "color", "$value": "#646973" },
-					"hovered": { "$type": "color", "$value": "#545861" },
-					"pressed": { "$type": "color", "$value": "#464a51" }
-				}
+				"dark": {/* … */}
+			},
+			"vibrant": {
+				"default": { "$type": "color", "$value": "#ff686b" },
+				"hovered": { "$type": "color", "$value": "#ffa5a6" }
 			},
 			"on": {
 				"origin": {
 					"light": {
-						"default": { "$type": "color", "$value": "#f9f9fa" }
+						"default": { "$type": "color", "$value": "#ffffff" }
 					},
 					"dark": {
-						"default": { "$type": "color", "$value": "#f9f9fa" }
+						"default": { "$type": "color", "$value": "#ffffff" }
 					}
+				},
+				"vibrant": {
+					"default": { "$type": "color", "$value": "#000000" }
 				}
 			}
+		},
+		// … more colors (grey, blue, green, …), plus any custom color …
+		// Needed without `semanticColors` (ignored with it, kept for Figma):
+		"primary": {
+			"0": { "$type": "color", "$value": "{colors.red.0}" }
+			/* … every leaf references the same leaf of `red` … */
 		}
-		// … more colors (brand, red, blue, green, …), plus any custom color …
+		// … neutral, informational, successful, warning, critical …
+	},
+	"semanticColors": {
+		"neutral": { "$type": "color", "$value": "{colors.grey.origin.base}" },
+		"primary": { "$type": "color", "$value": "{colors.red.origin.base}" },
+		"informational": {
+			"$type": "color",
+			"$value": "{colors.blue.origin.base}"
+		},
+		"successful": {
+			"$type": "color",
+			"$value": "{colors.green.origin.base}"
+		},
+		"warning": {
+			"$type": "color",
+			"$value": "{colors.orange.origin.base}"
+		},
+		"critical": { "$type": "color", "$value": "{colors.red.origin.base}" }
 	}
 }
 ```
 
 How the loader reads the token file:
 
-- **`neutral` → `grey`** — the `neutral` token is the DB baseline color, consumed internally as `grey`.
-- **Alias colors are skipped** — tokens whose `$value` is a Style Dictionary reference (e.g. `informational` → `"{colors.blue.0}"`) duplicate a base color and are not emitted; the component detector already maps a component's `semantic` to its base color.
-- **Non-color groups are ignored** — anything without numeric palette steps (`border` radii, `font` families) is left untouched.
-- **`origin.base` is ignored** — only the `light`/`dark` states feed the generator.
+- **Semantic colors are aliases** — `semanticColors` (or, without it, a color under `colors` whose step `0` is a reference such as `"{colors.red.0}"`) maps a semantic color onto one of your colors. It gets no CSS rules of its own: the rules of its color match both names (`:is([data-adaptive-color="red"], [data-adaptive-color="primary"])`), so `data-adaptive-color="primary"` follows your mapping and the CSS stays small.
+- **Vibrant content is built in** — `[data-vibrant-content="true"]` overwrites `--db-text-*`, `--db-visual-*` and `--db-border-default|hovered` with the tinted steps of the current color (not in high contrast); the DB UX components set it through their `vibrantContent` prop. The mapping ships with the package; `grey` and `neutral` (and every color mapped onto them) have no tint. A color may override the steps with a `vibrant-content` group (`basic`, `basic-level-1`–`3`, `inverted`, `vibrant` × `light`/`dark` × `text`/`text-hovered`/`visual`/`visual-hovered`, each a `"{colors.<this color>.<step>}"` reference).
+- **Everything else is ignored** — non-color groups (`border` radii, `font` families), `origin.base` and extra groups of a color are left untouched.
 
-A project may add its own colors (e.g. `ocean`) under `colors` alongside the required DB baseline; the generator picks them up automatically. The theme supplies values only — the settings (materials, opacity, roles) ship with the package and are not consumer-overridable.
+A project may add its own colors (e.g. `ocean`) under `colors`; the generator picks them up automatically. The theme supplies values only — the settings (materials, opacity, roles) ship with the package and are not consumer-overridable.
 
 ## Bundler plugin
 
@@ -308,24 +333,27 @@ dbUxThemeTools({ theme: "./theme.tokens.json", layer: false }); // no outer laye
 
 ## Component-aware detection
 
-A literal scan for `data-adaptive-color` / `data-material` misses colors a component renders on its own. `<DBNotification semantic="critical">` paints itself `red`, and `<DBBadge>` can render `grey`/`blue`/`red`/`yellow`/`green` depending on its `semantic` — yet none of those colors appear as an attribute in your source.
+A literal scan for `data-adaptive-color` / `data-material` misses colors a component renders on its own. `<DBNotification semantic="critical">` paints itself `critical`, and `<DBBadge>` can render `neutral`/`informational`/`critical`/`warning`/`successful` depending on its `semantic` — yet none of those colors appear as an attribute in your source.
 
 So the detector also recognizes **used DB UX components** — by JSX tag (`<DBNotification>`), web-component tag (`<db-notification>`), or named import (`import { DBNotification } from '@db-ux/react-core-components'`) — and unions in every color/material that component's template can emit. The mapping is extracted directly from the component sources, so it stays in sync with what the components actually render.
 
 Because a component is kept with **all** the variants it could render, a component you use for only one variant pulls in colors you may never show. That is what `exclude` is for:
 
 ```jsonc
-// db-ux-theme-tools.config.json — keep DBNotification, but never the blue (informational) variant
+// db-ux-theme-tools.config.json — keep DBNotification, but never the informational variant
 {
 	"theme": "theme.tokens.json",
 	"out": "db-ux-theme.css",
-	"exclude": { "colors": ["blue"] }
+	"exclude": { "colors": ["informational"] }
 }
 ```
 
 ```js
 // vite.config.js — same idea via the plugin
-dbUxThemeTools({ theme: "./theme.tokens.json", exclude: { colors: ["blue"] } });
+dbUxThemeTools({
+	theme: "./theme.tokens.json",
+	exclude: { colors: ["informational"] }
+});
 ```
 
 `exclude` is subtracted last, after detection and `include`, so it always wins. The one thing it can never drop is the **required baseline** (the theme's default color and `filled-1`) — `generate` re-adds those unconditionally, so excluding a baseline value is simply a no-op rather than a broken stylesheet.

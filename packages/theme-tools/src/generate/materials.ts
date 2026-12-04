@@ -21,12 +21,13 @@ import type {
 	ColorPalette,
 	ContainerContrastProps,
 	ContentContrastProps,
+	LightDark,
 	MaterialConfig,
 	MaterialDefinitions,
 	MaterialName,
 	Theme
 } from '../types/theme.js';
-import { resolveMaterials } from './materials-config.js';
+import { DISABLED_OPACITY, resolveMaterials } from './materials-config.js';
 
 /** Which side of a material a rule renders: the container or the content roles. */
 type MaterialSide = 'container' | 'content';
@@ -62,63 +63,243 @@ const fullFilter = (theme: Theme): MaterialsFilter => ({
 type ContainerProp = keyof ContainerContrastProps;
 type ContentProp = keyof ContentContrastProps;
 
-const containerPropToCss = (prefix = ''): Record<ContainerProp, string> => ({
+/*
+ * `borderHovered` is not part of the matrix: it equals the border in every
+ * material and color, so `--db-border-hovered` falls back to
+ * `--db-border-default` (`generateFallbackCss`); only vibrant content sets a
+ * hovered border (`vibrantPropToCss`).
+ */
+const containerPropToCss = (
+	prefix = ''
+): Partial<Record<ContainerProp, string>> => ({
 	border: `--db-${prefix}border-default`,
-	borderVibrant: `--db-${prefix}border-vibrant`,
 	borderDecorative: `--db-${prefix}border-decorative`,
 	bgDefault: `--db-${prefix}bg-default`,
-	bgHovered: `--db-${prefix}bg-hovered`,
-	bgPressed: `--db-${prefix}bg-pressed`
+	bgHovered: `--db-${prefix}bg-hovered`
 });
 
 const contentPropToCss = (prefix = ''): Record<ContentProp, string> => ({
-	onBgDefault: `--db-${prefix}text-default`,
-	onBgHovered: `--db-${prefix}text-hovered`,
-	onBgPressed: `--db-${prefix}text-pressed`,
-	textVibrant: `--db-${prefix}text-vibrant`,
-	visualVibrant: `--db-${prefix}visual-vibrant`
+	onBgDefault: `--db-${prefix}text-default`
 });
+
+/** The vibrant colors, only set by `[data-vibrant-content="true"]`. */
+const vibrantPropToCss = (prefix = ''): Record<string, string> => ({
+	textVibrantHovered: `--db-${prefix}text-vibrant-hovered`,
+	visualVibrantDefault: `--db-${prefix}visual-vibrant-default`,
+	visualVibrantHovered: `--db-${prefix}visual-vibrant-hovered`,
+	// The tinted hovered border (the regular one equals the border).
+	borderHovered: `--db-${prefix}border-vibrant-hovered`
+});
+
+/**
+ * The attribute that switches a token set (`''` base, `'alt-state-'`) to the
+ * vibrant (tinted) colors.
+ */
+const vibrantContentAttribute = (p: string): string =>
+	`[data-${p}vibrant-content="true"]`;
+
+/** The attribute that switches a token set to the low-emphasis colors. */
+const emphasisLowAttribute = (p: string): string => `[data-${p}emphasis="low"]`;
+
+/**
+ * The disabled tokens of a token set, precomputed per material and color
+ * from the regular colors (see `DISABLED_OPACITY`). `[data-disabled="true"]`
+ * points the regular tokens to them. The icons use the disabled text (both
+ * come from the text color), the border the decorative border (both 16%), so
+ * neither needs an own token.
+ */
+const disabledPropToCss = (prefix = '') => ({
+	text: `--db-${prefix}text-disabled`,
+	bg: `--db-${prefix}bg-disabled`
+});
+
+/** Switches an area to the disabled tokens; `"false"` opts a part out. */
+const DISABLED_ATTRIBUTE = '[data-disabled="true"]';
+const DISABLED_OPT_OUT = '[data-disabled="false"]';
+
+/** Parse a resolved channel (`#rgb`, `#rrggbb`, `#rrggbbaa`, `rgba(...)`). */
+const parseColor = (
+	value: string
+): [number, number, number, number] | undefined => {
+	const hex = /^#([\da-f]{3}|[\da-f]{6}|[\da-f]{8})$/i.exec(value.trim());
+	if (hex) {
+		const digits =
+			hex[1].length === 3
+				? [...hex[1]].map((digit) => digit + digit).join('')
+				: hex[1];
+		const channel = (index: number) =>
+			Number.parseInt(digits.slice(index, index + 2), 16);
+		return [
+			channel(0),
+			channel(2),
+			channel(4),
+			digits.length === 8 ? channel(6) / 255 : 1
+		];
+	}
+
+	const rgb =
+		/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,/]+([\d.]+%?))?\s*\)$/i.exec(
+			value.trim()
+		);
+	if (rgb) {
+		const alpha = rgb[4]
+			? rgb[4].endsWith('%')
+				? Number.parseFloat(rgb[4]) / 100
+				: Number.parseFloat(rgb[4])
+			: 1;
+		return [Number(rgb[1]), Number(rgb[2]), Number(rgb[3]), alpha];
+	}
+
+	return undefined;
+};
+
+/** A resolved channel with its alpha multiplied by `factor`. */
+const fadeColor = (value: string, factor: number): string => {
+	const color = parseColor(value);
+	if (!color) {
+		// Unknown format: let the browser compute it.
+		return `color-mix(in srgb, ${value} ${factor * 100}%, transparent)`;
+	}
+
+	const [r, g, b, a] = color;
+	return `rgba(${r}, ${g}, ${b}, ${Number((a * factor).toFixed(4))})`;
+};
+
+/**
+ * The disabled tokens for a set of resolved roles: the text and the
+ * background at the disabled opacity. Only the roles present in `props` are
+ * rendered (the high-contrast rules override a subset).
+ */
+const renderDisabled = (
+	props: Partial<ContainerContrastProps & ContentContrastProps>,
+	prefix: string,
+	indent = ''
+): string => {
+	const css = disabledPropToCss(prefix);
+	const entries: Array<[string, LightDark | undefined, number]> = [
+		[css.text, props.onBgDefault, DISABLED_OPACITY.content],
+		[css.bg, props.bgDefault, DISABLED_OPACITY.content]
+	];
+	return entries
+		.filter((entry): entry is [string, LightDark, number] =>
+			Boolean(entry[1])
+		)
+		.map(
+			([cssProp, [light, dark], factor]) =>
+				`${indent}\t${cssProp}: light-dark(${fadeColor(light, factor)}, ${fadeColor(dark, factor)});`
+		)
+		.join('\n');
+};
+
+/**
+ * `--db-text-hovered` and `--db-visual-*` follow the text color unless vibrant
+ * content sets a vibrant color. A `var()` resolves where it is declared, so the
+ * rule matches every element that (re)defines the text color;
+ * `data-[alt-state-]vibrant-content="false"` drops the vibrant colors it would
+ * inherit. `data-[alt-state-]emphasis="high"` switches the font weight.
+ */
+const generateFallbackCss = (): string => {
+	const props = PREFIXES.flatMap((p) => [
+		`\t--db-${p}border-hovered: var(--db-${p}border-vibrant-hovered, var(--db-${p}border-default));`,
+		`\t--db-${p}text-hovered: var(--db-${p}text-vibrant-hovered, var(--db-${p}text-default));`,
+		`\t--db-${p}visual-default: var(--db-${p}visual-vibrant-default, var(--db-${p}text-default));`,
+		`\t--db-${p}visual-hovered: var(--db-${p}visual-vibrant-hovered, var(--db-${p}text-hovered));`
+	]).join('\n');
+	const selector = `:where(:root, :host, ${PREFIXES.flatMap((p) =>
+		['material', 'adaptive-color', 'vibrant-content', 'emphasis'].map(
+			(attribute) => `[data-${p}${attribute}]`
+		)
+	).join(', ')})`;
+	const perPrefix = PREFIXES.map((p) => {
+		const reset = Object.values(vibrantPropToCss(p))
+			.map((cssProp) => `\t${cssProp}: initial;`)
+			.join('\n');
+		/*
+		 * The base emphasis applies right away (children inherit the weight);
+		 * the alt-state one only while hovered / checked, which the component
+		 * styles apply.
+		 */
+		const fontWeight = p ? '' : '\n\tfont-weight: var(--db-font-weight);';
+		return `[data-${p}vibrant-content="false"] {\n${reset}\n}\n\n[data-${p}emphasis="high"] {\n\t--db-${p}font-weight: bold;${fontWeight}\n}\n\n`;
+	}).join('');
+	return `${selector} {\n${props}\n}\n\n${perPrefix}`;
+};
+
+/** The prefixes of the two generated token sets (base + alternative state). */
+const PREFIXES = ['', 'alt-state-'] as const;
+
+/** The document (or shadow) root: the default material and color. */
+const ROOT_SELECTOR = ':is(:root,:host)';
+
+/**
+ * `[data-disabled="true"]` points the regular tokens of both token sets to
+ * the precomputed disabled tokens (incl. the hovered ones, so nothing inside
+ * a disabled area changes on hover). A `var()` resolves where it is declared,
+ * so the rule matches the disabled element and every element inside it that
+ * (re)defines the text color: material / color elements bring their own
+ * disabled tokens, the vibrant-content and emphasis elements would overwrite
+ * the inherited text. `data-disabled="false"` opts a part out (e.g. a
+ * tooltip of a disabled button). It sits in the last layer: disabled wins
+ * over low emphasis and vibrant content. It also applies in high contrast,
+ * whose rules carry their own disabled tokens.
+ */
+const generateDisabledCss = (): string => {
+	const redefiningElements = PREFIXES.flatMap((p) =>
+		['material', 'adaptive-color', 'vibrant-content', 'emphasis'].map(
+			(attribute) => `[data-${p}${attribute}]`
+		)
+	).join(', ');
+	const selectors = [
+		DISABLED_ATTRIBUTE,
+		`${DISABLED_ATTRIBUTE} :is(${redefiningElements}):not(${DISABLED_OPT_OUT}, ${DISABLED_OPT_OUT} *)`
+	];
+	const declarations = PREFIXES.flatMap((p) => {
+		const disabled = disabledPropToCss(p);
+		const decorative = `--db-${p}border-decorative`;
+		return [
+			[`--db-${p}text-default`, disabled.text],
+			[`--db-${p}text-hovered`, disabled.text],
+			[`--db-${p}visual-default`, disabled.text],
+			[`--db-${p}visual-hovered`, disabled.text],
+			[`--db-${p}bg-default`, disabled.bg],
+			[`--db-${p}bg-hovered`, disabled.bg],
+			[`--db-${p}border-default`, decorative],
+			[`--db-${p}border-hovered`, decorative]
+		].map(([token, value]) => `\t${token}: var(${value});`);
+	}).join('\n');
+	return `${selectors.join(',\n')} {\n${declarations}\n}\n\n`;
+};
 
 // --- Types ---
 
 /*
- * A rule is color-agnostic: it names the material and which SIDE (container /
- * content) it renders, plus the CSS-property map. The concrete role VALUES are
- * resolved per-palette at render time (via `resolveMaterials`), so one rule set
- * serves every color.
+ * The values of a material are resolved per palette at render time (via
+ * `resolveMaterials`); every rule renders all sides (container and content)
+ * of one material + color for all selectors that share these values (see
+ * `materialTargets`).
  */
-type MaterialRule = {
-	material: MaterialName;
-	side: MaterialSide;
-	noMaterialFallback?: boolean;
-	cssMap: Record<string, string>;
-};
-
 type HighContrastRule = {
 	material: MaterialName;
-	side: MaterialSide;
-	cssMap: Record<string, string>;
+	/** The sides that carry high-contrast overrides. */
+	sides: MaterialSide[];
 };
 
 // --- Helpers ---
 
 /**
- * Transparency expression for a generated token. Container roles (bg, border)
- * only honour the adaptive transparency; text/visual content roles additionally
- * fall back to the emphasis transparency so `[data-emphasis="low"]` can dim text
- * without touching backgrounds.
+ * The value of a generated color token. The disabled state uses its own
+ * precomputed tokens (`renderDisabled`, `[data-disabled="true"]`) and low
+ * emphasis precomputed colors too, so no token needs a runtime transparency.
  */
-const transparencyFor = (cssProp: string): string =>
-	/(?:^|-)(?:text|visual)-/.test(cssProp)
-		? 'var(--db-adaptive-transparency, var(--db-emphasis-transparency, 100%))'
-		: 'var(--db-adaptive-transparency, 100%)';
+const colorValue = (light: string, dark: string): string =>
+	`light-dark(${light}, ${dark})`;
 
 /*
  * Render a set of RESOLVED role values. After the Scheme/Material resolver runs
  * each prop already holds its `[light, dark]` value pair, so this emits the
  * value directly — the opacity (when any) is already baked into the value
- * string as `rgba(...)`, keeping the `color-mix(... light-dark(l, d) ...,
- * transparent)` shape unchanged.
+ * string as `rgba(...)`. Roles without a CSS property in `cssMap` are not
+ * emitted (e.g. the hovered border, which falls back to the border).
  */
 const renderProps = (
 	props:
@@ -126,13 +307,14 @@ const renderProps = (
 		| ContentContrastProps
 		| Partial<ContainerContrastProps>
 		| Partial<ContentContrastProps>,
-	cssMap: Record<string, string>,
+	cssMap: Record<string, string | undefined>,
 	indent = ''
 ): string =>
 	Object.entries(props)
+		.filter(([prop]) => cssMap[prop] !== undefined)
 		.map(([prop, [light, dark]]) => {
 			const cssProp = cssMap[prop];
-			return `${indent}\t${cssProp}: color-mix(in srgb, light-dark(${light}, ${dark}) ${transparencyFor(cssProp)}, transparent);`;
+			return `${indent}\t${cssProp}: ${colorValue(light, dark)};`;
 		})
 		.join('\n');
 
@@ -144,6 +326,8 @@ const generateForPrefix = (
 	filter: MaterialsFilter
 ): {
 	materialCss: string;
+	vibrantContentCss: (contrastGuard: string) => string;
+	emphasisLowCss: (contrastGuard: string) => string;
 	generateAllHcCss: (hcSelectorPrefix: string, indent?: string) => string;
 } => {
 	const { defaultColor } = theme;
@@ -190,29 +374,71 @@ const generateForPrefix = (
 	const dataColor = `data-${p}adaptive-color`;
 	const dataMaterial = `data-${p}material`;
 
+	/*
+	 * The colors grouped by the color they render: an alias (a semantic color
+	 * such as `primary` -> `red`) shares the rules of its target, so one rule
+	 * matches both names. A group is emitted when any of its names is kept,
+	 * always with all of its names: the extra names cost only selector text,
+	 * and e.g. the `grey` baseline then also serves `neutral`. Each entry is
+	 * the color selector (`[data-adaptive-color="red"]` or
+	 * `:is([data-adaptive-color="red"], [data-adaptive-color="primary"])`,
+	 * same specificity) and the palette.
+	 */
+	const colorGroups: Array<[string, ColorPalette]> = (() => {
+		const byTarget = new Map<
+			ColorName,
+			{ names: ColorName[]; palette: ColorPalette; kept: boolean }
+		>();
+		for (const [name, palette] of Object.entries(theme.colors) as Array<
+			[ColorName, ColorPalette]
+		>) {
+			const target = theme.aliases?.[name] ?? name;
+			const kept = filter.colors.has(name);
+			const group = byTarget.get(target);
+			if (group) {
+				group.names.push(name);
+				group.kept ||= kept;
+			} else {
+				byTarget.set(target, { names: [name], palette, kept });
+			}
+		}
+		return [...byTarget.values()]
+			.filter(({ kept }) => kept)
+			.map(({ names, palette }) => {
+				const parts = names.map((name) => `[${dataColor}="${name}"]`);
+				return [
+					parts.length === 1 ? parts[0] : `:is(${parts.join(', ')})`,
+					palette
+				];
+			});
+	})();
+
 	const sides = {
 		container: containerCss,
 		content: contentCss
 	} as const;
 
-	// Flatten materials into rules
-	const flattenMaterials = (): MaterialRule[] => {
-		const rules: MaterialRule[] = [];
-		for (const matName of Object.keys(materials) as MaterialName[]) {
-			for (const [side, cssMap] of Object.entries(sides) as Array<
-				[MaterialSide, Record<string, string>]
-			>) {
-				rules.push({
-					material: matName,
-					side,
-					cssMap
-				});
-			}
-		}
-		return rules;
-	};
+	const sideNames = Object.keys(sides) as MaterialSide[];
 
-	const materialRules = flattenMaterials();
+	/**
+	 * The declarations of the given sides, one block per side, plus the
+	 * disabled tokens derived from the same (resolved) roles.
+	 */
+	const renderSides = (
+		sidesToRender: MaterialSide[],
+		propsOf: (side: MaterialSide) => Parameters<typeof renderProps>[0],
+		indent = ''
+	): string => {
+		const blocks = sidesToRender.map((side) =>
+			renderProps(propsOf(side), sides[side], indent)
+		);
+		const roles = Object.assign(
+			{},
+			...sidesToRender.map((side) => propsOf(side))
+		) as Partial<ContainerContrastProps & ContentContrastProps>;
+		blocks.push(renderDisabled(roles, p, indent));
+		return blocks.filter(Boolean).join('\n');
+	};
 
 	/*
 	 * Collect the high-contrast override rules. The override SET (which roles a
@@ -227,96 +453,204 @@ const generateForPrefix = (
 		if (!hc) {
 			continue;
 		}
-		for (const [side, cssMap] of Object.entries(sides) as Array<
-			[MaterialSide, Record<string, string>]
-		>) {
+		const overriddenSides = sideNames.filter((side) => {
 			const overrides = hc[side];
-			if (!overrides || Object.keys(overrides).length === 0) {
-				continue;
-			}
+			return overrides && Object.keys(overrides).length > 0;
+		});
+		if (overriddenSides.length > 0) {
 			highContrastDiffRules.push({
 				material: matName,
-				side,
-				cssMap
+				sides: overriddenSides
 			});
 		}
 	}
 
-	// Selector builder
-	const buildSelectorParts = (
-		rule: MaterialRule,
-		selectorPrefix = ''
-	): string[] => {
-		const { material } = rule;
-		const matSel = `${selectorPrefix}[${dataMaterial}="${material}"]`;
+	// --- Defaults ---
+	const defaultPalette = colors[defaultColor];
+	const materialNames = Object.keys(materials) as MaterialName[];
 
-		return rule.noMaterialFallback
-			? [matSel, `${selectorPrefix}:not([${dataMaterial}])`]
-			: [matSel];
+	/*
+	 * Every selector that renders one material in one color, so each set of
+	 * values is written once (the selectors keep their own specificity in the
+	 * list):
+	 *   - the material element with the color: `[m][color]`,
+	 *   - a plain element with the color inside the material element:
+	 *     `[m] [color]:not([data-material])`,
+	 *   - `filled-1` only: an element with the color and no material
+	 *     (`[color]:not([data-material])`),
+	 *   - the default color only: the material element without a color
+	 *     (`[m]:not([data-adaptive-color])`) and, for `filled-1`, the root.
+	 * The order keeps the relevant cascade of the former separate rules:
+	 * elements with and without `data-material` and different colors never
+	 * match the same rule pair, and the descendant rules of one color keep
+	 * their material order.
+	 */
+	const defaultGroupIndex = colorGroups.findIndex(([colorSel]) =>
+		colorSel.includes(`[${dataColor}="${defaultColor}"]`)
+	);
+	const materialTargets = (
+		names: readonly MaterialName[]
+	): Array<{
+		material: MaterialName;
+		palette: ColorPalette;
+		selectors: string[];
+	}> => {
+		const groups = [
+			{
+				colorSel: colorGroups[defaultGroupIndex]?.[0],
+				palette: defaultPalette,
+				isDefault: true
+			},
+			...colorGroups
+				.filter((_, index) => index !== defaultGroupIndex)
+				.map(([colorSel, palette]) => ({
+					colorSel,
+					palette,
+					isDefault: false
+				}))
+		];
+		return groups.flatMap(({ colorSel, palette, isDefault }) =>
+			names.map((material) => {
+				const materialSel = `[${dataMaterial}="${material}"]`;
+				const selectors: string[] = [];
+				if (isDefault) {
+					if (material === 'filled-1') {
+						selectors.push(ROOT_SELECTOR);
+					}
+					selectors.push(`${materialSel}:not([${dataColor}])`);
+				}
+				if (colorSel) {
+					if (material === 'filled-1') {
+						selectors.push(`${colorSel}:not([${dataMaterial}])`);
+					}
+					selectors.push(
+						`${materialSel}${colorSel}`,
+						`${materialSel} ${colorSel}:not([${dataMaterial}])`
+					);
+				}
+				return { material, palette, selectors };
+			})
+		);
 	};
 
-	const generateRulesForPalette = (
-		rules: MaterialRule[],
-		palette: ColorPalette,
-		suffix: string,
-		selectorPrefix = ''
+	let css = '';
+	for (const { material, palette, selectors } of materialTargets(
+		materialNames
+	)) {
+		const config = resolveFor(palette)[material];
+		css += `${selectors.join(',\n')} {\n${renderSides(sideNames, (side) => config[side])}\n}\n\n`;
+	}
+
+	// --- Vibrant content ---
+	/*
+	 * `[data-vibrant-content="true"]` overwrites the regular text, visual and
+	 * border tokens with the tinted colors of the current material and color.
+	 * For every material rule above, three selectors apply it:
+	 *   - the material element itself carries the attribute,
+	 *   - the material element sits inside a vibrant-content area (its own
+	 *     literal values would win otherwise), unless it opts out with
+	 *     `data-vibrant-content="false"`,
+	 *   - a plain element with the attribute sits inside the material element.
+	 * `contrastGuard` (appended to every selector) and the media query wrapper
+	 * added by the caller switch it off in high contrast.
+	 */
+	const ownMaterialElements = `:is([${dataMaterial}], [${dataColor}])`;
+
+	/*
+	 * A content mode (vibrant content, low emphasis): `attribute` switches it
+	 * on, `optOut` excludes a material element inside the area, `declarations`
+	 * renders the values for one resolved material + color.
+	 */
+	type ContentMode = {
+		attribute: string;
+		optOut: string;
+		declarations: (config: MaterialConfig) => string;
+	};
+
+	const vibrantMap = {
+		...containerCss,
+		...contentCss,
+		...vibrantPropToCss(p)
+	};
+	// The alt-state token set has its own attributes (`data-alt-state-*`).
+	const vibrantContentMode: ContentMode = {
+		attribute: vibrantContentAttribute(p),
+		optOut: `:not([data-${p}vibrant-content="false"])`,
+		declarations: (config) =>
+			renderProps(
+				{
+					...config.vibrantContent.container,
+					...config.vibrantContent.content
+				},
+				vibrantMap
+			)
+	};
+
+	/*
+	 * Low emphasis writes the precomputed low-emphasis color into the text
+	 * (per material + color) and drops the vibrant colors (it wins over vibrant
+	 * content), so hovered text and the visual colors fall back to it.
+	 */
+	const emphasisLowMode: ContentMode = {
+		attribute: emphasisLowAttribute(p),
+		optOut: `:not([data-${p}emphasis="high"])`,
+		declarations: (config) =>
+			renderProps({ onBgDefault: config.emphasisLow }, contentCss)
+	};
+
+	/*
+	 * Dropping the vibrant colors does not depend on the material or color, so
+	 * it is one rule for every element the low-emphasis rules match: the
+	 * element itself (also covers a plain element inside a material) and the
+	 * material elements inside it.
+	 */
+	const emphasisLowResetCss = (contrastGuard: string): string => {
+		const selectors = [
+			emphasisLowMode.attribute,
+			`${emphasisLowMode.attribute} ${ownMaterialElements}${emphasisLowMode.optOut}`
+		].map((part) => `${part}${contrastGuard}`);
+		const reset = Object.values(vibrantPropToCss(p))
+			.map((cssProp) => `\t${cssProp}: initial;`)
+			.join('\n');
+		return `${selectors.join(',\n')} {\n${reset}\n}\n\n`;
+	};
+
+	const contentModeCss = (
+		mode: ContentMode,
+		contrastGuard: string
 	): string => {
-		const resolved = resolveFor(palette);
+		/*
+		 * The three selectors of the mode for every base selector of a
+		 * material + color (the root has no ancestor, so it skips the one for
+		 * an element inside the mode area).
+		 */
+		const rule = (bases: string[], config: MaterialConfig): string => {
+			const selectors = [
+				...bases.map((base) => `${base}${mode.attribute}`),
+				...bases
+					.filter((base) => base !== ROOT_SELECTOR)
+					.map((base) => `${mode.attribute} ${base}${mode.optOut}`),
+				...bases.map(
+					(base) =>
+						`${base} ${mode.attribute}:not(${ownMaterialElements})`
+				)
+			].map((part) => `${part}${contrastGuard}`);
+			return `${selectors.join(',\n')} {\n${mode.declarations(config)}\n}\n\n`;
+		};
+
 		let out = '';
-		for (const rule of rules) {
-			const parts = buildSelectorParts(rule, selectorPrefix);
-			const selectors = parts.map((s) => `${s}${suffix}`).join(',\n');
-			const props = resolved[rule.material][rule.side];
-			out += `${selectors} {\n${renderProps(props, rule.cssMap)}\n}\n\n`;
+		for (const { material, palette, selectors } of materialTargets(
+			materialNames
+		)) {
+			out += rule(selectors, resolveFor(palette)[material]);
 		}
 		return out;
 	};
-
-	// --- Defaults ---
-	const defaultPalette = colors[defaultColor];
-
-	let css = '';
-
-	// 1. Defaults for :is(:root,:host)
-	const defaultConfig = resolveFor(defaultPalette)['filled-1'];
-	css += `:is(:root,:host) {\n${renderProps(defaultConfig.container, containerCss)}\n${renderProps(defaultConfig.content, contentCss)}\n}\n\n`;
-
-	// 1b. data-color set but no data-material
-	for (const [colorName, palette] of Object.entries(colors) as Array<
-		[ColorName, ColorPalette]
-	>) {
-		const config = resolveFor(palette)['filled-1'];
-		css += `[${dataColor}="${colorName}"]:not([${dataMaterial}]) {\n${renderProps(config.container, containerCss)}\n${renderProps(config.content, contentCss)}\n}\n\n`;
-	}
-
-	// 2. Material set, but no color
-	css += generateRulesForPalette(
-		materialRules,
-		defaultPalette,
-		`:not([${dataColor}])`
-	);
-
-	// 3. Explicit color on the material element
-	for (const [colorName, palette] of Object.entries(colors) as Array<
-		[ColorName, ColorPalette]
-	>) {
-		css += generateRulesForPalette(
-			materialRules,
-			palette,
-			`[${dataColor}="${colorName}"]`
-		);
-	}
-
-	// 4. Child with data-color inside a material parent
-	for (const [colorName, palette] of Object.entries(colors) as Array<
-		[ColorName, ColorPalette]
-	>) {
-		css += generateRulesForPalette(
-			materialRules,
-			palette,
-			` [${dataColor}="${colorName}"]:not([${dataMaterial}])`
-		);
-	}
+	const vibrantContentCss = (contrastGuard: string): string =>
+		contentModeCss(vibrantContentMode, contrastGuard);
+	const emphasisLowCss = (contrastGuard: string): string =>
+		emphasisLowResetCss(contrastGuard) +
+		contentModeCss(emphasisLowMode, contrastGuard);
 
 	// --- High contrast generator ---
 	const generateAllHcCss = (
@@ -332,71 +666,45 @@ const generateForPrefix = (
 		 * safe for every rule collected above.
 		 */
 		const hcProps = (
-			rule: HighContrastRule,
+			material: MaterialName,
+			side: MaterialSide,
 			palette: ColorPalette
 		): Partial<ContainerContrastProps> | Partial<ContentContrastProps> =>
-			resolveFor(palette)[rule.material].highContrast![rule.side] ?? {};
+			resolveFor(palette)[material].highContrast![side] ?? {};
 
-		const generateHcRules = (
-			palette: ColorPalette,
-			suffix: string
-		): string => {
-			let result = '';
-			for (const rule of highContrastDiffRules) {
-				const sel = `${indent}${hcSelectorPrefix}[${dataMaterial}="${rule.material}"]${suffix}`;
-				result += `${sel} {\n${renderProps(hcProps(rule, palette), rule.cssMap, indent)}\n${indent}}\n\n`;
-			}
-			return result;
-		};
-
-		const filledHcRules = highContrastDiffRules.filter(
-			(r) => r.material === 'filled-1'
+		// The root of the high-contrast branch (the prefix without its space).
+		const rootSel = hcSelectorPrefix.trimEnd() || ROOT_SELECTOR;
+		const hcRules = new Map(
+			highContrastDiffRules.map((rule) => [rule.material, rule])
 		);
-		if (filledHcRules.length > 0) {
-			const renderFilledHc = (palette: ColorPalette): string =>
-				filledHcRules
-					.flatMap((rule) =>
-						Object.entries(hcProps(rule, palette)).map(
-							([prop, [light, dark]]) => {
-								const cssProp = rule.cssMap[prop];
-								return `${indent}\t${cssProp}: color-mix(in srgb, light-dark(${light}, ${dark}) ${transparencyFor(cssProp)}, transparent);`;
-							}
-						)
-					)
-					.join('\n');
 
-			const rootSel = hcSelectorPrefix.trimEnd() || ':is(:root,:host)';
-			out += `${indent}${rootSel} {\n${renderFilledHc(defaultPalette)}\n${indent}}\n\n`;
-
-			for (const [colorName, palette] of Object.entries(colors) as Array<
-				[ColorName, ColorPalette]
-			>) {
-				const sel = `${indent}${hcSelectorPrefix}[${dataColor}="${colorName}"]:not([${dataMaterial}])`;
-				out += `${sel} {\n${renderFilledHc(palette)}\n${indent}}\n\n`;
-			}
-		}
-
-		out += generateHcRules(defaultPalette, `:not([${dataColor}])`);
-
-		for (const [colorName, palette] of Object.entries(colors) as Array<
-			[ColorName, ColorPalette]
-		>) {
-			out += generateHcRules(palette, `[${dataColor}="${colorName}"]`);
-		}
-
-		for (const [colorName, palette] of Object.entries(colors) as Array<
-			[ColorName, ColorPalette]
-		>) {
-			out += generateHcRules(
-				palette,
-				` [${dataColor}="${colorName}"]:not([${dataMaterial}])`
+		for (const { material, palette, selectors } of materialTargets([
+			...hcRules.keys()
+		])) {
+			const rule = hcRules.get(material)!;
+			const selectorList = selectors
+				.map(
+					(selector) =>
+						`${indent}${selector === ROOT_SELECTOR ? rootSel : `${hcSelectorPrefix}${selector}`}`
+				)
+				.join(',\n');
+			const declarations = renderSides(
+				rule.sides,
+				(side) => hcProps(material, side, palette),
+				indent
 			);
+			out += `${selectorList} {\n${declarations}\n${indent}}\n\n`;
 		}
 
 		return out;
 	};
 
-	return { materialCss: css, generateAllHcCss };
+	return {
+		materialCss: css,
+		vibrantContentCss,
+		emphasisLowCss,
+		generateAllHcCss
+	};
 };
 
 // --- Public API ---
@@ -414,7 +722,8 @@ export const generateMaterialsCss = (
 	const defaultSet = generateForPrefix(theme, '', filter);
 	const activeSet = generateForPrefix(theme, 'alt-state', filter);
 
-	let css = '@layer material, material-high-contrast, size;\n\n';
+	let css =
+		'@layer material, material-high-contrast, material-emphasis, material-disabled, size;\n\n';
 
 	const focusPalette = colors[roles.focusOutline.color];
 	const [focusLight, focusDark] = focusPalette[roles.focusOutline.index];
@@ -432,6 +741,19 @@ export const generateMaterialsCss = (
 	const [indicatorLight, indicatorDark] =
 		indicatorPalette[roles.indicator.index];
 	const indicatorColor = `light-dark(${indicatorLight}, ${indicatorDark})`;
+
+	/*
+	 * Indicator track (the inactive line behind the indicator, e.g. under the
+	 * tabs): the decorative border of the neutral color on `filled-1`. Global,
+	 * so it does not depend on the material of the element drawing it (a
+	 * transparent tab-list has a fully transparent decorative border).
+	 */
+	const trackPalette = colors.neutral ?? colors[theme.defaultColor];
+	const [trackLight, trackDark] = resolveMaterials(
+		theme.materials,
+		trackPalette
+	)['filled-1'].container.borderDecorative;
+	const indicatorTrackColor = `light-dark(${trackLight}, ${trackDark})`;
 
 	const prideStops: Array<[string, string]> = [
 		['--db-pride-red', '16.7%'],
@@ -451,7 +773,7 @@ export const generateMaterialsCss = (
 		)
 		.join(', ')})`;
 
-	css += `:is(:root,:host) {\n\t--db-focus-outline-color: light-dark(${focusLight}, ${focusDark});\n\t--db-divider-bg-color: var(--db-border-decorative);\n\t--db-backdrop-color-weak: ${backdrop(roles.backdrop.weakAlpha)};\n\t--db-backdrop-color-strong: ${backdrop(roles.backdrop.strongAlpha)};\n\t--db-indicator-color: ${indicatorColor};\n\t--db-indicator-background: ${indicatorBackground};\n\t--db-font-weight: normal;\n\t--db-opacity-disabled: 0.4;\n\t--db-opacity-emphasis-low: 0.75;\n}\n\n`;
+	css += `:is(:root,:host) {\n\t--db-focus-outline-color: light-dark(${focusLight}, ${focusDark});\n\t--db-divider-bg-color: var(--db-border-decorative);\n\t--db-backdrop-color-weak: ${backdrop(roles.backdrop.weakAlpha)};\n\t--db-backdrop-color-strong: ${backdrop(roles.backdrop.strongAlpha)};\n\t--db-indicator-color: ${indicatorColor};\n\t--db-indicator-background: ${indicatorBackground};\n\t--db-indicator-track-color: ${indicatorTrackColor};\n\t--db-font-weight: normal;\n\t--db-alt-state-font-weight: normal;\n\t--db-opacity-disabled: 0.4;\n}\n\n`;
 
 	// Apply the base surface to the root/host itself so an unstyled document
 	// (or a custom-element host) picks up the adaptive background and text color.
@@ -489,13 +811,6 @@ export const generateMaterialsCss = (
 	const tapHighlight = `color-mix(in srgb, light-dark(${tapLight}, ${tapDark}) ${roles.tapHighlight.alpha * 100}%, transparent)`;
 	css += `html {\n\t-webkit-tap-highlight-color: ${tapHighlight};\n}\n\n`;
 
-	css += '@layer material {\n\n';
-	css += defaultSet.materialCss;
-	css += activeSet.materialCss;
-	css += '[data-emphasis="low"] {\n\t--db-emphasis-transparency: 75%;\n}\n\n';
-	css += '[data-emphasis="high"] {\n\t--db-font-weight: bold;\n}\n\n';
-	css += '} /* @layer material */\n\n';
-
 	/*
 	 * High-contrast has two independent delivery branches: the opt-in
 	 * `[data-contrast="more"]` attribute selector and the
@@ -509,6 +824,29 @@ export const generateMaterialsCss = (
 		filter.highContrast === 'data-attribute';
 	const emitMediaQuery =
 		filter.highContrast === 'both' || filter.highContrast === 'media-query';
+
+	/*
+	 * Vibrant content and low emphasis do not apply in high contrast (which
+	 * always uses the max-contrast colors): their rules skip elements inside
+	 * `[data-contrast="more"]` and the `prefers-contrast: more` query.
+	 */
+	const contrastGuard = emitDataAttribute
+		? ':where(:not([data-contrast="more"] *))'
+		: '';
+	const withoutHighContrast = (rules: string): string =>
+		emitMediaQuery
+			? `@media not (prefers-contrast: more) {\n${rules}}\n\n`
+			: rules;
+
+	css += '@layer material {\n\n';
+	css += generateFallbackCss();
+	css += defaultSet.materialCss;
+	css += activeSet.materialCss;
+	css += withoutHighContrast(
+		defaultSet.vibrantContentCss(contrastGuard) +
+			activeSet.vibrantContentCss(contrastGuard)
+	);
+	css += '} /* @layer material */\n\n';
 
 	if (emitDataAttribute || emitMediaQuery) {
 		css += '@layer material-high-contrast {\n\n';
@@ -525,6 +863,23 @@ export const generateMaterialsCss = (
 		}
 		css += '} /* @layer material-high-contrast */\n';
 	}
+
+	/*
+	 * Low emphasis has the highest priority: its own, last layer wins over
+	 * vibrant content regardless of selector specificity. Like vibrant content
+	 * it does not apply in high contrast.
+	 */
+	css += '\n@layer material-emphasis {\n\n';
+	css += withoutHighContrast(
+		defaultSet.emphasisLowCss(contrastGuard) +
+			activeSet.emphasisLowCss(contrastGuard)
+	);
+	css += '} /* @layer material-emphasis */\n';
+
+	// Disabled has the highest priority (also in high contrast).
+	css += '\n@layer material-disabled {\n\n';
+	css += generateDisabledCss();
+	css += '} /* @layer material-disabled */\n';
 
 	return css;
 };

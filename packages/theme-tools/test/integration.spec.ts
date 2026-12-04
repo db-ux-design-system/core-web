@@ -160,8 +160,8 @@ describe('angular CLI-first integration', () => {
 	});
 
 	it('includes colors required by the used components (component-aware)', () => {
-		// db-button -> brand; db-notification/db-badge -> blue/green/red.
-		for (const color of ['brand', 'blue', 'green', 'red']) {
+		// db-button -> primary; db-notification/db-badge -> blue/green/red.
+		for (const color of ['primary', 'blue', 'green', 'red']) {
 			expect(css).toContain(`[data-adaptive-color=${color}]`);
 		}
 		// The literal data-adaptive-color in the template.

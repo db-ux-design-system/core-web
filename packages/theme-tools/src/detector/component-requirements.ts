@@ -49,18 +49,27 @@ export const COMPONENT_REQUIREMENTS: Readonly<
 > = {
 	accordion: { colors: [], materials: ['filled-1', 'transparent'] },
 	badge: {
-		colors: ['blue', 'green', 'grey', 'red', 'yellow'],
+		colors: [
+			'critical',
+			'informational',
+			'neutral',
+			'successful',
+			'warning'
+		],
 		materials: ['filled-1', 'vibrant']
 	},
 	breadcrumb: { colors: [], materials: ['transparent'] },
 	'breadcrumb-item': { colors: [], materials: ['transparent'] },
 	'breadcrumb-popover-item': { colors: [], materials: ['transparent'] },
 	button: {
-		colors: ['brand'],
+		colors: ['primary'],
 		materials: ['filled-1', 'origin', 'semi-transparent', 'transparent']
 	},
 	card: { colors: [], materials: ['filled-1', 'filled-2', 'filled-3'] },
-	checkbox: { colors: ['green', 'red'], materials: ['filled-1', 'inverted'] },
+	checkbox: {
+		colors: ['critical', 'successful'],
+		materials: ['inverted', 'outlined', 'vibrant']
+	},
 	'control-panel-desktop': { colors: [], materials: ['transparent'] },
 	'control-panel-meta': { colors: [], materials: ['filled-2'] },
 	'control-panel-navigation-item': { colors: [], materials: ['transparent'] },
@@ -69,33 +78,57 @@ export const COMPONENT_REQUIREMENTS: Readonly<
 		materials: ['filled-1', 'transparent']
 	},
 	'custom-button': { colors: [], materials: ['inverted'] },
-	'custom-select': { colors: ['green', 'red'], materials: ['transparent'] },
+	'custom-select': {
+		colors: ['critical', 'successful'],
+		materials: ['outlined', 'transparent']
+	},
 	'custom-select-list-item': { colors: [], materials: ['filled-1'] },
 	'footer-meta': { colors: [], materials: ['filled-2'] },
 	header: { colors: [], materials: ['filled-2'] },
 	infotext: {
-		colors: ['blue', 'green', 'grey', 'red', 'yellow'],
+		colors: [
+			'critical',
+			'informational',
+			'neutral',
+			'successful',
+			'warning'
+		],
 		materials: []
 	},
-	input: { colors: ['green', 'red'], materials: ['inverted'] },
-	link: { colors: ['brand', 'cyan'], materials: [] },
-	'loading-indicator': { colors: ['green', 'red'], materials: [] },
+	input: {
+		colors: ['critical', 'successful'],
+		materials: ['inverted', 'outlined']
+	},
+	link: { colors: ['informational', 'neutral', 'primary'], materials: [] },
+	'loading-indicator': { colors: ['critical', 'successful'], materials: [] },
 	'navigation-item': { colors: [], materials: ['transparent'] },
 	notification: {
-		colors: ['blue', 'green', 'red', 'yellow'],
+		colors: ['critical', 'informational', 'successful', 'warning'],
 		materials: ['filled-2']
 	},
-	radio: { colors: ['green', 'red'], materials: ['filled-1'] },
-	select: { colors: ['green', 'red'], materials: [] },
+	radio: {
+		colors: ['critical', 'successful'],
+		materials: ['inverted', 'outlined', 'vibrant']
+	},
+	select: { colors: ['critical', 'successful'], materials: ['outlined'] },
 	'shell-sub-navigation': { colors: [], materials: ['transparent'] },
-	switch: { colors: ['green', 'red'], materials: ['filled-1', 'inverted'] },
+	switch: {
+		colors: ['critical', 'successful'],
+		materials: ['inverted', 'outlined', 'vibrant']
+	},
 	'tab-list': { colors: [], materials: ['transparent'] },
 	table: { colors: [], materials: ['filled-2'] },
-	'table-row': { colors: ['cyan'], materials: ['filled-2', 'filled-3'] },
+	'table-row': {
+		colors: ['informational'],
+		materials: ['filled-2', 'filled-3']
+	},
 	tag: {
-		colors: ['blue', 'green', 'red', 'yellow'],
+		colors: ['critical', 'informational', 'successful', 'warning'],
 		materials: ['transparent']
 	},
-	textarea: { colors: ['green', 'red'], materials: ['inverted'] },
+	textarea: {
+		colors: ['critical', 'successful'],
+		materials: ['inverted', 'outlined']
+	},
 	tooltip: { colors: [], materials: ['filled-1', 'vibrant'] }
 };

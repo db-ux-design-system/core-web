@@ -45,10 +45,9 @@ describe('generate(dbTheme) — outer cascade layer', () => {
 		// Not wrapped in the outer named layer.
 		expect(css.startsWith('@layer db-ux-adaptive')).toBe(false);
 		// The generator's OWN inner sub-layers are still present: the file opens
-		// with its `@layer material, material-high-contrast, size;` ordering
-		// statement, and the material block follows.
+		// with its sub-layer ordering statement, and the material block follows.
 		expect(css.split('\n')[0]).toBe(
-			'@layer material, material-high-contrast, size;'
+			'@layer material, material-high-contrast, material-emphasis, material-disabled, size;'
 		);
 		expect(css).toContain('@layer material {');
 	});

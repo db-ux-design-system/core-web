@@ -58,6 +58,7 @@ const VALID_MATERIALS: ReadonlySet<string> = new Set<MaterialName>([
 	'vibrant',
 	'origin',
 	'inverted',
+	'outlined',
 	'semi-transparent',
 	'transparent'
 ]);

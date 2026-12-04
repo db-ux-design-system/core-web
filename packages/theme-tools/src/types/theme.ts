@@ -46,27 +46,87 @@ export type ColorIndex =
 	0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14;
 
 /**
+ * @public A palette step per scheme. Used by the vibrant-content mapping that
+ * selects a step of the color's OWN palette.
+ */
+export type SchemeSteps = {
+	light: ColorIndex;
+	dark: ColorIndex;
+};
+
+/**
+ * @public The Figma material groups a color's vibrant-content mapping is
+ * authored for. `basic` is the transparent surface, `basic-level-1..3` are the
+ * filled surfaces.
+ */
+export type VibrantContentGroup =
+	| 'basic'
+	| 'basic-level-1'
+	| 'basic-level-2'
+	| 'basic-level-3'
+	| 'inverted'
+	| 'vibrant';
+
+/**
+ * @public The vibrant-content steps of one material group: the text and
+ * visual colors (default + hovered) that `[data-vibrant-content="true"]`
+ * switches to.
+ */
+export type VibrantContentSteps = {
+	text: SchemeSteps;
+	textHovered: SchemeSteps;
+	visual: SchemeSteps;
+	visualHovered: SchemeSteps;
+};
+
+/**
+ * @public The per-color step mappings that are not part of the shared
+ * material definitions because they differ between colors.
+ *
+ * - `vibrantContent`: absent for colors without a vibrant tint (the default
+ *   `grey` color). Then `[data-vibrant-content="true"]` keeps the regular
+ *   (max-contrast) colors of the material.
+ */
+export type ColorMappings = {
+	vibrantContent?: Record<VibrantContentGroup, VibrantContentSteps>;
+};
+
+/**
  * @public A full adaptive palette of VALUES for one color: the fifteen steps
- * `0..14` as `[light, dark]` pairs plus the twelve named roles the `origin` /
- * `on-origin` / transparent references resolve against.
+ * `0..14` as `[light, dark]` pairs, the named roles the `origin` / `vibrant`
+ * references resolve against, and the per-color step {@link ColorMappings}.
  */
 export type ColorPalette = Record<ColorIndex, LightDark> & {
 	'origin-default': LightDark;
 	'origin-hovered': LightDark;
-	'origin-pressed': LightDark;
 	'on-origin-default': LightDark;
-	'on-origin-hovered': LightDark;
-	'on-origin-pressed': LightDark;
+	'vibrant-default': LightDark;
+	'vibrant-hovered': LightDark;
+	'on-vibrant-default': LightDark;
+	mappings: ColorMappings;
 };
 
 /**
- * @public The three interaction states an `origin` layer carries per scheme.
+ * @public The interaction states an `origin` / `vibrant` layer carries. There
+ * is no `pressed` state: `:active` uses the `hovered` color.
  */
 export type OriginStates = {
 	default: string;
 	hovered: string;
-	pressed: string;
 };
+
+/**
+ * @public The authored vibrant-content steps of one material group, per scheme.
+ */
+export type VibrantContentInput = Record<
+	'light' | 'dark',
+	{
+		text: ColorIndex;
+		'text-hovered': ColorIndex;
+		visual: ColorIndex;
+		'visual-hovered': ColorIndex;
+	}
+>;
 
 /**
  * @public The single `default` state the `on-origin` layer carries per scheme.
@@ -84,8 +144,17 @@ export type OnOriginState = {
  *   difference comes entirely from the Scheme layer selecting different step
  *   numbers per scheme (there is no mirroring in the input).
  * - `origin`: the brand origin anchors, per scheme (`light` / `dark`), each with
- *   `default` / `hovered` / `pressed` states.
+ *   `default` / `hovered` states.
  * - `on-origin`: the on-origin color, per scheme, `default` only.
+ * - `vibrant` / `on-vibrant`: the background and content color of the
+ *   `vibrant` material, identical in both schemes.
+ * - `vibrant-content` (optional): the palette steps
+ *   `[data-vibrant-content="true"]` switches the text/visual/border roles to,
+ *   per material group and scheme. Omitted: the built-in DB mapping
+ *   (`defaultVibrantContent`).
+ * - `neutral` (optional): a color without a vibrant tint (`grey` and the
+ *   semantic colors mapped onto it). Its vibrant-content colors are its
+ *   regular colors; an authored `vibrant-content` is ignored.
  * - `origin-base` (optional): provenance only — accepted and IGNORED (it emits
  *   nothing).
  */
@@ -99,6 +168,10 @@ export type ColorInput = {
 		light: OnOriginState;
 		dark: OnOriginState;
 	};
+	vibrant: OriginStates;
+	'on-vibrant': OnOriginState;
+	'vibrant-content'?: Record<VibrantContentGroup, VibrantContentInput>;
+	neutral?: boolean;
 	'origin-base'?: unknown;
 };
 
@@ -113,17 +186,17 @@ export type MaterialName =
 	| 'vibrant'
 	| 'origin'
 	| 'inverted'
+	| 'outlined'
 	| 'semi-transparent'
 	| 'transparent';
 
 /**
- * The built-in adaptive color names, mirroring `ColorList` in
- * `packages/components/src/shared/model.ts`.
+ * The built-in adaptive color names, mirroring `ColorList` (`BaseColorList` +
+ * `SemanticColorList`) in `packages/components/src/shared/model.ts`.
  */
 const BuiltInColorList = [
 	'grey',
 	'red',
-	'brand',
 	'green',
 	'yellow',
 	'orange',
@@ -132,11 +205,39 @@ const BuiltInColorList = [
 	'violet',
 	'blue',
 	'cyan',
-	'turquoise'
+	'turquoise',
+	'neutral',
+	'primary',
+	'informational',
+	'successful',
+	'warning',
+	'critical'
 ] as const;
 
 /** @public The built-in adaptive color names. */
 export type BaseColorName = (typeof BuiltInColorList)[number];
+
+/**
+ * @public The semantic colors every theme has to define. Each one maps onto
+ * another color of the theme (a Style Dictionary alias, e.g. `primary` ->
+ * `red`); `primary` is the theme's brand color. They are generated like any
+ * other color, so `[data-adaptive-color="primary"]` follows the theme mapping.
+ */
+export const requiredSemanticColors = [
+	'neutral',
+	'primary',
+	'informational',
+	'successful',
+	'warning',
+	'critical'
+] as const;
+
+/**
+ * @public The colors without a vibrant tint: `[data-vibrant-content="true"]`
+ * keeps their regular (max-contrast) colors. Also applies to every semantic
+ * color mapped onto one of them (by default `neutral` -> `grey`).
+ */
+export const neutralColors: readonly string[] = ['grey'];
 
 /**
  * @public Empty by design: a theme or consuming app augments this interface
@@ -168,11 +269,10 @@ export type ColorName = InternalColors['types'];
  */
 export type ContainerContrastProps = {
 	border: LightDark;
-	borderVibrant: LightDark;
+	borderHovered: LightDark;
 	borderDecorative: LightDark;
 	bgDefault: LightDark;
 	bgHovered: LightDark;
-	bgPressed: LightDark;
 };
 
 /**
@@ -182,10 +282,21 @@ export type ContainerContrastProps = {
  */
 export type ContentContrastProps = {
 	onBgDefault: LightDark;
-	onBgHovered: LightDark;
-	onBgPressed: LightDark;
-	textVibrant: LightDark;
-	visualVibrant: LightDark;
+};
+
+/**
+ * @public The values `[data-vibrant-content="true"]` sets for one material and
+ * color: the text and border tokens with their tinted colors, plus the vibrant
+ * hovered text and visual colors (`--db-text-hovered` / `--db-visual-*` fall
+ * back to the text color without them).
+ */
+export type VibrantContentProps = {
+	container: Pick<ContainerContrastProps, 'border' | 'borderHovered'>;
+	content: ContentContrastProps & {
+		textVibrantHovered: LightDark;
+		visualVibrantDefault: LightDark;
+		visualVibrantHovered: LightDark;
+	};
 };
 
 /**
@@ -197,6 +308,10 @@ export type ContentContrastProps = {
 export type MaterialConfig = {
 	container: ContainerContrastProps;
 	content: ContentContrastProps;
+	/** The values `[data-vibrant-content="true"]` sets (not in high contrast). */
+	vibrantContent: VibrantContentProps;
+	/** The precomputed text color of `[data-emphasis="low"]` (not in high contrast). */
+	emphasisLow: LightDark;
 	highContrast?: Partial<{
 		container: Partial<ContainerContrastProps>;
 		content: Partial<ContentContrastProps>;
@@ -218,28 +333,34 @@ export type MaterialRoleRef = {
 };
 
 /**
- * @public One material's UNRESOLVED definition: the eleven roles, each a
+ * @public One material's UNRESOLVED definition: the roles, each a
  * {@link MaterialRoleRef}. `resolveMaterials` joins this with a color's
  * `ColorPalette` to produce a resolved {@link MaterialConfig}.
+ *
+ * `vibrantContent` names the Figma group whose vibrant-content steps apply
+ * (none: the material keeps its regular colors, e.g. `origin`).
  */
 export type MaterialDefinition = {
 	background: {
 		default: MaterialRoleRef;
 		hovered: MaterialRoleRef;
-		pressed: MaterialRoleRef;
 	};
 	text: {
 		default: MaterialRoleRef;
 		hovered: MaterialRoleRef;
-		pressed: MaterialRoleRef;
-		vibrant: MaterialRoleRef;
 	};
-	visual: { vibrant: MaterialRoleRef };
+	visual: {
+		default: MaterialRoleRef;
+		hovered: MaterialRoleRef;
+	};
 	border: {
 		default: MaterialRoleRef;
-		vibrant: MaterialRoleRef;
+		hovered: MaterialRoleRef;
 		decorative: MaterialRoleRef;
 	};
+	/** The text color of `[data-emphasis="low"]`, incl. its opacity. */
+	emphasisLow: MaterialRoleRef;
+	vibrantContent?: VibrantContentGroup;
 };
 
 /**
@@ -317,6 +438,14 @@ export interface Theme {
 	 * `"opacity/materials/enabled"`.
 	 */
 	opacities: Record<string, number>;
+	/**
+	 * Alias colors (usually the semantic colors) -> the color they map onto,
+	 * e.g. `{ primary: 'red' }`. An alias is also listed in `colors` (with the
+	 * palette of its target), but the generator emits no rules of its own for
+	 * it: the target's rules match both names
+	 * (`:is([data-adaptive-color="red"], [data-adaptive-color="primary"])`).
+	 */
+	aliases?: Partial<Record<ColorName, ColorName>>;
 }
 
 /**
@@ -342,6 +471,12 @@ export type ThemeSettings = {
  */
 export type ThemeInput = {
 	colors: Record<ColorName, ColorInput>;
+	/**
+	 * Alias colors -> a color of `colors` they map onto (e.g. the semantic
+	 * colors, `{ primary: 'red', neutral: 'grey' }`). An alias gets the palette
+	 * of its target and shares its CSS rules.
+	 */
+	aliases?: Partial<Record<ColorName, ColorName>>;
 };
 
 /**

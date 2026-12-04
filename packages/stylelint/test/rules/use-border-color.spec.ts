@@ -69,7 +69,7 @@ describe(`${ruleName}`, () => {
 			code: `
 .adaptive-scss-alias {
 	border-color: adaptive.$db-border-default;
-	border-inline-start-color: adaptive.$db-border-vibrant;
+	border-inline-start-color: adaptive.$db-border-hovered;
 	border-block-end-color: adaptive.$db-border-decorative;
 }
 
@@ -80,7 +80,7 @@ describe(`${ruleName}`, () => {
 
 .adaptive-custom-property {
 	border-color: var(--db-border-default);
-	border-inline-end-color: var(--db-border-vibrant);
+	border-inline-end-color: var(--db-border-hovered);
 }
 			`,
 			config

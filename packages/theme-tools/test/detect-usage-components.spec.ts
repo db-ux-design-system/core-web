@@ -38,8 +38,8 @@ afterEach(() => {
 
 describe('detectUsage — component-aware detection', () => {
 	it('unions in a component’s colors/materials from a JSX tag with no literal color', async () => {
-		// A critical notification renders red; informational renders blue — the
-		// manifest keeps every color the component can emit, none written here.
+		// A notification renders its semantic color (critical, informational, ...)
+		// — the manifest keeps every color the component can emit, none written here.
 		writeSource(
 			'App.tsx',
 			`export const App = () => <DBNotification semantic="critical">Boom</DBNotification>;`
@@ -47,7 +47,12 @@ describe('detectUsage — component-aware detection', () => {
 
 		const { colors, materials } = await detectUsage(root, ['**/*.tsx']);
 
-		expect([...colors].sort()).toEqual(['blue', 'green', 'red', 'yellow']);
+		expect([...colors].sort()).toEqual([
+			'critical',
+			'informational',
+			'successful',
+			'warning'
+		]);
 		// DBNotification defaults its material to filled-2.
 		expect([...materials]).toContain('filled-2');
 	});
@@ -60,13 +65,13 @@ describe('detectUsage — component-aware detection', () => {
 
 		const { colors, materials } = await detectUsage(root, ['**/*.html']);
 
-		// Badge can emit grey/blue/red/yellow/green and filled-1/vibrant.
+		// Badge can emit every semantic color but primary and filled-1/vibrant.
 		expect([...colors].sort()).toEqual([
-			'blue',
-			'green',
-			'grey',
-			'red',
-			'yellow'
+			'critical',
+			'informational',
+			'neutral',
+			'successful',
+			'warning'
 		]);
 		expect([...materials].sort()).toEqual(['filled-1', 'vibrant']);
 	});
@@ -79,9 +84,9 @@ describe('detectUsage — component-aware detection', () => {
 
 		const { colors, materials } = await detectUsage(root, ['**/*.ts']);
 
-		// Tag -> blue/green/red/yellow + transparent; Button -> brand + materials.
-		expect([...colors].sort()).toContain('brand');
-		expect([...colors].sort()).toContain('blue');
+		// Tag -> the status colors + transparent; Button -> primary + materials.
+		expect([...colors].sort()).toContain('primary');
+		expect([...colors].sort()).toContain('informational');
 		expect([...materials]).toContain('origin');
 		expect([...materials]).toContain('transparent');
 	});
@@ -116,13 +121,13 @@ describe('detectUsage — exclude escape hatch', () => {
 		);
 
 		const { colors } = await detectUsage(root, ['**/*.tsx'], undefined, {
-			colors: ['blue']
+			colors: ['informational']
 		});
 
-		// blue (informational) dropped; the other notification colors remain.
-		expect([...colors]).not.toContain('blue');
-		expect([...colors]).toContain('red');
-		expect([...colors]).toContain('green');
+		// informational dropped; the other notification colors remain.
+		expect([...colors]).not.toContain('informational');
+		expect([...colors]).toContain('critical');
+		expect([...colors]).toContain('successful');
 	});
 
 	it('removes an excluded material', async () => {

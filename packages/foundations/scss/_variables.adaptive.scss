@@ -1,37 +1,55 @@
-// Base surface (container roles)
+// Base surface (container roles). The hovered border is the border unless
+// vibrant content sets a tinted one.
 $db-border-default: var(--db-border-default);
-$db-border-vibrant: var(--db-border-vibrant);
+$db-border-hovered: var(--db-border-hovered);
 $db-border-decorative: var(--db-border-decorative);
 $db-bg-default: var(--db-bg-default);
 $db-bg-hovered: var(--db-bg-hovered);
-$db-bg-pressed: var(--db-bg-pressed);
 
-// Base content (text / visual roles)
+// Base content (text / visual roles). `[data-vibrant-content="true"]` switches
+// them to the vibrant (tinted) colors, `[data-emphasis="low"]` to the
+// low-emphasis colors. The hovered text (use it while the background is
+// hovered) and the visual colors (icons) are the text color unless vibrant
+// content sets `--db-text-vibrant-hovered` / `--db-visual-vibrant-*`.
 $db-text-default: var(--db-text-default);
 $db-text-hovered: var(--db-text-hovered);
-$db-text-pressed: var(--db-text-pressed);
-$db-text-vibrant: var(--db-text-vibrant);
-$db-visual-vibrant: var(--db-visual-vibrant);
+$db-visual-default: var(--db-visual-default);
+$db-visual-hovered: var(--db-visual-hovered);
 
-// Alternative-state surface (e.g. the checked state of checkbox/radio/switch)
+// Disabled: the regular text (also used for icons) and background at 32%,
+// precomputed per material and color; the disabled border is the decorative
+// border (16%). `[data-disabled="true"]` switches the regular tokens of an
+// area to them; use them directly only for a part that is not covered by it.
+$db-text-disabled: var(--db-text-disabled);
+$db-bg-disabled: var(--db-bg-disabled);
+
+// Alternative-state surface: the hover of interactive components (`-hovered`)
+// and the checked / active state (`-default`, e.g. a checked checkbox or the
+// selected tab)
 $db-alt-state-border-default: var(--db-alt-state-border-default);
-$db-alt-state-border-vibrant: var(--db-alt-state-border-vibrant);
+$db-alt-state-border-hovered: var(--db-alt-state-border-hovered);
 $db-alt-state-border-decorative: var(--db-alt-state-border-decorative);
 $db-alt-state-bg-default: var(--db-alt-state-bg-default);
 $db-alt-state-bg-hovered: var(--db-alt-state-bg-hovered);
-$db-alt-state-bg-pressed: var(--db-alt-state-bg-pressed);
 
 // Alternative-state content
 $db-alt-state-text-default: var(--db-alt-state-text-default);
 $db-alt-state-text-hovered: var(--db-alt-state-text-hovered);
-$db-alt-state-text-pressed: var(--db-alt-state-text-pressed);
-$db-alt-state-text-vibrant: var(--db-alt-state-text-vibrant);
-$db-alt-state-visual-vibrant: var(--db-alt-state-visual-vibrant);
+$db-alt-state-visual-default: var(--db-alt-state-visual-default);
+$db-alt-state-visual-hovered: var(--db-alt-state-visual-hovered);
+
+// Alternative-state disabled (e.g. a checked, disabled checkbox)
+$db-alt-state-text-disabled: var(--db-alt-state-text-disabled);
+$db-alt-state-bg-disabled: var(--db-alt-state-bg-disabled);
 
 // Indicator (active tab/navigation marker): a solid color and a pride-aware
 // gradient background that falls back to the solid color.
 $db-indicator-color: var(--db-indicator-color);
 $db-indicator-background: var(--db-indicator-background);
+
+// Indicator track (the inactive line behind the indicator, e.g. under the
+// tabs): the neutral decorative border, independent of the local material.
+$db-indicator-track-color: var(--db-indicator-track-color);
 
 // Backdrop scrims (modal dialog/drawer ::backdrop, overlay scrims in
 // loading-indicator and custom-select).

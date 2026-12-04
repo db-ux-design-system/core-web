@@ -2,9 +2,9 @@
  * The built-in DB material definitions, expressed directly as per-role scheme
  * LEAVES.
  *
- * Each material maps its eleven roles to a leaf `{ light, dark, opacity? }`:
+ * Each material maps its roles to a leaf `{ light, dark, opacity? }`:
  *   - `light` / `dark`: a palette step `0..14` (NUMBER) or an `OriginRef` enum
- *     for the brand origin anchors.
+ *     for the brand origin / vibrant anchors.
  *   - `opacity?`: an optional `OpacityRef` composed on top via color-mix.
  *
  * The handful of leaves shared across materials (the basic on-background colors
@@ -14,8 +14,13 @@
  * A resolver (`resolveMaterials`) joins these definitions with a color's
  * expanded `ColorPalette` into the flat `MaterialConfig` the matrix generator
  * (`materials.ts`) consumes, so every role resolves to a `[light, dark]` value
- * pair the generator wraps in `color-mix(in srgb, light-dark(l, d)
- * <transparency>, transparent)`.
+ * pair the generator emits as `light-dark(l, d)`.
+ *
+ * There is no `pressed` state: `:active` uses the `hovered` colors. The
+ * regular (max-contrast) text, visual and border colors do not change on
+ * hover; only `[data-vibrant-content="true"]` brings hovered tints, which the
+ * resolver takes from the color's own vibrant-content mapping (see
+ * `ColorMappings`).
  *
  * This module is also the single home for ALL built-in DB settings a consumer
  * does NOT author per color: the material definitions, the base opacity values
@@ -24,12 +29,6 @@
  * `defaultThemeSettings`, which `expandTheme` applies (and a consumer cannot
  * override). The color palettes are never bundled here — a consumer always
  * supplies them via a `ThemeInput`.
- *
- * Note: the `on-background` hovered/pressed states are MISSING from the Figma
- * scheme (a confirmed omission). They are supplied here, derived from the former
- * flat config via the palette mirror rule (`{ light: idx, dark: 14 - idx }`
- * reproduces the old single-index `light-dark(palette[idx][0], palette[idx][1])`
- * output) so `--db-text-hovered` / `--db-text-pressed` stay reproducible.
  */
 
 import type {
@@ -43,8 +42,11 @@ import type {
 	MaterialDefinitions,
 	MaterialName,
 	MaterialRoleRef,
+	SchemeSteps,
 	ThemeRoleAnchors,
-	ThemeSettings
+	ThemeSettings,
+	VibrantContentGroup,
+	VibrantContentInput
 } from '../types/theme.js';
 
 /*
@@ -54,20 +56,22 @@ import type {
  */
 
 /**
- * @public The known origin references a leaf's `light` / `dark` may carry
- * instead of a palette step number. Each selects a per-scheme channel of a
- * color's `origin` / `on-origin` anchors (the brand colors a palette step
- * cannot express).
+ * @public The known anchor references a leaf's `light` / `dark` may carry
+ * instead of a palette step number. Each selects a channel of a color's
+ * `origin` / `on-origin` / `vibrant` / `on-vibrant` anchors (the brand colors a
+ * palette step cannot express). The vibrant anchors are the same in both
+ * schemes, so they carry no scheme.
  */
 export enum OriginRef {
 	OriginLightDefault = 'origin/light/default',
 	OriginLightHovered = 'origin/light/hovered',
-	OriginLightPressed = 'origin/light/pressed',
 	OriginDarkDefault = 'origin/dark/default',
 	OriginDarkHovered = 'origin/dark/hovered',
-	OriginDarkPressed = 'origin/dark/pressed',
 	OnOriginLightDefault = 'on-origin/light/default',
-	OnOriginDarkDefault = 'on-origin/dark/default'
+	OnOriginDarkDefault = 'on-origin/dark/default',
+	VibrantDefault = 'vibrant/default',
+	VibrantHovered = 'vibrant/hovered',
+	OnVibrantDefault = 'on-vibrant/default'
 }
 
 /**
@@ -79,8 +83,8 @@ export enum OpacityRef {
 	TransparentBase = 'opacity/transparent-base',
 	MaterialsEnabled = 'opacity/materials/enabled',
 	MaterialsHovered = 'opacity/materials/hovered',
-	MaterialsPressed = 'opacity/materials/pressed',
-	Decorative = 'opacity/decorative'
+	Decorative = 'opacity/decorative',
+	EmphasisLow = 'opacity/low-emphasis'
 }
 
 /**
@@ -92,8 +96,8 @@ const OPACITY_VALUES: Record<OpacityRef, number> = {
 	[OpacityRef.TransparentBase]: 0,
 	[OpacityRef.MaterialsEnabled]: 0.08,
 	[OpacityRef.MaterialsHovered]: 0.16,
-	[OpacityRef.MaterialsPressed]: 0.32,
-	[OpacityRef.Decorative]: 0.4
+	[OpacityRef.Decorative]: 0.16,
+	[OpacityRef.EmphasisLow]: 0.75
 };
 
 /**
@@ -106,10 +110,21 @@ export const OPACITY_VALUES_BY_NAME: Record<string, number> = {
 	[OpacityRef.Decorative]: OPACITY_VALUES[OpacityRef.Decorative],
 	[OpacityRef.MaterialsEnabled]: OPACITY_VALUES[OpacityRef.MaterialsEnabled],
 	[OpacityRef.MaterialsHovered]: OPACITY_VALUES[OpacityRef.MaterialsHovered],
-	[OpacityRef.MaterialsPressed]: OPACITY_VALUES[OpacityRef.MaterialsPressed]
+	[OpacityRef.EmphasisLow]: OPACITY_VALUES[OpacityRef.EmphasisLow]
 };
 
-/** A leaf's color reference: a palette step `0..14` or an origin anchor. */
+/**
+ * @public The opacity of the disabled tokens (`--db-*-disabled`, the
+ * `data-disabled="true"` mode), applied on top of the regular colors of each
+ * material and color, like in the Figma Scheme: text (also the icons) and
+ * background at 32%. The disabled border is the decorative border (16%, see
+ * {@link OpacityRef.Decorative}).
+ */
+export const DISABLED_OPACITY = {
+	content: 0.32
+} as const;
+
+/** A leaf's color reference: a palette step `0..14` or an anchor. */
 type ColorRef = ColorIndex | OriginRef;
 
 /**
@@ -130,16 +145,10 @@ export type SchemeLeaf = {
  */
 
 /**
- * The basic on-background colors, shared by the filled and transparent
- * materials (and the origin material's vibrant roles).
+ * The basic on-background (max-contrast) color, shared by the filled and
+ * transparent materials for text, visual and border.
  */
-const onBg = {
-	default: { light: 1, dark: 12 },
-	hovered: { light: 5, dark: 9 },
-	pressed: { light: 2, dark: 12 },
-	vibrantVisual: { light: 7, dark: 8 },
-	vibrantText: { light: 6, dark: 9 }
-} as const satisfies Record<string, SchemeLeaf>;
+const onBg = { light: 1, dark: 12 } as const satisfies SchemeLeaf;
 
 /** The shared decorative-border base (filled + transparent materials). */
 const decorativeBasic = { light: 1, dark: 13 } as const satisfies SchemeLeaf;
@@ -150,6 +159,35 @@ const decorativeBasic = { light: 1, dark: 13 } as const satisfies SchemeLeaf;
  */
 const transparentBg = { light: 6, dark: 9 } as const satisfies SchemeLeaf;
 
+/** The low-emphasis text color of the basic surfaces (filled, transparent). */
+const emphasisLowBasic = { light: 0, dark: 14 } as const satisfies SchemeLeaf;
+
+/**
+ * The text, visual and border roles of a material whose content color does not
+ * change on hover (every material: only the vibrant-content mapping carries
+ * hovered tints), plus its low-emphasis text color at the low-emphasis
+ * opacity. Without an own low-emphasis color the regular text color is
+ * dimmed.
+ */
+const content = (
+	leaf: SchemeLeaf,
+	decorative: SchemeLeaf,
+	{
+		borderOpacity,
+		emphasisLow = leaf
+	}: { borderOpacity?: OpacityRef; emphasisLow?: SchemeLeaf } = {}
+): Pick<MaterialDefinition, 'text' | 'visual' | 'border' | 'emphasisLow'> => {
+	const border: SchemeLeaf = borderOpacity
+		? { ...leaf, opacity: borderOpacity }
+		: leaf;
+	return {
+		text: { default: leaf, hovered: leaf },
+		visual: { default: leaf, hovered: leaf },
+		border: { default: border, hovered: border, decorative },
+		emphasisLow: { ...emphasisLow, opacity: OpacityRef.EmphasisLow }
+	};
+};
+
 /*
  * ---------------------------------------------------------------------------
  * Material definitions.
@@ -158,32 +196,26 @@ const transparentBg = { light: 6, dark: 9 } as const satisfies SchemeLeaf;
 
 /**
  * Build a basic-surface material definition (`filled-1/2/3`). The three levels
- * differ only in their background step pairs (level 1 -> 2 -> 3 get lighter).
+ * differ in their background step pairs (level 1 -> 2 -> 3 get lighter) and
+ * the Figma group of their vibrant-content mapping.
  */
-const filledMaterial = (bg: {
-	default: SchemeLeaf;
-	hovered: SchemeLeaf;
-	pressed: SchemeLeaf;
-}): MaterialDefinition => ({
+const filledMaterial = (
+	bg: MaterialDefinition['background'],
+	vibrantContent: 'basic-level-1' | 'basic-level-2' | 'basic-level-3'
+): MaterialDefinition => ({
 	background: bg,
-	text: {
-		default: onBg.default,
-		hovered: onBg.hovered,
-		pressed: onBg.pressed,
-		vibrant: onBg.vibrantText
-	},
-	visual: { vibrant: onBg.vibrantVisual },
-	border: {
-		default: onBg.default,
-		vibrant: onBg.vibrantVisual,
-		decorative: { ...decorativeBasic, opacity: OpacityRef.Decorative }
-	}
+	...content(
+		onBg,
+		{ ...decorativeBasic, opacity: OpacityRef.Decorative },
+		{ emphasisLow: emphasisLowBasic }
+	),
+	vibrantContent
 });
 
 /**
  * Build a transparent material (`transparent` / `semi-transparent`). The two
- * differ only in the DEFAULT background opacity (the hovered/pressed background
- * opacities and the text/visual/border roles are identical); every border role
+ * differ only in the DEFAULT background opacity (the hovered background
+ * opacity and the text/visual/border roles are identical); every border role
  * carries `TransparentBase`.
  */
 const transparentMaterial = (
@@ -191,84 +223,93 @@ const transparentMaterial = (
 ): MaterialDefinition => ({
 	background: {
 		default: { ...transparentBg, opacity: defaultBgOpacity },
-		hovered: { ...transparentBg, opacity: OpacityRef.MaterialsHovered },
-		pressed: { ...transparentBg, opacity: OpacityRef.MaterialsPressed }
+		hovered: { ...transparentBg, opacity: OpacityRef.MaterialsHovered }
 	},
-	text: {
-		default: onBg.default,
-		hovered: onBg.hovered,
-		pressed: onBg.pressed,
-		vibrant: onBg.vibrantText
-	},
-	visual: { vibrant: onBg.vibrantVisual },
-	border: {
-		default: { ...onBg.default, opacity: OpacityRef.TransparentBase },
-		vibrant: { ...onBg.vibrantVisual, opacity: OpacityRef.TransparentBase },
-		decorative: { ...decorativeBasic, opacity: OpacityRef.TransparentBase }
-	}
+	...content(
+		onBg,
+		{ ...decorativeBasic, opacity: OpacityRef.TransparentBase },
+		{
+			borderOpacity: OpacityRef.TransparentBase,
+			emphasisLow: emphasisLowBasic
+		}
+	),
+	vibrantContent: 'basic'
 });
 
+/** The on-origin content color (both schemes). */
+const onOrigin = {
+	light: OriginRef.OnOriginLightDefault,
+	dark: OriginRef.OnOriginDarkDefault
+} as const satisfies SchemeLeaf;
+
+/** The on-vibrant content color (same in both schemes). */
+const onVibrant = {
+	light: OriginRef.OnVibrantDefault,
+	dark: OriginRef.OnVibrantDefault
+} as const satisfies SchemeLeaf;
+
 /**
- * @public The built-in DB material definitions. Each material's eleven roles are
- * resolved leaves (`{ light, dark, opacity? }`); the `disabled` and
- * `low-emphasis` roles are intentionally dropped — disabled is applied at
- * generation time via `var(--db-adaptive-transparency, 100%)`.
+ * @public The built-in DB material definitions. Each material's roles are
+ * resolved leaves (`{ light, dark, opacity? }`); the `disabled` role is
+ * intentionally dropped — the generator derives the disabled tokens from the
+ * regular colors with {@link DISABLED_OPACITY}.
  */
 export const materials: MaterialDefinitions = {
-	'filled-1': filledMaterial({
-		default: { light: 14, dark: 0 },
-		hovered: { light: 12, dark: 2 },
-		pressed: { light: 10, dark: 4 }
-	}),
-	'filled-2': filledMaterial({
-		default: { light: 13, dark: 1 },
-		hovered: { light: 11, dark: 3 },
-		pressed: { light: 9, dark: 5 }
-	}),
-	'filled-3': filledMaterial({
-		default: { light: 12, dark: 2 },
-		hovered: { light: 10, dark: 4 },
-		pressed: { light: 8, dark: 6 }
-	}),
+	'filled-1': filledMaterial(
+		{ default: { light: 14, dark: 0 }, hovered: { light: 12, dark: 2 } },
+		'basic-level-1'
+	),
+	'filled-2': filledMaterial(
+		{ default: { light: 13, dark: 1 }, hovered: { light: 11, dark: 3 } },
+		'basic-level-2'
+	),
+	'filled-3': filledMaterial(
+		{ default: { light: 12, dark: 2 }, hovered: { light: 10, dark: 4 } },
+		'basic-level-3'
+	),
+	/*
+	 * The transparent surface with the borders of the filled materials: a
+	 * visible max-contrast border and the 16% decorative border.
+	 */
+	outlined: {
+		background: {
+			default: { ...transparentBg, opacity: OpacityRef.TransparentBase },
+			hovered: { ...transparentBg, opacity: OpacityRef.MaterialsHovered }
+		},
+		...content(
+			onBg,
+			{ ...decorativeBasic, opacity: OpacityRef.Decorative },
+			{ emphasisLow: emphasisLowBasic }
+		),
+		vibrantContent: 'basic'
+	},
 	'semi-transparent': transparentMaterial(OpacityRef.MaterialsEnabled),
 	transparent: transparentMaterial(OpacityRef.TransparentBase),
 	vibrant: {
 		background: {
-			default: { light: 9, dark: 9 },
-			hovered: { light: 12, dark: 12 },
-			pressed: { light: 10, dark: 10 }
+			default: {
+				light: OriginRef.VibrantDefault,
+				dark: OriginRef.VibrantDefault
+			},
+			hovered: {
+				light: OriginRef.VibrantHovered,
+				dark: OriginRef.VibrantHovered
+			}
 		},
-		text: {
-			default: { light: 1, dark: 1 },
-			hovered: { light: 4, dark: 4 },
-			pressed: { light: 2, dark: 2 },
-			vibrant: { light: 4, dark: 4 }
-		},
-		visual: { vibrant: { light: 5, dark: 5 } },
-		border: {
-			default: { light: 1, dark: 1 },
-			vibrant: { light: 5, dark: 5 },
-			decorative: { light: 6, dark: 9 }
-		}
+		...content(onVibrant, { light: 6, dark: 9 }),
+		vibrantContent: 'vibrant'
 	},
 	inverted: {
 		background: {
 			default: { light: 0, dark: 14 },
-			hovered: { light: 2, dark: 12 },
-			pressed: { light: 4, dark: 10 }
+			hovered: { light: 2, dark: 12 }
 		},
-		text: {
-			default: { light: 14, dark: 3 },
-			hovered: { light: 11, dark: 5 },
-			pressed: { light: 13, dark: 2 },
-			vibrant: { light: 8, dark: 6 }
-		},
-		visual: { vibrant: { light: 7, dark: 7 } },
-		border: {
-			default: { light: 14, dark: 3 },
-			vibrant: { light: 7, dark: 7 },
-			decorative: { light: 3, dark: 11 }
-		}
+		...content(
+			{ light: 14, dark: 3 },
+			{ light: 3, dark: 11 },
+			{ emphasisLow: { light: 14, dark: 0 } }
+		),
+		vibrantContent: 'inverted'
 	},
 	origin: {
 		background: {
@@ -279,44 +320,12 @@ export const materials: MaterialDefinitions = {
 			hovered: {
 				light: OriginRef.OriginLightHovered,
 				dark: OriginRef.OriginDarkHovered
-			},
-			pressed: {
-				light: OriginRef.OriginLightPressed,
-				dark: OriginRef.OriginDarkPressed
 			}
 		},
-		/*
-		 * The origin material renders identical text in all states; the Figma
-		 * Material dump self-refers hovered/pressed to the same on-origin anchor.
-		 */
-		text: {
-			default: {
-				light: OriginRef.OnOriginLightDefault,
-				dark: OriginRef.OnOriginDarkDefault
-			},
-			hovered: {
-				light: OriginRef.OnOriginLightDefault,
-				dark: OriginRef.OnOriginDarkDefault
-			},
-			pressed: {
-				light: OriginRef.OnOriginLightDefault,
-				dark: OriginRef.OnOriginDarkDefault
-			},
-			vibrant: onBg.vibrantText
-		},
-		visual: { vibrant: onBg.vibrantVisual },
-		border: {
-			default: {
-				light: OriginRef.OnOriginLightDefault,
-				dark: OriginRef.OnOriginDarkDefault
-			},
-			vibrant: onBg.vibrantVisual,
-			decorative: {
-				light: OriginRef.OnOriginLightDefault,
-				dark: OriginRef.OnOriginDarkDefault,
-				opacity: OpacityRef.Decorative
-			}
-		}
+		...content(onOrigin, {
+			...onOrigin,
+			opacity: OpacityRef.Decorative
+		})
 	}
 };
 
@@ -327,45 +336,33 @@ export const materials: MaterialDefinitions = {
  *
  * Index-based (the simplest form that reproduces today's high-contrast layer),
  * resolved through the palette mirror rule `{ light: idx, dark: 14 - idx }`. The
- * `border: 6` override is basic-surface only; the vibrant/decorative/text
- * overrides are shared across every material.
+ * `border: 6` override is basic-surface only; the decorative override is shared
+ * across every material. Vibrant content does not apply in high contrast at
+ * all (the generator guards its rules), so it needs no override here.
  */
-
-const sharedContainerHc = {
-	borderVibrant: 5,
-	borderDecorative: 1
-} as const;
-const sharedContentHc = {
-	textVibrant: 4,
-	visualVibrant: 5
-} as const;
 
 /** High-contrast overrides for the basic-surface materials (adds `border: 6`). */
 const basicHc = {
-	container: { border: 6, ...sharedContainerHc },
-	content: { ...sharedContentHc }
+	border: 6,
+	borderHovered: 6,
+	borderDecorative: 1
 } as const;
 
 /** High-contrast overrides for the non-basic materials (shared roles only). */
-const nonBasicHc = {
-	container: { ...sharedContainerHc },
-	content: { ...sharedContentHc }
-} as const;
+const nonBasicHc = { borderDecorative: 1 } as const;
 
 /**
- * The high-contrast override set per material, index-based. Resolved via the
- * mirror rule in {@link resolveMaterials}.
+ * The high-contrast container override set per material, index-based.
+ * Resolved via the mirror rule in {@link resolveMaterials}.
  */
 const highContrastOverrides: Record<
 	MaterialName,
-	{
-		container: Partial<Record<keyof ContainerContrastProps, ColorIndex>>;
-		content: Partial<Record<keyof ContentContrastProps, ColorIndex>>;
-	}
+	Partial<Record<keyof ContainerContrastProps, ColorIndex>>
 > = {
 	'filled-1': basicHc,
 	'filled-2': basicHc,
 	'filled-3': basicHc,
+	outlined: basicHc,
 	'semi-transparent': basicHc,
 	transparent: basicHc,
 	vibrant: basicHc,
@@ -395,22 +392,37 @@ const rgba = (hex: string, alpha: number): string => {
 	return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 };
 
-/* Each origin ref -> the `[namedRole, channel]` it reads from a palette. */
-const ORIGIN_REF_SOURCE: Record<OriginRef, [keyof ColorPalette, 0 | 1]> = {
+/* Each anchor ref -> the `[namedRole, channel]` it reads from a palette. */
+const ORIGIN_REF_SOURCE: Record<
+	OriginRef,
+	[
+		(
+			| 'origin-default'
+			| 'origin-hovered'
+			| 'on-origin-default'
+			| 'vibrant-default'
+			| 'vibrant-hovered'
+			| 'on-vibrant-default'
+		),
+		0 | 1
+	]
+> = {
 	[OriginRef.OriginLightDefault]: ['origin-default', 0],
 	[OriginRef.OriginLightHovered]: ['origin-hovered', 0],
-	[OriginRef.OriginLightPressed]: ['origin-pressed', 0],
 	[OriginRef.OriginDarkDefault]: ['origin-default', 1],
 	[OriginRef.OriginDarkHovered]: ['origin-hovered', 1],
-	[OriginRef.OriginDarkPressed]: ['origin-pressed', 1],
 	[OriginRef.OnOriginLightDefault]: ['on-origin-default', 0],
-	[OriginRef.OnOriginDarkDefault]: ['on-origin-default', 1]
+	[OriginRef.OnOriginDarkDefault]: ['on-origin-default', 1],
+	[OriginRef.VibrantDefault]: ['vibrant-default', 0],
+	[OriginRef.VibrantHovered]: ['vibrant-hovered', 0],
+	[OriginRef.OnVibrantDefault]: ['on-vibrant-default', 0]
 };
 
 /**
- * Resolve a single color reference (a palette step number or an origin enum) to
- * its hex value against the expanded palette. A palette step reads that step's
- * base light hex; an origin ref reads the matching channel of the named role.
+ * Resolve a single color reference (a palette step number or an anchor enum)
+ * to its hex value against the expanded palette. A palette step reads that
+ * step's base light hex; an anchor ref reads the matching channel of the named
+ * role.
  */
 const resolveColorRef = (
 	ref: number | string,
@@ -446,6 +458,57 @@ const resolveHcIndex = (
 	return [palette[index][0], palette[mirror][0]];
 };
 
+/** A per-color step mapping as a role leaf, keeping an optional opacity. */
+const stepsLeaf = (steps: SchemeSteps, opacity?: string): MaterialRoleRef =>
+	opacity === undefined ? { ...steps } : { ...steps, opacity };
+
+/**
+ * The vibrant-content leaves of a material for one color. Without a mapping
+ * (the material has no vibrant-content group, or the color has no vibrant
+ * tint, like the default `grey`) they are the regular roles, so
+ * `[data-vibrant-content="true"]` changes nothing. The borders follow the
+ * visual color but keep the opacity of the regular border, so a transparent
+ * material keeps its invisible border.
+ */
+const vibrantContentLeaves = (
+	def: MaterialDefinition,
+	palette: ColorPalette
+): {
+	text: MaterialRoleRef;
+	textHovered: MaterialRoleRef;
+	visual: MaterialRoleRef;
+	visualHovered: MaterialRoleRef;
+	border: MaterialRoleRef;
+	borderHovered: MaterialRoleRef;
+} => {
+	const steps =
+		def.vibrantContent === undefined
+			? undefined
+			: palette.mappings.vibrantContent?.[def.vibrantContent];
+	if (!steps) {
+		return {
+			text: def.text.default,
+			textHovered: def.text.hovered,
+			visual: def.visual.default,
+			visualHovered: def.visual.hovered,
+			border: def.border.default,
+			borderHovered: def.border.hovered
+		};
+	}
+
+	return {
+		text: stepsLeaf(steps.text),
+		textHovered: stepsLeaf(steps.textHovered),
+		visual: stepsLeaf(steps.visual),
+		visualHovered: stepsLeaf(steps.visualHovered),
+		border: stepsLeaf(steps.visual, def.border.default.opacity),
+		borderHovered: stepsLeaf(
+			steps.visualHovered,
+			def.border.hovered.opacity
+		)
+	};
+};
+
 /**
  * @public Resolve the material definitions against a color's expanded
  * {@link ColorPalette}, producing the flat {@link MaterialConfig} shape the
@@ -464,47 +527,115 @@ export const resolveMaterials = (
 	for (const [name, def] of Object.entries(definitions) as Array<
 		[MaterialName, MaterialDefinition]
 	>) {
+		const vibrant = vibrantContentLeaves(def, palette);
+
 		/*
-		 * Key order matters: the generator emits container props in object
-		 * insertion order, which must match the committed output
-		 * (border, bg default/hovered/pressed, borderVibrant, borderDecorative).
+		 * Key order matters: the generator emits the props in object insertion
+		 * order, which must match the committed output.
 		 */
 		const container: ContainerContrastProps = {
 			border: resolveLeaf(def.border.default, palette),
+			borderHovered: resolveLeaf(def.border.hovered, palette),
+			borderDecorative: resolveLeaf(def.border.decorative, palette),
 			bgDefault: resolveLeaf(def.background.default, palette),
-			bgHovered: resolveLeaf(def.background.hovered, palette),
-			bgPressed: resolveLeaf(def.background.pressed, palette),
-			borderVibrant: resolveLeaf(def.border.vibrant, palette),
-			borderDecorative: resolveLeaf(def.border.decorative, palette)
+			bgHovered: resolveLeaf(def.background.hovered, palette)
 		};
-		const content: ContentContrastProps = {
-			onBgDefault: resolveLeaf(def.text.default, palette),
-			onBgHovered: resolveLeaf(def.text.hovered, palette),
-			onBgPressed: resolveLeaf(def.text.pressed, palette),
-			textVibrant: resolveLeaf(def.text.vibrant, palette),
-			visualVibrant: resolveLeaf(def.visual.vibrant, palette)
+		const contentProps: ContentContrastProps = {
+			onBgDefault: resolveLeaf(def.text.default, palette)
 		};
 
-		const hc = highContrastOverrides[name];
-		const highContrast = {
+		/*
+		 * The values `[data-vibrant-content="true"]` writes into the regular
+		 * tokens. The generator does not emit them in high contrast, which
+		 * always uses the max-contrast colors.
+		 */
+		const vibrantContent: MaterialConfig['vibrantContent'] = {
+			container: {
+				border: resolveLeaf(vibrant.border, palette),
+				borderHovered: resolveLeaf(vibrant.borderHovered, palette)
+			},
+			content: {
+				onBgDefault: resolveLeaf(vibrant.text, palette),
+				textVibrantHovered: resolveLeaf(vibrant.textHovered, palette),
+				visualVibrantDefault: resolveLeaf(vibrant.visual, palette),
+				visualVibrantHovered: resolveLeaf(
+					vibrant.visualHovered,
+					palette
+				)
+			}
+		};
+
+		const highContrast: MaterialConfig['highContrast'] = {
 			container: Object.fromEntries(
-				Object.entries(hc.container).map(([prop, index]) => [
-					prop,
-					resolveHcIndex(index, palette)
-				])
+				Object.entries(highContrastOverrides[name]).map(
+					([prop, index]) => [prop, resolveHcIndex(index, palette)]
+				)
 			) as Partial<ContainerContrastProps>,
-			content: Object.fromEntries(
-				Object.entries(hc.content).map(([prop, index]) => [
-					prop,
-					resolveHcIndex(index, palette)
-				])
-			) as Partial<ContentContrastProps>
+			content: {}
 		};
 
-		resolved[name] = { container, content, highContrast };
+		resolved[name] = {
+			container,
+			content: contentProps,
+			vibrantContent,
+			emphasisLow: resolveLeaf(def.emphasisLow, palette),
+			highContrast
+		};
 	}
 
 	return resolved as Record<MaterialName, MaterialConfig>;
+};
+
+/*
+ * ---------------------------------------------------------------------------
+ * The built-in vibrant-content mapping.
+ * ---------------------------------------------------------------------------
+ */
+
+/** One scheme of the vibrant-content mapping, in authoring order. */
+const vibrantSteps = (
+	text: ColorIndex,
+	visual: ColorIndex,
+	textHovered: ColorIndex,
+	visualHovered: ColorIndex
+): VibrantContentInput['light'] => ({
+	text,
+	visual,
+	'text-hovered': textHovered,
+	'visual-hovered': visualHovered
+});
+
+/** The filled surfaces (`basic-level-1..3`) share one mapping. */
+const basicLevel: VibrantContentInput = {
+	light: vibrantSteps(6, 7, 4, 5),
+	dark: vibrantSteps(8, 7, 10, 9)
+};
+
+/**
+ * @public The vibrant-content steps a color uses when its theme entry does not
+ * author its own (the Figma mapping of the tinted colors, e.g. `red`). A
+ * neutral color (`grey`) never uses it: its vibrant-content colors are its
+ * regular colors.
+ */
+export const defaultVibrantContent: Record<
+	VibrantContentGroup,
+	VibrantContentInput
+> = {
+	basic: {
+		light: vibrantSteps(6, 7, 3, 4),
+		dark: vibrantSteps(9, 8, 12, 10)
+	},
+	'basic-level-1': basicLevel,
+	'basic-level-2': basicLevel,
+	'basic-level-3': basicLevel,
+	inverted: {
+		light: vibrantSteps(8, 7, 10, 8),
+		dark: vibrantSteps(6, 7, 4, 6)
+	},
+	vibrant: {
+		light: vibrantSteps(3, 5, 5, 6),
+		dark: vibrantSteps(3, 5, 5, 6)
+	}
 };
 
 /*
@@ -518,7 +649,8 @@ export const resolveMaterials = (
  *
  * Backdrop (dialog/drawer overlay) is a dimmed grey (grey/1) with weak/strong
  * alphas applied via color-mix. Indicator (active tab/navigation marker) is
- * brand/7. Focus outline is cyan/7. Tap-highlight is a subtle translucent cyan.
+ * primary/7 (the theme's brand color). Focus outline is cyan/7. Tap-highlight
+ * is a subtle translucent cyan.
  */
 const roles: ThemeRoleAnchors = {
 	focusOutline: { color: 'cyan', index: 7 },
@@ -528,7 +660,7 @@ const roles: ThemeRoleAnchors = {
 		weakAlpha: 0.32,
 		strongAlpha: 0.68
 	},
-	indicator: { color: 'brand', index: 7 },
+	indicator: { color: 'primary', index: 7 },
 	tapHighlight: { color: 'cyan', index: 6, alpha: 0.08 }
 };
 
@@ -546,8 +678,8 @@ export const defaultThemeSettings: ThemeSettings = {
 	/*
 	 * The base opacity VALUES, surfaced so a validated theme is complete. The
 	 * resolver bakes these alphas into the resolved `rgba(...)` values directly,
-	 * so the generator does not read this map while reproducing today's output;
-	 * it is supplied so an expanded `Theme` carries every named opacity.
+	 * so the generator does not read this map; it is supplied so an expanded
+	 * `Theme` carries every named opacity.
 	 */
 	opacities: OPACITY_VALUES_BY_NAME
 };

@@ -72,12 +72,11 @@ export type HighContrastMode =
  * the flatten plugin must skip.
  *
  * A token whose name starts with any of these prefixes is driven at runtime
- * (by `[data-adaptive-color]`, `[data-emphasis]` / `%disabled`, or
- * `[data-pride="true"]`) and must never be substituted for a literal value.
+ * (by `[data-adaptive-color]` / `%disabled`, or `[data-pride="true"]`) and
+ * must never be substituted for a literal value.
  */
 export const DYNAMIC_PREFIXES: readonly string[] = [
-	'--db-adaptive-', // whole adaptive family (incl. --db-adaptive-transparency)
-	'--db-emphasis-transparency', // driven by [data-emphasis] / %disabled
+	'--db-adaptive-', // whole adaptive family (legacy coloring tokens)
 	'--db-pride-' // driven by [data-pride="true"]
 ];
 

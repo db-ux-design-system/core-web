@@ -62,7 +62,7 @@ const baseTheme = await loadTheme(
 
 const buildSeafoamPalette = (): ColorPalette => {
 	// Deep clone so the sentinel never touches the donor palette.
-	const clone = structuredClone(baseTheme.colors.blue);
+	const clone = structuredClone(baseTheme.colors.cyan);
 	// Step 6 is a [light, dark] pair; tint the light channel with the sentinel.
 	clone[6] = [SEAFOAM_SENTINEL, clone[6][1]];
 	return clone;
@@ -128,14 +128,17 @@ describe('custom-color parity — end-to-end through loadTheme() + generate()', 
 		const css = generate(themeWithCustomColor);
 
 		const customRules = rulesForColor(css, CUSTOM_COLOR);
-		// A built-in, non-default color to compare rule shape against.
-		const builtInRules = rulesForColor(css, 'blue');
+		/*
+		 * A built-in, non-default color without an alias to compare rule shape
+		 * against (an aliased color shares its rules via `:is(...)` selectors).
+		 */
+		const builtInRules = rulesForColor(css, 'cyan');
 
 		expect(customRules.length).toBeGreaterThan(0);
 		expect(customRules.length).toBe(builtInRules.length);
 
 		expect(normaliseShape(customRules, CUSTOM_COLOR)).toBe(
-			normaliseShape(builtInRules, 'blue')
+			normaliseShape(builtInRules, 'cyan')
 		);
 
 		// The custom palette's OWN sentinel value flows through to the output,
