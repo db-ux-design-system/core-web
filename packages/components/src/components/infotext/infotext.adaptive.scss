@@ -2,9 +2,9 @@
 
 [data-adaptive-coloring="true"] .db-infotext,
 .db-infotext[data-adaptive-coloring="true"] {
-	color: adaptive.$db-text-vibrant;
+	color: adaptive.$db-text-default;
 
 	&::before {
-		--db-icon-color: #{adaptive.$db-visual-vibrant};
+		--db-icon-color: #{adaptive.$db-visual-default};
 	}
 }

@@ -5,6 +5,16 @@
 .db-button[data-adaptive-coloring="true"] {
 	@extend %adaptive-coloring-interactive-container;
 
+	/*
+	 * Not bold by default: the font weight follows the content emphasis
+	 * (`--db-font-weight`, bold with `emphasis="high"` on the button or an
+	 * ancestor). `[data-size]` matches the specificity of the small size.
+	 */
+	&,
+	&[data-size] {
+		font-weight: var(--db-font-weight, normal);
+	}
+
 	&:is(:disabled, [aria-disabled="true"]) {
 		@extend %disabled;
 	}

@@ -10,12 +10,12 @@
 	border-color: adaptive.$db-border-decorative;
 
 	@include tag-components.get-interactive-selectors {
-		@extend %adaptive-coloring-interactive-container;
+		@extend %adaptive-coloring-own-interactive-container;
 	}
 
 	&:not(:has(input:checked)) {
 		label {
-			@extend %adaptive-coloring-interactive-container;
+			@extend %adaptive-coloring-own-interactive-container;
 
 			&::after {
 				color: adaptive.$db-text-default;
@@ -52,5 +52,10 @@
 		&::before {
 			color: adaptive.$db-text-default;
 		}
+	}
+
+	&:has(:disabled),
+	&[data-disabled="true"] {
+		@extend %disabled;
 	}
 }

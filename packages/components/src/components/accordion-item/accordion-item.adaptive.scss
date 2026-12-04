@@ -1,6 +1,5 @@
 @use "@db-ux/core-foundations/build/styles/helpers";
 @use "@db-ux/core-foundations/build/styles/variables";
-@use "@db-ux/core-foundations/build/styles/variables.adaptive" as adaptive;
 @use "../../styles/adaptive/component";
 @use "../../styles/internal/form-components";
 
@@ -10,19 +9,45 @@
 		@extend %disabled;
 
 		pointer-events: none;
+
+		// The base also fades the `<details>`; the disabled tokens replace it.
+		> details {
+			opacity: 1;
+		}
 	}
 
 	> details {
 		@extend %adaptive-coloring-container;
 
+		/*
+		 * The header triggers the alt state with the hover: own tokens, or the
+		 * alt-state tokens when the item or its accordion carries an alt state.
+		 */
 		.db-accordion-item-header {
+			@include component.interactive-transition;
+
 			@include helpers.hover {
-				background-color: adaptive.$db-bg-hovered;
+				@include component.own-hover-colors;
 			}
 
 			@include helpers.active {
-				background-color: adaptive.$db-bg-pressed;
+				@include component.own-hover-colors;
 			}
+		}
+	}
+
+	&:is(
+			#{component.$alt-state-attributes},
+			.db-accordion:is(#{component.$alt-state-attributes}) *
+		)
+		> details
+		.db-accordion-item-header {
+		@include helpers.hover {
+			@include component.alt-state-hover-colors;
+		}
+
+		@include helpers.active {
+			@include component.alt-state-hover-colors;
 		}
 	}
 }

@@ -131,10 +131,7 @@ $db-min-inline-size: var(
 		> label {
 			@extend %db-overwrite-font-size-md;
 
-			opacity: var(
-				--db-opacity-emphasis-low,
-				#{variables.$db-opacity-xl}
-			);
+			opacity: variables.$db-opacity-xl;
 			position: absolute;
 			z-index: 2;
 			inset-block-start: calc(
@@ -200,10 +197,7 @@ $db-min-inline-size: var(
 			}
 
 			@include placeholder-content($selector) {
-				opacity: var(
-					--db-opacity-emphasis-low,
-					#{variables.$db-opacity-xl}
-				);
+				opacity: variables.$db-opacity-xl;
 				font-family: var(--db-font-family-sans);
 				font-style: italic;
 
@@ -411,7 +405,7 @@ $input-valid-types:
 	@include set-floating-label-overwrites($selector);
 
 	@include placeholder-content($selector) {
-		opacity: var(--db-opacity-emphasis-low, #{variables.$db-opacity-xl});
+		opacity: variables.$db-opacity-xl;
 		font-family: var(--db-font-family-sans);
 		font-style: italic;
 	}

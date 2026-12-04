@@ -7,7 +7,7 @@
 		@extend %adaptive-coloring-container;
 
 		.db-custom-select-list-item-group-title {
-			color: adaptive.$db-text-vibrant;
+			color: adaptive.$db-text-default;
 		}
 	}
 
@@ -16,7 +16,7 @@
 		&:not(:has(input[type="radio"]:checked)) {
 			--db-check-element-label-color: #{adaptive.$db-text-default};
 
-			@extend %adaptive-coloring-interactive-container;
+			@extend %adaptive-coloring-own-interactive-container;
 		}
 
 		// Selected option: the alt (checked) state.

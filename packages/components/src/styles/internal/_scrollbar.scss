@@ -58,7 +58,7 @@ $scrollbar-width: helpers.px-to-rem(8);
 
 	&::-webkit-scrollbar-thumb {
 		background-color: var(
-			--db-bg-pressed,
+			--db-bg-hovered,
 			#{colors.$db-adaptive-bg-basic-transparent-full-pressed}
 		);
 	}
@@ -83,7 +83,7 @@ $scrollbar-width: helpers.px-to-rem(8);
 
 		&:active {
 			background-color: var(
-				--db-bg-pressed,
+				--db-bg-hovered,
 				#{colors.$db-adaptive-bg-basic-transparent-full-pressed}
 			);
 		}

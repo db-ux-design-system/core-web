@@ -1,5 +1,6 @@
 @use "@db-ux/core-foundations/build/styles/helpers";
 @use "@db-ux/core-foundations/build/styles/variables.adaptive" as adaptive;
+@use "../../styles/adaptive/component";
 @use "../../styles/internal/form-components";
 
 /*
@@ -34,12 +35,14 @@
 		@include helpers.hover {
 			.db-custom-select-form-field {
 				background-color: adaptive.$db-bg-hovered;
+				color: adaptive.$db-text-hovered;
 			}
 		}
 
 		@include helpers.active {
 			.db-custom-select-form-field {
-				background-color: adaptive.$db-bg-pressed;
+				background-color: adaptive.$db-bg-hovered;
+				color: adaptive.$db-text-hovered;
 			}
 		}
 	}
@@ -48,7 +51,7 @@
 	// colors. The border paints on the field box wrapper.
 	@include form-components.get-validity(summary) {
 		.db-custom-select-form-field {
-			border-color: adaptive.$db-border-vibrant;
+			border-color: adaptive.$db-border-default;
 		}
 
 		@include form-components.get-validity-message("valid");
@@ -56,15 +59,13 @@
 
 	@include form-components.get-validity(summary, "invalid") {
 		.db-custom-select-form-field {
-			border-color: adaptive.$db-border-vibrant;
+			border-color: adaptive.$db-border-default;
 		}
 
 		@include form-components.get-validity-message("invalid");
 	}
 
 	&:has(summary:disabled, summary[aria-disabled="true"]) {
-		--db-adaptive-transparency: 40%;
-
-		opacity: 1;
+		@extend %disabled;
 	}
 }

@@ -242,6 +242,12 @@
 			@extend %indicator;
 		}
 
+		// `showIndicator={false}` on the item also hides the mobile indicator.
+		&[data-show-indicator="false"]
+			.db-control-panel-navigation-item-end-slot-container::after {
+			display: none;
+		}
+
 		a {
 			@extend %db-overwrite-font-size-3xs;
 

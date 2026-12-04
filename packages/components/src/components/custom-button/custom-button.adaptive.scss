@@ -1,21 +1,52 @@
 @use "@db-ux/core-foundations/build/styles/helpers";
 @use "../../styles/adaptive/component";
-@use "../../styles/internal/icon-passing";
 
 [data-adaptive-coloring="true"] .db-custom-button,
 .db-custom-button[data-adaptive-coloring="true"] {
-	:is(#{icon-passing.$interactive-button-selectors}) {
-		@extend %adaptive-coloring-interactive-container;
+	/*
+	 * A plain button / link (or a label without a toggle) triggers the alt
+	 * state with the hover: it hovers with the own tokens, or with the
+	 * alt-state tokens when the custom-button root carries an alt state.
+	 */
+	:is(button, a),
+	label:not(:has(input)) {
+		@extend %adaptive-coloring-own-interactive-container;
+	}
+
+	&:is(#{component.$alt-state-attributes}) {
+		:is(button, a),
+		label:not(:has(input)) {
+			@extend %adaptive-coloring-alt-state-hover-container;
+		}
 	}
 
 	/*
-	 * When the custom-button wraps a checked toggle (`<label><input
-	 * type="checkbox|radio" checked>`), the label surface switches to the
-	 * alt-state interactive roles - the same checked treatment the native
-	 * checkbox/radio/switch use for their box.
+	 * A toggle (`<label><input type="checkbox|radio">`) uses its alt state for
+	 * the checked surface, so the unchecked hover stays on the own tokens.
+	 */
+	label:has(input) {
+		@extend %adaptive-coloring-own-interactive-container;
+	}
+
+	/*
+	 * When the custom-button wraps a checked toggle, the label surface switches
+	 * to the alt-state interactive roles - the same checked treatment the
+	 * native checkbox/radio/switch use for their box.
 	 */
 	label:has(input:checked) {
 		@extend %adaptive-coloring-alt-state-interactive-container;
+	}
+
+	/*
+	 * Not bold by default: the font weight follows the content emphasis
+	 * (`--db-font-weight`, bold with `emphasis="high"` on the custom-button or
+	 * an ancestor). `[data-size]` matches the specificity of the small size.
+	 */
+	&,
+	&[data-size] {
+		:is(label, button, a) {
+			font-weight: var(--db-font-weight, normal);
+		}
 	}
 
 	&:has(

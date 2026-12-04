@@ -2,7 +2,17 @@
 
 [data-adaptive-coloring="true"] .db-tab-item,
 .db-tab-item[data-adaptive-coloring="true"] {
-	@extend %adaptive-coloring-interactive-container;
+	/*
+	 * The alt state is triggered by the selection: an unselected tab hovers
+	 * with its own tokens, the selected tab uses the alt-state tokens
+	 * (`altState*` on the tab or inherited from `DBTabs`, default material
+	 * `transparent`) and their `-hovered` variants on hover.
+	 */
+	@extend %adaptive-coloring-own-interactive-container;
+
+	&[aria-selected="true"] {
+		@extend %adaptive-coloring-alt-state-interactive-container;
+	}
 
 	&:is(:disabled, [aria-disabled="true"]) {
 		@extend %disabled;

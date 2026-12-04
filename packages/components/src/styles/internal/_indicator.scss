@@ -71,6 +71,11 @@ $indicator-background: linear-gradient(
 					variables.$db-transition-timing-emotional;
 		}
 	}
+
+	// `showIndicator={false}`: the active item is marked by its colors only.
+	&[data-show-indicator="false"]::after {
+		display: none;
+	}
 }
 
 %indicator-auto {

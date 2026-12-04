@@ -228,6 +228,15 @@ $z-index-popover: 71;
 		position: relative;
 	}
 
+	// `showIndicator={false}`: the active item is marked by its colors only.
+	&[data-show-indicator="false"] {
+		@include navigation-indicator {
+			&::after {
+				display: none;
+			}
+		}
+	}
+
 	// Mobile (scoped to the mobile side of the customizable breakpoint;
 	// screen-desktop-min owns the desktop side, so the two are mutually
 	// exclusive and neither relies on source order or specificity)

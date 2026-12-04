@@ -3,6 +3,6 @@
 [data-adaptive-coloring="true"] .db-divider,
 .db-divider[data-adaptive-coloring="true"] {
 	&[data-emphasis="strong"] {
-		--db-divider-bg-color: #{adaptive.$db-border-vibrant};
+		--db-divider-bg-color: #{adaptive.$db-border-default};
 	}
 }

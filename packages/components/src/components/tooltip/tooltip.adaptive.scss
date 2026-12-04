@@ -1,10 +1,12 @@
 @use "@db-ux/core-foundations/build/styles/variables.adaptive" as adaptive;
 @use "../../styles/adaptive/component";
 
+/*
+ * A tooltip stays readable inside a disabled element: it renders
+ * `data-disabled="false"`, which opts it out of the disabled tokens.
+ */
 [data-adaptive-coloring="true"] .db-tooltip,
 .db-tooltip[data-adaptive-coloring="true"] {
-	--db-adaptive-transparency: 100%; // We don't want to disable the tooltip
-
 	@extend %adaptive-coloring-container;
 
 	// Keep the arrow in sync with the adaptive surface.

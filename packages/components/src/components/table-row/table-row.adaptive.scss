@@ -14,19 +14,23 @@
 
 			@include table-row.table-row-interactive-state {
 				background-color: adaptive.$db-alt-state-bg-hovered;
+				color: adaptive.$db-alt-state-text-hovered;
 			}
 
 			@include table-row.table-row-interactive-state("active") {
-				background-color: adaptive.$db-alt-state-bg-pressed;
+				background-color: adaptive.$db-alt-state-bg-hovered;
+				color: adaptive.$db-alt-state-text-hovered;
 			}
 		}
 
 		@include table-row.table-row-interactive-state {
 			background-color: adaptive.$db-bg-hovered;
+			color: adaptive.$db-text-hovered;
 		}
 
 		@include table-row.table-row-interactive-state("active") {
-			background-color: adaptive.$db-bg-pressed;
+			background-color: adaptive.$db-bg-hovered;
+			color: adaptive.$db-text-hovered;
 		}
 	}
 

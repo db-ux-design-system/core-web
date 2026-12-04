@@ -27,7 +27,7 @@
 		&:not(:checked) {
 			background-color: adaptive.$db-bg-default;
 			color: adaptive.$db-text-default;
-			border-color: adaptive.$db-border-vibrant;
+			border-color: adaptive.$db-border-default;
 
 			&::before {
 				color: adaptive.$db-text-default;
@@ -65,12 +65,12 @@
 			> label {
 				color: var(
 					--db-check-element-label-color,
-					#{adaptive.$db-text-pressed}
+					#{adaptive.$db-text-hovered}
 				);
 			}
 
 			input:not(:checked) {
-				background-color: adaptive.$db-bg-pressed;
+				background-color: adaptive.$db-bg-hovered;
 			}
 		}
 	}
@@ -90,7 +90,7 @@
 
 		@include helpers.active {
 			input:checked {
-				background-color: adaptive.$db-alt-state-bg-pressed;
+				background-color: adaptive.$db-alt-state-bg-hovered;
 			}
 		}
 	}
@@ -107,14 +107,19 @@
 // keyword understood by `form-components.get-validity` (`check`, `radio`,
 // `switch`).
 @mixin check-element-validity($selector) {
+	/*
+	 * Only the unchecked control: the checked one is colored by the alt state
+	 * (`vibrant` material with a validation state, see the components'
+	 * `_getAltStateMaterial`).
+	 */
 	@include form-components.get-validity($selector) {
 		&:is(label),
 		> label {
-			color: adaptive.$db-text-vibrant;
+			color: adaptive.$db-text-default;
 		}
 
-		input {
-			border-color: adaptive.$db-border-vibrant;
+		input:not(:checked) {
+			border-color: adaptive.$db-border-default;
 		}
 
 		&:has(.db-infotext[data-semantic="successful"]) {
@@ -125,18 +130,31 @@
 	@include form-components.get-validity($selector, "invalid") {
 		&:is(label),
 		> label {
-			color: adaptive.$db-text-vibrant;
+			color: adaptive.$db-text-default;
 		}
 
-		input {
-			border-color: adaptive.$db-border-vibrant;
+		input:not(:checked) {
+			border-color: adaptive.$db-border-default;
 		}
 
 		@include form-components.get-validity-message("invalid");
 	}
 
+	/*
+	 * The label (`filled-1`) and the input (own modes plus the alt
+	 * state) carry their own attributes, which redeclare the tokens there.
+	 * Point them to the disabled tokens as well.
+	 */
 	&:has(input:disabled) {
 		@extend %disabled;
+
+		> label {
+			@include component.disabled-tokens;
+		}
+	}
+
+	input:disabled {
+		@include component.disabled-tokens;
 	}
 }
 
@@ -201,17 +219,20 @@
 			@if $revert-cursor {
 				@include helpers.hover(revert) {
 					background-color: adaptive.$db-bg-hovered;
+					color: adaptive.$db-text-hovered;
 				}
 				/* stylelint-disable-next-line at-rule-empty-line-before */
 			} @else {
 				@include helpers.hover {
 					background-color: adaptive.$db-bg-hovered;
+					color: adaptive.$db-text-hovered;
 				}
 			}
 
 			@if $pressed {
 				@include helpers.active {
-					background-color: adaptive.$db-bg-pressed;
+					background-color: adaptive.$db-bg-hovered;
+					color: adaptive.$db-text-hovered;
 				}
 			}
 		}
@@ -263,7 +284,7 @@
 @mixin field-validity($selector) {
 	@include form-components.get-validity($selector) {
 		#{$selector} {
-			border-color: adaptive.$db-border-vibrant;
+			border-color: adaptive.$db-border-default;
 		}
 
 		@include form-components.get-validity-message("valid");
@@ -271,7 +292,7 @@
 
 	@include form-components.get-validity($selector, "invalid") {
 		#{$selector} {
-			border-color: adaptive.$db-border-vibrant;
+			border-color: adaptive.$db-border-default;
 		}
 
 		@include form-components.get-validity-message("invalid");

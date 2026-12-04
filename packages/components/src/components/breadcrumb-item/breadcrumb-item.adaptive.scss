@@ -2,14 +2,23 @@
 
 [data-adaptive-coloring="true"] .db-breadcrumb-item,
 .db-breadcrumb-item[data-adaptive-coloring="true"] {
+	/*
+	 * The alt state is triggered by the current page (`aria-current="page"`):
+	 * the current crumb uses the alt-state tokens (default alt-state material:
+	 * the own material), the other crumbs hover with their own tokens.
+	 */
 	a {
 		&[aria-current="page"] {
-			@extend %adaptive-coloring-container;
+			@extend %adaptive-coloring-alt-state-container;
 		}
 
-		// Non-current crumbs are interactive links and react on hover/pressed.
 		&:not([aria-current="page"]) {
-			@extend %adaptive-coloring-interactive-container;
+			@extend %adaptive-coloring-own-interactive-container;
+		}
+
+		// A disabled crumb (also a hand-written link with `aria-disabled`).
+		&[aria-disabled="true"] {
+			@extend %disabled;
 		}
 	}
 }

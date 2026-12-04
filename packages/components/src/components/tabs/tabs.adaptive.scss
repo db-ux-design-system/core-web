@@ -3,13 +3,15 @@
 [data-adaptive-coloring="true"] .db-tabs,
 .db-tabs[data-adaptive-coloring="true"] {
 	/*
-	 * The inactive track/baseline behind the active indicator is a thin
-	 * divider-like line (transparent-semi in the base) -> adaptive border.
+	 * The inactive track/baseline behind the active indicator uses the global
+	 * indicator track color (the neutral decorative border). The local
+	 * `--db-border-decorative` would not work: the tab-list has the
+	 * `transparent` material, whose decorative border is fully transparent.
 	 */
 
 	// Vertical indicator track (`%indicator-track` on `.db-tab-list::before`).
 	.db-tab-list::before {
-		background-color: adaptive.$db-border-decorative;
+		background-color: adaptive.$db-indicator-track-color;
 	}
 
 	/*
@@ -25,8 +27,8 @@
 		)
 		.db-tab-list {
 		background-image: linear-gradient(
-			adaptive.$db-border-decorative,
-			adaptive.$db-border-decorative
+			adaptive.$db-indicator-track-color,
+			adaptive.$db-indicator-track-color
 		);
 	}
 
@@ -34,7 +36,7 @@
 	&[data-scroll-behavior="scrollbar"],
 	&[data-scroll-behavior="arrows"] {
 		&:not([data-orientation="vertical"])::before {
-			background-color: adaptive.$db-border-decorative;
+			background-color: adaptive.$db-indicator-track-color;
 		}
 	}
 }

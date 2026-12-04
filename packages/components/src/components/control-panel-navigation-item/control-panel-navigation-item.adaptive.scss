@@ -1,11 +1,26 @@
 @use "../../styles/adaptive/component";
+@use "../../styles/internal/navigation-item";
 
 [data-adaptive-coloring="true"] .db-control-panel-navigation-item,
 .db-control-panel-navigation-item[data-adaptive-coloring="true"] {
-	// The link is an interactive container: transparent at rest (via the
-	// `transparent` material), tinting on hover/pressed. The active-item
-	// indicator is handled by the parent (control-panel-flat-icon).
+	/*
+	 * The alt state is triggered by the active item: the link is transparent
+	 * at rest (via the `transparent` material) and hovers with its own tokens.
+	 * The active-item indicator is handled by the parent
+	 * (control-panel-flat-icon).
+	 */
 	a {
-		@extend %adaptive-coloring-interactive-container;
+		@extend %adaptive-coloring-own-interactive-container;
+	}
+
+	// The active item uses the alt-state tokens, like a selected tab.
+	@include navigation-item.active-navigation-item {
+		a {
+			@extend %adaptive-coloring-alt-state-interactive-container;
+		}
+	}
+
+	&[aria-disabled="true"] {
+		@extend %disabled;
 	}
 }
