@@ -2,7 +2,7 @@ import type { InputType } from 'storybook/internal/csf';
 
 export const StorybookLinkArgTypes: Record<string, InputType> = {
 	href: { control: 'text' },
-	variant: { control: 'select', options: ['adaptive', 'brand', 'inline'] },
+	variant: { control: 'select', options: ['auto', 'brand', 'inline'] },
 	disabled: { control: 'boolean' },
 	size: { control: 'select', options: ['medium', 'small'] },
 	content: { control: 'select', options: ['external', 'internal'] },

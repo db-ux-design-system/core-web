@@ -1,5 +1,8 @@
 import { LooseAutocomplete } from '@db-ux/core-foundations';
 import type {
+	AltStateColorState,
+	AltStateMaterialProps,
+	AltStateMaterialState,
 	ClickEventProps,
 	ColorState,
 	EndSlotProps,
@@ -26,7 +29,8 @@ export const ButtonVariantList = [
 	'outlined',
 	'brand',
 	'filled',
-	'ghost'
+	'ghost',
+	'auto'
 ] as const;
 export type ButtonVariantType = (typeof ButtonVariantList)[number];
 
@@ -35,7 +39,7 @@ export type ButtonTypeType = (typeof ButtonTypeList)[number];
 
 export type DBButtonSharedProps = {
 	/**
-	 * Variant of the button. Only use one primary button as a CTA on a page; otherwise, use one of the adaptive buttons.
+	 * Variant of the button. Only use one primary button as a CTA on a page; otherwise, use one of the adaptive buttons. `auto` sets no material and takes the one of the surrounding element.
 	 */
 	variant?: ButtonVariantType | string;
 };
@@ -140,6 +144,7 @@ export type DBButtonProps = DBButtonDefaultProps &
 	DBButtonSharedProps &
 	GlobalProps &
 	MaterialProps &
+	AltStateMaterialProps &
 	ClickEventProps<HTMLButtonElement> &
 	IconProps &
 	WidthProps &
@@ -162,4 +167,6 @@ export type DBButtonDefaultState = {
 export type DBButtonState = DBButtonDefaultState &
 	GlobalState &
 	MaterialState &
-	ColorState;
+	ColorState &
+	AltStateMaterialState &
+	AltStateColorState;

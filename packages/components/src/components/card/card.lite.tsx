@@ -5,7 +5,12 @@ import {
 	useStore
 } from '@builder.io/mitosis';
 import { ClickEvent, MaterialType } from '../../shared/model';
-import { cls } from '../../utils';
+import {
+	cls,
+	getAltStateMaterial,
+	getAutoBooleanAsString,
+	getAutoValue
+} from '../../utils';
 import type { DBCardProps, DBCardState } from './model';
 
 useMetadata({});
@@ -45,8 +50,25 @@ export default function DBCard(props: DBCardProps) {
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
 			class={cls('db-card', props.className)}
-			data-material={state._getMaterial()}
-			data-adaptive-color={props.color}
+			data-material={getAutoValue(state._getMaterial())}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
+			data-alt-state-material={getAltStateMaterial(
+				props.altStateMaterial,
+				state._getMaterial(),
+				props.altStateColor,
+				props.altStateVibrantContent
+			)}
+			data-alt-state-adaptive-color={getAutoValue(props.altStateColor)}
+			data-alt-state-vibrant-content={getAutoBooleanAsString(
+				props.altStateVibrantContent,
+				'altStateVibrantContent'
+			)}
+			data-alt-state-emphasis={getAutoValue(props.altStateEmphasis)}
 			data-behavior={props.behavior}
 			data-elevation-level={props.elevationLevel}
 			data-spacing={props.spacing}

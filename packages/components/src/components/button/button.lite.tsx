@@ -6,7 +6,14 @@ import {
 	useStore
 } from '@builder.io/mitosis';
 import { ColorType, MaterialType } from '../../shared/model';
-import { cls, getBoolean, getBooleanAsString } from '../../utils';
+import {
+	cls,
+	getAltStateMaterial,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBoolean,
+	getBooleanAsString
+} from '../../utils';
 import type { DBButtonProps, DBButtonState } from './model';
 
 useMetadata({
@@ -48,6 +55,10 @@ export default function DBButton(props: DBButtonProps) {
 				return 'semi-transparent';
 			}
 
+			if (props.variant === 'auto') {
+				return undefined;
+			}
+
 			return 'filled-1';
 		},
 		_getColor: (): ColorType | undefined => {
@@ -56,19 +67,52 @@ export default function DBButton(props: DBButtonProps) {
 			}
 
 			if (props.variant === 'brand') {
-				return 'brand';
+				return 'primary';
 			}
 
 			return undefined;
+		},
+		/*
+		 * The alt state is triggered by the hover. Without alt-state props the
+		 * button renders no alt state and hovers with its own tokens; with an
+		 * alt-state color the alt-state material defaults to the own material.
+		 */
+		_getAltStateMaterial: (): MaterialType | undefined => {
+			return getAltStateMaterial(
+				props.altStateMaterial,
+				state._getMaterial(),
+				props.altStateColor,
+				props.altStateVibrantContent
+			);
+		},
+		_getAltStateColor: (): ColorType | undefined => {
+			return props.altStateColor;
 		}
 	});
 
 	return (
 		<button
-			data-material={state._getMaterial()}
-			data-adaptive-color={state._getColor()}
+			data-material={getAutoValue(state._getMaterial())}
+			data-adaptive-color={getAutoValue(state._getColor())}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
+			data-alt-state-material={getAutoValue(state._getAltStateMaterial())}
+			data-alt-state-adaptive-color={getAutoValue(
+				state._getAltStateColor()
+			)}
+			data-alt-state-vibrant-content={getAutoBooleanAsString(
+				props.altStateVibrantContent,
+				'altStateVibrantContent'
+			)}
+			data-alt-state-emphasis={getAutoValue(props.altStateEmphasis)}
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
+			data-disabled={
+				getBoolean(props.disabled, 'disabled') ? 'true' : undefined
+			}
 			class={cls('db-button', props.className)}
 			type={state.getButtonType()}
 			disabled={getBoolean(props.disabled, 'disabled')}

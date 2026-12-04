@@ -24,7 +24,8 @@ import type {
 	ShowIconProps,
 	ShowIconTrailingProps,
 	SizeType,
-	ValueLabelType
+	ValueLabelType,
+	VibrantContentState
 } from '../../shared/model';
 
 export const InputTypeList = [
@@ -134,7 +135,7 @@ export type DBInputProps = DBInputDefaultProps &
 	ShowIconTrailingProps &
 	FormSizeProps;
 
-export type DBInputDefaultState = {
+export type DBInputDefaultState = VibrantContentState & {
 	_dataListId?: string;
 	getDataList: () => ValueLabelType[];
 };

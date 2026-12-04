@@ -1,6 +1,7 @@
 import {
 	AltStateColorState,
 	AltStateMaterialProps,
+	AltStateMaterialState,
 	ChangeEventProps,
 	ChangeEventState,
 	ColorState,
@@ -14,8 +15,10 @@ import {
 	GlobalProps,
 	GlobalState,
 	InitializedState,
+	LabelAdaptiveState,
 	MaterialProps,
-	SizeProps
+	SizeProps,
+	VibrantContentState
 } from '../../shared/model';
 
 export type DBCheckboxDefaultProps = {
@@ -36,7 +39,11 @@ export type DBCheckboxProps = DBCheckboxDefaultProps &
 	FormMessageProps &
 	SizeProps;
 
-export type DBCheckboxDefaultState = {};
+export type DBCheckboxDefaultState = AltStateMaterialState &
+	VibrantContentState &
+	Pick<LabelAdaptiveState, '_getLabelMaterial'> & {
+		_getAltStateVibrantContent: () => string | undefined;
+	};
 
 export type DBCheckboxState = DBCheckboxDefaultState &
 	GlobalState &

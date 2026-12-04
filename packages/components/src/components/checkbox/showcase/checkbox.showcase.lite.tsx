@@ -1,6 +1,7 @@
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
+import CheckboxAdaptiveEmphasis from '../examples/adaptive-emphasis.example.lite';
 import CheckboxAdaptiveMatrix from '../examples/adaptive-matrix.example.lite';
 import CheckboxChecked from '../examples/checked.example.lite';
 import CheckboxDensity from '../examples/density.example.lite';
@@ -75,6 +76,16 @@ export default function CheckboxShowcase() {
 			<LinkWrapperShowcase exampleName="Adaptive Matrix">
 				<CardWrapperShowcase>
 					<CheckboxAdaptiveMatrix />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Matrix Vibrant Content">
+				<CardWrapperShowcase>
+					<CheckboxAdaptiveMatrix vibrantContent={true} />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Emphasis">
+				<CardWrapperShowcase>
+					<CheckboxAdaptiveEmphasis />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

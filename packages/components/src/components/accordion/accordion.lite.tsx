@@ -9,7 +9,14 @@ import {
 	useStore
 } from '@builder.io/mitosis';
 import { MaterialType } from '../../shared/model';
-import { cls, parseItems, uuid } from '../../utils';
+import {
+	cls,
+	getAltStateMaterial,
+	getAutoBooleanAsString,
+	getAutoValue,
+	parseItems,
+	uuid
+} from '../../utils';
 import DBAccordionItem from '../accordion-item/accordion-item.lite';
 import { DBAccordionItemDefaultProps } from '../accordion-item/model';
 import { DBAccordionProps, DBAccordionState } from './model';
@@ -112,8 +119,25 @@ export default function DBAccordion(props: DBAccordionProps) {
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
 			class={cls('db-accordion', props.className)}
-			data-material={state._getMaterial()}
-			data-adaptive-color={props.color}
+			data-material={getAutoValue(state._getMaterial())}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
+			data-alt-state-material={getAltStateMaterial(
+				props.altStateMaterial,
+				state._getMaterial(),
+				props.altStateColor,
+				props.altStateVibrantContent
+			)}
+			data-alt-state-adaptive-color={getAutoValue(props.altStateColor)}
+			data-alt-state-vibrant-content={getAutoBooleanAsString(
+				props.altStateVibrantContent,
+				'altStateVibrantContent'
+			)}
+			data-alt-state-emphasis={getAutoValue(props.altStateEmphasis)}
 			data-variant={props.variant}>
 			<Show when={props.items} else={props.children}>
 				<For each={parseItems(props.items)}>

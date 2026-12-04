@@ -1,5 +1,7 @@
 import {
+	AltStateColorState,
 	AltStateMaterialProps,
+	AltStateMaterialState,
 	ClickEventProps,
 	ColorState,
 	GlobalProps,
@@ -9,10 +11,15 @@ import {
 	RoleProps,
 	ShowIconProps,
 	TextProps,
+	VibrantContentState,
 	WrapProps
 } from '../../shared/model';
 
-export const LinkVariantList = ['adaptive', 'brand', 'inline'] as const;
+/**
+ * `adaptive` is a deprecated alias of `auto` and will be removed with the next
+ * major version.
+ */
+export const LinkVariantList = ['auto', 'adaptive', 'brand', 'inline'] as const;
 export type LinkVariantType = (typeof LinkVariantList)[number];
 
 export const LinkSizeList = ['medium', 'small'] as const;
@@ -31,14 +38,14 @@ export type DBLinkDefaultProps = {
 	 */
 	size?: LinkSizeType;
 	/**
-	 * Change the styling of the link. `inline` will remove the arrow. Defaults to adaptive.
+	 * Change the styling of the link. `inline` will remove the arrow. Defaults to `auto` (`adaptive` is a deprecated alias of `auto`).
 	 */
 	variant?: LinkVariantType;
 };
 
 export type DBLinkProps = DBLinkDefaultProps &
 	GlobalProps &
-	Pick<MaterialProps, 'color'> &
+	MaterialProps &
 	ClickEventProps<HTMLAnchorElement> &
 	LinkProps &
 	RoleProps &
@@ -47,6 +54,12 @@ export type DBLinkProps = DBLinkDefaultProps &
 	WrapProps &
 	AltStateMaterialProps;
 
-export type DBLinkDefaultState = {};
+export type DBLinkDefaultState = VibrantContentState & {
+	_getAltStateVibrantContent: () => string | undefined;
+};
 
-export type DBLinkState = DBLinkDefaultState & GlobalState & ColorState;
+export type DBLinkState = DBLinkDefaultState &
+	GlobalState &
+	ColorState &
+	AltStateMaterialState &
+	AltStateColorState;

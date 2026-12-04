@@ -5,7 +5,7 @@ import {
 	useStore
 } from '@builder.io/mitosis';
 import { MaterialType } from '../../shared/model';
-import { cls } from '../../utils';
+import { cls, getAutoBooleanAsString, getAutoValue } from '../../utils';
 import { DBControlPanelMetaProps, DBControlPanelMetaState } from './model';
 
 useMetadata({});
@@ -25,8 +25,13 @@ export default function DBControlPanelMeta(props: DBControlPanelMetaProps) {
 		<div
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
-			data-material={state._getMaterial()}
-			data-adaptive-color={props.color}
+			data-material={getAutoValue(state._getMaterial())}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			class={cls('db-control-panel-meta', props.className)}>
 			{props.children}
 		</div>

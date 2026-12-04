@@ -6,7 +6,7 @@ import {
 	useStore
 } from '@builder.io/mitosis';
 import { MaterialType } from '../../shared/model';
-import { cls } from '../../utils';
+import { cls, getAutoBooleanAsString, getAutoValue } from '../../utils';
 import { DBFooterMetaProps, DBFooterMetaState } from './model';
 
 useMetadata({});
@@ -26,8 +26,13 @@ export default function DBFooterMeta(props: DBFooterMetaProps) {
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
 			class={cls('db-footer-meta', props.className)}
-			data-material={state._getMaterial()}
-			data-adaptive-color={props.color}>
+			data-material={getAutoValue(state._getMaterial())}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}>
 			<div class="db-footer-container">
 				<Show when={props.copyright}>
 					{/*

@@ -1,4 +1,5 @@
 import type {
+	AltStateMaterialProps,
 	ClickEventProps,
 	ClickEventState,
 	GlobalProps,
@@ -29,6 +30,7 @@ export type DBCardDefaultProps = {
 export type DBCardProps = DBCardDefaultProps &
 	GlobalProps &
 	MaterialProps &
+	AltStateMaterialProps &
 	ClickEventProps<HTMLElement> &
 	SpacingProps;
 

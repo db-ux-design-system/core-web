@@ -12,7 +12,13 @@ import {
 	DEFAULT_BURGER_MENU,
 	DEFAULT_CLOSE_BUTTON
 } from '../../shared/constants';
-import { addAttributeToChildren, cls, getBoolean } from '../../utils';
+import {
+	addAttributeToChildren,
+	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBoolean
+} from '../../utils';
 import { isEventTargetNavigationItem } from '../../utils/navigation';
 import DBButton from '../button/button.lite';
 import DBDrawerFooter from '../drawer-footer/drawer-footer.lite';
@@ -93,8 +99,13 @@ export default function DBHeader(props: DBHeaderProps) {
 			ref={_ref}
 			class={cls('db-header', props.className)}
 			id={props.id ?? props.propOverrides?.id}
-			data-material={props.material}
-			data-adaptive-color={props.color}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			data-width={props.width}
 			data-on-forcing-mobile={
 				getBoolean(props.forceMobile, 'forceMobile') &&

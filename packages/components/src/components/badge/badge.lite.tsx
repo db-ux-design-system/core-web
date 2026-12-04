@@ -9,7 +9,12 @@ import {
 } from '@builder.io/mitosis';
 import { DEFAULT_LABEL } from '../../shared/constants';
 import { ColorType, MaterialType } from '../../shared/model';
-import { cls, getBooleanAsString } from '../../utils';
+import {
+	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBooleanAsString
+} from '../../utils';
 import { DBBadgeProps, DBBadgeState } from './model';
 
 useMetadata({});
@@ -37,22 +42,22 @@ export default function DBBadge(props: DBBadgeProps) {
 			}
 
 			if (props.semantic === 'informational') {
-				return 'blue';
+				return 'informational';
 			}
 
 			if (props.semantic === 'critical') {
-				return 'red';
+				return 'critical';
 			}
 
 			if (props.semantic === 'warning') {
-				return 'yellow';
+				return 'warning';
 			}
 
 			if (props.semantic === 'successful') {
-				return 'green';
+				return 'successful';
 			}
 
-			return 'grey';
+			return 'neutral';
 		}
 	});
 
@@ -79,14 +84,18 @@ export default function DBBadge(props: DBBadgeProps) {
 
 	return (
 		<span
-			data-material={state._getMaterial()}
-			data-adaptive-color={state._getColor()}
+			data-material={getAutoValue(state._getMaterial())}
+			data-adaptive-color={getAutoValue(state._getColor())}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={props.emphasis}
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
 			class={cls('db-badge', props.className)}
 			data-semantic={props.semantic}
 			data-size={props.size}
-			data-emphasis={props.emphasis}
 			data-placement={props.placement}
 			data-wrap={getBooleanAsString(props.wrap, 'wrap')}
 			data-label={

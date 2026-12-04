@@ -1,5 +1,5 @@
 import { useDefaultProps, useMetadata, useRef } from '@builder.io/mitosis';
-import { cls } from '../../utils';
+import { cls, getAutoBooleanAsString, getAutoValue } from '../../utils';
 import { DBCustomSelectListProps } from './model';
 
 useMetadata({});
@@ -16,8 +16,13 @@ export default function DBCustomSelectList(props: DBCustomSelectListProps) {
 			aria-label={props.label}
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
-			data-material={props.material}
-			data-adaptive-color={props.color}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			className={cls('db-custom-select-list', props.className)}>
 			<ul>{props.children}</ul>
 		</div>

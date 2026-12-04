@@ -6,7 +6,12 @@ import {
 	useStore
 } from '@builder.io/mitosis';
 import { ColorType } from '../../shared/model';
-import { cls, getBooleanAsString } from '../../utils';
+import {
+	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBooleanAsString
+} from '../../utils';
 import { DBInfotextProps, DBInfotextState } from './model';
 
 useMetadata({});
@@ -23,29 +28,38 @@ export default function DBInfotext(props: DBInfotextProps) {
 			}
 
 			if (props.semantic === 'informational') {
-				return 'blue';
+				return 'informational';
 			}
 
 			if (props.semantic === 'critical') {
-				return 'red';
+				return 'critical';
 			}
 
 			if (props.semantic === 'warning') {
-				return 'yellow';
+				return 'warning';
 			}
 
 			if (props.semantic === 'successful') {
-				return 'green';
+				return 'successful';
 			}
 
-			return 'grey';
+			return 'neutral';
+		},
+		_getVibrantContent: () => {
+			// An infotext is tinted by default.
+			return getAutoBooleanAsString(
+				props.vibrantContent ?? true,
+				'vibrantContent'
+			);
 		}
 	});
 	// jscpd:ignore-end
 
 	return (
 		<span
-			data-adaptive-color={state._getColor()}
+			data-adaptive-color={getAutoValue(state._getColor())}
+			data-vibrant-content={state._getVibrantContent()}
+			data-emphasis={getAutoValue(props.emphasis)}
 			ref={_ref}
 			id={props.id ?? props.propOverrides?.id}
 			class={cls('db-infotext', props.className)}

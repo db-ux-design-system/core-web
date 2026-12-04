@@ -42,6 +42,7 @@ export type DBCustomButtonProps = DBCustomButtonDefaultProps &
 export type DBCustomButtonDefaultState = {
 	_material?: MaterialType | undefined;
 	_color?: ColorType | undefined;
+	_hasInput?: boolean;
 };
 
 export type DBCustomButtonState = DBCustomButtonDefaultState &

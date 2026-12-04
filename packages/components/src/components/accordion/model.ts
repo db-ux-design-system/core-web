@@ -1,4 +1,5 @@
 import {
+	AltStateMaterialProps,
 	CollapsibleBehaviorProps,
 	GlobalProps,
 	InitializedState,
@@ -42,6 +43,7 @@ export type DBAccordionDefaultProps = {
 export type DBAccordionProps = DBAccordionDefaultProps &
 	GlobalProps &
 	MaterialProps &
+	AltStateMaterialProps &
 	CollapsibleBehaviorProps;
 
 export type DBAccordionDefaultState = {

@@ -4,14 +4,14 @@ import { StorybookLinkArgTypes } from './_link.arg.types';
 
 useMetadata({
 	storybookTitle: 'Variant',
-	storybookNames: ['(Default) Adaptive', 'Brand'],
+	storybookNames: ['(Default) Auto', 'Brand'],
 	storybookArgTypes: StorybookLinkArgTypes
 });
 
 export default function LinkVariant() {
 	return (
 		<Fragment>
-			<DBLink href="#" text="(Default) Adaptive" />
+			<DBLink href="#" text="(Default) Auto" />
 			<DBLink href="#" variant="brand" text="Brand" />
 		</Fragment>
 	);

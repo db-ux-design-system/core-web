@@ -1,4 +1,5 @@
 import {
+	AltStateMaterialProps,
 	GlobalProps,
 	GlobalState,
 	IconLeadingProps,
@@ -38,6 +39,7 @@ export type DBBreadcrumbItemDefaultProps = {
 export type DBBreadcrumbItemProps = DBBreadcrumbItemDefaultProps &
 	GlobalProps &
 	MaterialProps &
+	AltStateMaterialProps &
 	IconLeadingProps &
 	ShowIconLeadingProps;
 

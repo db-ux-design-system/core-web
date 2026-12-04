@@ -1,4 +1,5 @@
 import {
+	AltStateMaterialProps,
 	ClickEvent,
 	ClickEventProps,
 	ClickEventState,
@@ -11,7 +12,8 @@ import {
 	NavigationBackButtonProps,
 	NavigationBehaviorState,
 	NavigationItemGroupVariantType,
-	ShowIconProps
+	ShowIconProps,
+	ShowIndicatorProps
 } from '../../shared/model';
 import { NavigationItemSafeTriangle } from '../../utils/navigation';
 import { DBControlPanelNavigationItemDefaultProps } from '../control-panel-navigation-item/model';
@@ -34,6 +36,8 @@ export type DBControlPanelNavigationItemGroupProps =
 		ClickEventProps<HTMLButtonElement> &
 		GlobalProps &
 		MaterialProps &
+		AltStateMaterialProps &
+		ShowIndicatorProps &
 		IconProps &
 		ShowIconProps &
 		DBControlPanelNavigationItemDefaultProps &

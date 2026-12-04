@@ -37,7 +37,7 @@ export type DBBadgeDefaultProps = {
 
 export type DBBadgeProps = DBBadgeDefaultProps &
 	GlobalProps &
-	MaterialProps &
+	Omit<MaterialProps, 'emphasis'> &
 	SemanticProps &
 	SizeProps &
 	EmphasisProps &

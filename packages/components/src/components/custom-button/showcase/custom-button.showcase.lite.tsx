@@ -1,6 +1,7 @@
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
+import CustomButtonAdaptiveEmphasis from '../examples/adaptive-emphasis.example.lite';
 import CustomButtonAdaptiveMatrix from '../examples/adaptive-matrix.example.lite';
 import CustomButtonCheckbox from '../examples/checkbox.example.lite';
 import CustomButtonDensity from '../examples/density.example.lite';
@@ -69,6 +70,16 @@ export default function CustomButtonShowcase() {
 			<LinkWrapperShowcase exampleName="Adaptive Matrix">
 				<CardWrapperShowcase>
 					<CustomButtonAdaptiveMatrix />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Matrix Vibrant Content">
+				<CardWrapperShowcase>
+					<CustomButtonAdaptiveMatrix vibrantContent={true} />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Emphasis">
+				<CardWrapperShowcase>
+					<CustomButtonAdaptiveEmphasis />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

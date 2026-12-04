@@ -4,6 +4,7 @@ import type {
 	GlobalState,
 	MarginProps,
 	MaterialProps,
+	VibrantContentState,
 	WidthProps
 } from '../../shared/model';
 
@@ -27,11 +28,11 @@ export type DBDividerDefaultProps = {
 
 export type DBDividerProps = DBDividerDefaultProps &
 	GlobalProps &
-	MaterialProps &
+	Omit<MaterialProps, 'emphasis'> &
 	EmphasisProps &
 	MarginProps &
 	WidthProps;
 
-export type DBDividerDefaultState = {};
+export type DBDividerDefaultState = VibrantContentState & {};
 
 export type DBDividerState = DBDividerDefaultState & GlobalState;

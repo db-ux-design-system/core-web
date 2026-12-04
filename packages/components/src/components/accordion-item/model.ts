@@ -1,4 +1,5 @@
 import type {
+	AltStateMaterialProps,
 	EndSlotProps,
 	GlobalProps,
 	InitializedState,
@@ -41,6 +42,7 @@ export type DBAccordionItemDefaultProps = {
 export type DBAccordionItemProps = DBAccordionItemDefaultProps &
 	GlobalProps &
 	MaterialProps &
+	AltStateMaterialProps &
 	ToggleEventProps &
 	NameProps;
 

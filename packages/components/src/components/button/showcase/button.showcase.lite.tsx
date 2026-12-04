@@ -1,6 +1,8 @@
 import CardWrapperShowcase from '../../../shared/showcase/card-wrapper.showcase.lite';
 import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper.showcase.lite';
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
+import ButtonAdaptiveEmphasis from '../examples/adaptive-emphasis.example.lite';
+import ButtonAdaptiveHoverColor from '../examples/adaptive-hover-color.example.lite';
 import ButtonAdaptiveMatrix from '../examples/adaptive-matrix.example.lite';
 import ButtonDensity from '../examples/density.example.lite';
 import ButtonDisabled from '../examples/disabled.example.lite';
@@ -75,6 +77,21 @@ export default function ButtonShowcase() {
 			<LinkWrapperShowcase exampleName="Adaptive Matrix">
 				<CardWrapperShowcase>
 					<ButtonAdaptiveMatrix />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Matrix Vibrant Content">
+				<CardWrapperShowcase>
+					<ButtonAdaptiveMatrix vibrantContent={true} />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Hover Color">
+				<CardWrapperShowcase>
+					<ButtonAdaptiveHoverColor />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Adaptive Emphasis">
+				<CardWrapperShowcase>
+					<ButtonAdaptiveEmphasis />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

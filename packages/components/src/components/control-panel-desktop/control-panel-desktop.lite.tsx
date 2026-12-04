@@ -9,7 +9,14 @@ import {
 	useTarget
 } from '@builder.io/mitosis';
 import { DEFAULT_COLLAPSE, DEFAULT_EXPAND } from '../../shared/constants';
-import { cls, getBoolean, getBooleanAsString, uuid } from '../../utils';
+import {
+	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBoolean,
+	getBooleanAsString,
+	uuid
+} from '../../utils';
 import DBTooltip from '../tooltip/tooltip.lite';
 import {
 	DBControlPanelDesktopProps,
@@ -95,8 +102,13 @@ export default function DBControlPanelDesktop(
 			ref={_ref}
 			class={cls('db-control-panel-desktop', props.className)}
 			id={state._id}
-			data-material={props.material}
-			data-adaptive-color={props.color}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			data-width={props.width}
 			data-orientation={props.orientation}
 			data-open={getBooleanAsString(state._open)}>

@@ -52,7 +52,7 @@ export type DBHeadingBaseDefaultProps = {
 	visualSize?: HeadingVisualSizeType;
 	/** Sets the headline font weight. Defaults to `black`. */
 	fontWeight?: HeadingFontWeightType;
-} & Pick<MaterialProps, 'color'>;
+} & Pick<MaterialProps, 'color' | 'vibrantContent' | 'emphasis'>;
 /** @public */
 export type DBHeadingBaseProps = DBHeadingBaseDefaultProps & GlobalProps;
 

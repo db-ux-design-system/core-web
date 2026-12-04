@@ -1,5 +1,6 @@
 import type {
 	ActiveProps,
+	AltStateMaterialProps,
 	DisabledProps,
 	EndSlotProps,
 	GlobalProps,
@@ -8,6 +9,7 @@ import type {
 	InitializedState,
 	MaterialProps,
 	ShowIconProps,
+	ShowIndicatorProps,
 	TextProps
 } from '../../shared/model';
 
@@ -25,6 +27,8 @@ export type DBControlPanelNavigationItemProps =
 	DBControlPanelNavigationItemDefaultProps &
 		GlobalProps &
 		MaterialProps &
+		AltStateMaterialProps &
+		ShowIndicatorProps &
 		IconProps &
 		ShowIconProps &
 		DisabledProps;

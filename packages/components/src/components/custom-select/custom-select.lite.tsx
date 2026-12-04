@@ -37,6 +37,8 @@ import {
 import {
 	cls,
 	delay,
+	getAutoBooleanAsString,
+	getAutoValue,
 	getBoolean,
 	getBooleanAsString,
 	getHideProp,
@@ -111,6 +113,23 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 		_validity: 'no-validation',
 		_userInteraction: false,
 		abortController: undefined,
+		_getVibrantContent: () => {
+			if (props.vibrantContent !== undefined) {
+				return getAutoBooleanAsString(
+					props.vibrantContent,
+					'vibrantContent'
+				);
+			}
+			/* A validation state tints the field: label, border and message. */
+			const validationState = getValidationState({
+				validation: props.validation,
+				validMessage: props.validMessage,
+				element: selectRef
+			});
+			return validationState === 'valid' || validationState === 'invalid'
+				? 'true'
+				: undefined;
+		},
 		_getColor: (): ColorType | undefined => {
 			const validationState = getValidationState({
 				validation: props.validation,
@@ -119,11 +138,11 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 			});
 
 			if (validationState === 'valid') {
-				return 'green';
+				return 'successful';
 			}
 
 			if (validationState === 'invalid') {
-				return 'red';
+				return 'critical';
 			}
 
 			if (props.color) {
@@ -133,7 +152,7 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 			return undefined;
 		},
 		_getLabelColor: (): ColorType | undefined => {
-			return props.variant === 'floating' ? state._getColor() : 'grey';
+			return props.variant === 'floating' ? state._getColor() : 'neutral';
 		},
 		_getLabelMaterial: (): MaterialType | undefined => {
 			return props.variant === 'floating' ? undefined : 'filled-1';
@@ -1133,8 +1152,13 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 		<div
 			id={state._id}
 			ref={_ref}
-			data-material={props.material}
-			data-adaptive-color={state._getColor()}
+			data-material={getAutoValue(props.material ?? 'outlined')}
+			data-adaptive-color={getAutoValue(state._getColor())}
+			data-vibrant-content={state._getVibrantContent()}
+			data-emphasis={getAutoValue(props.emphasis)}
+			data-disabled={
+				getBoolean(props.disabled, 'disabled') ? 'true' : undefined
+			}
 			class={cls('db-custom-select', props.className)}
 			aria-invalid={state._validity === 'invalid'}
 			data-custom-validity={state._validity}
@@ -1154,8 +1178,10 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 			data-icon={props.icon}
 			data-show-icon={getBooleanAsString(props.showIcon, 'showIcon')}>
 			<label
-				data-adaptive-color={state._getLabelColor()}
-				data-material={state._getLabelMaterial()}
+				data-material={getAutoValue(state._getLabelMaterial())}
+				data-adaptive-color={getAutoValue(state._getLabelColor())}
+				data-vibrant-content={state._getVibrantContent()}
+				data-emphasis={getAutoValue(props.emphasis)}
 				id={state._labelId}>
 				{props.label ?? DEFAULT_LABEL}
 				{/* The form-submitted value. Hidden, but advertises

@@ -10,7 +10,14 @@ import {
 	useTarget
 } from '@builder.io/mitosis';
 import { ClickEvent } from '../../shared/model';
-import { cls, getBoolean, getBooleanAsString } from '../../utils';
+import {
+	cls,
+	getAltStateMaterial,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBoolean,
+	getBooleanAsString
+} from '../../utils';
 import { DBAccordionItemProps, DBAccordionItemState } from './model';
 
 useMetadata({
@@ -98,8 +105,28 @@ export default function DBAccordionItem(props: DBAccordionItemProps) {
 	return (
 		<li
 			id={props.id ?? props.propOverrides?.id}
-			data-material={props.material}
-			data-adaptive-color={props.color}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
+			data-alt-state-material={getAltStateMaterial(
+				props.altStateMaterial,
+				props.material,
+				props.altStateColor,
+				props.altStateVibrantContent
+			)}
+			data-alt-state-adaptive-color={getAutoValue(props.altStateColor)}
+			data-alt-state-vibrant-content={getAutoBooleanAsString(
+				props.altStateVibrantContent,
+				'altStateVibrantContent'
+			)}
+			data-alt-state-emphasis={getAutoValue(props.altStateEmphasis)}
+			data-disabled={
+				getBoolean(props.disabled, 'disabled') ? 'true' : undefined
+			}
 			class={cls('db-accordion-item', props.className)}>
 			<details
 				aria-disabled={getBooleanAsString(props.disabled, 'disabled')}

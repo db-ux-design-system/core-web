@@ -1,8 +1,9 @@
 import { For, useMetadata } from '@builder.io/mitosis';
+import type { AdaptiveMatrixProps } from '../../../shared/examples';
 import {
-	ColorList,
-	type ColorType,
 	MaterialList,
+	SemanticColorList,
+	type ColorType,
 	type MaterialType
 } from '../../../shared/model';
 import DBInput from '../input.lite';
@@ -17,18 +18,19 @@ useMetadata({
 });
 
 /*
- * Full matrix of every adaptive color x material combination (rows = material,
- * columns = color). Only visible while adaptive coloring is active (hidden via
+ * Matrix of every semantic color x material combination (rows = material,
+ * columns = color). Only the semantic colors: every theme has to map them,
+ * the base colors may be dropped by a theme. Only visible while adaptive coloring is active (hidden via
  * `.adaptive-matrix` in showcase-styles.css), so it documents the adaptive
  * system without polluting the legacy view/screenshots.
  */
-export default function InputAdaptiveMatrix() {
+export default function InputAdaptiveMatrix(props: AdaptiveMatrixProps) {
 	return (
 		<table class="adaptive-matrix">
 			<thead>
 				<tr>
 					<th scope="col"></th>
-					<For each={ColorList}>
+					<For each={SemanticColorList}>
 						{(color: ColorType) => (
 							<th key={`head-${color}`} scope="col">
 								{color}
@@ -42,12 +44,15 @@ export default function InputAdaptiveMatrix() {
 					{(material: MaterialType) => (
 						<tr key={`row-${material}`}>
 							<th scope="row">{material}</th>
-							<For each={ColorList}>
+							<For each={SemanticColorList}>
 								{(color: ColorType) => (
 									<td>
 										<DBInput
 											color={color}
 											material={material}
+											vibrantContent={
+												props.vibrantContent
+											}
 											label={color}
 											placeholder={color}
 										/>

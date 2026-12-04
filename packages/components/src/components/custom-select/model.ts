@@ -20,6 +20,7 @@ import type {
 	ShowIconProps,
 	ShowLabelProps,
 	ValidationType,
+	VibrantContentState,
 	WidthType
 } from '../../shared/model';
 import type { CustomSelectDropdownWidthType } from '../custom-select-dropdown/model';
@@ -254,7 +255,7 @@ export type DBCustomSelectProps = GlobalProps &
 	ShowIconProps &
 	ShowLabelProps;
 
-export type DBCustomSelectDefaultState = {
+export type DBCustomSelectDefaultState = VibrantContentState & {
 	_validity?: ValidationType;
 	_values?: string[];
 	_options?: CustomSelectOptionType[];

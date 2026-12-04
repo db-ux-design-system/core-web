@@ -16,10 +16,16 @@ import {
 	DEFAULT_VALID_MESSAGE,
 	DEFAULT_VALID_MESSAGE_ID_SUFFIX
 } from '../../shared/constants';
-import { ChangeEvent, InteractionEvent } from '../../shared/model';
+import {
+	ChangeEvent,
+	InteractionEvent,
+	MaterialType
+} from '../../shared/model';
 import {
 	cls,
 	delay,
+	getAutoBooleanAsString,
+	getAutoValue,
 	getBoolean,
 	getHideProp,
 	hasVoiceOver,
@@ -65,6 +71,67 @@ export default function DBCheckbox(props: DBCheckboxProps) {
 		_descByIds: undefined,
 		_voiceOverFallback: '',
 		abortController: undefined,
+		/*
+		 * The label is always `outlined` (there is no floating variant); the
+		 * input carries `material` and the alt state.
+		 */
+		_getLabelMaterial: (): MaterialType | undefined => {
+			return 'outlined';
+		},
+		/*
+		 * A validation state tints the label and the unchecked box (the
+		 * regular border of a color is its max-contrast color, the tinted one
+		 * is red / green). The checked box uses the vibrant alt state.
+		 */
+		_getVibrantContent: () => {
+			if (props.vibrantContent !== undefined) {
+				return getAutoBooleanAsString(
+					props.vibrantContent,
+					'vibrantContent'
+				);
+			}
+
+			const validationState = getValidationState({
+				validation: props.validation,
+				validMessage: props.validMessage,
+				element: _ref
+			});
+			return validationState === 'valid' || validationState === 'invalid'
+				? 'true'
+				: undefined;
+		},
+		_getAltStateVibrantContent: () => {
+			if (props.altStateVibrantContent !== undefined) {
+				return getAutoBooleanAsString(
+					props.altStateVibrantContent,
+					'altStateVibrantContent'
+				);
+			}
+
+			/* The checked box on the vibrant material is never tinted. */
+			const validationState = getValidationState({
+				validation: props.validation,
+				validMessage: props.validMessage,
+				element: _ref
+			});
+			return validationState === 'valid' || validationState === 'invalid'
+				? 'false'
+				: undefined;
+		},
+		_getAltStateMaterial: () => {
+			/* A validation state shows the checked box in the vibrant material. */
+			const validationState = getValidationState({
+				validation: props.validation,
+				validMessage: props.validMessage,
+				element: _ref
+			});
+
+			if (validationState === 'valid' || validationState === 'invalid') {
+				return 'vibrant';
+			}
+
+			return props.altStateMaterial ?? 'inverted';
+		},
 		_getColor: () => {
 			const validationState = getValidationState({
 				validation: props.validation,
@@ -73,11 +140,11 @@ export default function DBCheckbox(props: DBCheckboxProps) {
 			});
 
 			if (validationState === 'valid') {
-				return 'green';
+				return 'successful';
 			}
 
 			if (validationState === 'invalid') {
-				return 'red';
+				return 'critical';
 			}
 
 			if (props.color) {
@@ -94,11 +161,11 @@ export default function DBCheckbox(props: DBCheckboxProps) {
 			});
 
 			if (validationState === 'valid') {
-				return 'green';
+				return 'successful';
 			}
 
 			if (validationState === 'invalid') {
-				return 'red';
+				return 'critical';
 			}
 
 			if (props.altStateColor) {
@@ -272,16 +339,34 @@ export default function DBCheckbox(props: DBCheckboxProps) {
 
 	return (
 		<div
-			data-alt-state-material={props.altStateMaterial ?? 'inverted'}
-			data-alt-state-adaptive-color={state._getAltStateColor()}
-			data-material={props.material ?? 'filled-1'}
-			data-adaptive-color={state._getColor()}
+			data-disabled={
+				getBoolean(props.disabled, 'disabled') ? 'true' : undefined
+			}
 			class={cls('db-checkbox', props.className)}
 			data-size={props.size}
 			data-hide-asterisk={getHideProp(props.showRequiredAsterisk)}
 			data-hide-label={getHideProp(props.showLabel)}>
-			<label htmlFor={state._id}>
+			<label
+				data-material={getAutoValue(state._getLabelMaterial())}
+				data-adaptive-color={getAutoValue(state._getColor())}
+				data-vibrant-content={state._getVibrantContent()}
+				data-emphasis={getAutoValue(props.emphasis)}
+				htmlFor={state._id}>
 				<input
+					data-material={getAutoValue(props.material ?? 'outlined')}
+					data-adaptive-color={getAutoValue(state._getColor())}
+					data-vibrant-content={state._getVibrantContent()}
+					data-emphasis={getAutoValue(props.emphasis)}
+					data-alt-state-material={getAutoValue(
+						state._getAltStateMaterial()
+					)}
+					data-alt-state-adaptive-color={getAutoValue(
+						state._getAltStateColor()
+					)}
+					data-alt-state-vibrant-content={state._getAltStateVibrantContent()}
+					data-alt-state-emphasis={getAutoValue(
+						props.altStateEmphasis
+					)}
 					aria-invalid={props.validation === 'invalid'}
 					data-custom-validity={props.validation}
 					ref={_ref}

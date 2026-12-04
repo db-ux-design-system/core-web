@@ -18,7 +18,7 @@ const linkProps: Record<string, FigmaProp> = {
 	variant: {
 		type: 'enum',
 		key: 'Variant',
-		value: { Adaptive: 'adaptive', Brand: 'brand' }
+		value: { Adaptive: 'auto', Brand: 'brand' }
 	},
 	size: {
 		type: 'enum',

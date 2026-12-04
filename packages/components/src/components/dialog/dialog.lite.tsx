@@ -9,7 +9,13 @@ import {
 	useStore
 } from '@builder.io/mitosis';
 import { ClickEvent, GeneralEvent } from '../../shared/model';
-import { cls, getBoolean, uuid } from '../../utils';
+import {
+	cls,
+	getAutoBooleanAsString,
+	getAutoValue,
+	getBoolean,
+	uuid
+} from '../../utils';
 import { connectCloseButton, syncDialogOpenState } from '../../utils/dialog';
 // BEGIN: dialog ponyfill
 import {
@@ -133,8 +139,13 @@ export default function DBDialog(props: DBDialogProps) {
 			id={props.id ?? props.propOverrides?.id ?? state._id}
 			ref={_ref}
 			class={cls('db-dialog', props.className)}
-			data-material={props.material}
-			data-adaptive-color={props.color}
+			data-material={getAutoValue(props.material)}
+			data-adaptive-color={getAutoValue(props.color)}
+			data-vibrant-content={getAutoBooleanAsString(
+				props.vibrantContent,
+				'vibrantContent'
+			)}
+			data-emphasis={getAutoValue(props.emphasis)}
 			onCancel={(event: Event) => state.handleCancel(event)}
 			onClose={(event) => state.handleClose(event)}
 			// BEGIN: dialog ponyfill
