@@ -33,7 +33,7 @@
   },
   "devDependencies": {
     "@db-ux/core-postcss-plugin": "workspace:*",
-    "@vitejs/plugin-vue": "6.0.11",
+    "@vitejs/plugin-vue": "6.1.1",
     "cross-env": "10.1.0",
     "http-server": "14.1.1",
     "typescript": "5.9.3",
