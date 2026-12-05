@@ -26,4 +26,30 @@ test.describe('DBTag', () => {
 			await expect(content.getByTestId('tag-removed')).toBeVisible();
 		}
 	});
+
+	runInteractionTest({
+		title: 'should apply propOverrides to the remove button and its tooltip',
+		path,
+		example: 'Interaction',
+		async run({ content }) {
+			const tag = content.getByTestId('overridden-tag');
+			const button = tag.locator('.db-tab-remove-button');
+			const tooltip = tag.locator('.db-tooltip');
+
+			await expect(button).toHaveAttribute(
+				'id',
+				'overridden-remove-button'
+			);
+			await expect(tooltip).toHaveAttribute(
+				'id',
+				'overridden-remove-tooltip'
+			);
+			await expect(tooltip).toHaveAttribute('data-emphasis', 'strong');
+			await expect(tooltip).toHaveAttribute('data-placement', 'bottom');
+			await expect(button).toHaveAttribute(
+				'aria-labelledby',
+				'overridden-remove-tooltip'
+			);
+		}
+	});
 });
