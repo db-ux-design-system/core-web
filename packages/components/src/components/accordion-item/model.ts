@@ -21,14 +21,24 @@ export type DBAccordionItemDefaultProps = {
 	open?: boolean | string;
 	/**
 	 * The disabled attribute can be set to keep a user from clicking on the element.
+	 * @deprecated Don't render content that is not available, or explain inside the item why it isn't. `<summary>` has no native disabled state: keyboard, find-in-page and `behavior="single"` still toggle the item. Will be removed in the next major version.
 	 */
 	disabled?: boolean | string;
 	/**
+	 * Content of the summary as slot, use `DBAccordionItemHeader`.
+	 * Phrasing content only: no headings and no interactive elements
+	 * (buttons, links, inputs), because the summary is exposed as a button.
+	 * Don't combine it with the deprecated `headline` or `headlinePlain`.
+	 */
+	header?: any;
+	/**
 	 * Title of the accordion-item as slot
+	 * @deprecated Use `header` with `DBAccordionItemHeader` instead. Will be removed in the next major version.
 	 */
 	headline?: any;
 	/**
 	 * Title of the accordion-item as plain text
+	 * @deprecated Use `header` with `DBAccordionItemHeader` (e.g. its `text` property) instead. Will be removed in the next major version.
 	 */
 	headlinePlain?: string;
 } & TextProps;

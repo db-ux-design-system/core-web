@@ -4,38 +4,39 @@ For general installation and configuration look at the [v-core-components](https
 
 ### Use component
 
-#### With Slots
+#### With header
+
+Use the `header` slot with `DBAccordionItemHeader`. It only allows phrasing content: no headings and no interactive elements.
 
 ```vue App.vue
 <!-- App.vue -->
 <script>
-import { DBAccordion, DBAccordionItem } from "@db-ux/v-core-components";
+import {
+	DBAccordion,
+	DBAccordionItem,
+	DBAccordionItemHeader
+} from "@db-ux/v-core-components";
 </script>
 
 <template>
 	<DBAccordion>
 		<DBAccordionItem>
-			<template v-slot:headline>Title</template>
+			<template v-slot:header>
+				<DBAccordionItemHeader>Title</DBAccordionItemHeader>
+			</template>
 			Content
 		</DBAccordionItem>
 	</DBAccordion>
 </template>
 ```
 
-#### With attributes
+#### Deprecated: `headline` and `headlinePlain`
 
-```vue App.vue
-<!-- App.vue -->
-<script>
-import { DBAccordion, DBAccordionItem } from "@db-ux/v-core-components";
-</script>
+The `headline` slot and `headlinePlain` still work, but are deprecated and will be removed in the next major version. Replace them with the `header` slot.
 
-<template>
-	<DBAccordion>
-		<DBAccordionItem headline="Title" content="Content"></DBAccordionItem>
-	</DBAccordion>
-</template>
-```
+#### Deprecated: `disabled`
+
+`disabled` still works, but is deprecated and will be removed in the next major version. `<summary>` has no native disabled state, so keyboard, find in page and `behavior="single"` still toggle the item. Don't render content that is not available, or explain inside the item why it isn't.
 
 #### Controlled
 
@@ -45,7 +46,11 @@ If you pass `open`, the item is controlled and has to follow `onToggle`. The bro
 <!-- App.vue -->
 <script setup>
 import { ref } from "vue";
-import { DBAccordion, DBAccordionItem } from "@db-ux/v-core-components";
+import {
+	DBAccordion,
+	DBAccordionItem,
+	DBAccordionItemHeader
+} from "@db-ux/v-core-components";
 
 const open = ref(false);
 const toggle = (value) => {
@@ -55,7 +60,10 @@ const toggle = (value) => {
 
 <template>
 	<DBAccordion>
-		<DBAccordionItem headlinePlain="Title" :open="open" :onToggle="toggle">
+		<DBAccordionItem :open="open" :onToggle="toggle">
+			<template v-slot:header>
+				<DBAccordionItemHeader text="Title" />
+			</template>
 			Content
 		</DBAccordionItem>
 	</DBAccordion>

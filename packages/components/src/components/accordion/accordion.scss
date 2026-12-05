@@ -16,9 +16,18 @@ The styling for the spacings between the items is defined in the accordion, wher
 The spacings are not part of the styling of the accordion items themselves.
  */
 .db-accordion {
+	// Read by summary::after in accordion-item.scss (chevronPosition).
+	// Set on every accordion, so nested accordions don't inherit the
+	// position of an outer one.
+	--db-accordion-chevron-order: 0;
+
 	padding: 0;
 	margin: 0;
 	list-style-type: "";
+
+	&[data-chevron-position="start"] {
+		--db-accordion-chevron-order: -1;
+	}
 
 	&[data-variant="divider"],
 	&:not([data-variant]) {

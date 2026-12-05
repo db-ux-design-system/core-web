@@ -107,6 +107,7 @@ export default function DBAccordionItem(props: DBAccordionItemProps) {
 				/* @ts-expect-error details has an event named onToggle */
 				onToggle={(event) => state.handleDetailsToggle(event)}>
 				<summary onClick={(event) => state.handleToggle(event)}>
+					<Slot name="header" />
 					<Show when={props.headlinePlain}>
 						{props.headlinePlain}
 					</Show>

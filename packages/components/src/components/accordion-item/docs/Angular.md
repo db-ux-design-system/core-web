@@ -6,41 +6,43 @@ For general installation and configuration look at the [ngx-core-components](htt
 
 ```ts app.component.ts
 // app.component.ts
-import { DBAccordion, DBAccordionItem } from '@db-ux/ngx-core-components';
+import {
+	DBAccordion,
+	DBAccordionItem,
+	DBAccordionItemHeader
+} from '@db-ux/ngx-core-components';
 
 @Component({
   // ...
   standalone: true,
-  imports: [..., DBAccordion, DBAccordionItem],
+  imports: [..., DBAccordion, DBAccordionItem, DBAccordionItemHeader],
   // ...
 })
 ```
 
 ### Use component
 
-#### With Content Projection
+#### With header
+
+Use the `header` slot with `db-accordion-item-header`. It only allows phrasing content: no headings and no interactive elements.
 
 ```html app.component.html
 <!-- app.component.html -->
 <db-accordion>
 	<db-accordion-item>
-		<ng-container *headline>Title</ng-container>
+		<db-accordion-item-header header>Title</db-accordion-item-header>
 		Content
 	</db-accordion-item>
 </db-accordion>
 ```
 
-#### With attributes
+#### Deprecated: `headline` and `headlinePlain`
 
-```html app.component.html
-<!-- app.component.html -->
-<db-accordion>
-	<db-accordion-item
-		headlinePlain="Title"
-		content="Content"
-	></db-accordion-item>
-</db-accordion>
-```
+`*headline` and `headlinePlain` still work, but are deprecated and will be removed in the next major version. Replace them with the `header` slot.
+
+#### Deprecated: `disabled`
+
+`disabled` still works, but is deprecated and will be removed in the next major version. `<summary>` has no native disabled state, so keyboard, find in page and `behavior="single"` still toggle the item. Don't render content that is not available, or explain inside the item why it isn't.
 
 #### Controlled
 
@@ -49,11 +51,11 @@ If you pass `open`, the item is controlled and has to follow `(toggle)`. The bro
 ```html app.component.html
 <!-- app.component.html -->
 <db-accordion>
-	<db-accordion-item
-		headlinePlain="Title"
-		[open]="open"
-		(toggle)="open = $event"
-	>
+	<db-accordion-item [open]="open" (toggle)="open = $event">
+		<db-accordion-item-header
+			header
+			text="Title"
+		></db-accordion-item-header>
 		Content
 	</db-accordion-item>
 </db-accordion>

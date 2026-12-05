@@ -17,3 +17,10 @@
     - group: (Default) False
   - listitem:
     - group: True True
+  - link "Header"
+  - listitem:
+    - group: Text
+  - listitem:
+    - group: With icons
+  - listitem:
+    - group: With end slot New
