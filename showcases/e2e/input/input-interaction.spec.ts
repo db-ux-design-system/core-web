@@ -172,3 +172,31 @@ test.describe('DBInput', () => {
 		}
 	});
 });
+
+test.describe('DBInput invalid message', () => {
+	runInteractionTest({
+		title: 'should follow the native validationMessage when required changes at runtime',
+		path,
+		example,
+		async run({ content }) {
+			// No id on the DBInput: Angular also puts it on the db-input host, which breaks the label association
+			const container = content.getByTestId('input-required-runtime');
+			const input = container.locator('input');
+			const message = container
+				.locator('.db-infotext[data-semantic="critical"]')
+				.first();
+
+			// Natively valid: only the fallback is available
+			await expect(message).toHaveText('TODO: Add an invalidMessage');
+
+			await content.getByTestId('input-required-toggle').click();
+			await expect(input).toHaveAttribute('required');
+
+			const nativeMessage = await input.evaluate(
+				(element: HTMLInputElement) => element.validationMessage
+			);
+			expect(nativeMessage).not.toBe('');
+			await expect(message).toHaveText(nativeMessage);
+		}
+	});
+});

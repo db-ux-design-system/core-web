@@ -65,6 +65,27 @@ export default function DBTextarea(props: DBTextareaProps) {
 		hasValidState: () => {
 			return !!(props.validMessage ?? props.validation === 'valid');
 		},
+		_refreshInvalidMessage: () => {
+			if (typeof window === 'undefined') {
+				/* Server rendering: no DOM and no animation frames, so only the explicit or default message can be set. */
+				state._invalidMessage =
+					props.invalidMessage || DEFAULT_INVALID_MESSAGE;
+				return;
+			}
+			requestAnimationFrame(() => {
+				requestAnimationFrame(() => {
+					state._applyInvalidMessage();
+				});
+			});
+		},
+		_applyInvalidMessage: () => {
+			if (_ref) {
+				state._invalidMessage =
+					props.invalidMessage ||
+					_ref.validationMessage ||
+					DEFAULT_INVALID_MESSAGE;
+			}
+		},
 		handleValidation: () => {
 			/* For a11y reasons we need to map the correct message with the textarea */
 			if (!_ref?.validity.valid || props.validation === 'invalid') {
@@ -197,12 +218,22 @@ export default function DBTextarea(props: DBTextareaProps) {
 		}
 	}, [props.id, props.propOverrides?.id]);
 
+	// Every prop that changes the native validationMessage (see _refreshInvalidMessage).
 	onUpdate(() => {
-		state._invalidMessage =
-			props.invalidMessage ||
-			_ref?.validationMessage ||
-			DEFAULT_INVALID_MESSAGE;
-	}, [_ref, props.invalidMessage]);
+		state._refreshInvalidMessage();
+	}, [
+		_ref,
+		props.invalidMessage,
+		props.required,
+		props.disabled,
+		props.readOnly,
+		props.readonly,
+		props.value,
+		props.minLength,
+		props.minlength,
+		props.maxLength,
+		props.maxlength
+	]);
 
 	onUpdate(() => {
 		if (state._id) {
