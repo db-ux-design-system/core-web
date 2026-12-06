@@ -16,6 +16,7 @@
 	&:has(select:is(:not([multiple]), [multiple][size="1"])) {
 		@extend %select-icon;
 	}
+
 	@extend %select-placeholder;
 	@include form-components.set-default-form-component(select);
 
