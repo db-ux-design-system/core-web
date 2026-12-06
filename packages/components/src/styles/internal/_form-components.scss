@@ -513,10 +513,17 @@ $input-valid-types:
 		inset-inline-end: variables.$db-spacing-fixed-sm;
 	}
 
-	@if $selector == input or $selector == select or $selector == summary {
+	@if $selector == input or $selector == summary {
 		#{$selector} {
 			block-size: variables.$db-sizing-md;
 			text-overflow: ellipsis;
+		}
+	}
+
+	@if $selector == select {
+		// Height should only get set for either non-multiple or multiple that are defined as a size of 1
+		select:is(:not([multiple]), [multiple][size="1"]) {
+			block-size: variables.$db-sizing-md;
 		}
 	}
 }
