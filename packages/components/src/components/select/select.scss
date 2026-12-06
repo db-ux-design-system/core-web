@@ -13,7 +13,9 @@
 	--db-form-component-min-inline-size: #{variables.$db-sizing-xl};
 
 	// shared from form-components
-	@extend %select-icon;
+	&:has(select:is(:not([multiple]), [multiple][size="1"])) {
+		@extend %select-icon;
+	}
 	@extend %select-placeholder;
 	@include form-components.set-default-form-component(select);
 
