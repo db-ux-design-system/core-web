@@ -22,6 +22,8 @@ import type {
 export type DBSelectDefaultProps = {
 	/**
 	 * Enables multiple select.
+	 * If no `size` is set, `size="1"` is rendered so that browsers supporting it show a drop-down instead of a list box.
+	 * Browsers without that support show a single-row list box, set `size` explicitly (e.g. `size={4}`) to get a multi-row list box.
 	 */
 	multiple?: boolean;
 

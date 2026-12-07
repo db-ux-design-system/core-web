@@ -13,7 +13,7 @@
 
 ### select
 
-| Before     | Status | After      | Description                                                                                                     |
-| ---------- | :----: | ---------- | --------------------------------------------------------------------------------------------------------------- |
-| `multiple` |   🔁   | `multiple` | Still supported, but the native multi-select is unstyled - prefer `db-custom-select` for a styled multi-select. |
-| `size`     |   ❌   |            | We removed this attribute for now, there are no valid designs for this use case.                                |
+| Before     | Status | After      | Description                                                                                                      |
+| ---------- | :----: | ---------- | ---------------------------------------------------------------------------------------------------------------- |
+| `multiple` |   🔁   | `multiple` | Still supported. Renders `size="1"` by default (drop-down where supported), set `size` for a multi-row list box. |
+| `size`     |   ❌   |            | We removed this attribute for now, there are no valid designs for this use case.                                 |

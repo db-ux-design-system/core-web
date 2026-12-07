@@ -121,4 +121,34 @@ test.describe('DBSelect', () => {
 			expect(valueAfterInput).toBe('test2');
 		}
 	});
+
+	// `multiple` selects fall back to `size="1"` so supporting browsers render
+	// a drop-down, an explicit `size` has to win over that default.
+	runInteractionTest({
+		title: 'should default size to 1 for multiple selects',
+		path,
+		// First select: `multiple` without `size`, second one: `size={3}`.
+		example: 'Multiple',
+		async run({ content }) {
+			const selects = content.locator('select');
+
+			await expect(selects.nth(0)).toHaveAttribute('size', '1');
+			await expect(selects.nth(1)).toHaveAttribute('size', '3');
+		}
+	});
+
+	runInteractionTest({
+		title: 'should not set a size for single selects',
+		path,
+		example: 'Interaction',
+		async run({ page, content }) {
+			await expect(
+				getControlByRole(
+					page,
+					content.getByTestId('select-change'),
+					'combobox'
+				)
+			).not.toHaveAttribute('size');
+		}
+	});
 });
