@@ -46,7 +46,8 @@ const lockfile = ({
 	esbuild = '0.20.0',
 	utils: utilities = '8.0.0',
 	extraSnapshot = '',
-	settings = 'autoInstallPeers: true'
+	settings = 'autoInstallPeers: true',
+	padding = ''
 } = {}) => `lockfileVersion: '9.0'
 
 settings:
@@ -87,7 +88,16 @@ snapshots:
   vite@${vite}:
     dependencies:
       esbuild: ${esbuild}
-${extraSnapshot}`;
+${extraSnapshot}${padding}`;
+
+/**
+Unchanged snapshot entries which push the lockfile above 1 MiB, the default
+`maxBuffer` of `execFileSync` (the real `pnpm-lock.yaml` is larger than that).
+*/
+const largeLockfilePadding = Array.from(
+	{ length: 40_000 },
+	(_, index) => `\n  unchanged-package-${index}@1.0.0: {}\n`
+).join('');
 
 const commit = (message: string) => {
 	git('add', '-A');
@@ -221,6 +231,38 @@ describe('is-lint-only-change', () => {
 			});
 			write('pnpm-lock.yaml', lockfile({ knip: '2.0.0' }));
 			expect(run()).toBe('true');
+		});
+
+		test('a lint tool bump with a lockfile larger than 1 MiB is lint-only', () => {
+			write(
+				'pnpm-lock.yaml',
+				lockfile({ padding: largeLockfilePadding })
+			);
+			commit('large lockfile');
+			baseCommit = git('rev-parse', 'HEAD').toString().trim();
+			writePackageJson({
+				devDependencies: {
+					...basePackageJson.devDependencies,
+					knip: '2.0.0'
+				}
+			});
+			write(
+				'pnpm-lock.yaml',
+				lockfile({ knip: '2.0.0', padding: largeLockfilePadding })
+			);
+			expect(run()).toBe('true');
+		});
+
+		test('a root eslint or stylelint bump is NOT lint-only (peers of workspace packages)', () => {
+			for (const name of ['eslint', 'stylelint']) {
+				writePackageJson({
+					devDependencies: {
+						...basePackageJson.devDependencies,
+						[name]: '99.0.0'
+					}
+				});
+				expect(run()).toBe('false');
+			}
 		});
 
 		test('a lint tool bump without lockfile change is lint-only', () => {

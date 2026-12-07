@@ -77,7 +77,12 @@ const LINT_COVERED_PATTERNS = [
 Tools that are only used for linting/QA of the repository itself. Only
 relevant for the root `package.json`. `prettier` is deliberately missing:
 the Storybook snippet generation calls `prettier.format`, so a bump can
-change build output.
+change build output. `eslint` and `stylelint` are missing as well: they are
+peers of `packages/eslint-plugin` and `packages/stylelint`, whose tests run
+against the installed version, and `eslint` is also declared in the
+Storybook manifests. Past bumps (#8840, #8874, #8924) always touched
+workspace manifests too, so listing them would only suggest coverage which
+doesn't exist.
 */
 const LINT_ONLY_DEPENDENCIES = new Set([
 	'knip',
@@ -90,8 +95,6 @@ const LINT_ONLY_DEPENDENCIES = new Set([
 	'validate-branch-name',
 	'npm-package-json-lint',
 	'xo',
-	'eslint',
-	'stylelint',
 	'@double-great/stylelint-a11y'
 ]);
 const LINT_ONLY_PATTERNS = [
@@ -121,8 +124,17 @@ const LOCKFILE_PACKAGE_BLOCKS = ['packages', 'snapshots'];
 const baseReference = process.argv[2] ?? 'origin/main';
 const headReference = process.argv[3] ?? 'HEAD';
 
+/**
+The default `maxBuffer` of 1 MiB is smaller than the repository's
+`pnpm-lock.yaml`, `git show` of the lockfile would fail with ENOBUFS.
+*/
+const MAX_BUFFER = 64 * 1024 * 1024;
+
 const git = (...gitArguments: string[]): string =>
-	execFileSync('git', gitArguments, { encoding: 'utf8' });
+	execFileSync('git', gitArguments, {
+		encoding: 'utf8',
+		maxBuffer: MAX_BUFFER
+	});
 
 /**
 Reads a file from the head commit, never from the working tree.

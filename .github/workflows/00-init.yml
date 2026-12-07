@@ -82,22 +82,29 @@ jobs:
       # tamper with the environment or the working tree. Therefore
       # - the classifier is read from the base commit, never from the PR checkout,
       #   otherwise a PR could change the script to skip its own builds and tests,
-      # - it only compares git objects (base SHA vs. the merge commit), not files,
+      # - it only compares git objects (base vs. the merge commit), not files,
       # - it runs without NODE_OPTIONS.
+      # The base is the first parent of the merge commit, the exact commit GitHub
+      # merged the PR into. `pull_request.base.sha` of the event payload isn't
+      # guaranteed to be that commit, the diff could contain unrelated changes.
       # If the script doesn't exist on the base yet, the full pipeline runs.
       - name: 🧹 Check if the PR only needs lint
         id: lint-only-check
         shell: bash
         env:
           EVENT_NAME: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.sha }}
         run: |
           RESULT=false
           if [[ "$EVENT_NAME" == "pull_request" ]]; then
             SCRIPT="$RUNNER_TEMP/is-lint-only-change.ts"
-            if ! git fetch --depth=1 origin "$BASE_SHA"; then
-              echo "Could not fetch the base commit, running the full pipeline"
+            # Depth 2 adds the parents of the merge commit to the shallow checkout.
+            if ! git fetch --depth=2 origin "$HEAD_SHA"; then
+              echo "Could not fetch the merge commit parents, running the full pipeline"
+            elif ! git rev-parse --verify --quiet "$HEAD_SHA^2" > /dev/null; then
+              echo "HEAD is not a merge commit, running the full pipeline"
+            elif ! BASE_SHA=$(git rev-parse --verify "$HEAD_SHA^1"); then
+              echo "Could not resolve the base commit, running the full pipeline"
             elif ! git show "$BASE_SHA:scripts/github/is-lint-only-change.ts" > "$SCRIPT"; then
               echo "Classifier not found on the base commit, running the full pipeline"
             else
