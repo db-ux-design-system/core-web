@@ -44,8 +44,17 @@ test.describe('DBTag', () => {
 				'id',
 				'overridden-remove-tooltip'
 			);
+			// The className must land on the inner tooltip element, not on a framework host element
+			await expect(tooltip).toHaveClass(
+				/overridden-remove-tooltip-class/
+			);
 			await expect(tooltip).toHaveAttribute('data-emphasis', 'strong');
 			await expect(tooltip).toHaveAttribute('data-placement', 'bottom');
+			await expect(tooltip).toHaveAttribute('data-show-arrow', 'false');
+			await expect(tooltip).toHaveAttribute('data-wrap', 'true');
+			await expect(tooltip).toHaveAttribute('data-animation', 'false');
+			await expect(tooltip).toHaveAttribute('data-delay', 'slow');
+			await expect(tooltip).toHaveAttribute('data-width', 'fixed');
 			await expect(button).toHaveAttribute(
 				'aria-labelledby',
 				'overridden-remove-tooltip'

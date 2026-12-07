@@ -30,9 +30,7 @@ export default function TagRemoveButtonTooltip() {
 				behavior="removable"
 				removeButton="Remove"
 				propOverrides={{
-					removeButton: {
-						tooltip: { emphasis: 'strong', placement: 'bottom' }
-					}
+					removeButton: { tooltip: { placement: 'bottom' } }
 				}}>
 				Tooltip Placement
 			</DBTag>

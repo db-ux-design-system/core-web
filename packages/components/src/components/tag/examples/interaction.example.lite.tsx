@@ -68,8 +68,14 @@ export default function TagInteraction() {
 							id: 'overridden-remove-button',
 							tooltip: {
 								id: 'overridden-remove-tooltip',
+								className: 'overridden-remove-tooltip-class',
 								emphasis: 'strong',
-								placement: 'bottom'
+								placement: 'bottom',
+								showArrow: false,
+								wrap: true,
+								animation: false,
+								delay: 'slow',
+								width: 'fixed'
 							}
 						}
 					}}>

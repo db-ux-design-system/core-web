@@ -30,7 +30,7 @@ export interface GlobalProps {
 	autofocus?: boolean | string;
 
 	/**
-	 * Allows overriding specific props on nested elements or internal component structure. Currently only supports propOverrides.id
+	 * Allows overriding specific props on nested elements or internal component structure. Supports `propOverrides.id` for every component; some components support additional nested overrides, see their own `propOverrides` description.
 	 */
 	propOverrides?: PropOverridesType;
 }
