@@ -59,7 +59,7 @@ test.describe('DBAccordionItem', () => {
 			await screenReader?.previous(); // Focus: "With icons"
 			await screenReader?.act(); // Close: "With icons"
 			await screenReader?.next(); // Focus: "With end slot" incl. badge "New"
-			await screenReader?.next(); // Last item: NVDA repeats "With end slot"
+			await screenReader?.next(); // Focus: "With start slot" (start slot icon not announced)
 		},
 		postTestFn
 	});

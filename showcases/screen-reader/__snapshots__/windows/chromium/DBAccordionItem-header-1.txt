@@ -1,1 +1,1 @@
-["button, collapsed, With icons","expanded","Content","button, expanded, With icons","collapsed","button, collapsed, With end slot New","button, collapsed, With end slot New"]
+["button, collapsed, With icons","expanded","Content","button, expanded, With icons","collapsed","button, collapsed, With end slot New","button, collapsed, With start slot"]
