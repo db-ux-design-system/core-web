@@ -24,3 +24,5 @@
     - group: With icons
   - listitem:
     - group: With end slot New
+  - listitem:
+    - group: With start slot
