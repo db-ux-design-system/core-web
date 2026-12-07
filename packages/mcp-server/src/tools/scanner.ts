@@ -111,10 +111,14 @@ const RE_NATIVE_CONTROL_WITH_CLASS =
 
 /**
  Matches non-interactive elements made interactive by hand on the same line:
- <div onClick=…>, <span role="button">, <ul role="listbox">.
+ <div onClick=…> (React), <div @click=…> / <div v-on:click=…> (Vue),
+ <div (click)=…> (Angular), <span role="button">, <ul role="listbox">.
+
+ The attribute starts after whitespace. `\b` would not work here: `@` and
+ `(` are no word characters, so there is no word boundary before them.
  */
 const RE_CLICKABLE_ELEMENT =
-	/<(div|span|li|ul|a)\b[^<>]{1,300}?\b(onClick|@click|\(click\)|role\s*=\s*["'](?:button|listbox|option|combobox|switch|checkbox|tab)["'])/g;
+	/<(div|span|li|ul|a)\b[^<>]{1,300}?(?<=\s)(onClick|@click|v-on:click|\(click\)|role\s*=\s*["'](?:button|listbox|option|combobox|switch|checkbox|tab)["'])/g;
 
 /**
  Matches a CSS declaration or a style-object entry: `color: #fff`,
@@ -308,19 +312,20 @@ function hasGeneration2Evidence(content: string): boolean {
 }
 
 /**
- Returns the local names imported from `@db-ui/react-elements`,
- `@db-ui/v-elements` or `@db-ui/ngx-elements` (`DbCard as Card` yields `Card`).
+ Returns the names imported from `@db-ui/react-elements`, `@db-ui/v-elements`
+ or `@db-ui/ngx-elements`, mapped from the local name to the imported one:
+ `DbCard as Card` yields `Card -> DbCard`, `DbButton` yields
+ `DbButton -> DbButton`.
  */
-function collectGeneration2Wrappers(code: string): Set<string> {
-	const names = new Set<string>();
+function collectGeneration2Wrappers(code: string): Map<string, string> {
+	const names = new Map<string, string>();
 	for (const match of code.matchAll(RE_GENERATION_2_WRAPPER_IMPORT)) {
 		for (const part of match[1].split(',')) {
-			const name = part
+			const [imported, local = imported] = part
 				.split(/\s+as\s+/)
-				.pop()
-				?.trim();
-			if (name) {
-				names.add(name);
+				.map((name) => name.trim());
+			if (imported && local) {
+				names.set(local, imported);
 			}
 		}
 	}
@@ -339,6 +344,9 @@ function isGeneration2Wrapper(name: string, context: ScanContext): boolean {
 		context.generation2Wrappers.has(name)
 	);
 }
+
+/** A wrapper name as Generation 2 spells it: `DbButton`, not `DBButton`. */
+const RE_WRAPPER_NAME = /^Db[A-Z]/;
 
 /** Characters after which `//` starts a line comment and is not part of a URL. */
 const LINE_COMMENT_PREDECESSOR = /[\s;{}),[\]]/;
@@ -494,8 +502,11 @@ type ScanContext = {
 	 (`<ActionButton>`) are self-built and reported as candidates.
 	 */
 	readonly localComponents: ReadonlyMap<string, string>;
-	/** Names the file imports from a Generation 2 wrapper package. */
-	readonly generation2Wrappers: ReadonlySet<string>;
+	/**
+	 Names the file imports from a Generation 2 wrapper package, mapped from
+	 the local name (an alias such as `Card`) to the imported one (`DbCard`).
+	 */
+	readonly generation2Wrappers: ReadonlyMap<string, string>;
 };
 
 /**
@@ -918,7 +929,11 @@ function isRealLink(attributes: string): boolean {
 	return target !== '' && target !== '#' && !/^javascript:/i.test(target);
 }
 
-/** Reports the React and Vue wrappers of Generation 2 (`<DbButton>`). */
+/**
+ Reports the React and Vue wrappers of Generation 2 (`<DbButton>`), also
+ when they are imported under an alias (`DbButton as Button`, used as
+ `<Button>`). The suggestion is resolved from the imported name.
+ */
 function scanWrappers(
 	code: string,
 	lineNumber: number,
@@ -927,10 +942,16 @@ function scanWrappers(
 ): ScanFinding[] {
 	const findings: ScanFinding[] = [];
 
-	for (const match of code.matchAll(RE_GENERATION_2_WRAPPER)) {
-		const old = match[1];
-		// `useState<DbUser>()` is a generic, not a wrapper.
-		if (!isGeneration2Wrapper(old, context)) {
+	for (const match of code.matchAll(RE_JSX_COMPONENT_TAG)) {
+		const used = match[1];
+		const imported = context.generation2Wrappers.get(used);
+		const old = imported ?? used;
+		// An imported name is a wrapper. Otherwise only a `Db*` name of a known
+		// element is one: `useState<DbUser>()` is a generic.
+		const isWrapper =
+			imported !== undefined ||
+			(RE_WRAPPER_NAME.test(used) && isGeneration2Wrapper(used, context));
+		if (!isWrapper) {
 			continue;
 		}
 
@@ -938,7 +959,7 @@ function scanWrappers(
 		findings.push({
 			line: lineNumber,
 			type: 'component',
-			found: `<${old}>`,
+			found: used === old ? `<${old}>` : `<${used}> (${old})`,
 			context: lineContext,
 			suggestion: GENERATION_2_ELEMENTS[tag]
 				? elementSuggestion(tag, true)

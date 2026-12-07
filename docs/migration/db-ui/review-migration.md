@@ -51,7 +51,7 @@ Several components set their own `display`. A layout class on the component itse
 
 ## Accessibility
 
-- **Announcements:** `db-notification` and `db-loading-indicator` announce their state. Remove visually hidden prefixes like `<em>Information:</em>`, otherwise screen readers announce them twice. A live region is only announced reliably when it exists before its content changes. A `db-loading-indicator` that is rendered only while loading appears together with its text and may stay silent. In that case keep a status region that is always rendered and make the indicator inside it silent, so there is only one live region:
+- **Announcements:** `db-notification` and `db-loading-indicator` are live regions, so their text is announced. `db-notification` does not announce its `semantic` as text, so keep visually hidden prefixes like `<em>Information:</em>` unless the text already names the status (see the notification `Migration.md`). A live region is only announced reliably when it exists before its content changes. A `db-loading-indicator` that is rendered only while loading appears together with its text and may stay silent. In that case keep a status region that is always rendered and make the indicator inside it silent, so there is only one live region:
 
     ```tsx
     <div role="status">

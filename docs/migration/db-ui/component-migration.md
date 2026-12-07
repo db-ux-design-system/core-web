@@ -44,7 +44,7 @@ Setting the button icon is enough: `showIcon`, `showIconLeading` and `showIconTr
 
 **link** — `elm-link`->`db-link`. `icon`,`icononly`,`iconVariant`->[removed] (use `content` for arrow icon).
 
-**loading-indicator** — `elm-loadingindicator` and `elm-progress`->`db-loading-indicator`. Props: `variant` (`bar`/`circular`), `state` (`inactive`/`active`/`successful`/`critical`), `value`/`max`/`progressText`/`showProgressText` (determinate progress), `indeterminate`, `label`, `overlay`, `size`. Covers both the former loading spinner and the progress bar; no custom CSS spinner or native `<progress>` needed.
+**loading-indicator** — `elm-loadingindicator` and `elm-progress`->`db-loading-indicator`. Props: `variant` (`bar`/`circular`), `state` (`inactive`/`active`/`successful`/`critical`), `value`/`max`/`progressText`/`showProgressText` (determinate progress, needs `indeterminate={false}`), `indeterminate` (default `true`), `label`, `overlay`, `size`. Covers both the former loading spinner and the progress bar; no custom CSS spinner or native `<progress>` needed.
 
 **navigation** — `cmp-mainnavigation`->`db-control-panel-navigation` (the former `db-navigation` is deprecated). `data`,`siteName`->[removed] (use `db-control-panel-navigation-item` children, features moved to the `db-control-panel-desktop`/`db-control-panel-mobile` shell).
 

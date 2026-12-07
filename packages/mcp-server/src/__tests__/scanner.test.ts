@@ -269,6 +269,24 @@ describe('scan_generation_2_migration markup detection', () => {
 		expect(output).toContain('verify that the component exists');
 	});
 
+	it('reports usages of aliased wrappers with the mapping of the imported name', async () => {
+		const output = await scan(
+			'aliased-wrapper',
+			[
+				"import { DbButton as Button, DbTabBar as Tabs } from '@db-ui/react-elements';",
+				'<Button variant="primary">Go</Button>',
+				'<Tabs></Tabs>',
+				'<Other />'
+			].join('\n')
+		);
+
+		expect(output).toContain('"found": "<Button> (DbButton)"');
+		expect(output).toContain('DBButton (Generation 3)');
+		expect(output).toContain('"found": "<Tabs> (DbTabBar)"');
+		expect(output).toContain('DBTabs (Generation 3)');
+		expect(output).not.toContain('<Other>');
+	});
+
 	it('does not report Generation 3 wrappers (<DB*>)', async () => {
 		const output = await scan(
 			'gen3-react',
@@ -654,6 +672,22 @@ describe('scan_generation_2_migration class mapping', () => {
 			'"found": "box-shadow: inset 0 0 0 1px var(--db-x)"'
 		);
 		expect(output).toContain('2 hard-coded value(s)');
+	});
+
+	it('reports Vue and Angular click bindings on non-interactive elements', async () => {
+		const output = await scan(
+			'framework-clicks',
+			[
+				'<div @click="open">Open</div>',
+				'<div v-on:click="open">Open</div>',
+				'<span (click)="open()">Open</span>'
+			].join('\n')
+		);
+
+		expect(output).toContain('"found": "<div @click>"');
+		expect(output).toContain('"found": "<div v-on:click>"');
+		expect(output).toContain('"found": "<span (click)>"');
+		expect(output).toContain('3 self-built control(s) to classify');
 	});
 
 	it('does not report design system markup or real links as self-built controls', async () => {

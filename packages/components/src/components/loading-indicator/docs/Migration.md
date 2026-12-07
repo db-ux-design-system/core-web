@@ -7,10 +7,10 @@
 
 ### class
 
-| Before                 | Status | After                  | Description                                                           |
-| ---------------------- | :----: | ---------------------- | --------------------------------------------------------------------- |
-| `elm-loadingindicator` |   🔁   | `db-loading-indicator` | Use `variant="circular"` with `indeterminate` for the former spinner. |
-| `elm-progress`         |   🔁   | `db-loading-indicator` | Use `variant="bar"` with `value` and `max` for determinate progress.  |
+| Before                 | Status | After                  | Description                                                                                                                                                        |
+| ---------------------- | :----: | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `elm-loadingindicator` |   🔁   | `db-loading-indicator` | Use `variant="circular"` for the former spinner. It is indeterminate by default.                                                                                   |
+| `elm-progress`         |   🔁   | `db-loading-indicator` | Use `variant="bar"` with `indeterminate={false}`, `value` and `max` for determinate progress. `indeterminate` defaults to `true`, which ignores `value` and `max`. |
 
 ### announcement
 
