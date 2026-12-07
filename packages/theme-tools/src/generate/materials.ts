@@ -64,10 +64,8 @@ type ContainerProp = keyof ContainerContrastProps;
 type ContentProp = keyof ContentContrastProps;
 
 /*
- * `borderHovered` is not part of the matrix: it equals the border in every
- * material and color, so `--db-border-hovered` falls back to
- * `--db-border-default` (`generateFallbackCss`); only vibrant content sets a
- * hovered border (`vibrantPropToCss`).
+ * There is no hovered border token: a hover changes the background, the
+ * border stays (decorative or the validation border).
  */
 const containerPropToCss = (
 	prefix = ''
@@ -86,9 +84,7 @@ const contentPropToCss = (prefix = ''): Record<ContentProp, string> => ({
 const vibrantPropToCss = (prefix = ''): Record<string, string> => ({
 	textVibrantHovered: `--db-${prefix}text-vibrant-hovered`,
 	visualVibrantDefault: `--db-${prefix}visual-vibrant-default`,
-	visualVibrantHovered: `--db-${prefix}visual-vibrant-hovered`,
-	// The tinted hovered border (the regular one equals the border).
-	borderHovered: `--db-${prefix}border-vibrant-hovered`
+	visualVibrantHovered: `--db-${prefix}visual-vibrant-hovered`
 });
 
 /**
@@ -200,7 +196,6 @@ const renderDisabled = (
  */
 const generateFallbackCss = (): string => {
 	const props = PREFIXES.flatMap((p) => [
-		`\t--db-${p}border-hovered: var(--db-${p}border-vibrant-hovered, var(--db-${p}border-default));`,
 		`\t--db-${p}text-hovered: var(--db-${p}text-vibrant-hovered, var(--db-${p}text-default));`,
 		`\t--db-${p}visual-default: var(--db-${p}visual-vibrant-default, var(--db-${p}text-default));`,
 		`\t--db-${p}visual-hovered: var(--db-${p}visual-vibrant-hovered, var(--db-${p}text-hovered));`
@@ -263,8 +258,7 @@ const generateDisabledCss = (): string => {
 			[`--db-${p}visual-hovered`, disabled.text],
 			[`--db-${p}bg-default`, disabled.bg],
 			[`--db-${p}bg-hovered`, disabled.bg],
-			[`--db-${p}border-default`, decorative],
-			[`--db-${p}border-hovered`, decorative]
+			[`--db-${p}border-default`, decorative]
 		].map(([token, value]) => `\t${token}: var(${value});`);
 	}).join('\n');
 	return `${selectors.join(',\n')} {\n${declarations}\n}\n\n`;
@@ -299,7 +293,7 @@ const colorValue = (light: string, dark: string): string =>
  * each prop already holds its `[light, dark]` value pair, so this emits the
  * value directly — the opacity (when any) is already baked into the value
  * string as `rgba(...)`. Roles without a CSS property in `cssMap` are not
- * emitted (e.g. the hovered border, which falls back to the border).
+ * emitted.
  */
 const renderProps = (
 	props:

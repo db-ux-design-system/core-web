@@ -38,13 +38,14 @@ const allowedValues: AllowedType = {
 		/*
 		 * Adaptive-coloring border roles, used either as the raw custom property
 		 * (`var(--db-border-default)`) or via the `variables.adaptive` SCSS alias
-		 * (`adaptive.$db-border-default`). Covers the three border roles and their
-		 * `alt-state` variants: `db-[alt-state-]border-default|hovered|decorative`.
+		 * (`adaptive.$db-border-default`). Covers the two border roles and their
+		 * `alt-state` variants: `db-[alt-state-]border-default|decorative`
+		 * (there is no hovered border, a hover changes the background).
 		 */
-		{ include: 'db-border-', or: ['default', 'hovered', 'decorative'] },
+		{ include: 'db-border-', or: ['default', 'decorative'] },
 		{
 			include: 'db-alt-state-border-',
-			or: ['default', 'hovered', 'decorative']
+			or: ['default', 'decorative']
 		},
 		/*
 		 * The checked switch track paints its border with the alt-state surface

@@ -406,18 +406,14 @@ describe('content modes', () => {
 		expect(css).not.toContain('--db-adaptive-transparency');
 	});
 
-	it('falls back to the border for the hovered border', () => {
-		// Not part of the matrix: it equals the border everywhere.
-		expect(materialCss).not.toMatch(
-			/--db-(alt-state-)?border-hovered: light-dark/
+	it('has no hovered border token', () => {
+		// A hover changes the background, the border stays.
+		expect(css).not.toContain('border-hovered');
+		expect(css).not.toContain('border-vibrant-hovered');
+		// Vibrant content still tints the regular border.
+		expect(valueOf(vibrant(RED_FILLED_1), '--db-border-default')).toMatch(
+			/^light-dark\(/
 		);
-		expect(materialCss).toContain(
-			'--db-border-hovered: var(--db-border-vibrant-hovered, var(--db-border-default));'
-		);
-		// Only vibrant content sets a hovered (tinted) border.
-		expect(
-			valueOf(vibrant(RED_FILLED_1), '--db-border-vibrant-hovered')
-		).toMatch(/^light-dark\(/);
 	});
 
 	it('switches a disabled area to the disabled tokens in the last layer', () => {
@@ -440,10 +436,13 @@ describe('content modes', () => {
 				expect(disabledCss).toContain(
 					`--db-${p}${token}-default: var(--db-${p}${target});`
 				);
-				// Nothing inside a disabled area changes on hover.
-				expect(disabledCss).toContain(
-					`--db-${p}${token}-hovered: var(--db-${p}${target});`
-				);
+				// Nothing inside a disabled area changes on hover (there is no
+				// hovered border token).
+				if (token !== 'border') {
+					expect(disabledCss).toContain(
+						`--db-${p}${token}-hovered: var(--db-${p}${target});`
+					);
+				}
 			}
 		}
 		// It wins over low emphasis and vibrant content.

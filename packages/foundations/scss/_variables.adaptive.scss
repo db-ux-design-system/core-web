@@ -1,7 +1,6 @@
-// Base surface (container roles). The hovered border is the border unless
-// vibrant content sets a tinted one.
+// Base surface (container roles). There is no hovered border: a hover changes
+// the background, the border stays.
 $db-border-default: var(--db-border-default);
-$db-border-hovered: var(--db-border-hovered);
 $db-border-decorative: var(--db-border-decorative);
 $db-bg-default: var(--db-bg-default);
 $db-bg-hovered: var(--db-bg-hovered);
@@ -27,7 +26,6 @@ $db-bg-disabled: var(--db-bg-disabled);
 // and the checked / active state (`-default`, e.g. a checked checkbox or the
 // selected tab)
 $db-alt-state-border-default: var(--db-alt-state-border-default);
-$db-alt-state-border-hovered: var(--db-alt-state-border-hovered);
 $db-alt-state-border-decorative: var(--db-alt-state-border-decorative);
 $db-alt-state-bg-default: var(--db-alt-state-bg-default);
 $db-alt-state-bg-hovered: var(--db-alt-state-bg-hovered);

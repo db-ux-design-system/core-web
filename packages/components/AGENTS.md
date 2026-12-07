@@ -713,8 +713,7 @@ the `> a` / expand-button indicators) hide the `::after` for `"false"`.
 #### `vibrantContent`: tinted text, icons and borders
 
 `data-vibrant-content="true"` makes the generated theme overwrite
-`--db-text-*`, `--db-visual-*` and `--db-border-default` (plus the tinted
-`--db-border-hovered`) with the
+`--db-text-*`, `--db-visual-*` and `--db-border-default` with the
 tinted colors of the current material and color (neutral colors and high
 contrast are not tinted). There are no `-vibrant` role tokens: **never style a
 part with a tinted color in SCSS — set the attribute instead.**

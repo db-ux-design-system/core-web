@@ -183,7 +183,7 @@ const content = (
 	return {
 		text: { default: leaf, hovered: leaf },
 		visual: { default: leaf, hovered: leaf },
-		border: { default: border, hovered: border, decorative },
+		border: { default: border, decorative },
 		emphasisLow: { ...emphasisLow, opacity: OpacityRef.EmphasisLow }
 	};
 };
@@ -344,7 +344,6 @@ export const materials: MaterialDefinitions = {
 /** High-contrast overrides for the basic-surface materials (adds `border: 6`). */
 const basicHc = {
 	border: 6,
-	borderHovered: 6,
 	borderDecorative: 1
 } as const;
 
@@ -479,7 +478,6 @@ const vibrantContentLeaves = (
 	visual: MaterialRoleRef;
 	visualHovered: MaterialRoleRef;
 	border: MaterialRoleRef;
-	borderHovered: MaterialRoleRef;
 } => {
 	const steps =
 		def.vibrantContent === undefined
@@ -491,8 +489,7 @@ const vibrantContentLeaves = (
 			textHovered: def.text.hovered,
 			visual: def.visual.default,
 			visualHovered: def.visual.hovered,
-			border: def.border.default,
-			borderHovered: def.border.hovered
+			border: def.border.default
 		};
 	}
 
@@ -501,11 +498,7 @@ const vibrantContentLeaves = (
 		textHovered: stepsLeaf(steps.textHovered),
 		visual: stepsLeaf(steps.visual),
 		visualHovered: stepsLeaf(steps.visualHovered),
-		border: stepsLeaf(steps.visual, def.border.default.opacity),
-		borderHovered: stepsLeaf(
-			steps.visualHovered,
-			def.border.hovered.opacity
-		)
+		border: stepsLeaf(steps.visual, def.border.default.opacity)
 	};
 };
 
@@ -535,7 +528,6 @@ export const resolveMaterials = (
 		 */
 		const container: ContainerContrastProps = {
 			border: resolveLeaf(def.border.default, palette),
-			borderHovered: resolveLeaf(def.border.hovered, palette),
 			borderDecorative: resolveLeaf(def.border.decorative, palette),
 			bgDefault: resolveLeaf(def.background.default, palette),
 			bgHovered: resolveLeaf(def.background.hovered, palette)
@@ -551,8 +543,7 @@ export const resolveMaterials = (
 		 */
 		const vibrantContent: MaterialConfig['vibrantContent'] = {
 			container: {
-				border: resolveLeaf(vibrant.border, palette),
-				borderHovered: resolveLeaf(vibrant.borderHovered, palette)
+				border: resolveLeaf(vibrant.border, palette)
 			},
 			content: {
 				onBgDefault: resolveLeaf(vibrant.text, palette),

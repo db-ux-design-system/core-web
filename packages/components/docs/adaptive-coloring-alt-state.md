@@ -147,8 +147,9 @@ Examples:
 
 ## Hovered tokens
 
-- `-hovered` tokens (`--db-bg-hovered`, `--db-text-hovered`, `--db-border-hovered` and the alt-state variants) are reserved for an element whose background changes on hover.
-- `--db-text-hovered`, `--db-visual-hovered` and `--db-border-hovered` equal their `-default` tokens unless vibrant content sets a tinted hover color.
+- `-hovered` tokens (`--db-bg-hovered`, `--db-text-hovered` and the alt-state variants) are reserved for an element whose background changes on hover.
+- There is no hovered border token: a hover changes the background, the border stays.
+- `--db-text-hovered` and `--db-visual-hovered` equal their `-default` tokens unless vibrant content sets a tinted hover color.
 - A text-only element without a hovered background, such as a link, uses `--db-alt-state-text-default` on hover.
 - There is no pressed state: `:active` uses the hovered tokens.
 

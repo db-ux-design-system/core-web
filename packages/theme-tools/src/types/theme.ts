@@ -269,7 +269,6 @@ export type ColorName = InternalColors['types'];
  */
 export type ContainerContrastProps = {
 	border: LightDark;
-	borderHovered: LightDark;
 	borderDecorative: LightDark;
 	bgDefault: LightDark;
 	bgHovered: LightDark;
@@ -291,7 +290,7 @@ export type ContentContrastProps = {
  * back to the text color without them).
  */
 export type VibrantContentProps = {
-	container: Pick<ContainerContrastProps, 'border' | 'borderHovered'>;
+	container: Pick<ContainerContrastProps, 'border'>;
 	content: ContentContrastProps & {
 		textVibrantHovered: LightDark;
 		visualVibrantDefault: LightDark;
@@ -355,7 +354,6 @@ export type MaterialDefinition = {
 	};
 	border: {
 		default: MaterialRoleRef;
-		hovered: MaterialRoleRef;
 		decorative: MaterialRoleRef;
 	};
 	/** The text color of `[data-emphasis="low"]`, incl. its opacity. */
