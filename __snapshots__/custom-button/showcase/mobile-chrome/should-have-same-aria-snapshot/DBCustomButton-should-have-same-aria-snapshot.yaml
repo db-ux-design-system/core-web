@@ -124,3 +124,32 @@
   - text: Checkbox
   - checkbox "Checkbox" [checked]
   - text: Checkbox
+  - link "Icon"
+  - text: (Default) Medium Outlined
+  - button "Button"
+  - link "Link"
+  - checkbox "Checkbox"
+  - text: Checkbox
+  - checkbox "Checkbox" [checked]
+  - text: Checkbox
+  - button "Button"
+  - text: (Default) Medium Brand
+  - button "Button"
+  - link "Link"
+  - checkbox "Checkbox"
+  - text: Checkbox
+  - button "Button"
+  - text: Small Outlined
+  - button "Button"
+  - link "Link"
+  - checkbox "Checkbox"
+  - text: Checkbox
+  - checkbox "Checkbox" [checked]
+  - text: Checkbox
+  - button "Button"
+  - text: Small Brand
+  - button "Button"
+  - link "Link"
+  - checkbox "Checkbox"
+  - text: Checkbox
+  - button "Button"
