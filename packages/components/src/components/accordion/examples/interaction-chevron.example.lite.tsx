@@ -68,6 +68,17 @@ export default function AccordionInteractionChevron() {
 					Content 5
 				</DBAccordionItem>
 			</DBAccordion>
+			<DBAccordion>
+				<DBAccordionItem
+					header={
+						<DBAccordionItemHeader
+							text="Icon none"
+							iconLeading="none"
+						/>
+					}>
+					Content 7
+				</DBAccordionItem>
+			</DBAccordion>
 			<DBAccordion chevronPosition="start">
 				<DBAccordionItem
 					header={<DBAccordionItemHeader text="Outer start" />}>

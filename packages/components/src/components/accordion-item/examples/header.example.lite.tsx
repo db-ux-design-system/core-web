@@ -1,15 +1,20 @@
 import { Fragment, useMetadata } from '@builder.io/mitosis';
 import DBAccordionItemHeader from '../../accordion-item-header/accordion-item-header.lite';
 import DBBadge from '../../badge/badge.lite';
+import DBIcon from '../../icon/icon.lite';
 import DBAccordionItem from '../accordion-item.lite';
 import { StorybookAccordionItemArgTypes } from './_accordion-item.arg.types';
 
 useMetadata({
 	storybookTitle: 'Header',
-	storybookNames: ['Text', 'With icons', 'With end slot'],
+	storybookNames: ['Text', 'With icons', 'With end slot', 'With start slot'],
 	storybookArgTypes: StorybookAccordionItemArgTypes
 });
 
+/**
+ * Shows DBAccordionItemHeader in its real context, the summary of an item.
+ * The header is a sub-component and has no standalone examples.
+ */
 export default function AccordionItemHeader() {
 	return (
 		<Fragment>
@@ -35,6 +40,17 @@ export default function AccordionItemHeader() {
 					header={
 						<DBAccordionItemHeader endSlot={<DBBadge>New</DBBadge>}>
 							With end slot
+						</DBAccordionItemHeader>
+					}>
+					Content
+				</DBAccordionItem>
+			</div>
+			<div>
+				<DBAccordionItem
+					header={
+						<DBAccordionItemHeader
+							startSlot={<DBIcon icon="account" />}>
+							With start slot
 						</DBAccordionItemHeader>
 					}>
 					Content

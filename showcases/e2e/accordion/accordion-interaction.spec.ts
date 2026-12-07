@@ -216,6 +216,17 @@ test.describe('DBAccordion', () => {
 					getComputedStyle(element, '::before').content,
 					getComputedStyle(element, '::after').content
 				]);
+			// An iconLeading of "none" suppresses the icon instead of rendering "none"
+			const noneIcon = await content
+				.locator('.db-accordion-item-header-content', {
+					hasText: 'Icon none'
+				})
+				.evaluate(
+					(element: HTMLElement) =>
+						getComputedStyle(element, '::before').content
+				);
+			expect(noneIcon).toBe('none');
+
 			for (const icon of icons) {
 				expect(['none', 'normal']).not.toContain(icon);
 			}

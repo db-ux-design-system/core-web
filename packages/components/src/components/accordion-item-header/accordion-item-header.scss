@@ -33,7 +33,9 @@
 		flex-shrink: 0;
 	}
 
-	&[data-icon]:not([data-show-icon="false"])::before {
+	// Exclude "none", otherwise the extended %icon content (higher
+	// specificity) overrides the foundation suppression and renders "none".
+	&[data-icon]:not([data-show-icon="false"], [data-icon="none"])::before {
 		@extend %icon;
 
 		margin-inline-end: 0;
