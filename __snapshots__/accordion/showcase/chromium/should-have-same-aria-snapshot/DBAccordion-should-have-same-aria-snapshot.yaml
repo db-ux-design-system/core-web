@@ -125,6 +125,9 @@
       - group: S Arrangement E
   - list:
     - listitem:
+      - group: Icon none
+  - list:
+    - listitem:
       - group: Outer start
   - list:
     - listitem:
