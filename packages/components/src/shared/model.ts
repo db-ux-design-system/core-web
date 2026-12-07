@@ -566,7 +566,8 @@ export type FromValidState = {
 	 * so reading `validationMessage` synchronously would return the message of the previous constraints.
 	 * Two animation frames are needed because Stencil flushes its own render in an animation frame
 	 * that is queued after the watcher.
-	 * Does nothing during SSR (e.g. Vue `watch` with `immediate` in Nuxt), where `requestAnimationFrame` is not defined.
+	 * During SSR (e.g. Vue `watch` with `immediate` in Nuxt) there is neither a DOM nor `requestAnimationFrame`,
+	 * so it only sets the explicit `invalidMessage` or the default message synchronously.
 	 */
 	_refreshInvalidMessage: () => void;
 	/**
