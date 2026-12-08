@@ -1,0 +1,123 @@
+{
+	"component": "accordion-item-header",
+	"properties": [
+		{
+			"name": "text",
+			"type": "string",
+			"description": "Alternative for default slot/children. Do not use together with a text children/slot, as both will be rendered and result in duplicate labels.",
+			"code": {
+				"prop": "text",
+				"type": "string"
+			},
+			"design": {
+				"name": "Headline",
+				"note": "In Figma the text is a text layer inside the 📦 Children slot, not a property of the Accordion Item Header component."
+			}
+		},
+		{
+			"name": "children",
+			"type": "slot",
+			"code": null,
+			"design": {
+				"name": "📦 Children",
+				"type": "slot"
+			}
+		},
+		{
+			"name": "iconLeading",
+			"type": "icon",
+			"description": "Define an icon by its identifier (like e.g. _user_, compare to [Icons](https://design-system.deutschebahn.com/documentation/icons)) to get displayed in front of the elements content.",
+			"code": {
+				"prop": "iconLeading",
+				"type": "IconTypes"
+			},
+			"design": {
+				"name": "🔄 Leading Icon",
+				"type": "instance-swap"
+			}
+		},
+		{
+			"name": "showIconLeading",
+			"type": "boolean",
+			"description": "Enables or disables the visibility of the leading icon. For many components this property is optional to reflect Figma properties.",
+			"code": {
+				"prop": "showIconLeading",
+				"type": "boolean | string"
+			},
+			"design": {
+				"name": "👁 Show Leading Icon",
+				"note": "Defaults to false in Figma. In code the icon is shown as soon as the icon property is set and only hidden with the value `false`."
+			}
+		},
+		{
+			"name": "iconTrailing",
+			"type": "icon",
+			"description": "Define an icon by its identifier (like e.g. _user_, compare to [Icons](https://design-system.deutschebahn.com/documentation/icons)) to get displayed in front of the elements content.",
+			"code": {
+				"prop": "iconTrailing",
+				"type": "IconTypes"
+			},
+			"design": {
+				"name": "🔄 Trailing Icon",
+				"type": "instance-swap"
+			}
+		},
+		{
+			"name": "showIconTrailing",
+			"type": "boolean",
+			"description": "Enables or disables the visibility of the trailing icon. For many components this property is optional to reflect Figma properties.",
+			"code": {
+				"prop": "showIconTrailing",
+				"type": "boolean | string"
+			},
+			"design": {
+				"name": "👁 Show Trailing Icon",
+				"note": "Defaults to false in Figma. In code the icon is shown as soon as the icon property is set and only hidden with the value `false`."
+			}
+		},
+		{
+			"name": "startSlot",
+			"type": "slot",
+			"description": "Slot for start content, for example add a custom component between an icon and a label.",
+			"code": {
+				"prop": "startSlot",
+				"type": "any"
+			},
+			"design": {
+				"name": "📦 Start Slot",
+				"type": "slot"
+			}
+		},
+		{
+			"name": "showStartSlot",
+			"type": "boolean",
+			"default": false,
+			"code": null,
+			"design": {
+				"name": "👁 Show Start Slot"
+			}
+		},
+		{
+			"name": "endSlot",
+			"type": "slot",
+			"description": "Slot for end content, for example add a custom component between an icon and a label.",
+			"code": {
+				"prop": "endSlot",
+				"type": "any"
+			},
+			"design": {
+				"name": "📦 End Slot",
+				"type": "slot"
+			}
+		},
+		{
+			"name": "showEndSlot",
+			"type": "boolean",
+			"default": false,
+			"code": null,
+			"design": {
+				"name": "👁 Show End Slot"
+			}
+		}
+	]
+}

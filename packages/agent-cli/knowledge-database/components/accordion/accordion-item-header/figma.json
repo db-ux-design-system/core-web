@@ -1,0 +1,29 @@
+{
+	"component": "accordion-item-header",
+	"library": "core-components",
+	"pageId": "14436:15051",
+	"pageName": "Accordion (Beta)",
+	"componentSets": [
+		{
+			"name": ".↳ Accordion Item Header",
+			"nodeId": "45288:1083",
+			"type": "COMPONENT",
+			"key": "a43775c1ed2b83039f16001e4e35dce6cc965ea0"
+		}
+	],
+	"helperComponents": [
+		{
+			"name": ".↳ Accordion Item Header → End Interaction",
+			"nodeId": "45288:1059",
+			"type": "COMPONENT_SET",
+			"key": "ae3d9a2bda5abcbd4f348c7ca1c09c1084d22129"
+		},
+		{
+			"name": ".↳ Accordion Item Header → Start Interaction",
+			"nodeId": "45288:1071",
+			"type": "COMPONENT_SET",
+			"key": "7cfb07788be1e2c328d92c0e79a1b985bcc7f7e3"
+		}
+	],
+	"note": "Ausgelesen aus dem Figma Feature Branch (fileKey EandC0xEbrJgJyrH5nwRx2) und dem Umsetzungsstand aus dem noch offenen Pull Request #8922 (Branch 'feat-accordion-stable'). Node IDs, Keys und Property-Namen sind vorläufig bis zum Merge und Release, siehe TODO.md. Neue Subkomponente: im Code DBAccordionItemHeader, ein <span> im <summary> des Accordion Items. Alle drei Einträge tragen das Präfix '.' und werden damit nicht publiziert; der Header wird in Figma ausschließlich über die Sets von ↳ Accordion Item eingesetzt. Die beiden Interaction-Sets ergänzen den Header um 🔀 Interaction State und den Chevron an der jeweiligen Position. Der Text liegt in Figma als Textebene im 📦 Children Slot, eine Text-Property gibt es nicht; im Code gibt es zusätzlich 'text'."
+}

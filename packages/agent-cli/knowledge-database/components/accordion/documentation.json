@@ -1,0 +1,199 @@
+{
+	"component": "accordion",
+	"figmaFileKey": "LMNsFNqNZRD6Ey1D1paqCV",
+	"description": {
+		"de": "Das Accordion fasst optionale Details in ausklappbaren Abschnitten zusammen. Nutzer:innen öffnen nur die Abschnitte, die sie brauchen, und die Seite bleibt kompakt.",
+		"en": "The accordion groups optional details into collapsible sections. Users open only the sections they need, and the page stays compact."
+	},
+	"shortDescription": {
+		"de": "Ausklappbare Abschnitte für optionale Details.",
+		"en": "Collapsible sections for optional details."
+	},
+	"useCases": {
+		"de": [
+			"FAQs und Hilfeinhalte darstellen: Nutzer:innen öffnen nur das Relevante",
+			"Optionale Details hinter beschreibenden Headern verbergen",
+			"Lange Seiten mit vielen Abschnitten verdichten"
+		],
+		"en": [
+			"Present FAQs and help content: users open only what is relevant",
+			"Hide optional details behind descriptive headers",
+			"Condense long pages with many sections"
+		]
+	},
+	"guidelines": [
+		{
+			"id": "optional-content",
+			"headline": {
+				"de": "Verwendung",
+				"en": "Usage"
+			},
+			"text": {
+				"de": "Das Accordion blendet Inhalte erst auf Anfrage ein. Es eignet sich deshalb für Inhalte, die nicht alle Nutzer:innen brauchen.",
+				"en": "The accordion reveals content only on request. It therefore suits content that not every user needs."
+			},
+			"do": {
+				"figmaNodeId": "1-1132",
+				"description": {
+					"de": "Setze das Accordion für FAQs oder Details ein, die Nutzer:innen bei Bedarf öffnen.",
+					"en": "Use the accordion for FAQs or details that users open on demand."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "1-1133",
+				"description": {
+					"de": "Setze das Accordion nicht ein, wenn alle Abschnitte gleichzeitig sichtbar sein oder verglichen werden müssen. Eingeklappte Inhalte werden leicht übersehen, nutze stattdessen Sections oder Cards.",
+					"en": "Don't use the accordion when all sections need to be visible or compared at the same time. Collapsed content is easily missed, so use sections or cards instead."
+				}
+			}
+		},
+		{
+			"id": "surrounding-heading",
+			"headline": {
+				"de": "Überschrift",
+				"en": "Heading"
+			},
+			"text": {
+				"de": "Das Accordion ist ein kompaktes Muster zum Ein- und Ausklappen und kein Element der Seitenstruktur. Der Header eines Items wird als Button ausgegeben und erscheint nicht in der Überschriftenstruktur der Seite. Darüber lässt er sich deshalb nicht anspringen.",
+				"en": "The accordion is a compact pattern for expanding and collapsing, not an element of the page structure. The header of an item is exposed as a button and does not appear in the heading structure of the page, so it cannot be reached through it."
+			},
+			"do": {
+				"figmaNodeId": "7005-878",
+				"description": {
+					"de": "Setze das Accordion unter eine Überschrift, die den Abschnitt benennt.",
+					"en": "Place the accordion below a heading that names the section."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "7005-933",
+				"description": {
+					"de": "Gliedere die Seite nicht mit Accordion Items. Ihre Header fehlen in der Überschriftenstruktur und lassen sich darüber nicht anspringen.",
+					"en": "Don't structure the page with accordion items. Their headers are missing from the heading structure and cannot be reached through it."
+				}
+			}
+		},
+		{
+			"id": "nesting",
+			"headline": {
+				"de": "Verschachtelung",
+				"en": "Nesting"
+			},
+			"text": {
+				"de": "Ein Accordion innerhalb eines anderen verbirgt Inhalte zusätzlich. Mit jeder Ebene wird es schwerer, Inhalte zu finden und sich zu orientieren.",
+				"en": "An accordion inside another one hides content further. Each level makes content harder to find and the structure harder to follow."
+			},
+			"do": {
+				"figmaNodeId": "3-1116",
+				"description": {
+					"de": "Halte die Struktur flach, mit einer Ebene von Items.",
+					"en": "Keep the structure flat, with a single level of items."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "3-1117",
+				"description": {
+					"de": "Verschachtle Accordions nicht ineinander. Mehrere Ebenen verbergen wichtige Informationen und erschweren die Orientierung.",
+					"en": "Don't nest accordions inside each other. Several levels hide important information and make orientation harder."
+				}
+			}
+		},
+		{
+			"id": "variant",
+			"headline": {
+				"de": "Variante",
+				"en": "Variant"
+			},
+			"text": {
+				"de": "`variant` bietet `divider` mit Trennlinien zwischen den Items und `card` mit einer Fläche je Item. Eine einheitliche Variante hält einen Seitenbereich ruhig und gut scannbar.",
+				"en": "`variant` offers `divider` with lines between the items and `card` with a surface per item. One consistent variant keeps a page area calm and easy to scan."
+			},
+			"do": {
+				"figmaNodeId": "3-1113",
+				"description": {
+					"de": "Verwende innerhalb eines Seitenbereichs nur eine Variante.",
+					"en": "Use only one variant within a page area."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "3-1114",
+				"description": {
+					"de": "Mische `divider` und `card` nicht innerhalb eines Seitenbereichs. Gemischte Varianten erschweren das Scannen und schwächen die Hierarchie.",
+					"en": "Don't mix `divider` and `card` within a page area. Mixed variants make scanning harder and weaken the hierarchy."
+				}
+			}
+		},
+		{
+			"id": "behavior",
+			"headline": {
+				"de": "Verhalten",
+				"en": "Behavior"
+			},
+			"text": {
+				"de": "`behavior` legt fest, ob mehrere Items gleichzeitig geöffnet sein können. Mit `multiple` bleibt jedes Item offen, bis Nutzer:innen es schließen, mit `single` schließt das Öffnen eines Items die übrigen.",
+				"en": "`behavior` defines whether several items can be open at the same time. With `multiple`, each item stays open until users close it. With `single`, opening an item closes the others."
+			},
+			"do": {
+				"figmaNodeId": "7005-989",
+				"description": {
+					"de": "Behalte `multiple` bei, damit geöffnete Inhalte an ihrer Stelle bleiben.",
+					"en": "Keep `multiple`, so opened content stays in place."
+				}
+			},
+			"caution": {
+				"figmaNodeId": "7005-1044",
+				"description": {
+					"de": "Schließt das Öffnen ein anderes Item, springt der Inhalt aus dem Sichtbereich, bei Bildschirmlupen besonders weit. Wähle `single` nur, wenn immer nur ein Item gebraucht wird.",
+					"en": "When opening an item closes another one, the content jumps out of view, especially far with screen magnifiers. Choose `single` only when just one item is needed at a time."
+				}
+			}
+		}
+	],
+	"examples": [
+		{
+			"id": "chevron-position",
+			"headline": {
+				"de": "Chevron-Position",
+				"en": "Chevron position"
+			},
+			"text": {
+				"de": "`chevronPosition` setzt den Chevron für alle Items eines Accordions an dieselbe Stelle. Beide Positionen sind gleichwertig.",
+				"en": "`chevronPosition` places the chevron at the same position for all items of an accordion. Both positions are equally valid."
+			},
+			"items": [
+				{
+					"id": "end",
+					"headline": {
+						"de": "End",
+						"en": "End"
+					},
+					"figmaNodeId": "7005-1100",
+					"description": {
+						"de": "Der Default: der Chevron steht am Ende des Headers.",
+						"en": "The default: the chevron sits at the end of the header."
+					}
+				},
+				{
+					"id": "start",
+					"headline": {
+						"de": "Start",
+						"en": "Start"
+					},
+					"figmaNodeId": "7005-1155",
+					"description": {
+						"de": "Der Chevron steht vor dem Text, am Anfang des Headers.",
+						"en": "The chevron sits in front of the text, at the start of the header."
+					}
+				}
+			]
+		}
+	],
+	"faq": [],
+	"related": [
+		{
+			"component": "section"
+		},
+		{
+			"component": "card"
+		}
+	]
+}

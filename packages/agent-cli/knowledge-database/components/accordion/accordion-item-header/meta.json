@@ -1,0 +1,9 @@
+{
+	"id": "accordion-item-header",
+	"name": "Accordion Item Header",
+	"type": "component",
+	"parent": "accordion",
+	"status": "beta",
+	"owner": "core-team",
+	"since": null
+}

@@ -1,0 +1,104 @@
+{
+	"component": "accordion-item",
+	"figmaFileKey": "LMNsFNqNZRD6Ey1D1paqCV",
+	"description": {
+		"de": "Das Accordion Item ist ein einzelner Abschnitt innerhalb des Accordions. Es besteht aus einem Header und einem Inhalt, der sich auf- und zuklappen lässt.",
+		"en": "The accordion item is a single section within the accordion. It consists of a header and content that expands and collapses."
+	},
+	"shortDescription": {
+		"de": "Einzelner ausklappbarer Abschnitt im Accordion.",
+		"en": "Single collapsible section in the accordion."
+	},
+	"useCases": {
+		"de": [
+			"Thema hinter einem Header zusammenfassen",
+			"Inhalt beim Laden geöffnet anzeigen",
+			"Zustand von außen steuern: `open` und `onToggle` halten ihn synchron"
+		],
+		"en": [
+			"Group one topic behind a header",
+			"Show content open on load",
+			"Control the state from outside: `open` and `onToggle` keep it in sync"
+		]
+	},
+	"guidelines": [
+		{
+			"id": "one-topic",
+			"headline": {
+				"de": "Inhalt",
+				"en": "Content"
+			},
+			"text": {
+				"de": "Nutzer:innen entscheiden anhand des Headers, ob sie ein Item öffnen. Der Inhalt muss deshalb zu dem passen, was der Header ankündigt.",
+				"en": "Users decide by the header whether to open an item. The content therefore has to match what the header announces."
+			},
+			"do": {
+				"figmaNodeId": "7005-1213",
+				"description": {
+					"de": "Beschränke den Inhalt eines Items auf ein Thema.",
+					"en": "Limit the content of an item to one topic."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "7005-1268",
+				"description": {
+					"de": "Nutze ein Item nicht als Sammelbereich für unzusammenhängende Informationen. Was nicht zum Header passt, wird dort nicht gesucht.",
+					"en": "Don't use an item as a catch-all for unrelated information. Content that doesn't match the header won't be looked for there."
+				}
+			}
+		},
+		{
+			"id": "default-open",
+			"headline": {
+				"de": "Default Open",
+				"en": "Default Open"
+			},
+			"text": {
+				"de": "`defaultOpen` öffnet ein Item beim Laden. Jedes geöffnete Item verringert den Platzvorteil des Accordions.",
+				"en": "`defaultOpen` opens an item on load. Every open item reduces the accordion's space advantage."
+			},
+			"do": {
+				"figmaNodeId": "7005-1324",
+				"description": {
+					"de": "Setze `defaultOpen` nur, wenn der Inhalt für die meisten Nutzer:innen sofort relevant ist.",
+					"en": "Set `defaultOpen` only when the content is immediately relevant to most users."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "7005-1379",
+				"description": {
+					"de": "Öffne Items nicht vorsorglich beim Laden. Die Seite wird dadurch lang, und der Platzvorteil des Accordions geht verloren.",
+					"en": "Don't open items on load as a precaution. The page gets long, and the accordion loses its space advantage."
+				}
+			}
+		},
+		{
+			"id": "unavailable-item",
+			"headline": {
+				"de": "Nicht verfügbare Items",
+				"en": "Unavailable items"
+			},
+			"text": {
+				"de": "Ein Accordion Item lässt sich nicht zuverlässig deaktivieren. Der Header hat keinen nativen deaktivierten Zustand, Tastatur, Suche auf der Seite und `behavior` mit dem Wert `single` öffnen das Item trotzdem.",
+				"en": "An accordion item cannot be disabled reliably. The header has no native disabled state, and the keyboard, find in page and `behavior` set to `single` still open the item."
+			},
+			"do": {
+				"figmaNodeId": "7005-1435",
+				"description": {
+					"de": "Lass ein nicht verfügbares Item weg oder nenne im Inhalt den Grund.",
+					"en": "Leave out an unavailable item or state the reason in its content."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "7005-1490",
+				"description": {
+					"de": "Sperre ein Item nicht über `disabled`. Tastatur und Suche auf der Seite öffnen es trotzdem, und der Grund bleibt unklar.",
+					"en": "Don't lock an item with `disabled`. The keyboard and find in page still open it, and the reason stays unclear."
+				}
+			}
+		}
+	],
+	"examples": [],
+	"faq": [],
+	"related": []
+}

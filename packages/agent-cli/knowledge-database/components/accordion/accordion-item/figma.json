@@ -5,16 +5,29 @@
 	"pageName": "Accordion (Beta)",
 	"componentSets": [
 		{
-			"name": "↳ ACCORDION ITEM → (Def) Divider (Beta)",
-			"nodeId": "14442:15841",
+			"name": "↳ Accordion Item → End",
+			"nodeId": "45288:1015",
 			"type": "COMPONENT_SET",
-			"key": "5a35b8c20d8d9765c68d1b25915851b9d952182d"
+			"key": "1abf1d80f8d57d90005202033fb31aafdf833df1"
 		},
 		{
-			"name": "↳ ACCORDION ITEM → Card (Beta)",
-			"nodeId": "14442:15919",
+			"name": "↳ Accordion Item → Start",
+			"nodeId": "45288:1025",
 			"type": "COMPONENT_SET",
-			"key": "29791af5e69cc3ce9da735d16e0bed87210d5380"
+			"key": "279ae0f5fdb93f99f6a6fce8a47668de10413c4b"
+		},
+		{
+			"name": "↳ Accordion Item → Card End",
+			"nodeId": "45288:1035",
+			"type": "COMPONENT_SET",
+			"key": "207e11578c00b7cfaa1756f7a1460a2e3cea8fb0"
+		},
+		{
+			"name": "↳ Accordion Item → Card Start",
+			"nodeId": "45288:1047",
+			"type": "COMPONENT_SET",
+			"key": "fd9d980f824d6f32a4540ddee023536bbf67fdcb"
 		}
-	]
+	],
+	"note": "Ausgelesen aus dem Figma Feature Branch (fileKey EandC0xEbrJgJyrH5nwRx2). Node IDs, Keys und Property-Namen sind vorläufig bis zum Merge und Release, siehe TODO.md. Variante und Chevron-Position sind in Figma vier getrennte Sets, im Code erbt das Item beides vom Accordion (variant, chevronPosition). Der Header ist eine Instanz des Helpers .↳ Accordion Item Header → End Interaction bzw. → Start Interaction, siehe figma.json von accordion-item-header. 🔀 Disabled und 🔀 Interaction State gibt es an den neuen Sets nicht mehr; der Interaction State liegt am Header-Helper. Die Vorgänger-Sets ❌↳ ACCORDION ITEM → (Def) Divider (Deprecated) (14442:15841) und → Card (Deprecated) (14442:15919) sind deprecated."
 }

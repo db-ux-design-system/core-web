@@ -112,7 +112,15 @@ Betrifft `components/drawer`. Die Punkte stammen aus dem Abgleich der veröffent
 - **Fehlende Regel zum Fokus-Trap entscheiden.** In allen nicht-modalen Konfigurationen (`position` `absolute`, `variant` `inside`, `backdrop` `none`) gibt es keinen Fokus-Trap, und Escape erreicht den Drawer nur, wenn der Fokus darin liegt. Der Dialog hat dafür eine eigene Regel, der Drawer bisher keine. Hängt an der Entscheidung zur Platzierung.
 - **`custom` als Größe klären.** Die veröffentlichte Doku-Seite nennt `Custom` zweimal im Abschnitt zur Größe, im Code gibt es den Wert nicht: `DrawerContainerSizeList` führt `small`, `medium`, `large` und `full`. In Figma existiert `Custom`, in `properties.json` ist er korrekt als design-only Wert erfasst. Den Weg im Code gibt es trotzdem, nur über die CSS Custom Property `--db-drawer-max-width`, die bisher ausschließlich in den `docs/*.md` der Komponente steht. Entweder wird `custom` zur Code-Property, oder die Guideline nennt den Override-Weg, oder `Custom` entfällt in Figma und in der Doku-Seite.
 
-### 17. `related[]` bei Shell, Control Panel und Footer gegen die neue Konvention prüfen
+### 17. Accordion: Figma-IDs, Properties und Visuals nach dem Merge
+
+Betrifft `components/accordion`, `components/accordion/accordion-item` und die neue Subkomponente `components/accordion/accordion-item-header`, angelegt aus dem Figma Feature Branch `EandC0xEbrJgJyrH5nwRx2` (Branch von core-components `mlJ6R0GkfR15a93KSlqXtB`) und dem Umsetzungsstand aus dem noch offenen Pull Request #8922 (Branch `feat-accordion-stable`).
+
+- **Figma-IDs nach dem Merge verifizieren.** Nach dem Merge in `mlJ6R0GkfR15a93KSlqXtB` und dem Core-Release Node IDs, Component-Set-Namen und `key`-Felder aller drei `figma.json` gegen das Main-File abgleichen. Betrifft das Set der Elternkomponente, die vier Sets von Accordion Item, den Header und dessen zwei Interaction-Helper. Zusätzlich prüfen, ob die beiden deprecated Item-Sets (`14442:15841`, `14442:15919`) entfernt oder weiter mitgeführt werden.
+- **Property-Namen und Defaults nach dem Merge des Pull Requests prüfen.** Die drei `properties.json` sind aus der `model.ts` und den Templates des Feature-Branch gefüllt. Solange der Pull Request offen ist, können sich Namen und Defaults noch ändern; nach dem Merge gegen `main` abgleichen.
+- **Library-Update der Visuals nach dem Merge.** Alle Visuals im Doku-File `LMNsFNqNZRD6Ey1D1paqCV` verwenden die Instanzen aus dem Komponenten-Branch `EandC0xEbrJgJyrH5nwRx2`, nicht die publizierten Komponenten. Nach Merge und Publish der Komponenten die Library im Doku-File aktualisieren und die Visuals stichprobenartig prüfen.
+
+### 18. `related[]` bei Shell, Control Panel und Footer gegen die neue Konvention prüfen
 
 Betrifft `components/shell`, `components/control-panel` und `components/footer`. Die Konvention „`related[]` nennt bevorzugt fremde Komponenten" (README) wurde bisher nur für `components/dialog` und `components/drawer` umgesetzt. Die restlichen Verweise auf Eltern, Kinder oder Geschwister derselben Elternkomponente sind noch nicht einzeln geprüft. Pro Fall entscheiden: entfernen (reine Nachbarschaft ohne eigenen Wert) oder als begründete Ausnahme behalten (echte Verwendungsbeziehung, die über die Nähe im Baum hinausgeht).
 
@@ -139,7 +147,7 @@ Elternkomponente auf ihre Subkomponente (umgekehrte Richtung zu Dialog/Drawer, s
 
 ## Foundations
 
-### 18. Auswahlkriterien innerhalb der Skalen ergänzen
+### 19. Auswahlkriterien innerhalb der Skalen ergänzen
 
 Für `border-radius` und `container` ist geregelt, dass ausschließlich Tokens verwendet werden, und bei `border-radius` zusätzlich, dass `full` der Pill-/Kreisfall ist. Offen bleibt, welche Stufe der Skala wann zu wählen ist — das ist eine Design-Entscheidung.
 
@@ -150,13 +158,13 @@ Als Anhaltspunkt, wie Core die Stufen aktuell belegt:
 
 ## Icons
 
-### 19. Anleitung zur lokalen Einbindung ergänzen
+### 20. Anleitung zur lokalen Einbindung ergänzen
 
 Von Dev: Wie werden Icons lokal eingebunden/installiert (inner source, Font-Setup)?
 
 ## Tooling
 
-### 20. `lint:codespell` für die deutschsprachige Wissensbasis klären
+### 21. `lint:codespell` für die deutschsprachige Wissensbasis klären
 
 Von Dev zu entscheiden, sobald klar ist, wo die Wissensbasis dauerhaft liegt.
 
@@ -169,7 +177,7 @@ Zwei Optionen:
 
 ## Generierung und Doku-Konventionen
 
-### 21. Property-Werte in Guidelines konsequent in Backticks setzen
+### 22. Property-Werte in Guidelines konsequent in Backticks setzen
 
 Die Konvention steht bereits in `writing-conventions.md` („Property-Werte werden mit ihrem kanonischen Namen in Backticks referenziert"), ist aber noch nicht überall durchgesetzt. Der generelle Bestand wurde im Language Review unter Finding A4 bereinigt (`custom-select-dropdown`, `transition`).
 
@@ -177,7 +185,7 @@ Offen sind die Guidelines von Shell und Control Panel: dort stehen Variantenwert
 
 Pro Vorkommen entscheiden, nicht pauschal ersetzen: Nur echte Property-Werte bekommen Backticks. Komponentennamen (z. B. Popover als Komponente), Markdown-Links und reine Richtungsangaben bleiben unquotiert. Nach der Umbenennungsrunde im Design sind Variantenwerte und Component-Set-Namen einheitlich mit Leerzeichen geschrieben (`Drill Down`, `Flat Icon`), Doppeldeutigkeiten sind damit weg.
 
-### 22. `documentation.json` für alle Stable- und Beta-Komponenten erstellen
+### 23. `documentation.json` für alle Stable- und Beta-Komponenten erstellen
 
 Aktuell nur als Prototyp bei Button vorhanden. Muss für alle Komponenten mit Status `stable` oder `beta` aus der jeweiligen `guidelines.md` generiert werden. Voraussetzung: `guidelines.md` ist ausgearbeitet (nicht `pending`). Vorgehen siehe README-Abschnitt „Generierung der documentation.json".
 
@@ -185,11 +193,11 @@ Ausgenommen sind Komponenten mit `deprecation: "deprecated"` in der `meta.json` 
 
 Bei Shell und Control Panel hatte `control-panel-brand` als einzige Komponente noch keine `documentation.json`, weil zunächst keine Doku-Seite dafür bekannt war. Die Doku-Seite existiert inzwischen (`pElrqVUyojrzYzSagyJPS6`, Node `4006:3`) und wurde am 2026-08-11 ausgelesen, die Datei ist erzeugt.
 
-### 23. Nachgelagerte Artefakte aus der Wissensbasis erzeugen
+### 24. Nachgelagerte Artefakte aus der Wissensbasis erzeugen
 
 Welche Artefakte sich zukünftig aus der Wissensbasis generieren lassen, anstatt parallel gepflegt zu werden — z.B. Storybook-Dokumentation (Props-Tabellen, Controls, Beschreibungen) oder Teile der Plattform-Dokumentation. Voraussetzung: Props, Slots, Events und Guidelines vollständig in der Wissensbasis.
 
-### 24. Accessibility als eigener Bereich in der Komponenten-Doku
+### 25. Accessibility als eigener Bereich in der Komponenten-Doku
 
 Barrierefreiheits-Anforderungen lassen sich oft nicht als Do-Dont-Paar im Layout zeigen, weil sie an Werten hängen, die im Screenshot nicht sichtbar sind. Dafür braucht die Komponenten-Doku einen eigenen Bereich neben Guidelines und Examples, dessen Einträge ohne Visual funktionieren.
 
@@ -197,9 +205,13 @@ Bis dahin bleibt eine Anforderung dieser Art aus den Guidelines heraus. Betroffe
 
 Bei `loading-indicator` sind es zwei Anforderungen. Erstens `label` auch bei `showLabel` mit dem Wert `false` zu setzen: es ist der zugängliche Name des Vorgangs und wird von Screenreadern ausgegeben. Ein Dont-Visual dazu ist nicht darstellbar, weil ein Indikator ohne sichtbares Label genauso aussieht wie die zulässige Nutzung, der Verstoß liegt allein im fehlenden Textwert. Zweitens das Verhalten bei `prefers-reduced-motion`, das noch mit Dev zu klären ist und ebenfalls kein Visual trägt.
 
+Beim `accordion` liegt der Inhalt schon vor, nur nicht als Regel: Die `## Zusätzliche Informationen` von `accordion`, `accordion-item` und `accordion-item-header` beschreiben das native `details`-Element, die Suche auf der Seite und den Gruppennamen über `aria-label` oder `aria-labelledby`. In die `documentation.json` gelangen diese Aussagen nicht, weil dort nur Regeln und Examples abgebildet werden. Ein Entwurf als eigener Abschnitt „Accessibility“ auf der Doku-Seite stand im Platform-Pull-Request db-ux-design-system.github.io#997. Übernommen wird stattdessen #1005, der diesen Abschnitt nicht enthält. Bisher hat keine Komponentenseite einen solchen Abschnitt.
+
+Mit dem Bereich zugleich entscheiden, ob der Abschnitt „Development“ der Doku-Seite über die Storybook-Verweise hinaus Prosa und ein Codebeispiel tragen soll, wie es #997 für `DBAccordionItemHeader` und `chevronPosition` vorgesehen hatte. Bisher zeigt keine Komponentenseite dort mehr als `ComponentCode`. Deprecations gehören nicht in diesen Abschnitt, sondern in Release Notes und Migration Guide.
+
 Beim Aufbau des Bereichs diese Regeln als erste Einträge übernehmen und prüfen, welche weiteren Komponenten Anforderungen tragen, die aus demselben Grund bisher fehlen.
 
-### 25. Figma-Learn-Einträge und Verweise darauf
+### 26. Figma-Learn-Einträge und Verweise darauf
 
 Manche Aussagen sind Werkzeugwissen für Figma und gehören nicht in die Komponenten-Doku, sondern nach Figma Learn. Die Komponentenseite verweist dann darauf, statt den Inhalt zu wiederholen.
 
@@ -207,7 +219,7 @@ Manche Aussagen sind Werkzeugwissen für Figma und gehören nicht in die Kompone
 
 Beim Anlegen der Learn-Einträge prüfen, welche weiteren Aussagen aus den Guidelines dorthin gehören, statt in `## Zusätzliche Informationen` zu stehen.
 
-### 26. Regelformulierung über alle Komponenten hinweg vereinheitlichen
+### 27. Regelformulierung über alle Komponenten hinweg vereinheitlichen
 
 Die Regeln sind im Bestand in drei Stilen geschrieben. `writing-conventions.md` gibt unter „Formulierung in `## Regeln`" den eigenen Satz für Begründungen vor; ein Teil der Dateien folgt dem nicht.
 
@@ -219,11 +231,11 @@ Beim Durchgehen entscheiden, ob der eigene Satz die Zielform bleibt oder die Kom
 
 **Aus diesem Punkt dürfen sich keine inhaltlichen Änderungen ergeben, die die Texte der `documentation.json` betreffen.** Zulässig sind Satzbau, Zeichensetzung und die Konstruktion nach dem `**sollte**`-Marker. Nicht zulässig sind das Ergänzen oder Streichen von Begründungen, das Zusammenlegen oder Teilen von Regeln und geänderte Schwellwerte, weil daraus andere Do-, Dont- und Caution-Texte entstehen.
 
-Die fehlenden Begründungen der älteren Dateien sind deshalb kein Teil dieses Punkts. Sie werden erst entschieden, wenn für die jeweilige Komponente die `documentation.json` erzeugt wird, siehe Punkt 22.
+Die fehlenden Begründungen der älteren Dateien sind deshalb kein Teil dieses Punkts. Sie werden erst entschieden, wenn für die jeweilige Komponente die `documentation.json` erzeugt wird, siehe Punkt 23.
 
 ## Platform-Repo
 
-### 27. Tonalitätsregeln aus `_platform-steering/` zurückspielen
+### 28. Tonalitätsregeln aus `_platform-steering/` zurückspielen
 
 Der Ordner [`_platform-steering/`](_platform-steering/README.md) enthält eine temporäre Arbeitskopie der Steering-Dateien aus `db-ux-design-system.github.io`. Lücken, die beim Generieren der `documentation.json` auffallen, werden dort ergänzt und gesammelt in das Platform-Repo integriert, statt pro Fund zwischen den Repos zu wechseln.
 

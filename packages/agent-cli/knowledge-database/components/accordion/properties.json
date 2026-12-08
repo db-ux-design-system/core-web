@@ -4,88 +4,113 @@
 		{
 			"name": "behavior",
 			"type": "enum",
-			"values": [
-				"multiple",
-				"single"
-			],
+			"values": ["multiple", "single"],
 			"default": "multiple",
 			"description": "To allow multiple items open at the same time or only 1 item",
 			"code": {
 				"prop": "behavior",
-				"type": "AccordionBehaviorType"
+				"type": "CollapsibleBehaviorType"
 			},
 			"design": {
-				"name": "⚙️ Behavior",
+				"name": "⚙ Behavior",
 				"codeConnect": true,
-				"values": [
-					"multiple",
-					"single"
-				]
+				"values": ["multiple", "single"]
 			}
 		},
 		{
 			"name": "variant",
 			"type": "enum",
-			"values": [
-				"divider",
-				"card"
-			],
+			"values": ["divider", "card"],
 			"default": "divider",
-			"description": "Defines the display: divider (with dividing line) or card (items shown in card variant)",
+			"description": "Defines the display of the accordion and the items: \"divider\": with a dividing line between the items, \"card\": w/o dividing line, but items are shown in the card variant",
 			"code": {
 				"prop": "variant",
 				"type": "AccordionVariantType"
 			},
 			"design": {
 				"name": "🔀 Variant",
-				"values": [
-					"(Def) Divider",
-					"Card"
-				]
+				"values": ["(Def) Divider", "Card"]
 			}
 		},
 		{
-			"name": "children",
-			"type": "slot",
-			"code": null,
+			"name": "chevronPosition",
+			"type": "enum",
+			"values": ["start", "end"],
+			"default": "end",
+			"description": "Position of the chevron that indicates the open state. Default: `end`.",
+			"code": {
+				"prop": "chevronPosition",
+				"type": "ChevronPositionType"
+			},
 			"design": {
-				"name": "📦 Children",
-				"type": "slot"
+				"name": "🔀 Chevron Position",
+				"values": ["(Def) End", "Start"]
 			}
 		},
 		{
-			"name": "childrenCard",
+			"name": "childrenDividerEnd",
 			"type": "slot",
 			"code": null,
 			"design": {
-				"name": "📦 Children Card",
-				"type": "slot"
+				"name": "📦 Children Divider End",
+				"type": "slot",
+				"note": "One Children slot per combination of 🔀 Variant and 🔀 Chevron Position, see the other three slot entries. In code all items go into the default children, variant and chevron position are set on the accordion."
+			}
+		},
+		{
+			"name": "childrenDividerStart",
+			"type": "slot",
+			"code": null,
+			"design": {
+				"name": "📦 Children Divider Start",
+				"type": "slot",
+				"note": "See childrenDividerEnd."
+			}
+		},
+		{
+			"name": "childrenCardEnd",
+			"type": "slot",
+			"code": null,
+			"design": {
+				"name": "📦 Children Card End",
+				"type": "slot",
+				"note": "See childrenDividerEnd."
+			}
+		},
+		{
+			"name": "childrenCardStart",
+			"type": "slot",
+			"code": null,
+			"design": {
+				"name": "📦 Children Card Start",
+				"type": "slot",
+				"note": "See childrenDividerEnd."
 			}
 		},
 		{
 			"name": "initOpenIndex",
 			"type": "any",
-			"description": "The index of items which should be open when loading the accordion",
+			"description": "The index of items which should be open when loading the accordion. Accepts an array or a JSON string (e.g. `\"[0, 2]\"`) for HTML attributes.",
 			"code": {
 				"prop": "initOpenIndex",
-				"type": "number[]"
+				"type": "number[] | string"
 			},
 			"design": null
 		},
 		{
 			"name": "items",
 			"type": "any",
-			"description": "Alternative to pass in a simple representation of accordion items",
+			"description": "Alternative to pass in a simple representation of accordion items. Use `header` (properties of `DBAccordionItemHeader`) for the summary content.",
 			"code": {
 				"prop": "items",
-				"type": "DBAccordionItemDefaultProps[] | string"
+				"type": "DBAccordionItemData[] | string"
 			},
 			"design": null
 		},
 		{
 			"name": "name",
 			"type": "string",
-			"description": "Set details name for exclusive accordions",
+			"description": "Set details name for exclusive accordions, see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details#name",
 			"code": {
 				"prop": "name",
 				"type": "string"
@@ -95,7 +120,7 @@
 		{
 			"name": "onChange",
 			"type": "function",
-			"description": "Informs about changes in internal state, which item is open",
+			"description": "Informs about the changes in the internal state, which item is open",
 			"code": {
 				"prop": "onChange",
 				"type": "(openAccordionItemIds: string[]) => void"

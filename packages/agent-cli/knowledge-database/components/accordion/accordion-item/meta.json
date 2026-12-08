@@ -1,6 +1,6 @@
 {
 	"id": "accordion-item",
-	"name": "AccordionItem",
+	"name": "Accordion Item",
 	"type": "component",
 	"parent": "accordion",
 	"status": "beta",

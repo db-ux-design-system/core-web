@@ -1,0 +1,133 @@
+{
+	"component": "accordion-item-header",
+	"figmaFileKey": "LMNsFNqNZRD6Ey1D1paqCV",
+	"description": {
+		"de": "Der Accordion Item Header bildet den Header eines Accordion Items. Er nimmt den Text, optionale Icons und ergänzende Inhalte in Start Slot und End Slot auf.",
+		"en": "The accordion item header forms the header of an accordion item. It holds the text, optional icons and additional content in the start slot and end slot."
+	},
+	"shortDescription": {
+		"de": "Header eines Accordion Items mit Text, Icons und Slots.",
+		"en": "Header of an accordion item with text, icons and slots."
+	},
+	"useCases": {
+		"de": [
+			"Thema eines Items benennen",
+			"Icon zur schnelleren Wiedererkennung ergänzen",
+			"Status im End Slot anzeigen, etwa mit einem Badge"
+		],
+		"en": [
+			"Name the topic of an item",
+			"Add an icon for faster recognition",
+			"Show a status in the end slot, for example with a badge"
+		]
+	},
+	"guidelines": [
+		{
+			"id": "phrasing-content",
+			"headline": {
+				"de": "Inhalt",
+				"en": "Content"
+			},
+			"text": {
+				"de": "Der Header wird als Button ausgegeben. Überschriften und interaktive Elemente darin verlieren ihre Semantik oder brechen die Bedienung.",
+				"en": "The header is exposed as a button. Headings and interactive elements inside it lose their semantics or break the interaction."
+			},
+			"do": {
+				"figmaNodeId": "7005-1548",
+				"description": {
+					"de": "Nimm in Children, Start Slot und End Slot nur Text und nicht interaktive Inhalte wie ein Badge auf.",
+					"en": "Place only text and non-interactive content such as a badge in the children, start slot and end slot."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "7005-1603",
+				"description": {
+					"de": "Setze keine Überschriften, Buttons, Links oder Eingabefelder in den Header. Sie verlieren dort ihre Semantik und sind nicht eigenständig bedienbar.",
+					"en": "Don't place headings, buttons, links or inputs in the header. They lose their semantics there and can't be operated on their own."
+				}
+			}
+		},
+		{
+			"id": "text",
+			"headline": {
+				"de": "Text",
+				"en": "Text"
+			},
+			"text": {
+				"de": "Der Text ist der zugängliche Name des Items. Icons im Header werden von Screenreadern nicht ausgegeben.",
+				"en": "The text is the accessible name of the item. Screen readers don't announce icons in the header."
+			},
+			"do": {
+				"figmaNodeId": "7005-1659",
+				"description": {
+					"de": "Vergib immer einen Text, über `text` oder in Children.",
+					"en": "Always provide a text, through `text` or in the children."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "7005-1714",
+				"description": {
+					"de": "Bilde den Header nicht nur aus Icons. Das Item bleibt sonst für Screenreader unbenannt.",
+					"en": "Don't build the header from icons only. Otherwise the item has no name for screen readers."
+				}
+			}
+		},
+		{
+			"id": "wording",
+			"headline": {
+				"de": "Formulierung",
+				"en": "Wording"
+			},
+			"text": {
+				"de": "Im geschlossenen Zustand ist der Header die einzige Information zum Inhalt. Er muss deshalb beschreiben, was sich darunter verbirgt, und sich von den übrigen Headern unterscheiden.",
+				"en": "In the closed state, the header is the only information about the content. It therefore has to describe what lies beneath and stand apart from the other headers."
+			},
+			"do": {
+				"figmaNodeId": "3-1110",
+				"description": {
+					"de": "Benenne den Text kurz und konkret nach dem Inhalt des Items.",
+					"en": "Name the text briefly and specifically after the item's content."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "3-1112",
+				"description": {
+					"de": "Benenne den Text nicht generisch wie „Information 1“ oder „Weitere Details“. Nutzer:innen müssen sonst jedes Item öffnen, um den gesuchten Inhalt zu finden.",
+					"en": "Don't name the text generically, such as “Information 1” or “More details”. Otherwise users have to open each item to find what they are looking for."
+				}
+			}
+		},
+		{
+			"id": "start-and-end-slot",
+			"headline": {
+				"de": "Start Slot und End Slot",
+				"en": "Start and End Slot"
+			},
+			"text": {
+				"de": "Start Slot und End Slot nehmen zusätzliche Elemente neben dem Text auf, etwa ein Badge. Icons setzt du über `iconLeading` und `iconTrailing`.",
+				"en": "The start and end slot hold additional elements next to the text, such as a badge. Icons are set through `iconLeading` and `iconTrailing`."
+			},
+			"do": {
+				"figmaNodeId": "7151-364",
+				"description": {
+					"de": "Nimm in Start Slot und End Slot nur Elemente auf, die sich auf den Inhalt des Items beziehen.",
+					"en": "Only place elements in the start and end slot that relate to the content of the item."
+				}
+			},
+			"caution": {
+				"figmaNodeId": "7151-277",
+				"description": {
+					"de": "Inhalte in den Slots werden Teil des zugänglichen Namens. Ein Badge ohne Bezug zum Item wird deshalb bei jedem Item mit vorgelesen und verlängert den Weg zum Inhalt.",
+					"en": "Content in the slots becomes part of the accessible name. A badge unrelated to the item is therefore read out with every item and lengthens the way to the content."
+				}
+			}
+		}
+	],
+	"examples": [],
+	"faq": [],
+	"related": [
+		{
+			"component": "badge"
+		}
+	]
+}

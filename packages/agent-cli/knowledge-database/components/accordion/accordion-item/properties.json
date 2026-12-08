@@ -2,60 +2,57 @@
 	"component": "accordion-item",
 	"properties": [
 		{
-			"name": "headline",
-			"type": "any",
-			"description": "Title of the accordion-item as slot",
+			"name": "header",
+			"type": "slot",
+			"description": "Content of the summary as slot, use `DBAccordionItemHeader`. Phrasing content only: no headings and no interactive elements (buttons, links, inputs), because the summary is exposed as a button. Don't combine it with the deprecated `headline` or `headlinePlain`.",
 			"code": {
-				"prop": "headline",
+				"prop": "header",
 				"type": "any"
 			},
 			"design": {
-				"name": "✏️ Headline",
-				"type": "text",
-				"defaultValue": "Headline"
+				"name": "💠 Interaction",
+				"type": "instance",
+				"note": "In Figma the header is a fixed instance of the helper .↳ Accordion Item Header → End Interaction or → Start Interaction, not a slot or property of the item."
 			}
 		},
 		{
 			"name": "open",
 			"type": "boolean",
-			"description": "State for the accordion item",
+			"default": false,
+			"description": "State for the accordion item. A controlled item has to follow `onToggle`, because the browser also closes it natively, e.g. when a sibling of an accordion with `behavior=\"single\"` opens.",
 			"code": {
 				"prop": "open",
 				"type": "boolean | string"
 			},
 			"design": {
 				"name": "🔀 Open",
-				"values": [
-					"False",
-					"True"
-				]
+				"values": ["False", "True"]
 			}
 		},
 		{
-			"name": "disabled",
+			"name": "defaultOpen",
 			"type": "boolean",
-			"description": "Keeps a user from clicking on the element",
+			"description": "Initial state for the accordion item",
 			"code": {
-				"prop": "disabled",
-				"type": "boolean | string"
+				"prop": "defaultOpen",
+				"type": "boolean"
 			},
-			"design": {
-				"name": "🔀 Disabled",
-				"values": [
-					"False",
-					"True"
-				]
-			}
+			"design": null
 		},
 		{
 			"name": "text",
 			"type": "string",
 			"default": "Lorem Ipsum",
-			"code": null,
+			"description": "Alternative for default slot/children. Do not use together with a text children/slot, as both will be rendered and result in duplicate labels.",
+			"code": {
+				"prop": "text",
+				"type": "string"
+			},
 			"design": {
-				"name": "✏️ Text",
+				"name": "✏ Text",
 				"type": "text",
-				"defaultValue": "Lorem Ipsum"
+				"defaultValue": "Lorem Ipsum",
+				"note": "Text layer inside the 📦 Children slot of the open item."
 			}
 		},
 		{
@@ -64,7 +61,7 @@
 			"default": true,
 			"code": null,
 			"design": {
-				"name": "👁️ Show Text Content"
+				"name": "👁 Show Text Content"
 			}
 		},
 		{
@@ -77,53 +74,51 @@
 			}
 		},
 		{
-			"name": "showChildrenSlot",
-			"type": "boolean",
-			"default": false,
-			"code": null,
-			"design": {
-				"name": "👁️ Show Children Slot"
-			}
-		},
-		{
-			"name": "interactionState",
-			"type": "enum",
-			"values": [
-				"Enabled",
-				"Focused",
-				"Hovered",
-				"None",
-				"Pressed"
-			],
-			"code": null,
-			"design": {
-				"name": "🔀 Interaction State",
-				"values": [
-					"(Def) Enabled",
-					"Focused",
-					"Hovered",
-					"None",
-					"Pressed"
-				]
-			}
-		},
-		{
-			"name": "headlinePlain",
-			"type": "string",
-			"description": "Title of the accordion-item as plain text",
+			"name": "onToggle",
+			"type": "function",
 			"code": {
-				"prop": "headlinePlain",
+				"prop": "onToggle",
+				"type": "(open: boolean) => void"
+			},
+			"design": null
+		},
+		{
+			"name": "name",
+			"type": "string",
+			"description": "The name attribute gives the name of the element to group it.",
+			"code": {
+				"prop": "name",
 				"type": "string"
 			},
 			"design": null
 		},
 		{
-			"name": "defaultOpen",
+			"name": "disabled",
 			"type": "boolean",
-			"description": "Initial state for the accordion item",
+			"description": "The disabled attribute can be set to keep a user from clicking on the element. Deprecated: Don't render content that is not available, or explain inside the item why it isn't. `<summary>` has no native disabled state: keyboard, find-in-page and `behavior=\"single\"` still toggle the item. Will be removed in the next major version.",
 			"code": {
-				"prop": "defaultOpen",
-				"type": "boolean"
+				"prop": "disabled",
+				"type": "boolean | string"
+			},
+			"design": null
+		},
+		{
+			"name": "headline",
+			"type": "slot",
+			"description": "Title of the accordion-item as slot. Deprecated: Use `header` with `DBAccordionItemHeader` instead. Will be removed in the next major version.",
+			"code": {
+				"prop": "headline",
+				"type": "any"
+			},
+			"design": null
+		},
+		{
+			"name": "headlinePlain",
+			"type": "string",
+			"description": "Title of the accordion-item as plain text. Deprecated: Use `header` with `DBAccordionItemHeader` (e.g. its `text` property) instead. Will be removed in the next major version.",
+			"code": {
+				"prop": "headlinePlain",
+				"type": "string"
 			},
 			"design": null
 		}
