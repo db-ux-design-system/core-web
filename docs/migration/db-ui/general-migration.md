@@ -33,7 +33,7 @@ Pick one of two import variants, not both:
 - **DB brand (DB Theme):** `@db-ux/core-components/build/styles/bundle.css` followed by the DB Theme, see "DB Theme" below. The bundle already contains the four layers.
 - **Whitelabel:** the four imports below.
 
-Generation 3 uses a layered CSS architecture. For the whitelabel variant, all four imports are required in this exact order:
+Generation 3 uses a layered CSS architecture. For the **whitelabel** variant, all four imports are required in this exact order:
 
 ```tsx
 // main.tsx — order matters!
