@@ -26,48 +26,28 @@ Do NOT use color tokens for `box-shadow`. Use: `--db-elevation-sm` (subtle/press
 
 Replace all inline `style` attributes, as they bypass theming, density, and dark mode. Follow this strict priority: 1) use component props, 2) use external CSS/SCSS classes with tokens, 3) use inline styles with tokens only as an absolute last resort.
 
-## Required CSS Imports & Token Architecture
+## Required CSS Imports
 
-Pick one of two import variants, not both:
+Every variant imports the component bundle `@db-ux/core-components/build/styles/bundle.css`. It contains the foundations (semantic tokens, fonts, icon fonts, defaults) and all components. What changes is the theme that provides the palette. Pick one variant, not both:
 
-- **DB brand (DB Theme):** `@db-ux/core-components/build/styles/bundle.css` followed by the DB Theme, see "DB Theme" below. The bundle already contains the four layers.
-- **Whitelabel:** the four imports below.
+- **DB brand (DB Theme):** the usual case for applications of Deutsche Bahn, see "DB Theme" below.
+- **Whitelabel:** for applications without the DB brand, see "Whitelabel" below.
 
-Generation 3 uses a layered CSS architecture. For the **whitelabel** variant, all four imports are required in this exact order:
+Don't import `@db-ux/core-components/build/styles/rollup.css`, `relative.css`, `absolute.css` or `webpack.css`. They are deprecated and only forward to `bundle.css`.
 
-```tsx
-// main.tsx — order matters!
-import "@db-ux/core-foundations/build/styles/theme/rollup.css"; // Layer 1: Palette tokens (@property definitions, e.g. #16181b)
-import "@db-ux/core-foundations/build/styles/bundle.css"; // Layer 2: Semantic tokens (light-dark mappings on :root)
-import "@db-ux/core-foundations/build/styles/icons/rollup.css"; // Layer 3: Icon fonts (@font-face declarations)
-import "@db-ux/core-components/build/styles/rollup.css"; // Layer 4: Component styling
-```
-
-**Layer 1 – Palette tokens:** Defines raw color values as CSS `@property` registrations. These are the primitive building blocks (hex values, numeric scales).
-
-**Layer 2 – Semantic tokens:** Maps palette tokens to semantic meanings using `light-dark()` on `:root`. Provides spacing, typography, elevation, and color intent tokens.
-
-**Layer 3 – Icon fonts:** Registers `@font-face` declarations for the icon font. Without this, icon names render as plain text instead of symbols.
-
-**Layer 4 – Component styling:** The actual component CSS rules. Depends on all three foundation layers above.
-
-Missing any layer causes specific failures:
-
-- No Layer 1/2 → components render without colors/spacing (broken layout)
-- No Layer 3 → icons display as text strings
-- No Layer 4 → components have no styling at all
+Without a theme, components render without colors. Without the bundle, they have no styling at all.
 
 ## DB Theme (DB brand look)
 
-The four imports above load the whitelabel theme. Applications in the DB brand need `@db-ux/db-theme` in addition. It overwrites the whitelabel with DB fonts, icons and colors:
+Import the bundle, then `@db-ux/db-theme`. The DB Theme replaces the whitelabel theme with DB fonts, icons and colors:
 
 ```tsx
-// main.tsx
-import "@db-ux/core-components/build/styles/bundle.css"; // foundations and components, whitelabel
-import "@db-ux/db-theme/build/styles/rollup.css"; // overwrites the whitelabel with the DB Theme
+// main.tsx: order matters
+import "@db-ux/core-components/build/styles/bundle.css"; // foundations and components
+import "@db-ux/db-theme/build/styles/rollup.css"; // DB Theme
 ```
 
-Choose the theme file for your bundler: `rollup.css` for Vite and Rollup, `webpack.css` for webpack and Next.js, `relative.css` or `absolute.css` without a bundler.
+`@db-ux/db-theme` has no `bundle.css`. Choose its file for your bundler: `rollup.css` for Vite and Rollup, `webpack.css` for webpack and Next.js, `relative.css` or `absolute.css` without a bundler.
 
 **Encrypted assets:** `@db-ux/db-theme`, `@db-ux/db-theme-fonts` and `@db-ux/db-theme-icons` ship fonts, icons and images encrypted (`*.enc`). Their `postinstall` scripts decrypt them:
 
@@ -90,6 +70,16 @@ export default defineConfig({
 		alias: { "@db-ux": path.resolve("node_modules/@db-ux") }
 	}
 });
+```
+
+## Whitelabel
+
+Without the DB brand, import the whitelabel theme instead of `@db-ux/db-theme`. It defines the palette tokens:
+
+```tsx
+// main.tsx: order matters
+import "@db-ux/core-foundations/build/styles/theme/rollup.css"; // whitelabel theme (palette tokens)
+import "@db-ux/core-components/build/styles/bundle.css"; // foundations and components
 ```
 
 ## Spacing

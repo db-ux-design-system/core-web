@@ -343,7 +343,7 @@ function renderPlan(plan: PlanAnswers): string {
 			'   - Run every command with the Node version of the project: `.nvmrc` or `engines` in `package.json` (for example `nvm use`). A shell with a different version can install other package versions or fail the install scripts.',
 			plan.dbProduct
 				? '   - Follow "DB Theme" in `general-migration`: credentials in `.env`, allowed install scripts, theme import after the component styles, Vite alias if needed.'
-				: '   - Load the whitelabel styles as described in "Required CSS Imports" in `general-migration`.',
+				: '   - Follow "Whitelabel" in `general-migration`: whitelabel theme, then the component bundle.',
 			`   - Set the density \`${DENSITY[plan.appType]}\` for a ${plan.appType} application (\`data-density\` on the root element) unless the user decides otherwise.`
 		].join('\n')
 	);

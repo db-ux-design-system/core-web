@@ -270,7 +270,7 @@ describe('plan_migration workflow', () => {
 
 		expect(output).toContain('`docType: "HTML"`');
 		expect(output).toContain("project's own build and lint scripts");
-		expect(output).toContain('whitelabel styles');
+		expect(output).toContain('Follow "Whitelabel" in `general-migration`');
 		expect(output).not.toContain('`verify_migrated_code`');
 	});
 });
