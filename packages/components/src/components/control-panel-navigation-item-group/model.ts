@@ -45,7 +45,6 @@ export type DBControlPanelNavigationItemGroupDefaultState = {
 	_attributeObserver?: MutationObserver;
 	_variantObserver?: MutationObserver;
 	_role?: string;
-	_popoverListenersAttached: boolean;
 
 	/**
 	 * Internal state property to show/hide sub-navigation button

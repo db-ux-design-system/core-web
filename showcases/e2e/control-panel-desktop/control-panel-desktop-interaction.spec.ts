@@ -375,3 +375,67 @@ test.describe('DBControlPanelNavigation overflow scroll buttons', () => {
 		await expect(leftButton).toHaveCount(1);
 	});
 });
+
+// Regression guard for #8933: crossing the desktop breakpoint switches the
+// left sub-navigation to the mobile popover variant. Resizing back must
+// restore the drilldown variant, otherwise the groups stay in popover mode
+// (hover shows a clipped popover, clicking an item does nothing).
+test.describe('DBControlPanelNavigation variant after viewport resize', () => {
+	const subLeftSettings = encodeURIComponent(
+		JSON.stringify({
+			controlPanelDesktopPosition: 'top',
+			controlPanelMobilePosition: 'top',
+			navigationDesktopVariant: 'popover',
+			navigationMobileVariant: 'drilldown',
+			subNavigation: 'true',
+			subNavigationDesktopPosition: 'left',
+			subNavigationMobilePosition: 'top',
+			subNavigationVariant: 'drilldown'
+		})
+	);
+	const subNavigationSelector =
+		'.db-shell-sub-navigation .db-control-panel-navigation';
+
+	test.beforeEach(async ({ page }, { project }) => {
+		// Settings are not supported by the Stencil showcase.
+		if (isStencil(process.env.showcase)) {
+			test.skip();
+		}
+
+		// The test resizes across the desktop breakpoint itself.
+		if (project.name.startsWith('mobile')) {
+			test.skip();
+		}
+
+		await page.setViewportSize({ width: 1400, height: 800 });
+		await page.goto(
+			`./#/?shell=true&density=regular&color=${lvl1}&settings=${subLeftSettings}`,
+			{ waitUntil: 'domcontentloaded' }
+		);
+		await waitForDBShell(page);
+	});
+
+	test('should restore the drilldown variant and keep groups operable after resizing to mobile and back', async ({
+		page
+	}) => {
+		const navigation = page.locator(subNavigationSelector);
+		await expect(navigation).toHaveAttribute('data-variant', 'drilldown');
+
+		// Below the desktop breakpoint (default 1024px) the sub-navigation
+		// becomes the horizontal mobile bar with the popover variant.
+		await page.setViewportSize({ width: 800, height: 800 });
+		await expect(navigation).toHaveAttribute('data-variant', 'popover');
+
+		await page.setViewportSize({ width: 1400, height: 800 });
+		await expect(navigation).toHaveAttribute('data-variant', 'drilldown');
+
+		// Groups must leave popover mode as well: a click toggles the group.
+		const expandButton = navigation
+			.locator('.db-control-panel-navigation-item-group-expand-button')
+			.first();
+		await expect(expandButton).not.toHaveAttribute('aria-haspopup');
+		await expect(expandButton).toHaveAttribute('aria-expanded', 'false');
+		await expandButton.click();
+		await expect(expandButton).toHaveAttribute('aria-expanded', 'true');
+	});
+});
