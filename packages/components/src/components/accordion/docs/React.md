@@ -49,7 +49,7 @@ const App = () => (
 	<DBAccordion
 		items={[
 			{
-				header: { text: "Item 1", iconLeading: "account" },
+				header: { text: "Item 1", iconLeading: "person" },
 				text: "Content 1"
 			},
 			{ header: { text: "Item 2" }, text: "Content 2" }

@@ -20,7 +20,7 @@ The header is placed inside the `<summary>` of an accordion item. Use phrasing c
 					<span class="db-accordion-item-header">
 						<span
 							class="db-accordion-item-header-content"
-							data-icon="account"
+							data-icon="person"
 						>
 							Title 1
 						</span>

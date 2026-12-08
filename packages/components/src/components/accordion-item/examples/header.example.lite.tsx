@@ -27,7 +27,7 @@ export default function AccordionItemHeader() {
 				<DBAccordionItem
 					header={
 						<DBAccordionItemHeader
-							iconLeading="account"
+							iconLeading="person"
 							iconTrailing="information_circle">
 							With icons
 						</DBAccordionItemHeader>
@@ -49,7 +49,7 @@ export default function AccordionItemHeader() {
 				<DBAccordionItem
 					header={
 						<DBAccordionItemHeader
-							startSlot={<DBIcon icon="account" />}>
+							startSlot={<DBIcon icon="person" />}>
 							With start slot
 						</DBAccordionItemHeader>
 					}>

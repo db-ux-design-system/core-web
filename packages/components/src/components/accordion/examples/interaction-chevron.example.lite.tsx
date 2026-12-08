@@ -55,7 +55,7 @@ export default function AccordionInteractionChevron() {
 					header={
 						<DBAccordionItemHeader
 							text="Arrangement"
-							iconLeading="account"
+							iconLeading="person"
 							iconTrailing="information_circle"
 							startSlot={
 								<span data-testid="arrangement-start">S</span>
@@ -99,7 +99,7 @@ export default function AccordionInteractionChevron() {
 					{
 						header: {
 							text: 'Items header',
-							iconLeading: 'account'
+							iconLeading: 'person'
 						},
 						text: 'Items content'
 					}

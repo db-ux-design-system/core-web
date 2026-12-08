@@ -130,7 +130,7 @@ test.describe('DBAccordion', () => {
 				content
 					.getByTestId('chevron-items')
 					.locator('.db-accordion-item-header-content')
-			).toHaveAttribute('data-icon', 'account');
+			).toHaveAttribute('data-icon', 'person');
 			await content.getByText('Items header', { exact: true }).click();
 			await expect(content.getByText('Items content')).toBeVisible();
 		}

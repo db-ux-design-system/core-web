@@ -21,7 +21,7 @@ const App = () => (
 	<DBAccordionItem
 		header={
 			<DBAccordionItemHeader
-				iconLeading="account"
+				iconLeading="person"
 				endSlot={<DBBadge>New</DBBadge>}
 			>
 				Title
