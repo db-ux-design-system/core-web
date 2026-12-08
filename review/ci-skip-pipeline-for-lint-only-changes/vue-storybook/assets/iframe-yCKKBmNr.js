@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-CAttKL4x.js";e();
