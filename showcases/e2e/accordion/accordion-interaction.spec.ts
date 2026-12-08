@@ -137,6 +137,26 @@ test.describe('DBAccordion', () => {
 	});
 
 	runInteractionTest({
+		title: 'items with the deprecated headlinePlain render the bold header',
+		path,
+		example: 'Chevron',
+		async run({ content }) {
+			// The headlinePlain of an item is mapped to the DBAccordionItemHeader text
+			const headerContent = content
+				.getByTestId('plain-items')
+				.locator('summary .db-accordion-item-header-content');
+			await expect(headerContent).toHaveText('Items plain');
+			await expect(headerContent).toHaveCSS('font-weight', '700');
+
+			await expect(content.getByText('Items plain content')).toBeHidden();
+			await content.getByText('Items plain', { exact: true }).click();
+			await expect(
+				content.getByText('Items plain content')
+			).toBeVisible();
+		}
+	});
+
+	runInteractionTest({
 		title: 'chevron rotates and sits on the correct side in both positions, also in RTL',
 		path,
 		example: 'Chevron',
@@ -226,6 +246,17 @@ test.describe('DBAccordion', () => {
 						getComputedStyle(element, '::before').content
 				);
 			expect(noneIcon).toBe('none');
+
+			// A showIconLeading of false hides a set iconLeading
+			const hiddenIcon = await content
+				.locator('.db-accordion-item-header-content', {
+					hasText: 'Icon hidden'
+				})
+				.evaluate(
+					(element: HTMLElement) =>
+						getComputedStyle(element, '::before').content
+				);
+			expect(['none', 'normal']).toContain(hiddenIcon);
 
 			for (const icon of icons) {
 				expect(['none', 'normal']).not.toContain(icon);

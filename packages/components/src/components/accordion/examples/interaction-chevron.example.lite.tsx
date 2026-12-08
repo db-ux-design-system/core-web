@@ -18,8 +18,9 @@ useMetadata({
  * one uses the default ("end"). The RTL wrapper repeats both positions with
  * dir="rtl". The "Arrangement" item combines slots and icons in one header.
  * The nested accordion inside "Outer start" must keep its own default
- * position. The last accordion uses the `items` property with a `header`
- * object.
+ * position. "Icon hidden" sets an icon but hides it via `showIconLeading`.
+ * The last two accordions use the `items` property, one with a `header`
+ * object and one with the deprecated `headlinePlain`.
  */
 export default function AccordionInteractionChevron() {
 	return (
@@ -79,6 +80,18 @@ export default function AccordionInteractionChevron() {
 					Content 7
 				</DBAccordionItem>
 			</DBAccordion>
+			<DBAccordion>
+				<DBAccordionItem
+					header={
+						<DBAccordionItemHeader
+							text="Icon hidden"
+							iconLeading="person"
+							showIconLeading={false}
+						/>
+					}>
+					Content 8
+				</DBAccordionItem>
+			</DBAccordion>
 			<DBAccordion chevronPosition="start">
 				<DBAccordionItem
 					header={<DBAccordionItemHeader text="Outer start" />}>
@@ -102,6 +115,15 @@ export default function AccordionInteractionChevron() {
 							iconLeading: 'person'
 						},
 						text: 'Items content'
+					}
+				]}
+			/>
+			<DBAccordion
+				data-testid="plain-items"
+				items={[
+					{
+						headlinePlain: 'Items plain',
+						text: 'Items plain content'
 					}
 				]}
 			/>

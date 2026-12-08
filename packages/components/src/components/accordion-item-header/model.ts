@@ -10,6 +10,8 @@ import {
 	TextProps
 } from '../../shared/model';
 
+export type DBAccordionItemHeaderDefaultProps = {};
+
 /**
  * Renders inside the `<summary>` of a `DBAccordionItem`. Children and slots
  * must be phrasing content only: no headings and no interactive elements
@@ -19,8 +21,6 @@ import {
  * The chevron position is set for all items via `chevronPosition` on
  * `DBAccordion`.
  */
-export type DBAccordionItemHeaderDefaultProps = {};
-
 export type DBAccordionItemHeaderProps = DBAccordionItemHeaderDefaultProps &
 	TextProps &
 	GlobalProps &
