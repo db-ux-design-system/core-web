@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-BM5e_QOV.js";e();
