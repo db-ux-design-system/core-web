@@ -128,7 +128,13 @@
       - group: Icon none
   - list:
     - listitem:
+      - group: Icon hidden
+  - list:
+    - listitem:
       - group: Outer start
   - list:
     - listitem:
       - group: Items header
+  - list:
+    - listitem:
+      - group: Items plain
