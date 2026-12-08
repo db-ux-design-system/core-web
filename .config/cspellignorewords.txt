@@ -292,5 +292,6 @@ Breaksand
 headingreset
 headingoffset
 rangegroup
+iconafter
 # GitHub Actions workflow commands
 endgroup
