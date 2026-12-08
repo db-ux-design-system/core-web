@@ -1,3 +1,0 @@
-import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{n,t as r}from"./custom-button-WqW5OLPS.js";var i=t({Default:()=>o,__namedExportsOrder:()=>s,default:()=>a}),a,o,s;function c(){return(c=e((()=>{n(),a={title:`Components/DBCustomButton/Overview`,component:r,parameters:{docs:{toc:{headingSelector:`h2, h3`}}}},o={tags:[`!dev`]},s=[`Default`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
-  tags: ['!dev']
-}`,...o.parameters?.docs?.source}}}})))()}export{c as n,i as t};
