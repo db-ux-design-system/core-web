@@ -48,7 +48,6 @@ export default function DBControlPanelNavigationItemGroup(
 		_itemGroupMenuId:
 			'db-control-panel-navigation-item-group-menu-' + uuid(),
 		_intersectionObserverCallbackId: undefined,
-		_popoverListenersAttached: false,
 		navigationItemSafeTriangle: undefined,
 		_update() {
 			if (!_ref) return;
@@ -92,7 +91,13 @@ export default function DBControlPanelNavigationItemGroup(
 			}
 
 			handleSubNavigationPosition({ element: _menuRef, isPopover });
-			if (state._variant === variantValue) return;
+			// Track the applied variant on the DOM element instead of reading
+			// state._variant: _update is also called from the data-variant
+			// MutationObserver, which is registered once. In React that
+			// callback keeps the state from registration time, so a state
+			// comparison would never see the switch back (resolves #8933).
+			if ((_ref as any).__appliedVariant === variantValue) return;
+			(_ref as any).__appliedVariant = variantValue;
 			state._variant = variantValue;
 
 			if (isPopover) {
@@ -213,23 +218,27 @@ export default function DBControlPanelNavigationItemGroup(
 			}
 		},
 		_enablePopover: () => {
-			if (state._popoverListenersAttached || !_ref) return;
+			// The attached listeners on the DOM element are the source of
+			// truth, not state: this runs from observer callbacks that can
+			// hold stale state in React (see _update, resolves #8933).
+			if (!_ref || (_ref as any).__popoverListeners) return;
 
 			if (!state.navigationItemSafeTriangle) {
 				state.navigationItemSafeTriangle =
 					new NavigationItemSafeTriangle(_ref, _menuRef);
 			}
 
-			if (!state._intersectionObserverCallbackId) {
-				state._intersectionObserverCallbackId =
-					new IntersectionObserverListener().observe(
-						_buttonRef,
-						(entry) => {
-							if (!entry.isIntersecting) {
-								state.forceClose();
-							}
+			if (!(_ref as any).__intersectionObserverCallbackId) {
+				const callbackId = new IntersectionObserverListener().observe(
+					_buttonRef,
+					(entry) => {
+						if (!entry.isIntersecting) {
+							state.forceClose();
 						}
-					);
+					}
+				);
+				(_ref as any).__intersectionObserverCallbackId = callbackId;
+				state._intersectionObserverCallbackId = callbackId;
 			}
 
 			const mouseEnter = () => {
@@ -260,30 +269,29 @@ export default function DBControlPanelNavigationItemGroup(
 			_ref.addEventListener('mouseleave', mouseLeave);
 			_ref.addEventListener('focusin', focusIn);
 			_ref.addEventListener('focusout', focusOut);
-			state._popoverListenersAttached = true;
 		},
 		_teardownPopover: () => {
-			if (!state._popoverListenersAttached || !_ref) return;
+			// Read from the DOM element instead of state, see _enablePopover.
+			const listeners = _ref
+				? (_ref as any).__popoverListeners
+				: undefined;
+			if (!listeners) return;
 
-			const listeners = (_ref as any).__popoverListeners;
-			if (listeners) {
-				_ref.removeEventListener('mouseenter', listeners.mouseEnter);
-				_ref.removeEventListener('mouseleave', listeners.mouseLeave);
-				_ref.removeEventListener('focusin', listeners.focusIn);
-				_ref.removeEventListener('focusout', listeners.focusOut);
-				(_ref as any).__popoverListeners = undefined;
-			}
+			_ref.removeEventListener('mouseenter', listeners.mouseEnter);
+			_ref.removeEventListener('mouseleave', listeners.mouseLeave);
+			_ref.removeEventListener('focusin', listeners.focusIn);
+			_ref.removeEventListener('focusout', listeners.focusOut);
+			(_ref as any).__popoverListeners = undefined;
 
 			state.isSubNavigationExpanded = false;
-			state._popoverListenersAttached = false;
 			state.navigationItemSafeTriangle = undefined;
 
-			if (state._intersectionObserverCallbackId) {
-				new IntersectionObserverListener().unobserve(
-					state._intersectionObserverCallbackId!
-				);
-				state._intersectionObserverCallbackId = undefined;
+			const callbackId = (_ref as any).__intersectionObserverCallbackId;
+			if (callbackId) {
+				new IntersectionObserverListener().unobserve(callbackId);
+				(_ref as any).__intersectionObserverCallbackId = undefined;
 			}
+			state._intersectionObserverCallbackId = undefined;
 		},
 		onScroll: () => {
 			if (_menuRef) {

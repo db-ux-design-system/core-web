@@ -182,8 +182,16 @@ export default function DBControlPanelNavigation(
 				}
 			}
 
-			// Only update state and DOM when variant actually changed
-			if (state._variant !== mVariant) {
+			// Only update state and DOM when variant actually changed.
+			// Compare against the rendered data-variant instead of
+			// state._variant: _update is also called from observer callbacks
+			// that are registered once, and in React those callbacks keep the
+			// state value from registration time. A stale value made the
+			// comparison skip the switch back after a resize (resolves #8933).
+			const currentVariant = (_ref as HTMLElement).getAttribute(
+				'data-variant'
+			);
+			if (currentVariant !== mVariant) {
 				state._variant = mVariant;
 				state._handleVariantArias(mVariant);
 			} else if (mVariant === 'tree') {
