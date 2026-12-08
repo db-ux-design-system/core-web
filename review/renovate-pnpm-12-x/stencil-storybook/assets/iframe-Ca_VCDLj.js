@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-BuYcv1b2.js";e();
