@@ -69,6 +69,23 @@ describe('scan_generation_2_migration package detection', () => {
 		expect(output).toContain('6 legacy package reference(s)');
 	});
 
+	it('detects packages on any CDN and with any version, including unknown names', async () => {
+		const output = await scan(
+			'cdn-packages',
+			[
+				'<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@db-ui/core@3.3.7/dist/css/db-ui-core.vars.css">',
+				'<script type="module" src="https://cdn.jsdelivr.net/npm/@db-ui/elements@latest/dist/db-ui-elements/db-ui-elements.esm.js"></script>',
+				'<script src="https://unpkg.com/@db-ui/legacy-widgets@1.0.0/index.js"></script>'
+			].join('\n')
+		);
+
+		expect(output).toContain('"found": "@db-ui/core"');
+		expect(output).toContain('"found": "@db-ui/elements"');
+		expect(output).toContain('"found": "@db-ui/legacy-widgets"');
+		expect(output).toContain('Unknown @db-ui package');
+		expect(output).toContain('3 legacy package reference(s)');
+	});
+
 	it('reports @db-ui/*-components as Generation 3 pre-releases, not Generation 2', async () => {
 		const output = await scan(
 			'pre-release',
