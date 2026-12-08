@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-CmJcyrl2.js";e();

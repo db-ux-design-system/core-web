@@ -1,4 +1,0 @@
-import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{Z as n,et as r}from"./iframe-DUrQTAFx.js";var i=t({Default:()=>o,__namedExportsOrder:()=>s,default:()=>a}),a,o,s;function c(){return(c=e((()=>{n(),a={title:`Components/DBBreadcrumb/Overview`,component:`db-breadcrumb`,parameters:{docs:{toc:{headingSelector:`h2, h3`}}}},o={tags:[`!dev`],render:()=>r`<db-breadcrumb></db-breadcrumb>`},s=[`Default`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
-  tags: ['!dev'],
-  render: () => html\`<db-breadcrumb></db-breadcrumb>\`
-}`,...o.parameters?.docs?.source}}}})))()}export{c as n,i as t};
