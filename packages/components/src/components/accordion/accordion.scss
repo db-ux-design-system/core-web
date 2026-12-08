@@ -61,6 +61,22 @@ The spacings are not part of the styling of the accordion items themselves.
 				);
 			}
 
+			// An open card separates header and content: the header is framed
+			// on all sides, the content only inline and at the bottom. The outer
+			// frame is the ::after below, so only the line between both is added
+			// here, with the same width and color as the frame.
+			> details[open] {
+				> summary {
+					border-end-start-radius: 0;
+					border-end-end-radius: 0;
+				}
+
+				> summary + div {
+					// stylelint-disable-next-line db-ux/use-border-width, db-ux/use-border-color
+					border-block-start: component.$component-border;
+				}
+			}
+
 			// A disabled card must dim as a whole. The base disabled opacity
 			// sits on the inner `<details>` (see accordion-item.scss), which
 			// would leave the level-1 fill and border on the item fully
