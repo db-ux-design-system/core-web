@@ -1,0 +1,80 @@
+{
+	"component": "table-row",
+	"figmaFileKey": "S6ADnE0Lz6MruNFdLcLAjg",
+	"description": {
+		"de": "Die Table Row gruppiert die Zellen eines Datensatzes. Sie enthält Header Cells oder Data Cells.",
+		"en": "The table row groups the cells of one data record. It holds header cells or data cells."
+	},
+	"shortDescription": {
+		"de": "Zeile, die die Zellen eines Datensatzes gruppiert.",
+		"en": "Row that groups the cells of one data record."
+	},
+	"useCases": {
+		"de": [
+			"Zellen eines Datensatzes gruppieren",
+			"Auswahl und Zeilenaktionen ermöglichen"
+		],
+		"en": [
+			"Group the cells of one data record",
+			"Support selection and row actions"
+		]
+	},
+	"guidelines": [
+		{
+			"id": "row-selection",
+			"headline": {
+				"de": "Zeilenauswahl",
+				"en": "Row Selection"
+			},
+			"text": {
+				"de": "Wenn Nutzende Zeilen auswählen können, platziere eine Checkbox in der ersten Zelle jeder Zeile. Ausgewählte Zeilen zeigen den Selected-Zustand in allen Zellen.",
+				"en": "When users can select rows, place a Checkbox in the first cell of each row. Selected rows show the selected state in all cells."
+			},
+			"do": {
+				"figmaNodeId": "4022-120",
+				"description": {
+					"de": "Platziere eine Checkbox in der ersten Zelle jeder Zeile und eine in der Kopfzeile, um alle Zeilen auszuwählen. In der mobilen Variante List enthält die Head-Zeile die Checkbox für „Alle auswählen“.",
+					"en": "Place a Checkbox in the first cell of each row, and one in the header row to select all rows. In the List mobile variant, the head row holds the Checkbox to select all."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "4022-123",
+				"description": {
+					"de": "Kennzeichne die Auswahl nicht nur über Farbe. Nutzende mit eingeschränkter Farbwahrnehmung erkennen die ausgewählten Zeilen sonst nicht.",
+					"en": "Don't indicate the selection by color alone. Users with limited color perception can't recognize the selected rows."
+				}
+			}
+		},
+		{
+			"id": "row-actions",
+			"headline": {
+				"de": "Zeilenaktionen",
+				"en": "Row Actions"
+			},
+			"text": {
+				"de": "Halte Zeilenaktionen kompakt und in jeder Zeile an derselben Position. Platziere sie in der letzten Spalte.",
+				"en": "Keep row actions compact and in the same position in every row. Place them in the last column."
+			},
+			"do": {
+				"figmaNodeId": "4022-127",
+				"description": {
+					"de": "Bündle mehrere Zeilenaktionen in einem Menu in der letzten Spalte.",
+					"en": "Group several row actions in a Menu in the last column."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "4022-130",
+				"description": {
+					"de": "Platziere nicht mehrere Buttons in jeder Zeile. Die Table wirkt unruhig und die Daten lassen sich schwerer erfassen.",
+					"en": "Don't place several buttons in each row. The table becomes busy and the data harder to scan."
+				}
+			}
+		}
+	],
+	"faq": [],
+	"related": [
+		{
+			"component": "checkbox"
+		}
+	]
+}

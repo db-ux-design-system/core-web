@@ -1,0 +1,82 @@
+{
+	"component": "table-caption",
+	"figmaFileKey": "S6ADnE0Lz6MruNFdLcLAjg",
+	"description": {
+		"de": "Die Table Caption benennt die Table und beschreibt ihren Inhalt. Sie gibt der Table einen zugänglichen Namen für Assistenztechnologien und lässt sich sichtbar über der Table oder nur für Screenreader anzeigen.",
+		"en": "The table caption names the table and describes its content. It gives the table an accessible name for assistive technologies and can be shown visibly above the table or for screen readers only."
+	},
+	"shortDescription": {
+		"de": "Beschriftung, die die Table und ihren Inhalt benennt.",
+		"en": "Caption that names the table and its content."
+	},
+	"useCases": {
+		"de": [
+			"Inhalt der Table benennen",
+			"Zugänglichen Namen für Assistenztechnologien bereitstellen",
+			"Caption sichtbar oder nur für Screenreader anzeigen"
+		],
+		"en": [
+			"Name the content of the table",
+			"Provide an accessible name for assistive technologies",
+			"Show the caption visibly or for screen readers only"
+		]
+	},
+	"guidelines": [
+		{
+			"id": "caption-wording",
+			"headline": {
+				"de": "Caption-Wortlaut",
+				"en": "Caption Wording"
+			},
+			"text": {
+				"de": "Die Caption sagt Nutzenden, welche Daten die Table enthält. Halte sie kurz und konkret.",
+				"en": "The caption tells users which data the table contains. Keep it short and specific."
+			},
+			"do": {
+				"figmaNodeId": "4022-62",
+				"description": {
+					"de": "Beschreibe den Inhalt der Table in einer kurzen, konkreten Caption, z. B. „Abfahrten Frankfurt (Main) Hbf“.",
+					"en": "Describe the content of the table in a short, specific caption, e.g. “Departures Frankfurt (Main) Hbf”."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "4022-65",
+				"description": {
+					"de": "Verwende keine allgemeinen Captions wie „Tabelle“ oder „Übersicht“. Sie helfen nicht, mehrere Tables zu unterscheiden.",
+					"en": "Don't use generic captions like “Table” or “Overview”. They don't help users tell several tables apart."
+				}
+			}
+		},
+		{
+			"id": "visible-or-screen-reader-caption",
+			"headline": {
+				"de": "Sichtbare oder Screenreader-Caption",
+				"en": "Visible or Screen Reader Caption"
+			},
+			"text": {
+				"de": "Jede Table braucht eine Caption. Zeige sie sichtbar an, wenn keine Überschrift die Table benennt. Benennt eine Überschrift direkt darüber die Table bereits, behalte die Caption nur für Screenreader.",
+				"en": "Every table needs a caption. Show it visibly when no heading names the table. If a heading directly above already names it, keep the caption for screen readers only."
+			},
+			"do": {
+				"figmaNodeId": "4022-69",
+				"description": {
+					"de": "Zeige die Caption an, wenn keine Überschrift über der Table ihren Inhalt benennt.",
+					"en": "Show the caption when no heading above the table names its content."
+				}
+			},
+			"caution": {
+				"figmaNodeId": "4022-72",
+				"description": {
+					"de": "Eine sichtbare Caption, die die Überschrift direkt über der Table wiederholt, erzeugt doppelten Text. Nutze hier die Screenreader-Caption.",
+					"en": "A visible caption that repeats the heading directly above the table adds redundant text. Use the screen reader caption instead."
+				}
+			}
+		}
+	],
+	"faq": [],
+	"related": [
+		{
+			"component": "heading"
+		}
+	]
+}

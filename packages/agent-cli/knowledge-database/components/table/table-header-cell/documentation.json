@@ -1,0 +1,156 @@
+{
+	"component": "table-header-cell",
+	"figmaFileKey": "S6ADnE0Lz6MruNFdLcLAjg",
+	"description": {
+		"de": "Die Table Header Cell enthält den Titel einer Spalte oder Zeile. Sie legt für Nutzende und Assistenztechnologien die Bedeutung der zugehörigen Data Cells fest.",
+		"en": "The table header cell holds the title of a column or row. It defines the meaning of the related data cells for users and assistive technologies."
+	},
+	"shortDescription": {
+		"de": "Zelle mit dem Titel einer Spalte oder Zeile.",
+		"en": "Cell that holds the title of a column or row."
+	},
+	"useCases": {
+		"de": [
+			"Spalte oder Zeile benennen",
+			"Sub-Header-Zellen hervorheben (None, Weak, Strong)",
+			"Am Inhalt der Spalte ausrichten",
+			"Ergänzende Elemente im Children Slot aufnehmen, z. B. eine Checkbox oder ein Sortier-Element"
+		],
+		"en": [
+			"Name a column or a row",
+			"Emphasize sub header cells (None, Weak, Strong)",
+			"Align with the content of the column",
+			"Hold additional elements in the children slot, e.g. a Checkbox or a sort control"
+		]
+	},
+	"guidelines": [
+		{
+			"id": "header-alignment",
+			"headline": {
+				"de": "Ausrichtung des Headers",
+				"en": "Header Alignment"
+			},
+			"text": {
+				"de": "Richte die Header Cell genauso aus wie die Data Cells ihrer Spalte. So bleiben Titel und Werte optisch verbunden.",
+				"en": "Align the header cell the same way as the data cells in its column. This keeps title and values visually connected."
+			},
+			"do": {
+				"figmaNodeId": "4022-154",
+				"description": {
+					"de": "Richte die Header Cell am Inhalt ihrer Spalte aus, z. B. End für Zahlen.",
+					"en": "Align the header cell with the content of its column, e.g. End for numbers."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "4022-157",
+				"description": {
+					"de": "Richte Header und Data Cells einer Spalte nicht unterschiedlich aus. Der Bezug zwischen Titel und Werten geht sonst verloren.",
+					"en": "Don't align the header and data cells of a column differently. The relation between title and values gets lost."
+				}
+			}
+		},
+		{
+			"id": "sub-header-emphasis",
+			"headline": {
+				"de": "Hervorhebung des Sub Headers",
+				"en": "Sub Header Emphasis"
+			},
+			"text": {
+				"de": "Die Hervorhebung unterscheidet Sub-Header-Zellen optisch von der Hauptkopfzeile. Sie hat keine semantische Bedeutung, verwende daher innerhalb einer Table eine einheitliche Hervorhebung.",
+				"en": "The emphasis visually distinguishes sub header cells from the main header. It has no semantic meaning, so use one emphasis consistently within a table."
+			},
+			"do": {
+				"figmaNodeId": "4022-161",
+				"description": {
+					"de": "Verwende für alle Sub-Header-Zellen einer Table dieselbe Hervorhebung.",
+					"en": "Use the same emphasis for all sub header cells of a table."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "4022-164",
+				"description": {
+					"de": "Mische Weak und Strong nicht in derselben Sub-Header-Zeile. Der Unterschied suggeriert eine Hierarchie, die es nicht gibt.",
+					"en": "Don't mix Weak and Strong in the same sub header row. The difference suggests a hierarchy that doesn't exist."
+				}
+			}
+		},
+		{
+			"id": "sorting",
+			"headline": {
+				"de": "Sortierung",
+				"en": "Sorting"
+			},
+			"text": {
+				"de": "Die Table sortiert Daten nicht selbst. Um eine Spalte sortierbar zu machen, implementiere die Sortierung und platziere das Sortier-Element im Children Slot der Header Cell.",
+				"en": "The table doesn't sort data by itself. To make a column sortable, implement the sorting and place the sort control in the children slot of the header cell."
+			},
+			"do": {
+				"figmaNodeId": "4023-9",
+				"description": {
+					"de": "Platziere das Sortier-Element in der Header Cell und zeige die aktuelle Sortierrichtung an.",
+					"en": "Place the sort control in the header cell and show the current sort direction."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "4023-12",
+				"description": {
+					"de": "Verstecke die Sortierrichtung nicht. Nutzende erkennen sonst nicht, wie die Daten sortiert sind.",
+					"en": "Don't hide the sort direction. Users can't tell how the data is ordered."
+				}
+			}
+		}
+	],
+	"examples": [
+		{
+			"id": "sub-header-emphasis",
+			"headline": {
+				"de": "Hervorhebung des Sub Headers",
+				"en": "Sub Header Emphasis"
+			},
+			"text": {
+				"de": "Sub-Header-Zellen gibt es in drei Stufen der Hervorhebung. Die Variante Zebra unterstützt nur None und Strong, weil sich Weak nicht von den grauen Zebra-Zeilen abhebt.",
+				"en": "Sub header cells are available in three emphasis levels. The Zebra variant supports None and Strong only, because Weak can't be distinguished from the gray zebra rows."
+			},
+			"items": [
+				{
+					"id": "none",
+					"headline": {
+						"de": "None",
+						"en": "None"
+					},
+					"figmaNodeId": "4022-168",
+					"description": {
+						"de": "Der Standard ohne zusätzliche Hervorhebung.",
+						"en": "The default without additional emphasis."
+					}
+				},
+				{
+					"id": "weak",
+					"headline": {
+						"de": "Weak",
+						"en": "Weak"
+					},
+					"figmaNodeId": "4022-171",
+					"description": {
+						"de": "Ein dezenter Hintergrund setzt den Sub Header ab.",
+						"en": "A subtle background separates the sub header."
+					}
+				},
+				{
+					"id": "strong",
+					"headline": {
+						"de": "Strong",
+						"en": "Strong"
+					},
+					"figmaNodeId": "4022-174",
+					"description": {
+						"de": "Ein kräftiger Hintergrund setzt den Sub Header deutlich ab.",
+						"en": "A strong background clearly separates the sub header."
+					}
+				}
+			]
+		}
+	],
+	"faq": [],
+	"related": []
+}

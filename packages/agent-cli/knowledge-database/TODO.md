@@ -1,6 +1,6 @@
 # Knowledge-Database — Offene Punkte
 
-> Diese Datei führt ausschließlich **offene** Punkte. Erledigtes wird hier **entfernt**, nicht als „erledigt" vermerkt oder abgehakt — der Nachweis steht im Commit und im geänderten Artefakt. Ein Punkt darf Kontext zu bereits Erledigtem enthalten, wenn er das verbleibende Offene verständlich macht (z. B. „der übrige Bestand ist erledigt, offen ist nur noch X").
+> Diese Datei führt ausschließlich **offene** Punkte. Erledigtes wird hier **entfernt**, nicht als „erledigt" vermerkt, abgehakt oder als „nicht mehr enthalten" aufgezählt — der Nachweis steht im Commit und im geänderten Artefakt. Wird ein Teil eines Punkts erledigt, wird nur dieser Teil gestrichen; der Rest beschreibt allein das Offene.
 
 ## Components
 
@@ -25,13 +25,8 @@ Einsatzkriterien für `full`, `large`, `medium` und `small` ergänzen? Alternati
 Diese Komponenten haben eine leere `guidelines.md` und sind in ihrer `meta.json` mit `guidelines: "pending"` markiert. Regeln und Beschreibung müssen mit Design und Dev festgelegt werden:
 
 - `custom-button`
-- `table` und die sieben Sub-Components `table-body`, `table-caption`, `table-data-cell`, `table-footer`, `table-head`, `table-header-cell`, `table-row`
 
 Nach der Ausarbeitung entfällt das Feld `guidelines` in der jeweiligen `meta.json`.
-
-Nicht mehr enthalten ist `loading-indicator`: die Guidelines sind ausgearbeitet, die verbleibenden Punkte stehen in „Loading Indicator: offene Werte in den Regeln, Figma-IDs, Dev-Handoff".
-
-Nicht mehr auszuarbeiten: `header`, `navigation`/`navigation-item`, `brand` und `page` sind seit 2026-09-03 deprecated (`deprecation: "deprecated"` in der jeweiligen `meta.json`) und brauchen keine Guidelines mehr.
 
 ### 6. Footer: Figma-IDs nach Merge verifizieren, Dev-Handoff
 
@@ -54,7 +49,7 @@ Das Auswahlkriterium ist die Breite der Section im Inhaltsbereich: das Control P
 
 ### 9. Shell und Control Panel: offene Punkte aus dem Property-Review
 
-Der Property-Review von Shell und Control Panel hat `code` und `description` in allen `properties.json` gefüllt und die Asymmetrien in `inconsistencies.md` festgehalten. Drei Punkte hängen an Dev und bleiben offen:
+Drei Punkte aus dem Property-Review hängen an Dev:
 
 - `secondLine` bei Control Panel Brand hat in der `model.ts` keinen JSDoc und bleibt deshalb ohne `description`, siehe README-Abschnitt „`description` nur bei vorhandener Code-Property". Sobald der JSDoc existiert, den Wortlaut übernehmen.
 - Der `📦 Logo`-Slot existiert in Figma nur im Set `Logozusatz`, im Code gibt es keinen `logo`-Slot. Die Abweichung ist gewollt und in `inconsistencies.md` vermerkt. Offen ist, wie das Logo im Code gesetzt wird — Dev muss das dokumentieren, danach gehört die Antwort als Note an die Property.
@@ -64,8 +59,6 @@ Der Property-Review von Shell und Control Panel hat `code` und `description` in 
 
 Regel 3 von `components/shell/shell-content/guidelines.md` steuert eine Mengenentscheidung über ein Wort statt über einen Wert (kompakt, überfüllen, zu große, unbrauchbare). Damit ist die Grenze unbestimmt und beim Generieren der `documentation.json` müsste für das `dont` eine Zahl erfunden werden. Beim Bearbeiten der Datei entscheiden, ob ein Wert festgelegt wird oder ob ein anderes Kriterium die Menge ersetzt.
 
-Der übrige Bestand ist erledigt: Shell Desktop nennt vier Navigation Items für Control Panel Left und sechs für Sub Navigation Left, Shell Sub Navigation höchstens fünf Navigation Items auf Mobile, Control Panel Navigation acht beziehungsweise sieben Navigation Items je Ebene, und Control Panel Actions höchstens eine Hauptaktion und höchstens vier Utility-Aktionen. Offen ist damit nur noch Shell Content Regel 3.
-
 ### 11. Loading Indicator: Figma-IDs, Dev-Handoff
 
 - **Figma-IDs nach dem Merge verifizieren.** Nach dem Merge in `mlJ6R0GkfR15a93KSlqXtB` und dem Core-Release Node IDs, Component-Set-Namen und `key`-Felder gegen das Main-File abgleichen. Erfahrungswert von Footer, Shell und Control Panel: der Publish vergibt die `key`s neu, die Node IDs bleiben stabil. Betrifft die vier Einträge in `componentSets` und die acht in `helperComponents`.
@@ -73,7 +66,7 @@ Der übrige Bestand ist erledigt: Shell Desktop nennt vier Navigation Items für
 
 ### 12. Pagination: Figma-IDs und Properties nach dem Merge verifizieren
 
-Betrifft `components/pagination` und `components/pagination/pagination-item`, angelegt aus dem Figma Feature Branch `feat--pagination-beta` (fileKey `FCa6P77h0VdXbs3bY9a4UD`, Branch von core-components `mlJ6R0GkfR15a93KSlqXtB`) und dem Umsetzungsstand aus dem noch offenen Core-Web-Pull-Request zur Beta-Komponente. Löst den Concept-Eintrag aus Core Lab ab, der mit dem Anlegen entfernt wurde.
+Betrifft `components/pagination` und `components/pagination/pagination-item`, angelegt aus dem Figma Feature Branch `feat--pagination-beta` (fileKey `FCa6P77h0VdXbs3bY9a4UD`, Branch von core-components `mlJ6R0GkfR15a93KSlqXtB`) und dem Umsetzungsstand aus dem noch offenen Core-Web-Pull-Request zur Beta-Komponente.
 
 - **Figma-IDs nach dem Merge verifizieren.** Nach dem Merge in `mlJ6R0GkfR15a93KSlqXtB` und dem Core-Release Node IDs, Component-Set-Namen und `key`-Felder gegen das Main-File abgleichen. Erfahrungswert von Footer, Shell, Control Panel und Loading Indicator: der Publish vergibt die `key`s neu, die Node IDs bleiben stabil. Betrifft die zwei Einträge in `componentSets` der Elternkomponente und die zwei Sets von Pagination Item. Zusätzlich prüfen, ob das vormalige Helper-Set `🛟 Pagination Truncation Item - Small` endgültig verschwunden ist: es hatte nach dem Zusammenlegen keinen Parent mehr und lag auf keiner Seite, wurde von der Plugin-API aber noch nicht als entfernt gemeldet.
 - **Property-Namen und Defaults nach dem Merge des Pull Requests prüfen.** Die `properties.json` beider Ordner ist aus der `model.ts` und den `useDefaultProps` des Feature-Branch gefüllt. Solange der Pull Request offen ist, können sich Namen und Defaults noch ändern; nach dem Merge gegen `main` abgleichen.
@@ -89,11 +82,11 @@ Betrifft `components/breadcrumb`, `components/breadcrumb/breadcrumb-item` und `c
 
 ### 14. Paragraph und Text Group: Keys und Properties nach dem Merge verifizieren
 
-Betrifft `components/paragraph` und `components/text-group`, angelegt aus dem Figma Feature Branch `feat--paragraph---text-group-beta` (fileKey `Pa2VnEqbnbkTmDEC8i6Gz1`, Branch von core-components `mlJ6R0GkfR15a93KSlqXtB`) und dem Umsetzungsstand aus dem noch offenen Pull Request #8328 (Branch `feat-text-components`). Löst den Concept-Eintrag `text` aus Core Lab ab, der mit dem Anlegen entfernt wurde.
+Betrifft `components/paragraph` und `components/text-group`, angelegt aus dem Figma Feature Branch `feat--paragraph---text-group-beta` (fileKey `Pa2VnEqbnbkTmDEC8i6Gz1`, Branch von core-components `mlJ6R0GkfR15a93KSlqXtB`) und dem Umsetzungsstand aus dem noch offenen Pull Request #8328 (Branch `feat-text-components`).
 
 - **Component-`key`s nach dem Merge verifizieren.** Nach dem Merge in `mlJ6R0GkfR15a93KSlqXtB` und dem Core-Release die `key`-Felder beider `figma.json` gegen das Main-File abgleichen, weil der Publish sie neu vergibt. Node IDs und Component-Set-Namen bleiben nach der Erfahrung der letzten Beta-Komponenten stabil und brauchen nur eine Stichprobe. Betrifft je einen Eintrag in `componentSets`.
 - **Property-Namen und Defaults nach dem Merge des Pull Requests prüfen.** Beide `properties.json` sind aus der `model.ts`, den `useDefaultProps` und den Templates des Feature-Branch gefüllt. Solange der Pull Request offen ist, können sich Namen und Defaults noch ändern; nach dem Merge gegen `main` abgleichen.
-- **Doku-Guideline „Text Group vs Paragraph" umbenennen.** Der Guideline-Titel und der Einleitungstext im Doku-File `osMRGfMob0Zg1Oib7E7bob` stellen Text Group gegen Paragraph. Die Entscheidung läuft aber zwischen Text Group und einem Container oder Stack mit festem Gap: aus der Zeilenhöhe abgeleiteter Abstand gegen festes `spacing`-Token. Die `guidelines.md` und die `documentation.json` sind auf diese Achse umgestellt, der Wortlaut in Figma noch nicht. Die Visuals `1-1132` und `1-1133` sind geprüft und passen zur neuen Achse.
+- **Doku-Guideline „Text Group vs Paragraph" umbenennen.** Der Guideline-Titel und der Einleitungstext im Doku-File `osMRGfMob0Zg1Oib7E7bob` stellen Text Group gegen Paragraph. Die Entscheidung läuft aber zwischen Text Group und einem Container oder Stack mit festem Gap: aus der Zeilenhöhe abgeleiteter Abstand gegen festes `spacing`-Token. Titel und Einleitungstext in Figma auf diese Achse umstellen, so wie sie in `guidelines.md` und `documentation.json` steht.
 - **`fontWeight` in Figma entscheiden.** Die Code-Property führt `black` und `regular`, Figma kennt bisher nur den Default `regular`. Ob die Komponente den Wert `black` bekommt, ist noch offen. Bis dahin wird die Inline-Auszeichnung in Fett oder Kursiv im Design direkt am Text eingestellt.
 
 ### 15. Dialog: offene Klärungen am Code
@@ -122,9 +115,9 @@ Betrifft `components/accordion`, `components/accordion/accordion-item` und die n
 
 ### 18. `related[]` bei Shell, Control Panel und Footer gegen die neue Konvention prüfen
 
-Betrifft `components/shell`, `components/control-panel` und `components/footer`. Die Konvention „`related[]` nennt bevorzugt fremde Komponenten" (README) wurde bisher nur für `components/dialog` und `components/drawer` umgesetzt. Die restlichen Verweise auf Eltern, Kinder oder Geschwister derselben Elternkomponente sind noch nicht einzeln geprüft. Pro Fall entscheiden: entfernen (reine Nachbarschaft ohne eigenen Wert) oder als begründete Ausnahme behalten (echte Verwendungsbeziehung, die über die Nähe im Baum hinausgeht).
+Betrifft `components/shell`, `components/control-panel` und `components/footer`. Die Verweise auf Eltern, Kinder oder Geschwister derselben Elternkomponente sind noch nicht gegen die Konvention „`related[]` nennt bevorzugt fremde Komponenten" (README) geprüft. Pro Fall entscheiden: entfernen (reine Nachbarschaft ohne eigenen Wert) oder als begründete Ausnahme behalten (echte Verwendungsbeziehung, die über die Nähe im Baum hinausgeht).
 
-Eltern-Kind (eine Ebene versetzt, wie bei Dialog/Drawer):
+Eltern-Kind (eine Ebene versetzt):
 
 - `control-panel-navigation` → `control-panel-navigation-item`
 
@@ -141,7 +134,7 @@ Geschwister:
 - `control-panel-mobile` → `control-panel-desktop`, `control-panel-navigation`
 - `footer-content` → `footer-meta`
 
-Elternkomponente auf ihre Subkomponente (umgekehrte Richtung zu Dialog/Drawer, selbe Fragestellung):
+Elternkomponente auf ihre Subkomponente:
 
 - `footer` → `footer-content`, `footer-meta`
 
@@ -179,19 +172,15 @@ Zwei Optionen:
 
 ### 22. Property-Werte in Guidelines konsequent in Backticks setzen
 
-Die Konvention steht bereits in `writing-conventions.md` („Property-Werte werden mit ihrem kanonischen Namen in Backticks referenziert"), ist aber noch nicht überall durchgesetzt. Der generelle Bestand wurde im Language Review unter Finding A4 bereinigt (`custom-select-dropdown`, `transition`).
+Die Konvention steht bereits in `writing-conventions.md` („Property-Werte werden mit ihrem kanonischen Namen in Backticks referenziert"), ist aber in den Guidelines von Shell und Control Panel noch nicht durchgesetzt: dort stehen Variantenwerte wie `Popover`, `Tree`, `Drill Down`, `Flat Icon`, `Fixed`, `Auto`, `Top`, `Left`, `Logozusatz` noch als Fließtextwörter ohne Backticks. Betroffene Dateien: `shell-desktop`, `shell-mobile`, `shell-sub-navigation`, `control-panel` und dessen Sub-Components (`control-panel-flat-icon`, `-brand`, `-desktop`, `-mobile`, `-actions`, `-navigation`, `control-panel-navigation-item`).
 
-Offen sind die Guidelines von Shell und Control Panel: dort stehen Variantenwerte wie `Popover`, `Tree`, `Drill Down`, `Flat Icon`, `Fixed`, `Auto`, `Top`, `Left`, `Logozusatz` noch als Fließtextwörter ohne Backticks. Betroffene Dateien: `shell-desktop`, `shell-mobile`, `shell-sub-navigation`, `control-panel` und dessen Sub-Components (`control-panel-flat-icon`, `-brand`, `-desktop`, `-mobile`, `-actions`, `-navigation`, `control-panel-navigation-item`).
-
-Pro Vorkommen entscheiden, nicht pauschal ersetzen: Nur echte Property-Werte bekommen Backticks. Komponentennamen (z. B. Popover als Komponente), Markdown-Links und reine Richtungsangaben bleiben unquotiert. Nach der Umbenennungsrunde im Design sind Variantenwerte und Component-Set-Namen einheitlich mit Leerzeichen geschrieben (`Drill Down`, `Flat Icon`), Doppeldeutigkeiten sind damit weg.
+Pro Vorkommen entscheiden, nicht pauschal ersetzen: Nur echte Property-Werte bekommen Backticks. Komponentennamen (z. B. Popover als Komponente), Markdown-Links und reine Richtungsangaben bleiben unquotiert. Variantenwerte und Component-Set-Namen werden mit Leerzeichen geschrieben (`Drill Down`, `Flat Icon`).
 
 ### 23. `documentation.json` für alle Stable- und Beta-Komponenten erstellen
 
 Aktuell nur als Prototyp bei Button vorhanden. Muss für alle Komponenten mit Status `stable` oder `beta` aus der jeweiligen `guidelines.md` generiert werden. Voraussetzung: `guidelines.md` ist ausgearbeitet (nicht `pending`). Vorgehen siehe README-Abschnitt „Generierung der documentation.json".
 
 Ausgenommen sind Komponenten mit `deprecation: "deprecated"` in der `meta.json` (`header`, `navigation`/`navigation-item`, `brand`, `page`) — sie bekommen trotz Status `stable`/`beta` keine `documentation.json` mehr.
-
-Bei Shell und Control Panel hatte `control-panel-brand` als einzige Komponente noch keine `documentation.json`, weil zunächst keine Doku-Seite dafür bekannt war. Die Doku-Seite existiert inzwischen (`pElrqVUyojrzYzSagyJPS6`, Node `4006:3`) und wurde am 2026-08-11 ausgelesen, die Datei ist erzeugt.
 
 ### 24. Nachgelagerte Artefakte aus der Wissensbasis erzeugen
 
@@ -215,7 +204,7 @@ Beim Aufbau des Bereichs diese Regeln als erste Einträge übernehmen und prüfe
 
 Manche Aussagen sind Werkzeugwissen für Figma und gehören nicht in die Komponenten-Doku, sondern nach Figma Learn. Die Komponentenseite verweist dann darauf, statt den Inhalt zu wiederholen.
 
-- **`multiline` des Loading Indicators.** `🔀 Multiline` liegt an den beiden Circular-Sets und stellt das Umbruchverhalten längerer Labels ein. Die Property existiert nur in Figma, im Code bricht das Label über das Layout um. Wann sie zu setzen ist, gehört deshalb nach Figma Learn und nicht in die Komponenten-Doku. Der Satz „Bei `variant` mit dem Wert `circular` und `orientation` mit dem Wert `vertical` steht das `label` unter dem Kreis und bricht bei größerer Länge um" stand als zweiter Satz in Regel 10 der `guidelines.md` und ist dort entfernt; die Längenempfehlung steht jetzt als Zusatzinformation.
+- **`multiline` des Loading Indicators.** `🔀 Multiline` liegt an den beiden Circular-Sets und stellt das Umbruchverhalten längerer Labels ein. Die Property existiert nur in Figma, im Code bricht das Label über das Layout um. Wann sie zu setzen ist, gehört deshalb nach Figma Learn und nicht in die Komponenten-Doku.
 
 Beim Anlegen der Learn-Einträge prüfen, welche weiteren Aussagen aus den Guidelines dorthin gehören, statt in `## Zusätzliche Informationen` zu stehen.
 

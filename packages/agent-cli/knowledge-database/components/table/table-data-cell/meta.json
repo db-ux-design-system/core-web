@@ -5,6 +5,5 @@
 	"parent": "table",
 	"status": "beta",
 	"owner": "core-team",
-	"since": "v4.11.0",
-	"guidelines": "pending"
+	"since": "v4.11.0"
 }

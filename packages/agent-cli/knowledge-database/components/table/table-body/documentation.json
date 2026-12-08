@@ -1,0 +1,51 @@
+{
+	"component": "table-body",
+	"figmaFileKey": "S6ADnE0Lz6MruNFdLcLAjg",
+	"description": {
+		"de": "Der Table Body enthält die Zeilen mit den eigentlichen Daten. Er liegt zwischen Table Head und dem optionalen Table Footer.",
+		"en": "The table body holds the table rows with the actual data. It sits between the table head and the optional table footer."
+	},
+	"shortDescription": {
+		"de": "Bereich mit den Datenzeilen der Table.",
+		"en": "Area that holds the data rows of the table."
+	},
+	"useCases": {
+		"de": [
+			"Datenzeilen der Table aufnehmen",
+			"Daten von Kopf- und Summenzeilen trennen"
+		],
+		"en": [
+			"Hold the data rows of the table",
+			"Keep data separate from header and summary rows"
+		]
+	},
+	"guidelines": [
+		{
+			"id": "consistent-column-content",
+			"headline": {
+				"de": "Einheitlicher Spalteninhalt",
+				"en": "Consistent Column Content"
+			},
+			"text": {
+				"de": "Jede Spalte sollte nur eine Art von Daten enthalten. So bleiben die Werte über die Zeilen hinweg vergleichbar.",
+				"en": "Each column should contain one type of data. This keeps values comparable across rows."
+			},
+			"do": {
+				"figmaNodeId": "4022-103",
+				"description": {
+					"de": "Verwende pro Spalte nur eine Art von Daten, z. B. nur Uhrzeiten oder nur Gleisnummern.",
+					"en": "Keep one type of data per column, e.g. only times or only platform numbers."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "4022-106",
+				"description": {
+					"de": "Mische keine unterschiedlichen Datenarten in einer Spalte. Nutzende können die Werte sonst nicht zuverlässig vergleichen.",
+					"en": "Don't mix different types of data in one column. Users can't compare the values reliably."
+				}
+			}
+		}
+	],
+	"faq": [],
+	"related": []
+}

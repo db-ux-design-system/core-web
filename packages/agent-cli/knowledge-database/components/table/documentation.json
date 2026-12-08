@@ -1,0 +1,274 @@
+{
+	"component": "table",
+	"figmaFileKey": "S6ADnE0Lz6MruNFdLcLAjg",
+	"description": {
+		"de": "Die Table zeigt strukturierte Daten in Zeilen und Spalten, damit Nutzende Datensätze überblicken, vergleichen und bearbeiten können. Sie setzt sich aus den Subkomponenten Table Caption, Table Head, Table Body, Table Footer, Table Row, Table Header Cell und Table Data Cell zusammen.",
+		"en": "The table displays structured data in rows and columns, so users can scan, compare and work with data records. It is built from the subcomponents Table Caption, Table Head, Table Body, Table Footer, Table Row, Table Header Cell and Table Data Cell."
+	},
+	"shortDescription": {
+		"de": "Strukturierte Datenanzeige in Zeilen und Spalten.",
+		"en": "Structured data display in rows and columns."
+	},
+	"useCases": {
+		"de": [
+			"Datensätze mit gleichen Attributen in vergleichbaren Spalten anzeigen",
+			"Werte über Zeilen und Spalten hinweg vergleichen",
+			"Auswahl und Aktionen für einzelne Zeilen anbieten",
+			"Auf schmalen Viewports in eine Listendarstellung wechseln"
+		],
+		"en": [
+			"Display data records with the same attributes in comparable columns",
+			"Compare values across rows and columns",
+			"Offer selection and actions for individual rows",
+			"Switch to a list layout on narrow viewports"
+		]
+	},
+	"guidelines": [
+		{
+			"id": "usage",
+			"headline": {
+				"de": "Einsatz",
+				"en": "Usage"
+			},
+			"text": {
+				"de": "Verwende die Table für Datensätze mit gleichen Attributen. Für die Anordnung von Inhalten auf einer Seite eignen sich Grid oder Stack besser.",
+				"en": "Use the table for data records that share the same attributes. For arranging content on a page, Grid or Stack are better suited."
+			},
+			"do": {
+				"figmaNodeId": "4022-4",
+				"description": {
+					"de": "Verwende die Table für Datensätze, die Nutzende anhand gleicher Attribute vergleichen.",
+					"en": "Use the table to show data records that users compare by the same attributes."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "4022-7",
+				"description": {
+					"de": "Verwende die Table nicht, um unzusammenhängende Inhalte nebeneinander anzuordnen. Screenreader geben Zeilen und Spalten aus, dadurch wird der Inhalt schwer verständlich.",
+					"en": "Don't use the table to lay out unrelated content side by side. Screen readers announce rows and columns, which makes the content hard to follow."
+				}
+			}
+		},
+		{
+			"id": "variant-selection",
+			"headline": {
+				"de": "Wahl der Variante",
+				"en": "Variant Selection"
+			},
+			"text": {
+				"de": "Die Varianten unterscheiden sich nur optisch. Flat ist der Standard. Zebra hilft, eine Zeile über viele Spalten hinweg zu verfolgen. Spaced braucht mehr Platz als Flat.",
+				"en": "The variants differ only visually. Flat is the default. Zebra helps users follow a row across many columns. Spaced needs more space than Flat."
+			},
+			"do": {
+				"figmaNodeId": null,
+				"description": {
+					"de": "Verwende Zebra für breite Tables mit vielen Spalten, damit Nutzende eine Zeile über die gesamte Breite verfolgen können.",
+					"en": "Use Zebra for wide tables with many columns, so users can follow a row across the full width."
+				}
+			},
+			"caution": {
+				"figmaNodeId": null,
+				"description": {
+					"de": "Bei wenigen Spalten und Zeilen bringt Zebra kaum Vorteile. Flat eignet sich hier besser.",
+					"en": "With few columns and rows, Zebra adds little benefit. Flat is better suited here."
+				}
+			}
+		},
+		{
+			"id": "mobile-variant",
+			"headline": {
+				"de": "Mobile Variante",
+				"en": "Mobile Variant"
+			},
+			"text": {
+				"de": "Tables mit vielen Spalten passen nicht auf schmale Viewports. Die mobile Variante List zeigt jede Zeile als Block aus Titel-Wert-Paaren.",
+				"en": "Tables with many columns don't fit narrow viewports. The List mobile variant shows each row as a block of title-value pairs."
+			},
+			"do": {
+				"figmaNodeId": "4022-18",
+				"description": {
+					"de": "Verwende die mobile Variante List, wenn die Spalten nicht in die Viewport-Breite passen.",
+					"en": "Use the List mobile variant when the columns don't fit the viewport width."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "4022-21",
+				"description": {
+					"de": "Zwänge eine Table mit vielen Spalten nicht in einen schmalen Viewport. Die Spalten werden zu schmal und Inhalte werden abgeschnitten.",
+					"en": "Don't squeeze a table with many columns into a narrow viewport. The columns get too narrow and content is cut off."
+				}
+			}
+		},
+		{
+			"id": "large-data-sets",
+			"headline": {
+				"de": "Große Datenmengen",
+				"en": "Large Data Sets"
+			},
+			"text": {
+				"de": "Lange Tables erschweren die Orientierung. Kombiniere die Table mit einer Pagination, um große Datenmengen auf Seiten aufzuteilen.",
+				"en": "Long tables make orientation harder. Combine the table with Pagination to split large data sets into pages."
+			},
+			"do": {
+				"figmaNodeId": "4022-25",
+				"description": {
+					"de": "Kombiniere die Table mit einer Pagination, wenn die Datenmenge mehr Zeilen hat, als gut auf eine Seite passen.",
+					"en": "Combine the table with Pagination when the data set has more rows than fit comfortably on one page."
+				}
+			},
+			"caution": {
+				"figmaNodeId": "4022-28",
+				"description": {
+					"de": "Sehr lange Tables ohne Pagination erfordern viel Scrollen. Wenn du trotzdem viele Zeilen zeigst, halte die Spaltentitel mit dem Sticky Header im Blick.",
+					"en": "Very long tables without Pagination require a lot of scrolling. If you still show many rows, use the sticky header to keep the column titles in view."
+				}
+			}
+		}
+	],
+	"examples": [
+		{
+			"id": "variant",
+			"headline": {
+				"de": "Variante",
+				"en": "Variant"
+			},
+			"text": {
+				"de": "Die Table gibt es in drei Varianten. Alle Zellen und Zeilen folgen der Variante der Table.",
+				"en": "The table is available in three variants. All cells and rows follow the variant of the table."
+			},
+			"items": [
+				{
+					"id": "flat",
+					"headline": {
+						"de": "Flat",
+						"en": "Flat"
+					},
+					"figmaNodeId": "4022-32",
+					"description": {
+						"de": "Die Standardvariante trennt Zeilen durch horizontale Trennlinien.",
+						"en": "The default variant separates rows with horizontal dividers."
+					}
+				},
+				{
+					"id": "zebra",
+					"headline": {
+						"de": "Zebra",
+						"en": "Zebra"
+					},
+					"figmaNodeId": "4022-35",
+					"description": {
+						"de": "Abwechselnde Zeilenhintergründe helfen, eine Zeile über viele Spalten hinweg zu verfolgen.",
+						"en": "Alternating row backgrounds help users follow a row across many columns."
+					}
+				},
+				{
+					"id": "spaced",
+					"headline": {
+						"de": "Spaced",
+						"en": "Spaced"
+					},
+					"figmaNodeId": "4022-38",
+					"description": {
+						"de": "Mehr Abstand zwischen den Zeilen. Braucht mehr Platz als Flat und eignet sich daher für Tables mit weniger Zeilen.",
+						"en": "More spacing between rows. Needs more space than Flat, so it suits tables with fewer rows."
+					}
+				}
+			]
+		},
+		{
+			"id": "size",
+			"headline": {
+				"de": "Größe",
+				"en": "Size"
+			},
+			"text": {
+				"de": "Die Größe bestimmt Höhe und Abstände der Zeilen. Wähle sie nach Datenmenge und verfügbarem Platz.",
+				"en": "The size controls the height and spacing of rows. Choose it based on the amount of data and the available space."
+			},
+			"items": [
+				{
+					"id": "small",
+					"headline": {
+						"de": "Small",
+						"en": "Small"
+					},
+					"figmaNodeId": "4022-42",
+					"description": {
+						"de": "Kompakte Zeilen für dichte Daten, z. B. in Expertenanwendungen.",
+						"en": "Compact rows for dense data, e.g. in expert applications."
+					}
+				},
+				{
+					"id": "medium",
+					"headline": {
+						"de": "Medium",
+						"en": "Medium"
+					},
+					"figmaNodeId": "4022-45",
+					"description": {
+						"de": "Die Standardgröße für die meisten Anwendungsfälle.",
+						"en": "The default size for most use cases."
+					}
+				},
+				{
+					"id": "large",
+					"headline": {
+						"de": "Large",
+						"en": "Large"
+					},
+					"figmaNodeId": "4022-48",
+					"description": {
+						"de": "Mehr Abstand für Tables mit wenigen Zeilen oder mit Fokus auf Lesbarkeit.",
+						"en": "More spacing for tables with few rows or a focus on readability."
+					}
+				}
+			]
+		},
+		{
+			"id": "mobile-variant",
+			"headline": {
+				"de": "Mobile Variante",
+				"en": "Mobile Variant"
+			},
+			"text": {
+				"de": "Auf schmalen Viewports behält die Table entweder ihr Layout oder zeigt jede Zeile als Block.",
+				"en": "On narrow viewports the table either keeps its layout or shows each row as a block."
+			},
+			"items": [
+				{
+					"id": "table",
+					"headline": {
+						"de": "Table",
+						"en": "Table"
+					},
+					"figmaNodeId": "4022-52",
+					"description": {
+						"de": "Der Standard behält Zeilen und Spalten bei. Geeignet für Tables mit wenigen Spalten.",
+						"en": "The default keeps rows and columns. Suitable for tables with few columns."
+					}
+				},
+				{
+					"id": "list",
+					"headline": {
+						"de": "List",
+						"en": "List"
+					},
+					"figmaNodeId": "4022-55",
+					"description": {
+						"de": "Jede Zeile erscheint als Block aus Titel-Wert-Paaren. Eine optionale Head-Zeile enthält eine Checkbox, um alle Zeilen auszuwählen.",
+						"en": "Each row is shown as a block of title-value pairs. An optional head row holds a Checkbox to select all rows."
+					}
+				}
+			]
+		}
+	],
+	"faq": [],
+	"related": [
+		{
+			"component": "pagination"
+		},
+		{
+			"component": "checkbox"
+		}
+	]
+}

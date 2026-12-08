@@ -1,0 +1,107 @@
+{
+	"component": "table-data-cell",
+	"figmaFileKey": "S6ADnE0Lz6MruNFdLcLAjg",
+	"description": {
+		"de": "Die Table Data Cell enthält einen einzelnen Wert eines Datensatzes. Sie zeigt Text oder ergänzende Elemente im Children Slot, z. B. eine Badge, ein Icon oder ein Menu.",
+		"en": "The table data cell holds a single value of a data record. It shows text or additional elements in the children slot, e.g. a Badge, an icon or a Menu."
+	},
+	"shortDescription": {
+		"de": "Zelle mit einem einzelnen Wert eines Datensatzes.",
+		"en": "Cell that holds a single value of a data record."
+	},
+	"useCases": {
+		"de": [
+			"Einzelnen Wert eines Datensatzes anzeigen",
+			"Elemente wie Badge, Tag, Checkbox oder Menu im Children Slot aufnehmen",
+			"Inhalt horizontal (Start, Center, End) und vertikal (Center, Start) ausrichten"
+		],
+		"en": [
+			"Show a single value of a data record",
+			"Hold elements like Badge, Tag, Checkbox or Menu in the children slot",
+			"Align content horizontally (Start, Center, End) and vertically (Center, Start)"
+		]
+	},
+	"guidelines": [
+		{
+			"id": "numeric-alignment",
+			"headline": {
+				"de": "Ausrichtung von Zahlen",
+				"en": "Numeric Alignment"
+			},
+			"text": {
+				"de": "Richte Zahlen am Ende der Zelle aus. So stehen die Ziffern untereinander und die Werte lassen sich leichter vergleichen.",
+				"en": "Align numbers to the end of the cell. Digits line up and values are easier to compare."
+			},
+			"do": {
+				"figmaNodeId": "4022-181",
+				"description": {
+					"de": "Richte Zahlen und Beträge am Ende der Zelle aus (Horizontal Alignment: End).",
+					"en": "Align numbers and amounts to the end of the cell (Horizontal Alignment: End)."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "4022-184",
+				"description": {
+					"de": "Richte Zahlen nicht am Anfang aus. Werte unterschiedlicher Länge lassen sich so schwerer vergleichen.",
+					"en": "Don't align numbers to the start. Values of different length are harder to compare."
+				}
+			}
+		},
+		{
+			"id": "cell-content",
+			"headline": {
+				"de": "Zelleninhalt",
+				"en": "Cell Content"
+			},
+			"text": {
+				"de": "Halte den Inhalt einer Zelle auf einen Wert fokussiert. Elemente im Children Slot sollten diesen Wert ergänzen, nicht ersetzen.",
+				"en": "Keep the content of a cell focused on one value. Elements in the children slot should support this value, not replace it."
+			},
+			"do": {
+				"figmaNodeId": "4022-188",
+				"description": {
+					"de": "Nutze Elemente wie eine Badge oder ein Icon, um den Wert einer Zelle zu ergänzen.",
+					"en": "Use elements like a Badge or an icon to support the value of a cell."
+				}
+			},
+			"caution": {
+				"figmaNodeId": "4022-191",
+				"description": {
+					"de": "Mehrere interaktive Elemente in einer Zelle sind schwer erreichbar und schwer zu erfassen. Beschränke dich auf ein interaktives Element pro Zelle.",
+					"en": "Several interactive elements in one cell are hard to reach and to scan. Keep it to one interactive element per cell."
+				}
+			}
+		},
+		{
+			"id": "vertical-alignment",
+			"headline": {
+				"de": "Vertikale Ausrichtung",
+				"en": "Vertical Alignment"
+			},
+			"text": {
+				"de": "Wenn Zellen einer Zeile unterschiedlich hoch sind, z. B. durch umbrechenden Text, hält die vertikale Ausrichtung die Zeile lesbar. Verwende eine vertikale Ausrichtung pro Table.",
+				"en": "When cells in a row have different heights, e.g. due to wrapping text, the vertical alignment keeps the row readable. Use one vertical alignment per table."
+			},
+			"do": {
+				"figmaNodeId": "4022-195",
+				"description": {
+					"de": "Verwende die Ausrichtung Start in Tables, in denen Text über mehrere Zeilen umbricht.",
+					"en": "Use Start alignment in tables where text wraps over several lines."
+				}
+			},
+			"caution": {
+				"figmaNodeId": "4022-198",
+				"description": {
+					"de": "Mit der Ausrichtung Center wirken kurze Werte in Zeilen mit mehrzeiligem Text losgelöst vom Zeilenanfang.",
+					"en": "Center alignment in rows with multi-line text makes short values look detached from the start of the row."
+				}
+			}
+		}
+	],
+	"faq": [],
+	"related": [
+		{
+			"component": "badge"
+		}
+	]
+}

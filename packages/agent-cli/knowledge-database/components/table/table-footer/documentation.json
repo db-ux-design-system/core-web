@@ -1,0 +1,55 @@
+{
+	"component": "table-footer",
+	"figmaFileKey": "S6ADnE0Lz6MruNFdLcLAjg",
+	"description": {
+		"de": "Der Table Footer bildet den unteren Bereich der Table und enthält Summenzeilen, z. B. Gesamtbeträge. Er folgt auf den Table Body und ist optional.",
+		"en": "The table footer forms the lower area of the table and holds summary rows, e.g. totals. It follows the table body and is optional."
+	},
+	"shortDescription": {
+		"de": "Bereich mit Summenzeilen, z. B. Gesamtbeträgen.",
+		"en": "Area that holds summary rows, e.g. totals."
+	},
+	"useCases": {
+		"de": [
+			"Summen oder Zusammenfassungen der Spalten anzeigen",
+			"Summenzeilen von Datenzeilen trennen"
+		],
+		"en": [
+			"Show totals or summaries of the columns",
+			"Separate summary rows from data rows"
+		]
+	},
+	"guidelines": [
+		{
+			"id": "footer-content",
+			"headline": {
+				"de": "Footer-Inhalt",
+				"en": "Footer Content"
+			},
+			"text": {
+				"de": "Der Table Footer ist für Zeilen gedacht, die die Daten im Table Body zusammenfassen. Platziere eine Pagination unterhalb der Table, nicht im Footer.",
+				"en": "The table footer is meant for rows that summarize the data in the table body. Place Pagination below the table, not in the footer."
+			},
+			"do": {
+				"figmaNodeId": "4022-144",
+				"description": {
+					"de": "Nutze den Table Footer für Summen oder Zusammenfassungen der Spalten darüber.",
+					"en": "Use the table footer for totals or summaries of the columns above."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "4022-147",
+				"description": {
+					"de": "Platziere keine regulären Datenzeilen im Table Footer. Assistenztechnologien behandeln sie als Zusammenfassung, nicht als Daten.",
+					"en": "Don't place regular data rows in the table footer. Assistive technologies treat them as a summary, not as data."
+				}
+			}
+		}
+	],
+	"faq": [],
+	"related": [
+		{
+			"component": "pagination"
+		}
+	]
+}

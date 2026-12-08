@@ -1,0 +1,144 @@
+{
+	"component": "table-head",
+	"figmaFileKey": "S6ADnE0Lz6MruNFdLcLAjg",
+	"description": {
+		"de": "Der Table Head enthält die Kopfzeile mit den Spaltentiteln. Er legt fest, was jede Spalte enthält, und kann eine zusätzliche Sub-Header-Zeile zeigen, um Spalten zu gruppieren.",
+		"en": "The table head holds the header row with the column titles. It defines what each column contains and can show an additional sub header row to group columns."
+	},
+	"shortDescription": {
+		"de": "Bereich mit der Kopfzeile und den Spaltentiteln.",
+		"en": "Area that holds the header row with the column titles."
+	},
+	"useCases": {
+		"de": [
+			"Inhalt jeder Spalte benennen",
+			"Zusammengehörige Spalten mit einer Sub-Header-Zeile gruppieren",
+			"Der Variante der Table folgen (Flat, Zebra, Spaced)",
+			"Spaltentitel beim Scrollen sichtbar halten"
+		],
+		"en": [
+			"Name the content of each column",
+			"Group related columns with a sub header row",
+			"Follow the variant of the table (Flat, Zebra, Spaced)",
+			"Keep the column titles visible while scrolling"
+		]
+	},
+	"guidelines": [
+		{
+			"id": "column-titles",
+			"headline": {
+				"de": "Spaltentitel",
+				"en": "Column Titles"
+			},
+			"text": {
+				"de": "Spaltentitel helfen Nutzenden, die Daten zu verstehen und zu überblicken. Halte sie kurz und innerhalb der Table eindeutig.",
+				"en": "Column titles help users understand and scan the data. Keep them short and unique within the table."
+			},
+			"do": {
+				"figmaNodeId": "4022-79",
+				"description": {
+					"de": "Verwende kurze, eindeutige Substantive als Spaltentitel, z. B. „Abfahrt“ oder „Gleis“.",
+					"en": "Use short, unique nouns as column titles, e.g. “Departure” or “Platform”."
+				}
+			},
+			"dont": {
+				"figmaNodeId": "4022-82",
+				"description": {
+					"de": "Verwende keine langen Sätze und nicht denselben Titel in mehreren Spalten. Nutzende können die Spalten sonst nicht unterscheiden.",
+					"en": "Don't use long sentences or the same title in several columns. Users can't tell the columns apart."
+				}
+			}
+		},
+		{
+			"id": "sub-header",
+			"headline": {
+				"de": "Sub Header",
+				"en": "Sub Header"
+			},
+			"text": {
+				"de": "Die Sub-Header-Zeile gruppiert zusammengehörige Spalten unter einem gemeinsamen Titel. Setze sie nur ein, wenn die Spalten tatsächlich zusammengehören.",
+				"en": "The sub header row groups related columns under a shared title. Use it only when columns actually belong together."
+			},
+			"do": {
+				"figmaNodeId": "4022-86",
+				"description": {
+					"de": "Nutze den Sub Header, um zusammengehörige Spalten zu gruppieren, z. B. geplante und tatsächliche Zeiten.",
+					"en": "Use the sub header to group columns that belong together, e.g. planned and actual times."
+				}
+			},
+			"caution": {
+				"figmaNodeId": "4022-89",
+				"description": {
+					"de": "Ein Sub Header für Spalten ohne gemeinsames Thema erhöht das visuelle Gewicht ohne Nutzen. Eine einzelne Kopfzeile eignet sich hier besser.",
+					"en": "A sub header for columns without a shared topic adds visual weight without benefit. A single header row is better suited here."
+				}
+			}
+		},
+		{
+			"id": "sticky-header",
+			"headline": {
+				"de": "Sticky Header",
+				"en": "Sticky Header"
+			},
+			"text": {
+				"de": "In der Entwicklung lässt sich der Table Head sticky setzen. Die Spaltentitel bleiben dann sichtbar, während Nutzende durch lange Tables scrollen.",
+				"en": "In development, the table head can be set to sticky. The column titles then stay visible while users scroll through long tables."
+			},
+			"do": {
+				"figmaNodeId": "4023-2",
+				"description": {
+					"de": "Nutze den Sticky Header für lange Tables, damit Nutzende Werte beim Scrollen ihren Spalten zuordnen können.",
+					"en": "Use the sticky header for long tables, so users can match values to their columns while scrolling."
+				}
+			},
+			"caution": {
+				"figmaNodeId": "4023-5",
+				"description": {
+					"de": "In kurzen Tables, die in den Viewport passen, bringt ein Sticky Header keinen Vorteil. Behalte hier das Standardverhalten bei.",
+					"en": "A sticky header adds no benefit in short tables that fit the viewport. Keep the default behavior here."
+				}
+			}
+		}
+	],
+	"examples": [
+		{
+			"id": "sub-header",
+			"headline": {
+				"de": "Sub Header",
+				"en": "Sub Header"
+			},
+			"text": {
+				"de": "Der Table Head zeigt standardmäßig eine Kopfzeile. Zusätzlich lässt sich eine Sub-Header-Zeile anzeigen, um Spalten zu gruppieren.",
+				"en": "By default, the table head shows one header row. An additional sub header row can be shown to group columns."
+			},
+			"items": [
+				{
+					"id": "without-sub-header",
+					"headline": {
+						"de": "Ohne Sub Header",
+						"en": "Without Sub Header"
+					},
+					"figmaNodeId": null,
+					"description": {
+						"de": "Eine Kopfzeile mit den Spaltentiteln.",
+						"en": "One header row with the column titles."
+					}
+				},
+				{
+					"id": "with-sub-header",
+					"headline": {
+						"de": "Mit Sub Header",
+						"en": "With Sub Header"
+					},
+					"figmaNodeId": null,
+					"description": {
+						"de": "Eine zusätzliche Zeile gruppiert zusammengehörige Spalten.",
+						"en": "An additional row groups related columns."
+					}
+				}
+			]
+		}
+	],
+	"faq": [],
+	"related": []
+}
