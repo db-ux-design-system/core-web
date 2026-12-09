@@ -20,4 +20,4 @@
 | `size`     |   ❌   | ❌       | Controlled by the density.                                                                                                                                     |
 |            |   🆕   | `text`   | Pass in a simple string as fallback to normal children/slot                                                                                                    |
 
-There is no disabled state: `disabled` is deprecated, because `<summary>` has no native disabled state. Don't render content that is not available, or explain inside the item why it isn't.
+`disabled` now also blocks the keyboard, find in page and `initOpenIndex`, not only the mouse. The header stays focusable and is announced as unavailable, the content is inert.

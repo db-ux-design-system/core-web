@@ -20,8 +20,11 @@ export type DBAccordionItemDefaultProps = {
 	 */
 	open?: boolean | string;
 	/**
-	 * The disabled attribute can be set to keep a user from clicking on the element.
-	 * @deprecated Don't render content that is not available, or explain inside the item why it isn't. `<summary>` has no native disabled state: keyboard, find-in-page and `behavior="single"` still toggle the item. Will be removed in the next major version.
+	 * Keeps the item from being opened by mouse, keyboard, find in page or
+	 * `initOpenIndex`. The header stays focusable and is announced as
+	 * unavailable; the content is inert. An open item (`open` / `defaultOpen`)
+	 * stays open, and `behavior="single"` can still close it.
+	 * Explain inside the item or next to the accordion why it isn't available.
 	 */
 	disabled?: boolean | string;
 	/**

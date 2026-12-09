@@ -32,9 +32,9 @@ export default App;
 
 `headline` and `headlinePlain` still work, but are deprecated and will be removed in the next major version. Replace them with `header`, e.g. `headlinePlain="Title"` with `header={<DBAccordionItemHeader text="Title" />}`.
 
-#### Deprecated: `disabled`
+#### Disabled
 
-`disabled` still works, but is deprecated and will be removed in the next major version. `<summary>` has no native disabled state, so keyboard, find in page and `behavior="single"` still toggle the item. Don't render content that is not available, or explain inside the item why it isn't.
+`disabled` keeps the item from being opened by mouse, keyboard, find in page or `initOpenIndex`. The header stays focusable and is announced as unavailable, the content is inert. An open item (`open` / `defaultOpen`) stays open, and `behavior="single"` can still close it. Explain inside the item or next to the accordion why it isn't available.
 
 #### Controlled
 

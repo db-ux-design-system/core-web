@@ -4,6 +4,7 @@ import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.
 import AccordionBehavior from '../examples/behavior.example.lite';
 import AccordionChevronPosition from '../examples/chevron-position.example.lite';
 import AccordionDensity from '../examples/density.example.lite';
+import AccordionDisabled from '../examples/disabled.example.lite';
 import AccordionInteractionAction from '../examples/interaction-action.example.lite';
 import AccordionInteractionChevron from '../examples/interaction-chevron.example.lite';
 import AccordionInteractionHeader from '../examples/interaction-header.example.lite';
@@ -27,6 +28,11 @@ export default function AccordionShowcase() {
 			<LinkWrapperShowcase exampleName="Behavior">
 				<CardWrapperShowcase>
 					<AccordionBehavior />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Disabled">
+				<CardWrapperShowcase>
+					<AccordionDisabled />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 			<LinkWrapperShowcase exampleName="Init Open">

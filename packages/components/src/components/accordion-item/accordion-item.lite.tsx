@@ -43,6 +43,16 @@ export default function DBAccordionItem(props: DBAccordionItemProps) {
 			if (event?.target && event.target !== _ref) {
 				return;
 			}
+			/* A disabled item must not open natively (e.g. find in page or initOpenIndex), closing stays allowed (e.g. behavior="single") */
+			if (
+				_ref &&
+				getBoolean(props.disabled, 'disabled') &&
+				_ref.open &&
+				!state._open
+			) {
+				_ref.open = false;
+				return;
+			}
 			if (_ref && state._open !== _ref.open) {
 				const nextOpen = _ref.open;
 				if (props.onToggle) {
@@ -56,6 +66,10 @@ export default function DBAccordionItem(props: DBAccordionItemProps) {
 		handleToggle: (event: ClickEvent<HTMLElement> | any) => {
 			// We need this for react https://github.com/facebook/react/issues/15486#issuecomment-488028431
 			event?.preventDefault();
+			/* Enter and Space on the summary also dispatch a click, so this blocks mouse and keyboard */
+			if (getBoolean(props.disabled, 'disabled')) {
+				return;
+			}
 			const newStateOpen = !state._open;
 			if (props.onToggle) {
 				props.onToggle(newStateOpen);
@@ -93,6 +107,20 @@ export default function DBAccordionItem(props: DBAccordionItemProps) {
 		}
 	}, [props.open]);
 
+	onUpdate(() => {
+		if (_ref) {
+			// The content of a disabled item is inert: not focusable, not clickable and skipped by find in page
+			const content = _ref.querySelector(':scope > div');
+			if (content) {
+				if (getBoolean(props.disabled, 'disabled')) {
+					content.setAttribute('inert', '');
+				} else {
+					content.removeAttribute('inert');
+				}
+			}
+		}
+	}, [_ref, props.disabled]);
+
 	// jscpd:ignore-end
 
 	return (
@@ -106,7 +134,12 @@ export default function DBAccordionItem(props: DBAccordionItemProps) {
 				open={state._open}
 				/* @ts-expect-error details has an event named onToggle */
 				onToggle={(event) => state.handleDetailsToggle(event)}>
-				<summary onClick={(event) => state.handleToggle(event)}>
+				<summary
+					aria-disabled={getBooleanAsString(
+						props.disabled,
+						'disabled'
+					)}
+					onClick={(event) => state.handleToggle(event)}>
 					<Slot name="header" />
 					<Show when={props.headlinePlain}>
 						{props.headlinePlain}

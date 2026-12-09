@@ -320,6 +320,57 @@ test.describe('DBAccordion', () => {
 	});
 
 	runInteractionTest({
+		title: 'disabled item blocks mouse, keyboard and native opening',
+		path,
+		example: 'Action',
+		async run({ content }) {
+			const summary = content.locator('summary', { hasText: 'Test 3' });
+			const details = content.locator('details', { hasText: 'Test 3' });
+
+			// The header stays focusable and is announced as unavailable
+			await expect(summary).toHaveAttribute('aria-disabled', 'true');
+			await summary.focus();
+			await expect(summary).toBeFocused();
+
+			// Enter and Space don't open the item
+			await summary.press('Enter');
+			await summary.press('Space');
+			await expect(details).not.toHaveAttribute('open');
+
+			// A native opening (e.g. find in page) is reverted
+			await details.evaluate((element: HTMLDetailsElement) => {
+				element.open = true;
+			});
+			await expect(details).not.toHaveAttribute('open');
+			await expect(content.getByTestId('button2')).toBeHidden();
+		}
+	});
+
+	runInteractionTest({
+		title: 'disabled item that is open on load stays open with inert content',
+		path,
+		example: 'Action',
+		async run({ content }) {
+			const details = content.locator('details', { hasText: 'Test 4' });
+			await expect(details).toHaveAttribute('open');
+			await expect(details.locator(':scope > div')).toHaveAttribute(
+				'inert',
+				''
+			);
+
+			const button = content.getByTestId('button4');
+			await expect(button).toBeVisible();
+			await button.focus();
+			await expect(button).not.toBeFocused();
+
+			await content
+				.locator('summary', { hasText: 'Test 4' })
+				.press('Enter');
+			await expect(details).toHaveAttribute('open');
+		}
+	});
+
+	runInteractionTest({
 		title: 'click inside item works',
 		path,
 		example: 'Action',

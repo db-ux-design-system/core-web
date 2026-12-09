@@ -9,11 +9,6 @@ useMetadata({
 	storybookArgTypes: StorybookAccordionItemArgTypes
 });
 
-/**
- * `disabled` is deprecated (core-team#3624): `<summary>` has no native
- * disabled state. Kept to show the still supported behavior until the next
- * major version.
- */
 export default function AccordionItemDisabled() {
 	return (
 		<Fragment>
