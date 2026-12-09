@@ -1,11 +1,5 @@
-@forward "defaults/default-required";
-@forward "defaults/default-root";
-@forward "defaults/default-elevation";
-@forward "defaults/default-fonts";
-@forward "defaults/default-code";
-@forward "defaults/default-icons";
-@forward "defaults/default-container-properties";
-
-[data-mode] {
-	@extend %db-neutral-bg-basic-level-1;
-}
+// build/styles/bundle.css sits two levels below the package root, so the external icon fallback font needs this path
+@use "theme/default.assets-paths" with (
+	$icons-path: "../../assets/icons/"
+);
+@forward "bundle-content";
