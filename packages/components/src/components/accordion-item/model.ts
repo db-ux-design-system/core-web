@@ -41,7 +41,7 @@ export type DBAccordionItemDefaultProps = {
 	headline?: any;
 	/**
 	 * Title of the accordion-item as plain text
-	 * @deprecated Use `header` with `DBAccordionItemHeader` (e.g. its `text` property) instead. Will be removed in the next major version.
+	 * @deprecated Use `header` slot with `DBAccordionItemHeader` (e.g. its `text` property) instead. Will be removed in the next major version.
 	 */
 	headlinePlain?: string;
 } & TextProps;
