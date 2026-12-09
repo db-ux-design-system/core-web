@@ -79,26 +79,30 @@
 				"en": "Unavailable items"
 			},
 			"text": {
-				"de": "Ein Accordion Item lässt sich nicht zuverlässig deaktivieren. Der Header hat keinen nativen deaktivierten Zustand, Tastatur, Suche auf der Seite und `behavior` mit dem Wert `single` öffnen das Item trotzdem.",
-				"en": "An accordion item cannot be disabled reliably. The header has no native disabled state, and the keyboard, find in page and `behavior` set to `single` still open the item."
+				"de": "`disabled` verhindert, dass ein Item geöffnet wird. Der Header bleibt fokussierbar, wird aber abgeblendet dargestellt, der Inhalt bleibt verborgen.",
+				"en": "`disabled` prevents an item from being opened. The header stays focusable but is shown dimmed, the content stays hidden."
 			},
 			"do": {
 				"figmaNodeId": "7005-1435",
 				"description": {
-					"de": "Lass ein nicht verfügbares Item weg oder nenne im Inhalt den Grund.",
-					"en": "Leave out an unavailable item or state the reason in its content."
+					"de": "Nenne bei einem deaktivierten Item den Grund neben dem Accordion, etwa mit einem Infotext.",
+					"en": "For a disabled item, state the reason next to the accordion, for example with an infotext."
 				}
 			},
 			"dont": {
 				"figmaNodeId": "7005-1490",
 				"description": {
-					"de": "Sperre ein Item nicht über `disabled`. Tastatur und Suche auf der Seite öffnen es trotzdem, und der Grund bleibt unklar.",
-					"en": "Don't lock an item with `disabled`. The keyboard and find in page still open it, and the reason stays unclear."
+					"de": "Deaktiviere ein Item nicht ohne Hinweis auf den Grund. Der Inhalt lässt sich nicht öffnen, und Nutzer:innen erfahren nicht, warum.",
+					"en": "Don't disable an item without a hint on the reason. The content can't be opened, and users don't learn why."
 				}
 			}
 		}
 	],
 	"examples": [],
 	"faq": [],
-	"related": []
+	"related": [
+		{
+			"component": "infotext"
+		}
+	]
 }

@@ -12,7 +12,7 @@
 			"design": {
 				"name": "💠 Interaction",
 				"type": "instance",
-				"note": "In Figma the header is a fixed instance of the helper .↳ Accordion Item Header → End Interaction or → Start Interaction, not a slot or property of the item."
+				"note": "In Figma the header is a fixed instance of the helper .↳ Accordion Item Summary Interaction → End or → Start, not a slot or property of the item."
 			}
 		},
 		{
@@ -42,27 +42,12 @@
 		{
 			"name": "text",
 			"type": "string",
-			"default": "Lorem Ipsum",
 			"description": "Alternative for default slot/children. Do not use together with a text children/slot, as both will be rendered and result in duplicate labels.",
 			"code": {
 				"prop": "text",
 				"type": "string"
 			},
-			"design": {
-				"name": "✏ Text",
-				"type": "text",
-				"defaultValue": "Lorem Ipsum",
-				"note": "Text layer inside the 📦 Children slot of the open item."
-			}
-		},
-		{
-			"name": "showTextContent",
-			"type": "boolean",
-			"default": true,
-			"code": null,
-			"design": {
-				"name": "👁 Show Text Content"
-			}
+			"design": null
 		},
 		{
 			"name": "children",
@@ -95,12 +80,16 @@
 		{
 			"name": "disabled",
 			"type": "boolean",
-			"description": "The disabled attribute can be set to keep a user from clicking on the element. Deprecated: Don't render content that is not available, or explain inside the item why it isn't. `<summary>` has no native disabled state: keyboard, find-in-page and `behavior=\"single\"` still toggle the item. Will be removed in the next major version.",
+			"description": "Keeps the item from being opened by mouse, keyboard, find in page or `initOpenIndex`. The header stays focusable and is announced as unavailable; the content is inert. An open item (`open` / `defaultOpen`) stays open, and `behavior=\"single\"` can still close it. Explain inside the item or next to the accordion why it isn't available.",
 			"code": {
 				"prop": "disabled",
 				"type": "boolean | string"
 			},
-			"design": null
+			"design": {
+				"name": "🔀 Disabled",
+				"values": ["False", "True"],
+				"note": "Sets the nested helper .↳ Accordion Item Summary Interaction to Interaction State None."
+			}
 		},
 		{
 			"name": "headline",

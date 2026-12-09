@@ -6,7 +6,7 @@ Einzelnes auf- und zuklappbares Element innerhalb eines [Accordions](../guidelin
 
 1. Jedes Item auf ein Thema beschränken. Was nicht zum Header passt, wird dort nicht gesucht.
 2. `defaultOpen` nur setzen, wenn der Inhalt für die meisten Nutzer:innen sofort relevant ist. Jedes geöffnete Item verringert den Platzvorteil des Accordions.
-3. Nicht verfügbare Items nicht über `disabled` sperren, stattdessen weglassen oder im Inhalt den Grund nennen. Tastatur und Suche auf der Seite öffnen das Item trotzdem.
+3. Bei `disabled` neben dem Accordion nennen, warum das Item nicht verfügbar ist, etwa mit einem [Infotext](../../infotext/guidelines.md). Der Inhalt lässt sich nicht öffnen und der Header ist abgeblendet, ohne Hinweis bleibt der Grund unklar.
 
 ## Zusätzliche Informationen
 
@@ -14,4 +14,5 @@ Einzelnes auf- und zuklappbares Element innerhalb eines [Accordions](../guidelin
 - `defaultOpen` setzt nur den Initialzustand, `open` steuert den Zustand fortlaufend von außen.
 - Der Browser ändert den Zustand auch ohne Klick, etwa wenn bei `behavior` mit dem Wert `single` ein anderes Item öffnet. `onToggle` meldet jede Änderung, ein über `open` gesteuertes Item übernimmt sie nur, wenn `open` daraus nachgeführt wird.
 - Variante und Position des Chevrons erbt das Item vom [Accordion](../guidelines.md).
-- `headline`, `headlinePlain` und `disabled` sind deprecated und entfallen mit dem nächsten Major Release.
+- `disabled` verhindert das Öffnen über Maus, Tastatur und die Suche auf der Seite. Der Header bleibt fokussierbar und wird als nicht verfügbar ausgegeben, der Inhalt ist nicht bedienbar. Ein bereits geöffnetes Item bleibt offen.
+- `headline` und `headlinePlain` sind deprecated und entfallen mit dem nächsten Major Release.

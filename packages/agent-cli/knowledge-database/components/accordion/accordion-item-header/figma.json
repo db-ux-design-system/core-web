@@ -13,13 +13,13 @@
 	],
 	"helperComponents": [
 		{
-			"name": ".↳ Accordion Item Header → End Interaction",
+			"name": ".↳ Accordion Item Summary Interaction → End",
 			"nodeId": "45288:1059",
 			"type": "COMPONENT_SET",
 			"key": "ae3d9a2bda5abcbd4f348c7ca1c09c1084d22129"
 		},
 		{
-			"name": ".↳ Accordion Item Header → Start Interaction",
+			"name": ".↳ Accordion Item Summary Interaction → Start",
 			"nodeId": "45288:1071",
 			"type": "COMPONENT_SET",
 			"key": "7cfb07788be1e2c328d92c0e79a1b985bcc7f7e3"
