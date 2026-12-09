@@ -36,7 +36,7 @@ export type DBAccordionItemDefaultProps = {
 	header?: any;
 	/**
 	 * Title of the accordion-item as slot
-	 * @deprecated Use `header` with `DBAccordionItemHeader` instead. Will be removed in the next major version.
+	 * @deprecated Use `header` slot with `DBAccordionItemHeader` instead. Will be removed in the next major version.
 	 */
 	headline?: any;
 	/**
