@@ -521,9 +521,13 @@ $input-valid-types:
 	}
 
 	@if $selector == select {
-		// Height should only get set for either non-multiple or multiple that are defined as a size of 1
-		select:is(:not([multiple]), [multiple][size="1"]) {
-			block-size: variables.$db-sizing-md;
+		select {
+			text-overflow: ellipsis;
+			
+			// Height should only get set for either non-multiple or multiple that are defined as a size of 1	
+			&:is(:not([multiple]), [multiple][size="1"]) {
+				block-size: variables.$db-sizing-md;
+			}
 		}
 	}
 }
