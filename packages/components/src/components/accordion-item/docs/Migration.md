@@ -20,4 +20,4 @@
 | `size`     |   ❌   | ❌       | Controlled by the density.                                                                                                                                     |
 |            |   🆕   | `text`   | Pass in a simple string as fallback to normal children/slot                                                                                                    |
 
-`disabled` now also blocks the keyboard, find in page and `initOpenIndex`, not only the mouse. The header stays focusable and is announced as unavailable, the content is inert.
+`disabled` now also blocks the keyboard, find in page and `initOpenIndex`, not only the mouse. The header is skipped in the tab order, but announced as unavailable; the content is inert.

@@ -13,8 +13,8 @@ useMetadata({
 
 /**
  * A disabled item in a list, for both variants: it can't be opened by mouse,
- * keyboard or find in page, its header stays focusable and is announced as
- * unavailable.
+ * keyboard or find in page, its header is skipped in the tab order, but
+ * announced as unavailable.
  */
 export default function AccordionDisabled() {
 	return (

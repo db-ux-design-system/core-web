@@ -21,8 +21,8 @@ export type DBAccordionItemDefaultProps = {
 	open?: boolean | string;
 	/**
 	 * Keeps the item from being opened by mouse, keyboard, find in page or
-	 * `initOpenIndex`. The header stays focusable and is announced as
-	 * unavailable; the content is inert. An open item (`open` / `defaultOpen`)
+	 * `initOpenIndex`. The header is skipped in the tab order, but announced
+	 * as unavailable; the content is inert. An open item (`open` / `defaultOpen`)
 	 * stays open, and `behavior="single"` can still close it.
 	 * Explain inside the item or next to the accordion why it isn't available.
 	 */

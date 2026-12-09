@@ -327,12 +327,25 @@ test.describe('DBAccordion', () => {
 			const summary = content.locator('summary', { hasText: 'Test 3' });
 			const details = content.locator('details', { hasText: 'Test 3' });
 
-			// The header stays focusable and is announced as unavailable
+			// The header is announced as unavailable and skipped in the tab order
 			await expect(summary).toHaveAttribute('aria-disabled', 'true');
-			await summary.focus();
-			await expect(summary).toBeFocused();
+			await expect(summary).toHaveAttribute('tabindex', '-1');
+			await content.locator('summary', { hasText: 'Test 2' }).focus();
+			await summary.page().keyboard.press('Tab');
+			await expect(summary).not.toBeFocused();
 
-			// Enter and Space don't open the item
+			// An enabled item gets neither tabindex nor inert
+			const enabledDetails = content.locator('details', {
+				hasText: 'Test 2'
+			});
+			await expect(
+				enabledDetails.locator(':scope > summary')
+			).not.toHaveAttribute('tabindex');
+			await expect(
+				enabledDetails.locator(':scope > div')
+			).not.toHaveAttribute('inert');
+
+			// Enter and Space (e.g. activation by a screen reader) don't open the item
 			await summary.press('Enter');
 			await summary.press('Space');
 			await expect(details).not.toHaveAttribute('open');
@@ -354,8 +367,7 @@ test.describe('DBAccordion', () => {
 			const details = content.locator('details', { hasText: 'Test 4' });
 			await expect(details).toHaveAttribute('open');
 			await expect(details.locator(':scope > div')).toHaveAttribute(
-				'inert',
-				''
+				'inert'
 			);
 
 			const button = content.getByTestId('button4');

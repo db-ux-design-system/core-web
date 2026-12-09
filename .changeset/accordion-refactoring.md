@@ -12,7 +12,7 @@ feat(DBAccordion): refactor the accordion header with `DBAccordionItemHeader`, `
 - `DBAccordionItem`: new `header` slot for `DBAccordionItemHeader`; `headline` and `headlinePlain` still work, but are deprecated and will be removed in the next major version
 - `DBAccordion`: new `chevronPosition` (`start` / `end`, default `end`) for all items, the chevron keeps its open/close rotation
 - `DBAccordion`: objects in `items` accept a `header` with `text`, `iconLeading`, `iconTrailing`, `showIconLeading` and `showIconTrailing` as replacement for the deprecated `headlinePlain`
-- `DBAccordionItem`: `disabled` now also blocks the keyboard, find in page and `initOpenIndex`, not only the mouse; the header stays focusable and is announced as unavailable, the content is inert
+- `DBAccordionItem`: `disabled` now also blocks the keyboard, find in page and `initOpenIndex`, not only the mouse; the header is skipped in the tab order, but announced as unavailable; the content is inert
 - `DBAccordionItem`: the content padding is `md` on all sides (previously `lg` at the bottom), aligned with Figma
 - `DBAccordionItemHeader`: the header text is bold, aligned with Figma (a `DBAccordionItem` using the deprecated `headline` / `headlinePlain` keeps the regular weight; `items` of `DBAccordion` always render the bold header)
 - `DBAccordion` with `variant="card"`: an open item shows a border between header and content, aligned with Figma

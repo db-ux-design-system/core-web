@@ -34,7 +34,7 @@ export default App;
 
 #### Disabled
 
-`disabled` keeps the item from being opened by mouse, keyboard, find in page or `initOpenIndex`. The header stays focusable and is announced as unavailable, the content is inert. An open item (`open` / `defaultOpen`) stays open, and `behavior="single"` can still close it. Explain inside the item or next to the accordion why it isn't available.
+`disabled` keeps the item from being opened by mouse, keyboard, find in page or `initOpenIndex`. The header is skipped in the tab order (`tabindex="-1"`), but stays in the accessibility tree and is announced as unavailable; the content is inert. An open item (`open` / `defaultOpen`) stays open, and `behavior="single"` can still close it. Explain inside the item or next to the accordion why it isn't available.
 
 #### Controlled
 

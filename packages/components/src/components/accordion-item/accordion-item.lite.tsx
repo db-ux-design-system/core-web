@@ -107,20 +107,6 @@ export default function DBAccordionItem(props: DBAccordionItemProps) {
 		}
 	}, [props.open]);
 
-	onUpdate(() => {
-		if (_ref) {
-			// The content of a disabled item is inert: not focusable, not clickable and skipped by find in page
-			const content = _ref.querySelector(':scope > div');
-			if (content) {
-				if (getBoolean(props.disabled, 'disabled')) {
-					content.setAttribute('inert', '');
-				} else {
-					content.removeAttribute('inert');
-				}
-			}
-		}
-	}, [_ref, props.disabled]);
-
 	// jscpd:ignore-end
 
 	return (
@@ -139,6 +125,9 @@ export default function DBAccordionItem(props: DBAccordionItemProps) {
 						props.disabled,
 						'disabled'
 					)}
+					tabIndex={
+						getBoolean(props.disabled, 'disabled') ? -1 : undefined
+					}
 					onClick={(event) => state.handleToggle(event)}>
 					<Slot name="header" />
 					<Show when={props.headlinePlain}>
@@ -148,7 +137,13 @@ export default function DBAccordionItem(props: DBAccordionItemProps) {
 						<Slot name="headline" />
 					</Show>
 				</summary>
-				<div>
+				{/* The content of a disabled item is inert: not focusable, not clickable and skipped by find in page */}
+				<div
+					inert={
+						getBoolean(props.disabled, 'disabled')
+							? true
+							: undefined
+					}>
 					<Show when={props.text}>{props.text}</Show>
 					{props.children}
 				</div>
