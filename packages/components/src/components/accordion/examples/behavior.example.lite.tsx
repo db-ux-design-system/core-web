@@ -1,4 +1,5 @@
 import { Fragment, useMetadata } from '@builder.io/mitosis';
+import DBAccordionItemHeader from '../../accordion-item-header/accordion-item-header.lite';
 import DBAccordionItem from '../../accordion-item/accordion-item.lite';
 import DBInfotext from '../../infotext/infotext.lite';
 import DBAccordion from '../accordion.lite';
@@ -18,13 +19,16 @@ export default function AccordionBehavior() {
 					(Default) Multiple
 				</DBInfotext>
 				<DBAccordion behavior="multiple">
-					<DBAccordionItem headlinePlain="Item 1">
+					<DBAccordionItem
+						header={<DBAccordionItemHeader text="Item 1" />}>
 						Content 1
 					</DBAccordionItem>
-					<DBAccordionItem headlinePlain="Item 2">
+					<DBAccordionItem
+						header={<DBAccordionItemHeader text="Item 2" />}>
 						Content 2
 					</DBAccordionItem>
-					<DBAccordionItem headlinePlain="Item 3">
+					<DBAccordionItem
+						header={<DBAccordionItemHeader text="Item 3" />}>
 						Content 3
 					</DBAccordionItem>
 				</DBAccordion>
@@ -34,13 +38,16 @@ export default function AccordionBehavior() {
 					Single
 				</DBInfotext>
 				<DBAccordion behavior="single">
-					<DBAccordionItem headlinePlain="Item 1">
+					<DBAccordionItem
+						header={<DBAccordionItemHeader text="Item 1" />}>
 						Content 1
 					</DBAccordionItem>
-					<DBAccordionItem headlinePlain="Item 2">
+					<DBAccordionItem
+						header={<DBAccordionItemHeader text="Item 2" />}>
 						Content 2
 					</DBAccordionItem>
-					<DBAccordionItem headlinePlain="Item 3">
+					<DBAccordionItem
+						header={<DBAccordionItemHeader text="Item 3" />}>
 						Content 3
 					</DBAccordionItem>
 				</DBAccordion>

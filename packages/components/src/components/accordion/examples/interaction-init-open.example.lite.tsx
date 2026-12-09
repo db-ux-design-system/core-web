@@ -14,7 +14,8 @@ useMetadata({
  * (see showcases/e2e/accordion/accordion-interaction.spec.ts).
  *
  * Opens items 2 and 3 on load to verify initOpenIndex renders their content
- * visible without any interaction. The toggle-item2 readout shows the last
+ * visible without any interaction. The second accordion passes initOpenIndex
+ * as a JSON string, like an HTML attribute does. The toggle-item2 readout shows the last
  * value reported to onToggle and how often it was called.
  */
 export default function AccordionInteractionInitOpen() {
@@ -44,6 +45,14 @@ export default function AccordionInteractionInitOpen() {
 				</DBAccordionItem>
 				<DBAccordionItem headlinePlain="Test 3">
 					<span data-testid="item3">Test3</span>
+				</DBAccordionItem>
+			</DBAccordion>
+			<DBAccordion initOpenIndex="[1]">
+				<DBAccordionItem headlinePlain="String 1">
+					<span data-testid="string-item1">String content 1</span>
+				</DBAccordionItem>
+				<DBAccordionItem headlinePlain="String 2">
+					<span data-testid="string-item2">String content 2</span>
 				</DBAccordionItem>
 			</DBAccordion>
 			<span data-testid="toggle-item2" data-sb-ignore="true">

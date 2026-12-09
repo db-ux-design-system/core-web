@@ -6,41 +6,43 @@ For general installation and configuration look at the [ngx-core-components](htt
 
 ```ts app.component.ts
 // app.component.ts
-import { DBAccordion, DBAccordionItem } from '@db-ux/ngx-core-components';
+import {
+	DBAccordion,
+	DBAccordionItem,
+	DBAccordionItemHeader
+} from '@db-ux/ngx-core-components';
 
 @Component({
   // ...
   standalone: true,
-  imports: [..., DBAccordion, DBAccordionItem],
+  imports: [..., DBAccordion, DBAccordionItem, DBAccordionItemHeader],
   // ...
 })
 ```
 
 ### Use component
 
-#### With Content Projection
+#### With header
+
+Use the `header` slot with `db-accordion-item-header`. It only allows phrasing content: no headings and no interactive elements.
 
 ```html app.component.html
 <!-- app.component.html -->
 <db-accordion>
 	<db-accordion-item>
-		<ng-container *headline>Title</ng-container>
+		<db-accordion-item-header header>Title</db-accordion-item-header>
 		Content
 	</db-accordion-item>
 </db-accordion>
 ```
 
-#### With attributes
+#### Deprecated: `headline` and `headlinePlain`
 
-```html app.component.html
-<!-- app.component.html -->
-<db-accordion>
-	<db-accordion-item
-		headlinePlain="Title"
-		content="Content"
-	></db-accordion-item>
-</db-accordion>
-```
+`*headline` and `headlinePlain` still work, but are deprecated and will be removed in the next major version. Replace them with the `header` slot.
+
+#### Disabled
+
+`disabled` keeps the item from being opened by mouse, keyboard, find in page or `initOpenIndex`. The header is skipped in the tab order (`tabindex="-1"`), but stays in the accessibility tree and is announced as unavailable; the content is inert. An open item (`open` / `defaultOpen`) stays open, and `behavior="single"` can still close it. Explain inside the item or next to the accordion why it isn't available.
 
 #### Controlled
 
@@ -49,11 +51,11 @@ If you pass `open`, the item is controlled and has to follow `(toggle)`. The bro
 ```html app.component.html
 <!-- app.component.html -->
 <db-accordion>
-	<db-accordion-item
-		headlinePlain="Title"
-		[open]="open"
-		(toggle)="open = $event"
-	>
+	<db-accordion-item [open]="open" (toggle)="open = $event">
+		<db-accordion-item-header
+			header
+			text="Title"
+		></db-accordion-item-header>
 		Content
 	</db-accordion-item>
 </db-accordion>
