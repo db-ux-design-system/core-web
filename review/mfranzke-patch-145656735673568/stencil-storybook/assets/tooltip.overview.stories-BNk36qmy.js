@@ -1,0 +1,4 @@
+import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{Z as n,et as r}from"./iframe-DrxkyKOe.js";var i=t({Default:()=>o,__namedExportsOrder:()=>s,default:()=>a}),a,o,s;function c(){return(c=e((()=>{n(),a={title:`Components/DBTooltip/Overview`,component:`db-tooltip`,parameters:{docs:{toc:{headingSelector:`h2, h3`}}}},o={tags:[`!dev`],render:()=>r`<db-tooltip></db-tooltip>`},s=[`Default`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+  tags: ['!dev'],
+  render: () => html\`<db-tooltip></db-tooltip>\`
+}`,...o.parameters?.docs?.source}}}})))()}export{i as n,c as t};
