@@ -122,3 +122,32 @@ test.describe('DBSelect', () => {
 		}
 	});
 });
+
+test.describe('DBSelect invalid message', () => {
+	// https://github.com/db-ux-design-system/core-web/issues/8888
+	runInteractionTest({
+		title: 'should follow the native validationMessage when required changes at runtime',
+		path,
+		example: 'Interaction',
+		async run({ content }) {
+			// No id on the DBSelect: Angular also puts it on the db-select host, which breaks the label association
+			const container = content.getByTestId('select-required-runtime');
+			const select = container.locator('select');
+			const message = container
+				.locator('.db-infotext[data-semantic="critical"]')
+				.first();
+
+			// Natively valid: only the fallback is available
+			await expect(message).toHaveText('TODO: Add an invalidMessage');
+
+			await content.getByTestId('select-required-toggle').click();
+			await expect(select).toHaveAttribute('required');
+
+			const nativeMessage = await select.evaluate(
+				(element: HTMLSelectElement) => element.validationMessage
+			);
+			expect(nativeMessage).not.toBe('');
+			await expect(message).toHaveText(nativeMessage);
+		}
+	});
+});

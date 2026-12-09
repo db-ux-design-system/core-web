@@ -137,6 +137,28 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 		hasValidState: () => {
 			return !!(props.validMessage ?? props.validation === 'valid');
 		},
+		_refreshInvalidMessage: () => {
+			if (typeof window === 'undefined') {
+				/* Server rendering: no DOM and no animation frames, so only the explicit or default message can be set. */
+				state._invalidMessage =
+					props.invalidMessage || DEFAULT_INVALID_MESSAGE;
+				return;
+			}
+			requestAnimationFrame(() => {
+				requestAnimationFrame(() => {
+					state._applyInvalidMessage();
+				});
+			});
+		},
+		_applyInvalidMessage: () => {
+			/* No syncNativeSelect here: this runs in a deferred callback that may hold the state of an older render (React), and the onUpdate below already syncs the native select after every render. */
+			if (selectRef) {
+				state._invalidMessage =
+					props.invalidMessage ||
+					selectRef.validationMessage ||
+					DEFAULT_INVALID_MESSAGE;
+			}
+		},
 		handleValidation: () => {
 			state.syncNativeSelect();
 			/* For a11y reasons we need to map the correct message with the select */
@@ -1062,12 +1084,16 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 		}
 	}, [state.selectAllIndeterminate, selectAllRef]);
 
+	// Constraint props only: selection changes are covered by the handleValidation effect above (see _refreshInvalidMessage).
 	onUpdate(() => {
-		state._invalidMessage =
-			props.invalidMessage ||
-			selectRef?.validationMessage ||
-			DEFAULT_INVALID_MESSAGE;
-	}, [selectRef, props.invalidMessage]);
+		state._refreshInvalidMessage();
+	}, [
+		selectRef,
+		props.invalidMessage,
+		props.required,
+		props.disabled,
+		props.multiple
+	]);
 
 	onUnMount(() => {
 		state.abortController?.abort();
