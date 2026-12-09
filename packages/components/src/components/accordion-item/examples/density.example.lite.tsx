@@ -1,4 +1,5 @@
 import { Fragment, useMetadata } from '@builder.io/mitosis';
+import DBAccordionItemHeader from '../../accordion-item-header/accordion-item-header.lite';
 import DBAccordionItem from '../accordion-item.lite';
 import { StorybookAccordionItemArgTypes } from './_accordion-item.arg.types';
 
@@ -14,7 +15,7 @@ export default function AccordionItemDensity() {
 			<div>
 				<DBAccordionItem
 					data-density="functional"
-					headlinePlain="Functional">
+					header={<DBAccordionItemHeader text="Functional" />}>
 					Functional
 				</DBAccordionItem>
 			</div>
@@ -22,7 +23,7 @@ export default function AccordionItemDensity() {
 			<div>
 				<DBAccordionItem
 					data-density="regular"
-					headlinePlain="(Default) Regular">
+					header={<DBAccordionItemHeader text="(Default) Regular" />}>
 					(Default) Regular
 				</DBAccordionItem>
 			</div>
@@ -30,7 +31,7 @@ export default function AccordionItemDensity() {
 			<div>
 				<DBAccordionItem
 					data-density="expressive"
-					headlinePlain="Expressive">
+					header={<DBAccordionItemHeader text="Expressive" />}>
 					Expressive
 				</DBAccordionItem>
 			</div>
