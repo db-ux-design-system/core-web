@@ -13,11 +13,10 @@
 
 ### props
 
-| Before     | Status | After    | Description                                                                                                                                                    |
-| ---------- | :----: | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `summary`  |   🔁   | `header` | The summary as slot with `DBAccordionItemHeader` (`text`, `iconLeading`, `iconTrailing`, `startSlot`, `endSlot`). `headline` / `headlinePlain` are deprecated. |
-| `emphasis` |   ❌   | ❌       | There is no emphasis anymore.                                                                                                                                  |
-| `size`     |   ❌   | ❌       | Controlled by the density.                                                                                                                                     |
-|            |   🆕   | `text`   | Pass in a simple string as fallback to normal children/slot                                                                                                    |
-
-`disabled` now also blocks the keyboard, find in page and `initOpenIndex`, not only the mouse. The header is skipped in the tab order, but announced as unavailable; the content is inert.
+| Before     | Status | After      | Description                                                                                                                                                    |
+| ---------- | :----: | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `summary`  |   🔁   | `header`   | The summary as slot with `DBAccordionItemHeader` (`text`, `iconLeading`, `iconTrailing`, `startSlot`, `endSlot`). `headline` / `headlinePlain` are deprecated. |
+| `emphasis` |   ❌   | ❌         | There is no emphasis anymore.                                                                                                                                  |
+| `size`     |   ❌   | ❌         | Controlled by the density.                                                                                                                                     |
+|            |   🆕   | `disabled` | Disable the component.                                                                                                                                         |
+|            |   🆕   | `text`     | Pass in a simple string as fallback to normal children/slot                                                                                                    |
