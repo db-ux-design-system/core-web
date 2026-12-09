@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-BO06ys04.js";e();
