@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import { getDefaultScreenshotTest } from '../default.ts';
+import { getDefaultScreenshotTest, isAngular } from '../default.ts';
 
 const path = '04/tag';
 
@@ -11,6 +11,12 @@ test.describe('DBTag', () => {
 		// switches it to position: fixed. Measuring the page height races that
 		// switch and flips the viewport by ~12px between runs, so we pin a fixed
 		// height instead of measuring scrollHeight dynamically.
-		fixedHeight: 2500
+		fixedHeight: 2500,
+		// Angular differs from the React baseline only in the text anti-aliasing of the section headings on mobile Chrome (213 pixels).
+		// Scoped to that project, so the default WebKit tolerance stays in place.
+		ratio: (project) =>
+			isAngular(process.env.showcase) && project.name === 'mobile_chrome'
+				? '0.001'
+				: undefined
 	});
 });

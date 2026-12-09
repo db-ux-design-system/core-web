@@ -58,6 +58,29 @@ export default function TagInteraction() {
 				<Show when={state.removed}>
 					<span data-testid="tag-removed">removed</span>
 				</Show>
+
+				<DBTag
+					data-testid="overridden-tag"
+					behavior="removable"
+					removeButton="Remove"
+					propOverrides={{
+						removeButton: {
+							id: 'overridden-remove-button',
+							tooltip: {
+								id: 'overridden-remove-tooltip',
+								className: 'overridden-remove-tooltip-class',
+								emphasis: 'strong',
+								placement: 'bottom',
+								showArrow: false,
+								wrap: true,
+								animation: false,
+								delay: 'slow',
+								width: 'fixed'
+							}
+						}
+					}}>
+					Overridden
+				</DBTag>
 			</div>
 		</Fragment>
 	);
