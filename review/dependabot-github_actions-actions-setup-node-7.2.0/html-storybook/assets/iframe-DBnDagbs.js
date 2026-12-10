@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-CAovD-5x.js";e();
