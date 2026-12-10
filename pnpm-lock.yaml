@@ -242,17 +242,17 @@ importers:
         specifier: 2.1.1
         version: 2.1.1(supports-color@10.2.2)
       '@guidepup/guidepup':
-        specifier: 0.40.0
-        version: 0.40.0(supports-color@10.2.2)
+        specifier: 0.41.0
+        version: 0.41.0(supports-color@10.2.2)
       '@guidepup/playwright':
         specifier: 0.21.0
-        version: 0.21.0(@guidepup/guidepup@0.40.0(supports-color@10.2.2))(@playwright/test@1.65.2)
+        version: 0.21.0(@guidepup/guidepup@0.41.0(supports-color@10.2.2))(@playwright/test@1.65.2)
       '@guidepup/record':
         specifier: 0.3.0
         version: 0.3.0(supports-color@10.2.2)
       '@guidepup/setup':
-        specifier: 0.29.3
-        version: 0.29.3(supports-color@10.2.2)
+        specifier: 0.30.0
+        version: 0.30.0(supports-color@10.2.2)
       '@playwright/test':
         specifier: 1.65.2
         version: 1.65.2
@@ -3724,8 +3724,9 @@ packages:
   '@github/catalyst@1.8.1':
     resolution: {integrity: sha512-dnN4WWpbeuQvA17LvsGdlXEueJdBk9y+I+WO5pdNpoHNOXPsFcz3hJrq1iRmdsNgQOf4S8e83axtwIxvG62eWA==}
 
-  '@guidepup/guidepup@0.40.0':
-    resolution: {integrity: sha512-Rnrs6FCOa+v9q2jMyXeBTOHNIaMv3lCcE8Uq1HN8JIymbqpx59wct3VRyvhQYIStqW7uhmSjHiFE8ERCV3cc0w==}
+  '@guidepup/guidepup@0.41.0':
+    resolution: {integrity: sha512-rv6R3X2RwygRaF/FmvHWRjNFNClKWSajIKKGAJPryZ4Uh4lzWX2PcUP3FsWQpH/PXcRoFAaArMhnaLAWcO2TEw==}
+    engines: {node: '>=24'}
 
   '@guidepup/playwright@0.21.0':
     resolution: {integrity: sha512-1sXOcSgfTz8pNEfGWcpeihmc6I+jr9CTbBnwypLlFHlHxDA5im3dJk6QJp8GBhh31K/VOtiwZ3/ZZy6hDYxi5w==}
@@ -3736,8 +3737,9 @@ packages:
   '@guidepup/record@0.3.0':
     resolution: {integrity: sha512-0PyoVl9yt/k34oYCWoo3WUKy452zsJDrz1xOq0SKeQM0RDD8M1emTRNEjuFU7+/BpZHisWaNXRRGIrnGvEkizg==}
 
-  '@guidepup/setup@0.29.3':
-    resolution: {integrity: sha512-p5rPR0e2aaFNsfod+YpHLm/7BAQ7bZm7c44Dq4Hxe72+890kiWUEYr998eCYPeTxWbVb9Pr9cl7lRAIjnuDkKQ==}
+  '@guidepup/setup@0.30.0':
+    resolution: {integrity: sha512-mmc3hDyRVp+Sa+4vfKOYNcUSebTVKW4YRO4ZVbQi1atjJlKgnHHPtIPp298d42/LrDVAL8J3nCl6PEN4sYIdCQ==}
+    engines: {node: '>=24'}
     hasBin: true
 
   '@harperfast/extended-iterable@1.0.3':
@@ -11953,6 +11955,7 @@ packages:
   ng-packagr@21.2.7:
     resolution: {integrity: sha512-G1LWptU48IbGQcAqW77JfPpGwga5dI+XUOsyBDD1zPuA1QeLqnQTPqV4tSkbL8WZJwwmqgttRrL89DD35p8vuQ==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
+    deprecated: This package is deprecated. Use the Angular CLI library builder (@angular/build:library) instead.
     hasBin: true
     peerDependencies:
       '@angular/compiler-cli': ^21.0.0 || ^21.2.0-next
@@ -14583,10 +14586,6 @@ packages:
   undici@7.30.1:
     resolution: {integrity: sha512-03KrMbjIFDWQR5RNPrSw3bd1r12JpyFQl9/yxjUbJtqkjmllqC5lFjZh6ujeuJCKr8EOQvRW872Oy/az+nLYxg==}
     engines: {node: '>=20.18.1'}
-
-  undici@8.11.2:
-    resolution: {integrity: sha512-u4UB2/IrKdU6lFxumHmmo1a3fCQO5tzQllRorfoRS63txhrB7xTpSn1PftwC4qEHkOaqP95fCWW4lJzwErwzhQ==}
-    engines: {node: '>=22.19.0'}
 
   undici@8.14.0:
     resolution: {integrity: sha512-MqM6wqORYo0jb1WFUwFKZTFWFz6VeBMPj9op5Hq+RvlrQjISQCyLEfx5+/iqOLWC/LL1HliJ5t0NP1BgYpXeVQ==}
@@ -18535,7 +18534,7 @@ snapshots:
 
   '@github/catalyst@1.8.1': {}
 
-  '@guidepup/guidepup@0.40.0(supports-color@10.2.2)':
+  '@guidepup/guidepup@0.41.0(supports-color@10.2.2)':
     dependencies:
       dbus-native: 0.15.2
       debug: 4.4.3(supports-color@10.2.2)
@@ -18543,9 +18542,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@guidepup/playwright@0.21.0(@guidepup/guidepup@0.40.0(supports-color@10.2.2))(@playwright/test@1.65.2)':
+  '@guidepup/playwright@0.21.0(@guidepup/guidepup@0.41.0(supports-color@10.2.2))(@playwright/test@1.65.2)':
     dependencies:
-      '@guidepup/guidepup': 0.40.0(supports-color@10.2.2)
+      '@guidepup/guidepup': 0.41.0(supports-color@10.2.2)
       '@playwright/test': 1.65.2
 
   '@guidepup/record@0.3.0(supports-color@10.2.2)':
@@ -18554,12 +18553,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@guidepup/setup@0.29.3(supports-color@10.2.2)':
+  '@guidepup/setup@0.30.0(supports-color@10.2.2)':
     dependencies:
       chalk: 4.1.2
       commander: 15.1.0
-      semver: 7.8.5
-      undici: 8.11.2
+      semver: 7.8.6
+      undici: 8.14.0
       unzipper: 0.12.5
     optionalDependencies:
       '@guidepup/record': 0.3.0(supports-color@10.2.2)
@@ -31021,8 +31020,6 @@ snapshots:
   undici@7.29.1: {}
 
   undici@7.30.1: {}
-
-  undici@8.11.2: {}
 
   undici@8.14.0: {}
 
