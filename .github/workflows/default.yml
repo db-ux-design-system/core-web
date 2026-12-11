@@ -62,8 +62,10 @@ jobs:
     secrets: inherit
     needs: [lint]
 
+  # Everything below that depends on build-packages is skipped transitively for
+  # PRs which only need lint (isLintOnly: lint-covered files like docs, or lint tool bumps in the root package.json), as for changeset releases.
   build-packages:
-    if: ${{ needs.init.outputs.isChangesetRelease != 'true' }}
+    if: ${{ needs.init.outputs.isChangesetRelease != 'true' && needs.init.outputs.isLintOnly != 'true' }}
     uses: $/.github/workflows/01-build-packages.yml
     needs: [init]
     secrets: inherit
@@ -75,7 +77,7 @@ jobs:
     needs: [build-packages]
 
   init-playwright:
-    if: ${{ needs.init.outputs.isChangesetRelease != 'true' }}
+    if: ${{ needs.init.outputs.isChangesetRelease != 'true' && needs.init.outputs.isLintOnly != 'true' }}
     uses: $/.github/workflows/01-init-playwright.yml
     needs: [init]
     secrets: inherit
@@ -94,7 +96,7 @@ jobs:
     needs: [build-outputs]
 
   test-figma-code-connect:
-    if: ${{ github.event_name != 'release' && needs.init.outputs.isChangesetRelease != 'true' && needs.init.outputs.isFork != 'true' }}
+    if: ${{ github.event_name != 'release' && needs.init.outputs.isChangesetRelease != 'true' && needs.init.outputs.isLintOnly != 'true' && needs.init.outputs.isFork != 'true' }}
     uses: $/.github/workflows/02-test-figma-code-connect.yml
     needs: [init]
     secrets: inherit
@@ -115,7 +117,7 @@ jobs:
 
   test-storybooks:
     # Changeset release PRs only bump versions; checks-done skips them anyway.
-    if: ${{ needs.init.outputs.isChangesetRelease != 'true' }}
+    if: ${{ needs.init.outputs.isChangesetRelease != 'true' && needs.init.outputs.isLintOnly != 'true' }}
     uses: $/.github/workflows/02-e2e-storybooks.yml
     needs: [build-storybooks, build-outputs, init]
     secrets: inherit
@@ -297,10 +299,24 @@ jobs:
         env:
           IS_RELEASE: ${{ github.event_name == 'release' }}
           IS_CHANGESET_RELEASE: ${{ needs.init.outputs.isChangesetRelease }}
+          IS_LINT_ONLY: ${{ needs.init.outputs.isLintOnly }}
+          RESULT_LINT: ${{ needs.lint.result }}
+          RESULT_AUDIT_FIX: ${{ needs.audit-fix.result }}
         run: |
           if [[ $IS_CHANGESET_RELEASE == "true" ]]; then
             echo "🎉 Changeset release PR - skipping checks."
             exit 0
+          fi
+          # Lint-only PR (lint-covered files or lint tool bump): builds and tests are skipped, lint has to pass.
+          # A lockfile fix of audit-fix must still succeed or be skipped, as in the full pipeline.
+          if [[ $IS_LINT_ONLY == "true" ]]; then
+            if [[ $RESULT_LINT == "success" ]] && \
+               [[ $RESULT_AUDIT_FIX == "success" || $RESULT_AUDIT_FIX == "skipped" ]]; then
+              echo "🎉 Lint-only PR - lint passed, skipping builds and tests."
+              exit 0
+            fi
+            echo "Lint-only PR, but lint result is: $RESULT_LINT, audit-fix result is: $RESULT_AUDIT_FIX"
+            exit 1
           fi
           resultBuildStorybooks="${{ needs.build-storybooks.result }}"
           resultTestStorybooks="${{ needs.test-storybooks.result }}"
@@ -318,6 +334,7 @@ jobs:
           resultTestScreenReader="${{ needs.test-screen-reader.result }}"
           resultTestFigmaCodeConnect="${{ needs.test-figma-code-connect.result }}"
           resultAuditFix="${{ needs.audit-fix.result }}"
+          resultLint="$RESULT_LINT"
 
           echo "resultBuildStorybooks: $resultBuildStorybooks"
           echo "resultTestStorybooks: $resultTestStorybooks"
@@ -334,7 +351,8 @@ jobs:
           echo "resultTestShowcaseVue: $resultTestShowcaseVue"
           echo "resultTestScreenReader: $resultTestScreenReader"
 
-          if [[ $resultBuildStorybooks == "success" ]] && \
+          if [[ $resultLint == "success" ]] && \
+             [[ $resultBuildStorybooks == "success" ]] && \
              [[ $resultTestStorybooks == "success" || $resultTestStorybooks == "skipped" ]] && \
              [[ $resultTestFoundations == "success" ]] && \
              [[ $resultTestFigmaCodeConnect == "success" || $resultTestFigmaCodeConnect == "skipped" ]] && \
@@ -358,6 +376,7 @@ jobs:
           fi
     needs:
       [
+        lint,
         build-storybooks,
         test-storybooks,
         build-showcase-stencil,
@@ -384,6 +403,7 @@ jobs:
       !cancelled() && github.actor != 'dependabot[bot]' &&
       (github.event_name == 'release' || github.event.pull_request == null || needs.init.outputs.isFork != 'true') &&
       needs.init.outputs.isChangesetRelease != 'true' &&
+      needs.init.outputs.isLintOnly != 'true' &&
       needs.checks-done.result == 'success'
       }}
     needs: [checks-done, init]
@@ -402,12 +422,12 @@ jobs:
     secrets: inherit
 
   preview-url-pr-description:
-    if: ${{ !cancelled() && github.event.pull_request != null && needs.init.outputs.isFork != 'true' }}
+    if: ${{ !cancelled() && github.event.pull_request != null && needs.init.outputs.isFork != 'true' && needs.init.outputs.isLintOnly != 'true' }}
     needs: [deploy, init]
     uses: $/.github/workflows/03-preview-url-pr-description.yml
 
   publishpackages:
-    if: ${{ !cancelled() && needs.init.outputs.isChangesetRelease != 'true' && needs.checks-done.result == 'success' }}
+    if: ${{ !cancelled() && needs.init.outputs.isChangesetRelease != 'true' && needs.init.outputs.isLintOnly != 'true' && needs.checks-done.result == 'success' }}
     uses: $/.github/workflows/03-publish-packages.yml
     needs: [init, checks-done, build-outputs]
     secrets: inherit
