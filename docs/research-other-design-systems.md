@@ -42,6 +42,8 @@ We'd like to maintain a list of other design systems that might be interesting f
     - Web Components (upcoming)
 - ["Informationstechnikzentrum Bund" Germany / KoliBri steht für "Komponentenbibliothek für die Barrierefreiheit"](https://public-ui.github.io/) <!-- codespell:ignore -->
     - Web Components / StencilJS
+- [Europa Component Library (ECL)](https://github.com/ec-europa/europa-component-library)
+    - HTML/CSS code and twig implementation
 - [Washington Post Design System (WPDS)](https://build.washingtonpost.com/)
     - React
 - [GOV.UK Design System](https://design-system.service.gov.uk/)
