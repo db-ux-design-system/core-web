@@ -1,9 +1,21 @@
 {
 	"accordion": {
 		"title": "Accordion",
-		"description": "Accordions group content into collapsible sections to save space and let users reveal details progressively. It is best for optional information and structured content where users do not need to see everything at once.",
+		"description": "The accordion groups optional details into collapsible sections. Users open only the sections they need, and the page stays compact.",
 		"status": "beta",
-		"url": "https://design-system.deutschebahn.com/documentation/components/accordion"
+		"url": "https://design-system.deutschebahn.com/documentation/components/accordion/accordion"
+	},
+	"accordion-item": {
+		"title": "Accordion Item",
+		"description": "The accordion item is a single section within the accordion. It consists of a header and content that expands and collapses.",
+		"status": "sub",
+		"url": "https://design-system.deutschebahn.com/documentation/components/accordion/accordion-item"
+	},
+	"accordion-item-header": {
+		"title": "Accordion Item Header",
+		"description": "The accordion item header forms the header of an accordion item. It holds the text, optional icons and additional content in the start slot and end slot.",
+		"status": "sub",
+		"url": "https://design-system.deutschebahn.com/documentation/components/accordion/accordion-item-header"
 	},
 	"backdrop": {
 		"title": "Backdrop",
