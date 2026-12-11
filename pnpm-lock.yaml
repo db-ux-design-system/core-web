@@ -281,8 +281,8 @@ importers:
         specifier: 8.0.0
         version: 8.0.0(@types/eslint@9.6.1)(@typescript-eslint/utils@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(prettier@3.10.1)(supports-color@10.2.2)(typescript@5.9.3)
       eslint-plugin-package-json:
-        specifier: 1.14.0
-        version: 1.14.0(@eslint/json@2.1.0)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))
+        specifier: 1.15.0
+        version: 1.15.0(@eslint/json@2.1.1)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))
       http-server:
         specifier: 14.1.1
         version: 14.1.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
@@ -9519,8 +9519,8 @@ packages:
       typescript:
         optional: true
 
-  eslint-plugin-package-json@1.14.0:
-    resolution: {integrity: sha512-EF4oCRtyhJz+SQCKOiCfdbButYIraXd19W7/pEVrDCGzRDWv91Kgd7eTbWywhbPd4zOsThbDLOQHe9B1oSjOZA==}
+  eslint-plugin-package-json@1.15.0:
+    resolution: {integrity: sha512-9ZSBk5oso2ikyris4HUZT+dyBUD9r3HlkaW83pOubB4rLPgos+NTTkoh1YC3rs7WP5x/vjGLEC4mficLO34QeQ==}
     engines: {node: ^22.22.2 || >=24.15.0}
     peerDependencies:
       '@eslint/json': '>=1.0.0'
@@ -12398,6 +12398,10 @@ packages:
 
   package-json-from-dist@1.0.1:
     resolution: {integrity: sha512-UEZIS3/by4OC8vL3P2dTXRETpebLI2NiI5vIrjaD/5UtrkFX/tNbwjTSRAGC/+7CAo2pIcBaRgWmcBBHcsaCIw==}
+
+  package-json-scripts-portability@0.0.4:
+    resolution: {integrity: sha512-uTFLbf4VURfTIfU1Or1iA0DmF+bC5KmwPXK/kRCgGcHc8ctf7tMh4OvHqyHvd1jCEkjbop67J1sZmp+p4iDDnw==}
+    engines: {node: '>=22'}
 
   package-json-validator@1.6.1:
     resolution: {integrity: sha512-eyl3DGFoxdUO0RA1Ym+H11S6P2XWIlA6Sy2PbvslbwFJ14kkz+FgX1Br3MaebrvLY3Q10Iih3PsL3741vsevrA==}
@@ -24503,13 +24507,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-json-compat-utils@0.2.3(@eslint/json@2.1.0)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(jsonc-eslint-parser@3.3.0):
+  eslint-json-compat-utils@0.2.3(@eslint/json@2.1.1)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(jsonc-eslint-parser@3.3.0):
     dependencies:
       eslint: 10.16.0(jiti@2.7.0)(supports-color@10.2.2)
       esquery: 1.7.0
       jsonc-eslint-parser: 3.3.0
     optionalDependencies:
-      '@eslint/json': 2.1.0
+      '@eslint/json': 2.1.1
 
   eslint-node-test@0.4.0(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2)):
     dependencies:
@@ -24676,7 +24680,7 @@ snapshots:
     optionalDependencies:
       typescript: 5.9.3
 
-  eslint-plugin-package-json@1.14.0(@eslint/json@2.1.0)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2)):
+  eslint-plugin-package-json@1.15.0(@eslint/json@2.1.1)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2)):
     dependencies:
       '@altano/repository-tools': 2.1.1
       '@types/estree': 1.0.10
@@ -24685,14 +24689,15 @@ snapshots:
       detect-newline: 4.0.1
       eslint: 10.16.0(jiti@2.7.0)(supports-color@10.2.2)
       eslint-fix-utils: 0.4.3(@types/estree@1.0.10)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))
-      eslint-json-compat-utils: 0.2.3(@eslint/json@2.1.0)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(jsonc-eslint-parser@3.3.0)
+      eslint-json-compat-utils: 0.2.3(@eslint/json@2.1.1)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(jsonc-eslint-parser@3.3.0)
       jsonc-eslint-parser: 3.3.0
+      package-json-scripts-portability: 0.0.4
       package-json-validator: 1.6.1
-      semver: 7.8.5
       sort-object-keys: 2.1.0
       sort-package-json: 4.0.0
+      verkit: 0.5.0
     optionalDependencies:
-      '@eslint/json': 2.1.0
+      '@eslint/json': 2.1.1
 
   eslint-plugin-prettier@5.5.6(@types/eslint@9.6.1)(eslint-config-prettier@10.1.9(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2)))(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(prettier@3.10.1):
     dependencies:
@@ -28620,10 +28625,14 @@ snapshots:
 
   package-json-from-dist@1.0.1: {}
 
+  package-json-scripts-portability@0.0.4:
+    dependencies:
+      unbash: 6.0.5
+
   package-json-validator@1.6.1:
     dependencies:
       npm-package-arg: 13.0.2
-      semver: 7.8.5
+      semver: 7.8.6
       validate-npm-package-license: 3.0.4
       validate-npm-package-name: 7.0.2
 
@@ -30067,7 +30076,7 @@ snapshots:
       detect-newline: 4.0.1
       git-hooks-list: 4.2.1
       is-plain-obj: 4.1.0
-      semver: 7.8.5
+      semver: 7.8.6
       sort-object-keys: 2.1.0
       tinyglobby: 0.2.17
 
