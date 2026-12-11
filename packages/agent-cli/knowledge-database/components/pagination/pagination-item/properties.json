@@ -78,7 +78,7 @@
 			},
 			"design": {
 				"name": null,
-				"note": "No variant property in Figma. Medium and Small are modelled as separate component sets (Pagination Item - Medium, Pagination Item - Small), one per main component of the parent. The parent's Children slot suggests the matching set per size. The truncation is a separate helper component (🛟 Pagination Truncation) that ships in a Medium and a Small variant of its own."
+				"note": "No variant property in Figma. Medium and Small are modelled as separate component sets (Pagination Item → Medium, Pagination Item → Small), one per main component of the parent. The parent's Children slot suggests the matching set per size. The truncation is a separate helper component (🛟 Pagination Truncation) that ships in a Medium and a Small variant of its own."
 			}
 		},
 		{

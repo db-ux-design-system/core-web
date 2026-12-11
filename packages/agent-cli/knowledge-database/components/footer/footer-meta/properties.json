@@ -7,7 +7,8 @@
 			"default": true,
 			"code": null,
 			"design": {
-				"name": "👁️ Show Copyright"
+				"name": "👁️ Show Copyright",
+				"componentSet": ["full", "large", "medium", "small"]
 			}
 		},
 		{
@@ -18,13 +19,14 @@
 			"design": {
 				"name": "✏️ Copyright",
 				"type": "text",
-				"defaultValue": "© Deutsche Bahn AG"
+				"defaultValue": "© Deutsche Bahn AG",
+				"componentSet": ["full", "large", "medium", "small"]
 			}
 		},
 		{
 			"name": "showChildren",
 			"type": "boolean",
-			"default": true,
+			"default": false,
 			"code": null,
 			"design": {
 				"name": "👁️ Show Children"

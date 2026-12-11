@@ -125,6 +125,8 @@ Beide Typen haben denselben Ordneraufbau (`meta.json`, `figma.json`, `properties
 
 Ein Eintrag in `componentSets` trägt `name`, `nodeId`, `type` und `key`. Das Feld `type` unterscheidet `COMPONENT_SET` von `COMPONENT`: nicht jede Variante ist in Figma als Set mit Variantenachse modelliert, manche sind parallele Einzelkomponenten. Der tatsächliche Typ wird übernommen, nicht angenommen.
 
+Deprecated Sets bleiben in der `figma.json`, solange sie in Figma deprecated und noch nicht Legacy sind. Ist nur ein Teil der Sets einer Komponente deprecated, trägt der Eintrag zusätzlich `deprecation: "deprecated"`, analog zur `meta.json`. Ist die ganze Komponente deprecated, steht das Feld nur in der `meta.json`. Mit dem Wechsel auf Legacy wird der Eintrag entfernt.
+
 ### Aufbau der `properties.json`
 
 Die Datei spiegelt Code und Figma, sie autoriert keinen Inhalt. Deshalb sind alle Texte darin englisch — `description` entspricht dem JSDoc der `model.ts`, `note` beschreibt Abweichungen zwischen Design und Code. Deutsch ist nur die autorierte Ebene (`guidelines.md`) und die interne Dokumentation.

@@ -5,17 +5,17 @@
 	"pageName": "Pagination (Beta)",
 	"componentSets": [
 		{
-			"name": "↳ Pagination Item - Medium (Beta)",
+			"name": "↳ Pagination Item → Medium (Beta)",
 			"nodeId": "40157:4923",
 			"type": "COMPONENT_SET",
-			"key": "e48f84f0163e5db6f6fb8430b870a608a9035785"
+			"key": "f36b44fdf3d42a14d79013c61a143ed4fe77ace1"
 		},
 		{
-			"name": "↳ Pagination Item - Small (Beta)",
+			"name": "↳ Pagination Item → Small (Beta)",
 			"nodeId": "40157:4942",
 			"type": "COMPONENT_SET",
-			"key": "990ead0d2a0a2bcdce4a48cf93bda3061ce5a95b"
+			"key": "81df9576a6e179ad7a4d4e47d6b0301510813e16"
 		}
 	],
-	"note": "Ausgelesen aus dem Figma Feature Branch 'feat--pagination-beta' (fileKey FCa6P77h0VdXbs3bY9a4UD). Node IDs, Property-Keys und Namen sind vorläufig bis zum Merge und Release, siehe TODO.md. Medium und Small sind getrennte Component Sets mit je acht Varianten aus den zwei Achsen Interaction State und Current, je eines pro Hauptkomponente der Elternkomponente. Deren Children-Slot schlägt über preferredValues das passende Set vor. Die Truncation ist keine Variante dieses Items mehr, sondern eine eigene Helper-Komponente '🛟 Pagination Truncation' auf Ebene der Elternkomponente (siehe deren figma.json)."
+	"note": "Ausgelesen aus dem Figma Feature Branch 'feat--pagination-beta' (fileKey FCa6P77h0VdXbs3bY9a4UD). Node IDs, Namen und Keys am 11.12.2026 gegen das Main-File mlJ6R0GkfR15a93KSlqXtB verifiziert. Medium und Small sind getrennte Component Sets mit je acht Varianten aus den zwei Achsen Interaction State und Current, je eines pro Hauptkomponente der Elternkomponente. Deren Children-Slot schlägt über preferredValues das passende Set vor. Die Truncation ist keine Variante dieses Items mehr, sondern eine eigene Helper-Komponente '🛟 Pagination Truncation' auf Ebene der Elternkomponente (siehe deren figma.json)."
 }

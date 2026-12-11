@@ -8,76 +8,76 @@
 			"name": "Loading Indicator → (Def) Indeterminate - Circular (Beta)",
 			"nodeId": "40085:825",
 			"type": "COMPONENT_SET",
-			"key": "e008f9e290c26b36a129488f8388f387874d4cf1"
+			"key": "67eca3ee10345f4446a59797807340e518b6411b"
 		},
 		{
 			"name": "Loading Indicator → Determinate - Circular (Beta)",
 			"nodeId": "40085:924",
 			"type": "COMPONENT_SET",
-			"key": "dc4d373da2b3241ce58022183135f036628c253d"
+			"key": "9bf3debfd256b0276a0d88459542ae996db6f4ac"
 		},
 		{
 			"name": "Loading Indicator → (Def) Indeterminate - Bar (Beta)",
 			"nodeId": "40085:1083",
 			"type": "COMPONENT_SET",
-			"key": "fe69dd3ae2ac140a5dc9d8641f5d89a61f1e466e"
+			"key": "aaebaccba695c3ea7fdc27325b831bc572537b84"
 		},
 		{
 			"name": "Loading Indicator → Determinate - Bar (Beta)",
 			"nodeId": "40085:1143",
 			"type": "COMPONENT_SET",
-			"key": "63f249fc05639c4465169589e4176cd639c98ac1"
+			"key": "f5daa7ecb1b9beaf06baa7b5f0219245b77372f4"
 		}
 	],
 	"helperComponents": [
 		{
-			"name": "🛟 Loading Indicator → Circle Vertical (Beta)",
+			"name": "🛟 Loading Indicator → Circle Vertical Indeterminate  (Beta)",
 			"nodeId": "40085:776",
 			"type": "COMPONENT_SET",
-			"key": "4ce8c7fe04c4e86d2354b2ae4d304c885f8a5e8f"
+			"key": "73227277d67d5408cbb2fa8253bfcd82d5a68e36"
 		},
 		{
-			"name": "🛟 Loading Indicator → Circle Vertical Progress (Beta)",
+			"name": "🛟 Loading Indicator → Circle Vertical Determinate (Beta)",
 			"nodeId": "40085:769",
 			"type": "COMPONENT_SET",
-			"key": "f3d4f3e1f184a4994691096967f6b5dbf318aa0f"
+			"key": "1008b7a7664d7ee4360aa896359c4ae2bd07ea66"
 		},
 		{
-			"name": "🛟 Loading Indicator → Circle Vertical - Backdrop (Beta)",
+			"name": "🛟 Loading Indicator → Circle Vertical Indeterminate - Inverted (Beta)",
 			"nodeId": "40335:23003",
 			"type": "COMPONENT_SET",
-			"key": "cea673ec04e81af15f641f4cb95151c9d1baf5f5"
+			"key": "0a9d53af6c21e79bd0d1812f45bff88bb3b3f34d"
 		},
 		{
-			"name": "🛟 Loading Indicator → Circle Vertical Progress - Backdrop (Beta)",
+			"name": "🛟 Loading Indicator → Circle Vertical Determinate - Inverted (Beta)",
 			"nodeId": "40335:22996",
 			"type": "COMPONENT_SET",
-			"key": "a9addc729c958565bebd0428f7a1e8b84e5d361b"
+			"key": "489383157b36611da0062485c4c5e3b4585eb54a"
 		},
 		{
-			"name": "🛟 Loading Indicator → Circle Horizontal (Beta)",
+			"name": "🛟 Loading Indicator → Circle Horizontal Indeterminate (Beta)",
 			"nodeId": "40085:783",
 			"type": "COMPONENT_SET",
-			"key": "c1ed79805ef80ef4a2bf2eb1d7cd0afdc18b692e"
+			"key": "977b5f57e4180b33de846642602dad51ea6101d5"
 		},
 		{
-			"name": "🛟 Loading Indicator → Circle Horizontal Progress (Beta)",
+			"name": "🛟 Loading Indicator → Circle Horizontal Determinate (Beta)",
 			"nodeId": "40085:817",
 			"type": "COMPONENT_SET",
-			"key": "9f6467c1702fdbaae05f611927145eddf97a8815"
+			"key": "44e4f11ca123e58c3738bedcd229842ed7c64bf9"
 		},
 		{
-			"name": "🛟 Loading Indicator → Bar (Beta)",
+			"name": "🛟 Loading Indicator → Bar Indeterminate (Beta)",
 			"nodeId": "40085:794",
 			"type": "COMPONENT_SET",
-			"key": "c0164b3ae42df77a6d35f1b83e402bc1424e8af1"
+			"key": "3af90bb6071170899b986b5c88ce7777fbf897f4"
 		},
 		{
-			"name": "🛟 Loading Indicator → Bar Progress (Beta)",
+			"name": "🛟 Loading Indicator → Bar Determinate (Beta)",
 			"nodeId": "40085:804",
 			"type": "COMPONENT_SET",
-			"key": "00e5b17eb07fca619e0d0dca6258a923fee96c39"
+			"key": "f2f38b3b35c5dc7aec67208452a3e2ad6b4cddfb"
 		}
 	],
-	"note": "Ausgelesen aus dem Figma Feature Branch 'feat--loading-indicator-beta' (fileKey fQ8J3a8W9ZQEc6Ba0CaE4f), Branch von core-components (mlJ6R0GkfR15a93KSlqXtB). Node IDs, Property-Keys und Namen sind vorläufig bis zum Merge und Release, siehe TODO.md. Löst den Concept-Eintrag aus Core Lab ab, der mit dem Anlegen dieser Komponente entfernt wurde."
+	"note": "Ausgelesen aus dem Figma Feature Branch 'feat--loading-indicator-beta' (fileKey fQ8J3a8W9ZQEc6Ba0CaE4f), Branch von core-components (mlJ6R0GkfR15a93KSlqXtB). Node IDs, Namen und Keys am 11.12.2026 gegen das Main-File mlJ6R0GkfR15a93KSlqXtB verifiziert. Löst den Concept-Eintrag aus Core Lab ab, der mit dem Anlegen dieser Komponente entfernt wurde."
 }

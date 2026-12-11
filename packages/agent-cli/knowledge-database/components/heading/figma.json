@@ -4,50 +4,79 @@
 	"figmaFileKey": "mlJ6R0GkfR15a93KSlqXtB",
 	"pageId": "38761:4785",
 	"pageName": "Heading (Beta)",
-	"note": "Figma-Inhalte aktuell noch im Branch 'QRzyslOdfoypR3N2vHMVAJ'. Link muss nach Merge und Release aktualisiert werden.",
-	"branchUrl": "https://www.figma.com/design/mlJ6R0GkfR15a93KSlqXtB/branch/QRzyslOdfoypR3N2vHMVAJ/DB-UX-DS---Core-Components?m=auto&node-id=38761-4785&t=XN5O9O8DSvTZ6gaE-1",
 	"componentSets": [
 		{
-			"name": "Heading H1",
-			"nodeId": null,
-			"type": "COMPONENT",
-			"key": null
-		},
-		{
-			"name": "Heading H2",
-			"nodeId": null,
-			"type": "COMPONENT",
-			"key": null
-		},
-		{
-			"name": "Heading H3",
-			"nodeId": null,
-			"type": "COMPONENT",
-			"key": null
-		},
-		{
-			"name": "Heading H4",
-			"nodeId": null,
-			"type": "COMPONENT",
-			"key": null
-		},
-		{
-			"name": "Heading H5",
-			"nodeId": null,
-			"type": "COMPONENT",
-			"key": null
-		},
-		{
-			"name": "Heading H6",
-			"nodeId": null,
-			"type": "COMPONENT",
-			"key": null
-		},
-		{
-			"name": "Custom Heading",
-			"nodeId": null,
+			"name": "Heading H1 (Beta)",
+			"nodeId": "38971:560",
 			"type": "COMPONENT_SET",
-			"key": null
+			"key": "9052a904d951cb0867a385911aa4c583a5994ec3"
+		},
+		{
+			"name": "Heading H2 (Beta)",
+			"nodeId": "38971:2765",
+			"type": "COMPONENT_SET",
+			"key": "4d10762f348ea7474f939d45793c1ff3f8c979bd"
+		},
+		{
+			"name": "Heading H3 (Beta)",
+			"nodeId": "38971:5350",
+			"type": "COMPONENT_SET",
+			"key": "68c7fdad5c4663771d7edecace75c26ef5d85c02"
+		},
+		{
+			"name": "Heading H4 (Beta)",
+			"nodeId": "38972:7522",
+			"type": "COMPONENT_SET",
+			"key": "22be8c975266388d5192384da8572272774bc910"
+		},
+		{
+			"name": "Heading H5 (Beta)",
+			"nodeId": "38972:9683",
+			"type": "COMPONENT_SET",
+			"key": "7abea9a701f1dd020fb80f2e615a4dbdb26faad3"
+		},
+		{
+			"name": "Heading H6 (Beta)",
+			"nodeId": "38972:11844",
+			"type": "COMPONENT_SET",
+			"key": "86a6838fce990a7bb4b08d7577be693f6fef60c3"
+		},
+		{
+			"name": "Custom Heading H1 (Beta)",
+			"nodeId": "39256:2499",
+			"type": "COMPONENT_SET",
+			"key": "b565c5542d139c02cb8c34521e3c6a305fc9e6fa"
+		},
+		{
+			"name": "Custom Heading H2 (Beta)",
+			"nodeId": "39256:2946",
+			"type": "COMPONENT_SET",
+			"key": "fd2d309cea5a139a2a122dc03443d4007e40e5c6"
+		},
+		{
+			"name": "Custom Heading H3 (Beta)",
+			"nodeId": "39256:3379",
+			"type": "COMPONENT_SET",
+			"key": "1ad42d5c46914cb8badf93c8b45f2ef71cf97420"
+		},
+		{
+			"name": "Custom Heading H4 (Beta)",
+			"nodeId": "39256:3812",
+			"type": "COMPONENT_SET",
+			"key": "04dae2098518ed4e0587f33ef49ffe43ce965b66"
+		},
+		{
+			"name": "Custom Heading H5 (Beta)",
+			"nodeId": "39256:4245",
+			"type": "COMPONENT_SET",
+			"key": "a5a51b9309628874df962dc8333b0f0455e1697a"
+		},
+		{
+			"name": "Custom Heading H6 (Beta)",
+			"nodeId": "39256:4678",
+			"type": "COMPONENT_SET",
+			"key": "8eb0d9365c1aa0ff77f61dd9530bbf942244a8bc"
 		}
-	]
+	],
+	"note": "Node IDs, Namen und Keys am 11.12.2026 aus dem Main-File mlJ6R0GkfR15a93KSlqXtB erfasst. Heading H1–H6 und Custom Heading H1–H6 sind je ein Set pro semantischer Ebene mit den Variantenachsen 🔀 Visual Size und 🔀 Font Weight; die Ebene steckt in der Wahl des Sets. Custom Heading ergänzt Start und End Slot."
 }

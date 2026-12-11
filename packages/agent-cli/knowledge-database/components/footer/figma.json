@@ -1,14 +1,20 @@
 {
 	"component": "footer",
 	"library": "core-components",
-	"pageId": "39760:2809",
+	"pageId": "40658:1558",
 	"pageName": "Footer (Beta)",
 	"componentSets": [
 		{
-			"name": "Footer (Beta)",
-			"nodeId": "39765:2844",
+			"name": "Footer → Desktop (Beta)",
+			"nodeId": "40658:1882",
 			"type": "COMPONENT_SET",
-			"key": "809cd55c48b6eb4307ff9cb1883c2bcc05206454"
+			"key": "c1b28ecfda1a6f6a2ecb8682cb6b4999e8cae789"
+		},
+		{
+			"name": "Footer → Mobile (Beta)",
+			"nodeId": "40658:1895",
+			"type": "COMPONENT",
+			"key": "1b7aeea30b850f840ac87322dad08bbcafe7b0e9"
 		}
 	],
 	"subComponents": [
@@ -17,27 +23,33 @@
 			"componentSets": [
 				{
 					"name": "↳ Footer Content → (Def) Full (Beta)",
-					"nodeId": "39765:2937",
+					"nodeId": "40658:2165",
 					"type": "COMPONENT",
-					"key": "685100cd0fcd500482af3ecc2f5de1f1cd826f76"
+					"key": "2a317000e2998f1e57cf061b5152e7aea20e5ee6"
 				},
 				{
 					"name": "↳ Footer Content → Large (Beta)",
-					"nodeId": "39765:2939",
+					"nodeId": "40658:2157",
 					"type": "COMPONENT",
-					"key": "2ab6b5b6e3fbae096a5a90c2c5b531b4cc75f59e"
+					"key": "e18fa3dd6d9e2a6726ab0c865f61a2afc5328137"
 				},
 				{
 					"name": "↳ Footer Content → Medium (Beta)",
-					"nodeId": "39765:2941",
+					"nodeId": "40658:2159",
 					"type": "COMPONENT",
-					"key": "8669642849fb7dc00c27c8c26b3af8f7ee0e3dc9"
+					"key": "64a73e2fcd2471e52b06d5f06e05324036ee7aa6"
 				},
 				{
 					"name": "↳ Footer Content → Small (Beta)",
-					"nodeId": "39765:2943",
+					"nodeId": "40658:2161",
 					"type": "COMPONENT",
-					"key": "3344ca262a72a01a415b676af9399dcf71e5089c"
+					"key": "19d342426240410a83b38ba7ce167bf9c3b66e2c"
+				},
+				{
+					"name": "↳ Footer Content → Mobile (Beta)",
+					"nodeId": "40658:2163",
+					"type": "COMPONENT",
+					"key": "a3cf970777558c999388cc495b41c2f1ee3cc1a3"
 				}
 			]
 		},
@@ -46,30 +58,36 @@
 			"componentSets": [
 				{
 					"name": "↳ Footer Meta → (Def) Full (Beta)",
-					"nodeId": "39765:2920",
+					"nodeId": "40658:2136",
 					"type": "COMPONENT",
-					"key": "4df80d9a3b856675e8459c0d79ce15b0f244709b"
+					"key": "e3d0b1984b3cdfd782dba2b4aeb14b75a9777b05"
 				},
 				{
 					"name": "↳ Footer Meta → Large (Beta)",
-					"nodeId": "39765:2924",
+					"nodeId": "40658:2140",
 					"type": "COMPONENT",
-					"key": "53d7d4be78df19affaf15e6f022f0b462423c563"
+					"key": "2a0ee8775523e6960a27b54292a32a6043a63854"
 				},
 				{
 					"name": "↳ Footer Meta → Medium (Beta)",
-					"nodeId": "39765:2928",
+					"nodeId": "40658:2144",
 					"type": "COMPONENT",
-					"key": "27d9e9a074f3bc05febe25bc445a303ba4e5aa8b"
+					"key": "b5b44d329f7965cced57a44439a2709027e7d876"
 				},
 				{
 					"name": "↳ Footer Meta → Small (Beta)",
-					"nodeId": "39765:2932",
+					"nodeId": "40658:2148",
 					"type": "COMPONENT",
-					"key": "07b9d07a03cef7c34bcf4a456f5db111d863c00c"
+					"key": "6e7c7dc17ad951d6f2fc5141ef025765cdf872a1"
+				},
+				{
+					"name": "↳ Footer Meta → Mobile (Beta)",
+					"nodeId": "40658:2152",
+					"type": "COMPONENT",
+					"key": "4e85893cf27df605d42f2f095ad287b92b966855"
 				}
 			]
 		}
 	],
-	"note": "Ausgelesen aus dem Figma Feature Branch 'feat--footer-beta' (fileKey z9uaxWJEoZW94deKS22oXo), Branch von core-components (mlJ6R0GkfR15a93KSlqXtB). Node IDs, Property-Keys und Namen sind vorläufig bis zum Merge und Release, siehe TODO.md."
+	"note": "Node IDs, Namen und Keys am 11.12.2026 aus dem Main-File mlJ6R0GkfR15a93KSlqXtB erfasst. Desktop ist ein Set mit der Variantenachse 🔀 Width, Mobile eine einzelne Komponente ohne Width. Die Erstfassung stammte aus dem Feature Branch feat--footer-beta (fileKey z9uaxWJEoZW94deKS22oXo); beim Merge wurden die Komponenten neu angelegt, die IDs aus dem Branch existieren im Main-File nicht."
 }

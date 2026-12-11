@@ -1,17 +1,17 @@
 {
 	"component": "navigation",
 	"library": "core-components",
-	"pageId": "1:19398",
-	"pageName": "Navigation (Beta)",
+	"pageId": "37330:2775",
+	"pageName": "❌ Deprecated",
 	"componentSets": [
 		{
-			"name": "Navigation → Desktop (Beta)",
+			"name": "❌ Navigation → Desktop (Deprecated)",
 			"nodeId": "4935:49095",
 			"type": "COMPONENT_SET",
 			"key": "117fcc8e53e9d76450c0f584b3d35722c1a83f6d"
 		},
 		{
-			"name": "Navigation → Mobile (Beta)",
+			"name": "❌ Navigation → Mobile (Deprecated)",
 			"nodeId": "4924:32907",
 			"type": "COMPONENT_SET",
 			"key": "e7668707220da01560a6ffca90b53615aa9e311d"
@@ -22,30 +22,44 @@
 			"name": "navigation-item",
 			"componentSets": [
 				{
-					"name": "↳ NAVIGATION ITEM → (Def) Horizontal - (Def) Auto Width (Beta)",
+					"name": "❌ ↳ NAVIGATION ITEM → (Def) Horizontal - (Def) Auto Width (Deprecated)",
 					"nodeId": "4924:33106",
 					"type": "COMPONENT_SET",
 					"key": "5edf1c7bbf95fe6ae7643b5fb9e17ec760b631ba"
 				},
 				{
-					"name": "↳ NAVIGATION ITEM → Vertical - (Def) Full Width (Beta)",
+					"name": "❌ ↳ NAVIGATION ITEM → Vertical - (Def) Full Width (Deprecated)",
 					"nodeId": "4924:33052",
 					"type": "COMPONENT_SET",
 					"key": "e16c30e7327415ae9dfe15e4384b7c2666e111cb"
 				},
 				{
-					"name": "↳ NAVIGATION ITEM → Vertical - AutoWidth (Beta)",
+					"name": "❌ ↳ NAVIGATION ITEM → Vertical - AutoWidth (Deprecated)",
 					"nodeId": "4924:32998",
 					"type": "COMPONENT_SET",
 					"key": "00985b32bfcaa6c651c240460948aad290041b27"
 				},
 				{
-					"name": "↳ NAVIGATION ITEM → Horizontal - Full Width (Beta)",
+					"name": "❌ ↳ NAVIGATION ITEM → Horizontal - Full Width (Deprecated)",
 					"nodeId": "4924:33160",
 					"type": "COMPONENT_SET",
 					"key": "338feb96205e0c746ae3b0f5ba010f40b8695411"
 				}
 			]
+		}
+	],
+	"helperComponents": [
+		{
+			"name": "❌ 🛟 Navigation LIST → Horizontal - AutoWidth (Deprecated)",
+			"nodeId": "22785:44313",
+			"type": "COMPONENT_SET",
+			"key": "27d541f022e56db371c521294fed97c99fec0edd"
+		},
+		{
+			"name": "❌ 🛟 Navigation LIST → Vertical - FullWidth (Deprecated)",
+			"nodeId": "22785:45975",
+			"type": "COMPONENT_SET",
+			"key": "0d0ab32331cb79951fd7dc261fffb7ed08078cea"
 		}
 	]
 }

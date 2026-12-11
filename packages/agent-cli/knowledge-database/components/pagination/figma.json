@@ -5,16 +5,16 @@
 	"pageName": "Pagination (Beta)",
 	"componentSets": [
 		{
-			"name": "Pagination - (Def) Medium (Beta)",
+			"name": "Pagination → (Def) Medium (Beta)",
 			"nodeId": "40157:4967",
 			"type": "COMPONENT_SET",
-			"key": "208564656d1dd19b526bf3fe1dc5d9bd2269aabe"
+			"key": "666eb8ba1cf9dab305632c680fa69865cf36d062"
 		},
 		{
-			"name": "Pagination - Small (Beta)",
+			"name": "Pagination → Small (Beta)",
 			"nodeId": "40266:966",
 			"type": "COMPONENT_SET",
-			"key": "76a162f1462e64bd507e847198ad3fc4d84773f9"
+			"key": "70175f93fbf2b52c0b6fd315a3803e7ed431795e"
 		}
 	],
 	"subComponents": ["pagination-item"],
@@ -30,5 +30,5 @@
 			"type": "COMPONENT"
 		}
 	],
-	"note": "Ausgelesen aus dem Figma Feature Branch 'feat--pagination-beta' (fileKey FCa6P77h0VdXbs3bY9a4UD, Branch von core-components mlJ6R0GkfR15a93KSlqXtB). Node IDs, Property-Keys und Namen sind vorläufig bis zum Merge und Release, siehe TODO.md. Löst den Concept-Eintrag aus Core Lab ab, der mit dem Anlegen dieser Komponente entfernt wurde. Die beiden Größen sind als getrennte Hauptkomponenten modelliert, analog zu Link, Infotext und Checkbox. Damit kann der Children-Slot die Einsetzbarkeit auf das Item-Set der passenden Größe begrenzen (allowPreferredValuesOnly) und mindestens zwei Items verlangen (minChildren). Eine Size-Property tragen die Komponenten nicht; die Größe steckt in der Wahl der Komponente und wird über Code Connect übergeben. Einzige Achse ist 🔀 Position mit drei Werten, also je drei Varianten. Die Hauptkomponenten sind Slot-Komponenten: die beiden Pfeile (Icon Button Ghost) rahmen den Children-Slot ein, in den die Designer die Pagination Items und Truncations legen; im Code berechnet DBPagination die Items aus den Properties. Die Truncation ist in Figma eine eigene Helper-Komponente (🛟 Pagination Truncation) mit je einer Medium- und Small-Variante; im Code gibt es keine Entsprechung, dort entsteht sie durch das Weglassen der Seitenzahl an einem Item. Helper-Komponenten werden wie in allen anderen Komponenten nicht eigens dokumentiert."
+	"note": "Ausgelesen aus dem Figma Feature Branch 'feat--pagination-beta' (fileKey FCa6P77h0VdXbs3bY9a4UD, Branch von core-components mlJ6R0GkfR15a93KSlqXtB). Node IDs, Namen und Keys am 11.12.2026 gegen das Main-File mlJ6R0GkfR15a93KSlqXtB verifiziert. Löst den Concept-Eintrag aus Core Lab ab, der mit dem Anlegen dieser Komponente entfernt wurde. Die beiden Größen sind als getrennte Hauptkomponenten modelliert, analog zu Link, Infotext und Checkbox. Damit kann der Children-Slot die Einsetzbarkeit auf das Item-Set der passenden Größe begrenzen (allowPreferredValuesOnly) und mindestens zwei Items verlangen (minChildren). Eine Size-Property tragen die Komponenten nicht; die Größe steckt in der Wahl der Komponente und wird über Code Connect übergeben. Einzige Achse ist 🔀 Position mit drei Werten, also je drei Varianten. Die Hauptkomponenten sind Slot-Komponenten: die beiden Pfeile (Icon Button Ghost) rahmen den Children-Slot ein, in den die Designer die Pagination Items und Truncations legen; im Code berechnet DBPagination die Items aus den Properties. Die Truncation ist in Figma eine eigene Helper-Komponente (🛟 Pagination Truncation) mit je einer Medium- und Small-Variante; im Code gibt es keine Entsprechung, dort entsteht sie durch das Weglassen der Seitenzahl an einem Item. Helper-Komponenten werden wie in allen anderen Komponenten nicht eigens dokumentiert."
 }

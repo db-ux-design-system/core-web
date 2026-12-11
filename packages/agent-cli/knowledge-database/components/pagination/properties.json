@@ -125,7 +125,7 @@
 			},
 			"design": {
 				"name": null,
-				"note": "Not a variant property in Figma. Medium and Small are modelled as two separate main components (Pagination - (Def) Medium, Pagination - Small), which lets the Children slot restrict insertion to the matching item set. The size is therefore implicit in the chosen component and is carried into code by the Code Connect definition of that component, not by a Figma property."
+				"note": "Not a variant property in Figma. Medium and Small are modelled as two separate main components (Pagination → (Def) Medium, Pagination → Small), which lets the Children slot restrict insertion to the matching item set. The size is therefore implicit in the chosen component and is carried into code by the Code Connect definition of that component, not by a Figma property."
 			}
 		},
 		{

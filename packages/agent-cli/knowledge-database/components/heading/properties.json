@@ -1,7 +1,18 @@
 {
 	"component": "heading",
-	"note": "Heading H1-H6 and Custom Heading share the same properties. Custom Heading adds a Start Slot and an End Slot.",
+	"note": "Heading H1-H6 and Custom Heading H1-H6 share the same properties. Custom Heading adds a Start Slot and an End Slot with a visibility toggle each.",
 	"properties": [
+		{
+			"name": "text",
+			"type": "string",
+			"default": "Heading",
+			"code": null,
+			"design": {
+				"name": "✏️ Text",
+				"type": "text",
+				"defaultValue": "Heading"
+			}
+		},
 		{
 			"name": "visualSize",
 			"type": "enum",
@@ -43,13 +54,18 @@
 		{
 			"name": "fontWeight",
 			"type": "enum",
-			"values": ["Black", "Light", "Regular"],
+			"values": ["Black", "Light", "Regular", "Wide ExtraBlack"],
 			"default": "Black",
 			"code": null,
 			"design": {
 				"name": "🔀 Font Weight",
-				"values": ["(Def) Black", "Light", "Regular"],
-				"note": "Regular is intended for the paragraph sizes p-small, p-medium and p-large."
+				"values": [
+					"(Def) Black",
+					"Light",
+					"Regular",
+					"Wide ExtraBlack"
+				],
+				"note": "Regular is intended for the paragraph sizes p-small, p-medium and p-large. Wide ExtraBlack only exists in combination with Visual Size h1."
 			}
 		},
 		{
@@ -57,10 +73,17 @@
 			"type": "slot",
 			"code": null,
 			"design": {
-				"name": "📦 Start",
+				"name": "📦 Start Slot",
 				"type": "slot",
 				"note": "Only on Custom Heading. Slot for content before the heading text, for example an icon.",
-				"componentSet": ["custom-heading"]
+				"componentSet": [
+					"custom-h1",
+					"custom-h2",
+					"custom-h3",
+					"custom-h4",
+					"custom-h5",
+					"custom-h6"
+				]
 			}
 		},
 		{
@@ -68,10 +91,51 @@
 			"type": "slot",
 			"code": null,
 			"design": {
-				"name": "📦 End",
+				"name": "📦 End Slot",
 				"type": "slot",
 				"note": "Only on Custom Heading. Slot for content after the heading text, for example links or badges.",
-				"componentSet": ["custom-heading"]
+				"componentSet": [
+					"custom-h1",
+					"custom-h2",
+					"custom-h3",
+					"custom-h4",
+					"custom-h5",
+					"custom-h6"
+				]
+			}
+		},
+		{
+			"name": "showStartSlot",
+			"type": "boolean",
+			"default": false,
+			"code": null,
+			"design": {
+				"name": "👁️ Show Start Slot",
+				"componentSet": [
+					"custom-h1",
+					"custom-h2",
+					"custom-h3",
+					"custom-h4",
+					"custom-h5",
+					"custom-h6"
+				]
+			}
+		},
+		{
+			"name": "showEndSlot",
+			"type": "boolean",
+			"default": false,
+			"code": null,
+			"design": {
+				"name": "👁️ Show End Slot",
+				"componentSet": [
+					"custom-h1",
+					"custom-h2",
+					"custom-h3",
+					"custom-h4",
+					"custom-h5",
+					"custom-h6"
+				]
 			}
 		}
 	]

@@ -1,33 +1,39 @@
 {
 	"component": "footer-meta",
 	"library": "core-components",
-	"pageId": "39760:2809",
+	"pageId": "40658:1558",
 	"pageName": "Footer (Beta)",
 	"componentSets": [
 		{
 			"name": "↳ Footer Meta → (Def) Full (Beta)",
-			"nodeId": "39765:2920",
+			"nodeId": "40658:2136",
 			"type": "COMPONENT",
-			"key": "4df80d9a3b856675e8459c0d79ce15b0f244709b"
+			"key": "e3d0b1984b3cdfd782dba2b4aeb14b75a9777b05"
 		},
 		{
 			"name": "↳ Footer Meta → Large (Beta)",
-			"nodeId": "39765:2924",
+			"nodeId": "40658:2140",
 			"type": "COMPONENT",
-			"key": "53d7d4be78df19affaf15e6f022f0b462423c563"
+			"key": "2a0ee8775523e6960a27b54292a32a6043a63854"
 		},
 		{
 			"name": "↳ Footer Meta → Medium (Beta)",
-			"nodeId": "39765:2928",
+			"nodeId": "40658:2144",
 			"type": "COMPONENT",
-			"key": "27d9e9a074f3bc05febe25bc445a303ba4e5aa8b"
+			"key": "b5b44d329f7965cced57a44439a2709027e7d876"
 		},
 		{
 			"name": "↳ Footer Meta → Small (Beta)",
-			"nodeId": "39765:2932",
+			"nodeId": "40658:2148",
 			"type": "COMPONENT",
-			"key": "07b9d07a03cef7c34bcf4a456f5db111d863c00c"
+			"key": "6e7c7dc17ad951d6f2fc5141ef025765cdf872a1"
+		},
+		{
+			"name": "↳ Footer Meta → Mobile (Beta)",
+			"nodeId": "40658:2152",
+			"type": "COMPONENT",
+			"key": "4e85893cf27df605d42f2f095ad287b92b966855"
 		}
 	],
-	"note": "Vier parallele Einzelkomponenten statt eines Component Sets, je eine pro Width-Wert. width existiert nur an der Elternkomponente Footer, nicht an Footer Meta selbst."
+	"note": "Fünf parallele Einzelkomponenten statt eines Component Sets, je eine pro Width-Wert des Footer Desktop und eine für Footer Mobile. width existiert nur an der Elternkomponente Footer, nicht an Footer Meta selbst. Die Mobile-Komponente hat kein 👁️ Show Copyright und kein ✏️ Copyright. Node IDs, Namen und Keys am 11.12.2026 aus dem Main-File mlJ6R0GkfR15a93KSlqXtB erfasst."
 }

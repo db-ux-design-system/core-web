@@ -8,9 +8,9 @@
 			"name": "Accordion (Beta)",
 			"nodeId": "14442:15752",
 			"type": "COMPONENT_SET",
-			"key": "4257f4dbef1e3585b9938f224a63127a0e2e97a8"
+			"key": "c842298934e02a0332e36c451ad8e1d3f0cc8955"
 		}
 	],
 	"subComponents": ["accordion-item", "accordion-item-header"],
-	"note": "Ausgelesen aus dem Figma Feature Branch (fileKey EandC0xEbrJgJyrH5nwRx2, Branch von core-components mlJ6R0GkfR15a93KSlqXtB) und dem Umsetzungsstand aus dem noch offenen Pull Request #8922 (Branch 'feat-accordion-stable'). Node IDs, Keys und Property-Namen sind vorläufig bis zum Merge und Release, siehe TODO.md. Die Hauptkomponente hat die Achsen 🔀 Variant ((Def) Divider, Card) und 🔀 Chevron Position ((Def) End, Start) und je Kombination einen eigenen Children-Slot, der das passende Set von ↳ Accordion Item vorschlägt. Bei Divider liegen die Divider-Instanzen in Figma manuell zwischen den Items, im Code setzt das Accordion die Trennlinie selbst. Die bisherigen Item-Sets liegen noch als ❌↳ ACCORDION ITEM → (Def) Divider (Deprecated) (14442:15841) und ❌↳ ACCORDION ITEM → Card (Deprecated) (14442:15919) auf der Seite und werden nicht mehr dokumentiert."
+	"note": "Ausgelesen aus dem Figma Feature Branch (fileKey EandC0xEbrJgJyrH5nwRx2, Branch von core-components mlJ6R0GkfR15a93KSlqXtB) und dem Umsetzungsstand aus dem Pull Request #8922 (Branch 'feat-accordion-stable'). Node IDs, Namen und Keys am 11.12.2026 gegen das Main-File mlJ6R0GkfR15a93KSlqXtB verifiziert; Property-Namen sind noch gegen den Code auf main zu prüfen, siehe TODO.md. Die Hauptkomponente hat die Achsen 🔀 Variant ((Def) Divider, Card) und 🔀 Chevron Position ((Def) End, Start) und je Kombination einen eigenen Children-Slot, der das passende Set von ↳ Accordion Item vorschlägt. Bei Divider liegen die Divider-Instanzen in Figma manuell zwischen den Items, im Code setzt das Accordion die Trennlinie selbst. Die bisherigen Item-Sets liegen noch als ❌↳ ACCORDION ITEM → (Def) Divider (Deprecated) (14442:15841) und ❌↳ ACCORDION ITEM → Card (Deprecated) (14442:15919) auf der Seite und werden nicht mehr dokumentiert."
 }

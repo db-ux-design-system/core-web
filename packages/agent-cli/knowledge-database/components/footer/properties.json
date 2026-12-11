@@ -11,10 +11,12 @@
 				"name": "🔀 Width",
 				"values": [
 					"(Def) Full",
-					"Large (1440)",
-					"Medium (1024)",
-					"Small (768)"
-				]
+					"Large 1440",
+					"Medium 1024",
+					"Small 768"
+				],
+				"componentSet": ["desktop"],
+				"note": "Only on Footer Desktop. Footer Mobile is a separate component without Width."
 			}
 		},
 		{
