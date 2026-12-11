@@ -31,15 +31,17 @@ export const getDefaultTest = async (
 	config: Config,
 	length: number
 ) => {
-	const {
-		results: [{ warnings, parseErrors }]
-	} = await lint({
+	const { results } = await lint({
 		files: ['./test/fixtures/test.scss', './test/fixtures/ignore.css'],
 		config: {
 			...config,
 			rules: { [ruleName]: [true, { ignore: ['ignore.css'] }] }
 		}
 	});
+	// Result order isn't guaranteed (it changed in stylelint 18.2.0), so aggregate
+	// over all files: ignore.css must contribute no warnings.
+	const warnings = results.flatMap((result) => result.warnings);
+	const parseErrors = results.flatMap((result) => result.parseErrors);
 
 	console.log(warnings);
 
