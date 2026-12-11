@@ -14,7 +14,7 @@
   "author": "DB Systel GmbH",
   "license": "Apache-2.0",
   "private": true,
-  "packageManager": "pnpm@12.28.0+sha512.1dbe73bc3b975a92803cb58b5e65e761ac22e60990e6bc5b5d89b73df616eec74aaee5f83290ddd628fec2988fe869fbfb88117f68a2c86c5d125bdab7321369",
+  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871",
   "engines": {
     "node": ">= 24"
   },
@@ -99,8 +99,8 @@
     "@guidepup/setup": "0.30.0",
     "@playwright/test": "1.65.2",
     "@types/node": "26.6.11",
-    "@typescript-eslint/eslint-plugin": "8.74.0",
-    "@typescript-eslint/parser": "8.74.0",
+    "@typescript-eslint/eslint-plugin": "8.75.0",
+    "@typescript-eslint/parser": "8.75.0",
     "accessibility-checker-engine": "4.0.35",
     "cspell": "10.6.0",
     "eslint": "10.16.0",
@@ -120,7 +120,7 @@
     "prettier": "3.10.1",
     "prettier-plugin-organize-imports": "4.3.0",
     "prettier-plugin-pkg": "0.22.1",
-    "stylelint": "18.1.0",
+    "stylelint": "18.2.0",
     "stylelint-config-standard-scss": "18.0.0",
     "stylelint-use-logical": "3.0.0",
     "tsx": "4.23.15",
