@@ -1,0 +1,13 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{I as t,L as n,l as r,u as i,z as a}from"./iframe-D1T1Nzt9.js";function o(e){let t={a:`a`,h1:`h1`,h2:`h2`,p:`p`,strong:`strong`,...n(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[`
+`,(0,c.jsx)(r,{title:`Getting Started`}),`
+`,(0,c.jsx)(t.h1,{id:`getting-started-with-vue`,children:`Getting Started with Vue`}),`
+`,(0,c.jsxs)(t.p,{children:[`This Storybook is the technical reference of the Vue components: every component has an `,(0,c.jsx)(t.strong,{children:`Overview`}),` page with usage, examples, properties, accessibility and migration, for example `,(0,c.jsx)(t.strong,{children:`Components → DBButton → Overview`}),`. "Show code" includes the imports, so you can copy an example into a project that is set up.`]}),`
+`,(0,c.jsx)(t.h2,{id:`set-up-your-project`,children:`Set up your project`}),`
+`,(0,c.jsxs)(t.p,{children:[`Installation, styles and the first component are explained step by step on the Design System Platform: `,(0,c.jsx)(t.a,{href:`https://design-system.deutschebahn.com/documentation/learn/vue-setup`,rel:`nofollow`,children:`Add the components to Vue`}),`.`]}),`
+`,(0,c.jsxs)(t.p,{children:[`Products of Deutsche Bahn also need the DB Theme with the brand colors, fonts and icons: `,(0,c.jsx)(t.a,{href:`https://design-system.deutschebahn.com/documentation/learn/db-theme-setup`,rel:`nofollow`,children:`Add the DB Theme for DB products`}),`.`]}),`
+`,(0,c.jsx)(t.h2,{id:`try-it-without-a-setup`,children:`Try it without a setup`}),`
+`,(0,c.jsxs)(t.p,{children:[`The `,(0,c.jsx)(t.a,{href:`https://design-system.deutschebahn.com/documentation/learn/examples`,rel:`nofollow`,children:`example projects`}),` open in StackBlitz, no local setup needed. Use them to try the components or to share a reproducible example in an issue.`]}),`
+`,(0,c.jsx)(t.h2,{id:`versions`,children:`Versions`}),`
+`,(0,c.jsxs)(t.p,{children:[`This Storybook shows one release. The version dropdown next to each framework in the composition Storybook opens earlier releases. When you update across a Major version, check the `,(0,c.jsx)(t.a,{href:`https://design-system.deutschebahn.com/documentation/releases/migration-guides`,rel:`nofollow`,children:`Migration Guides`}),`.`]}),`
+`,(0,c.jsx)(t.h2,{id:`design-guidelines`,children:`Design guidelines`}),`
+`,(0,c.jsxs)(t.p,{children:[`When and how to use a component is documented on the `,(0,c.jsx)(t.a,{href:`https://design-system.deutschebahn.com/documentation/components/overview`,rel:`nofollow`,children:`Design System Platform`}),`.`]})]})}function s(e={}){let{wrapper:t}={...n(),...e.components};return t?(0,c.jsx)(t,{...e,children:(0,c.jsx)(o,{...e})}):o(e)}var c;function l(){return(l=e((()=>{c=a(),t(),i()})))()}l();export{s as default};
