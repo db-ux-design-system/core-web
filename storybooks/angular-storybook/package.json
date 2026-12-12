@@ -40,11 +40,11 @@
     "@angular/cli": "21.2.32",
     "@angular/compiler-cli": "21.2.27",
     "@compodoc/compodoc": "2.0.0",
-    "@storybook/addon-docs": "10.6.9",
-    "@storybook/angular": "10.6.9",
+    "@storybook/addon-docs": "11.0.3",
+    "@storybook/angular": "11.0.3",
     "@types/node": "26.6.11",
-    "eslint-plugin-storybook": "10.6.9",
+    "eslint-plugin-storybook": "11.0.3",
     "react": "19.3.1",
-    "storybook": "10.6.9"
+    "storybook": "11.0.3"
   }
 }
