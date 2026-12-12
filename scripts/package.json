@@ -84,7 +84,7 @@
     "postcss-scss": "4.0.9"
   },
   "devDependencies": {
-    "@inquirer/prompts": "8.8.1",
+    "@inquirer/prompts": "9.0.0",
     "find-versions": "6.0.0",
     "glob": "15.0.3",
     "npm-run-all2": "9.1.0",
