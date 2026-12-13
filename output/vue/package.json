@@ -42,7 +42,7 @@
     "@db-ux/core-foundations": "workspace:*"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "6.0.11",
+    "@vitejs/plugin-vue": "6.1.1",
     "@vue/compiler-dom": "3.5.47",
     "cpy-cli": "7.0.0",
     "npm-run-all2": "9.1.0",
