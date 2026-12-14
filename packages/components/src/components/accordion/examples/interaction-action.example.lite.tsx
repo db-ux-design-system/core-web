@@ -17,6 +17,8 @@ useMetadata({
  *
  * Uses single behavior with nested interactive content and a disabled item to
  * verify the single-open behavior, nested interactions and the disabled state.
+ * The second accordion holds a disabled item that is open on load, to verify
+ * that it stays open and its content is inert.
  * The last value reported to onToggle is reflected into the toggle-item1 and
  * toggle-item2 readouts, to verify that natively closed siblings are reported.
  */
@@ -56,6 +58,15 @@ export default function AccordionInteractionAction() {
 					data-testid="item3"
 					headlinePlain="Test 3">
 					<DBButton data-testid="button2">Click me</DBButton>
+				</DBAccordionItem>
+			</DBAccordion>
+			<DBAccordion>
+				<DBAccordionItem
+					disabled={true}
+					defaultOpen={true}
+					data-testid="item4"
+					headlinePlain="Test 4">
+					<DBButton data-testid="button4">Click me</DBButton>
 				</DBAccordionItem>
 			</DBAccordion>
 			<span data-testid="toggle-item1" data-sb-ignore="true">

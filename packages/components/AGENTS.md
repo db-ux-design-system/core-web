@@ -943,6 +943,15 @@ The plugin order in `configs/angular/index.cjs` matters — the CVA plugin runs 
 
 The generated member names are a contract: `select.lite.tsx` calls `this.writeValue?.(…)` and `src/utils/form-components.ts` calls `propagateChange` and `_setModelValue`. Renaming them breaks the component sources, not just the output.
 
+### Native `validationMessage` fallback ([#8888](https://github.com/db-ux-design-system/core-web/issues/8888))
+
+Without an `invalidMessage` prop, a form component shows the browser `validationMessage`. It changes with every constraint prop (`required`, `disabled`, `value`, `min`, `pattern`, …), so the components re-read it in an `onUpdate` that lists all of them. The shared state methods are typed in `FromValidState` (`src/shared/model.ts`):
+
+- `_refreshInvalidMessage()` defers the read with `scheduleAfterRender` (`src/utils/form-components.ts`), because Stencil and Angular run the update before the DOM is patched. During server rendering it sets `invalidMessage` or the default synchronously.
+- `_applyInvalidMessage()` does the actual read and null-checks the ref, since it runs in an animation frame.
+
+**Every component that `signal-forms.cjs` gives a validation bridge must declare `_applyInvalidMessage()`.** The plugin injects a guard there, so Signal Forms `errors()` keep priority over the native message. If the method is missing, the Angular build fails with `Signal Forms: _applyInvalidMessage() not found in <Component>`. A new form component with `handleValidation()` therefore needs both methods, or `skipValidationBridge: true` in `form-components.cjs`. Unit tests live in `configs/plugins/angular/signal-forms.spec.ts`.
+
 ### React `propsPassingFilter` and `default*` props
 
 The `filterPassingProps` utility in `src/utils/react.ts` forwards any prop starting with `default` to the inner DOM element (alongside `data-*`, `aria-*`, `on*`, etc.). This works for standard HTML attributes like `defaultValue`, `defaultChecked`, and `defaultSelected`, but **custom** `default*` props (e.g. `defaultOpen`) must NOT reach the DOM — React will warn about unrecognized attributes.

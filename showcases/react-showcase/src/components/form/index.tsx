@@ -1,6 +1,7 @@
 import {
 	DBAccordion,
 	DBAccordionItem,
+	DBAccordionItemHeader,
 	DBButton,
 	DBCheckbox,
 	DBCustomSelect,
@@ -403,7 +404,9 @@ const FormComponent = () => {
 					{accordionItems?.map((item, index) => (
 						<DBAccordionItem
 							key={item.value}
-							headlinePlain={item.value}>
+							header={
+								<DBAccordionItemHeader text={item.value} />
+							}>
 							<p>{item.value}</p>
 							{index === 0 && (
 								<DBCustomSelect

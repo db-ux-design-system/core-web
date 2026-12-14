@@ -40,7 +40,6 @@
 			block-size: 0;
 			overflow: hidden;
 			padding: variables.$db-spacing-fixed-md;
-			padding-block-end: variables.$db-spacing-fixed-lg;
 		}
 
 		> summary {
@@ -70,6 +69,14 @@
 
 			&::after {
 				inset-inline-end: variables.$db-spacing-fixed-sm;
+
+				// chevronPosition on DBAccordion: move the chevron (a flex item
+				// of the summary) in front of the header for all items.
+				// The order comes as custom property from the closest
+				// .db-accordion (see accordion.scss), so it passes the host
+				// elements of Angular and Web Components, and a nested
+				// accordion resets it for its own items.
+				order: var(--db-accordion-chevron-order, 0);
 			}
 
 			&:focus-visible {

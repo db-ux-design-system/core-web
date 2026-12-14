@@ -59,6 +59,23 @@
       - group: Item 2
     - listitem:
       - group: Item 3
+  - link "Disabled"
+  - text: Divider
+  - list:
+    - listitem:
+      - group: Item 1
+    - listitem:
+      - group [disabled]: Item 2 (disabled)
+    - listitem:
+      - group: Item 3
+  - text: Card
+  - list:
+    - listitem:
+      - group: Item 1
+    - listitem:
+      - group [disabled]: Item 2 (disabled)
+    - listitem:
+      - group: Item 3
   - link "Init Open"
   - list:
     - listitem:
@@ -67,6 +84,11 @@
       - group: Test 2 Test2
     - listitem:
       - group: Test 3 Test3
+  - list:
+    - listitem:
+      - group: String 1
+    - listitem:
+      - group: String 2 String content 2
   - text: true 1
   - link "Action"
   - list:
@@ -76,6 +98,11 @@
       - group: Test 2
     - listitem:
       - group [disabled]: Test 3
+  - list:
+    - listitem:
+      - group [disabled]:
+        - text: Test 4
+        - button "Click me" [disabled]
   - text: none none
   - link "Nested"
   - list:
@@ -83,3 +110,53 @@
       - group: Select
     - listitem:
       - group: Other
+  - link "Header"
+  - list:
+    - listitem:
+      - group: Header slot
+    - listitem:
+      - group: Headline plain
+  - link "Chevron Position"
+  - text: (Default) End
+  - list:
+    - listitem:
+      - group: Item 1
+    - listitem:
+      - group: Item 2
+  - text: Start
+  - list:
+    - listitem:
+      - group: Item 1
+    - listitem:
+      - group: Item 2
+  - link "Chevron"
+  - list:
+    - listitem:
+      - group: Start item
+  - list:
+    - listitem:
+      - group: End item
+  - list:
+    - listitem:
+      - group: RTL start
+  - list:
+    - listitem:
+      - group: RTL end
+  - list:
+    - listitem:
+      - group: S Arrangement E
+  - list:
+    - listitem:
+      - group: Icon none
+  - list:
+    - listitem:
+      - group: Icon hidden
+  - list:
+    - listitem:
+      - group: Outer start
+  - list:
+    - listitem:
+      - group: Items header
+  - list:
+    - listitem:
+      - group: Items plain
