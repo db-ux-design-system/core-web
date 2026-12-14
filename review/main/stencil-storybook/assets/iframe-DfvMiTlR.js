@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-BAIDyw0r.js";e();
