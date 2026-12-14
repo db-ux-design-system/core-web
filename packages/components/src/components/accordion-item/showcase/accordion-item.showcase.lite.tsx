@@ -3,6 +3,7 @@ import ContainerWrapperShowcase from '../../../shared/showcase/container-wrapper
 import LinkWrapperShowcase from '../../../shared/showcase/link-wrapper.showcase.lite';
 import AccordionItemDensity from '../examples/density.example.lite';
 import AccordionItemDisabled from '../examples/disabled.example.lite';
+import AccordionItemHeader from '../examples/header.example.lite';
 import AccordionItemOpen from '../examples/open.example.lite';
 
 export default function AccordionItemShowcase() {
@@ -21,6 +22,11 @@ export default function AccordionItemShowcase() {
 			<LinkWrapperShowcase exampleName="Open">
 				<CardWrapperShowcase>
 					<AccordionItemOpen />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Header">
+				<CardWrapperShowcase>
+					<AccordionItemHeader />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

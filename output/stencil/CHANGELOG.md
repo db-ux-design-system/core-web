@@ -1,5 +1,26 @@
 # @db-ux/wc-core-components
 
+## 6.7.0
+
+### Minor Changes
+
+- feat(DBAccordion): refactor the accordion header with `DBAccordionItemHeader`, `chevronPosition` and deprecations - [see commit 3d78452](https://github.com/db-ux-design-system/core-web/commit/3d784527190905b86da2436c7c875090827912f3):
+
+    - New sub-component `DBAccordionItemHeader` for the content of an item's `<summary>` with `text`, `iconLeading` / `iconTrailing` (+ `showIconLeading` / `showIconTrailing`), an optional `startSlot` (e.g. icon) and `endSlot` (e.g. badge); it renders a `<span>`, so only phrasing content is allowed: no headings and no interactive elements
+    - `DBAccordionItem`: new `header` slot for `DBAccordionItemHeader`; `headline` and `headlinePlain` still work, but are deprecated and will be removed in the next major version
+    - `DBAccordion`: new `chevronPosition` (`start` / `end`, default `end`) for all items, the chevron keeps its open/close rotation
+    - `DBAccordion`: objects in `items` accept a `header` with `text`, `iconLeading`, `iconTrailing`, `showIconLeading` and `showIconTrailing` as replacement for the deprecated `headlinePlain`
+    - `DBAccordionItem`: `disabled` now also blocks the keyboard, find in page and `initOpenIndex`, not only the mouse; the header is skipped in the tab order, but announced as unavailable; the content is inert
+    - `DBAccordionItem`: the content padding is `md` on all sides (previously `lg` at the bottom), aligned with Figma
+    - `DBAccordionItemHeader`: the header text is bold, aligned with Figma (a `DBAccordionItem` using the deprecated `headline` / `headlinePlain` keeps the regular weight; `items` of `DBAccordion` always render the bold header)
+    - `DBAccordion` with `variant="card"`: an open item shows a border between header and content, aligned with Figma
+
+### Patch Changes
+
+- fix(DBAccordion): parse `initOpenIndex` passed as JSON string - [see commit 3d78452](https://github.com/db-ux-design-system/core-web/commit/3d784527190905b86da2436c7c875090827912f3):
+
+    - `initOpenIndex` set as an HTML attribute (e.g. `init-open-index="[0, 2]"` on Web Components) was compared character by character and opened wrong items. It now accepts an array or a JSON string, like `items`, so its type is `number[] | string`.
+
 ## 6.6.0
 
 ### Minor Changes

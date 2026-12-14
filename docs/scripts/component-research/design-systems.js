@@ -86,6 +86,11 @@ export const designSystems = [
 		name: 'KoliBri',
 		url: 'https://github.com/public-ui/kolibri',
 		componentUrl: 'https://public-ui.github.io/docs/components'
+	},
+	{
+		name: 'Europa Component Library (ECL)',
+		url: 'https://github.com/ec-europa/europa-component-library',
+		componentUrl: 'https://ec.europa.eu/component-library/'
 	}
 ].toSorted((a, b) => {
 	const nameA = a.name.toUpperCase(); // ignore upper and lowercase

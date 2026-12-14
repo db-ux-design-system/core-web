@@ -158,5 +158,7 @@ export * from './utils/navigation';
 export * from './components/breadcrumb-item';
 export * from './components/breadcrumb-item/model';
 
+export * from './components/accordion-item-header';
+export * from './components/accordion-item-header/model';
 export * from './components/breadcrumb-popover-item';
 export * from './components/breadcrumb-popover-item/model';
