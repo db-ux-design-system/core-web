@@ -230,6 +230,15 @@ export type OrientationProps = {
 	orientation?: OrientationType;
 };
 
+export const ChevronPositionList = ['start', 'end'] as const;
+export type ChevronPositionType = (typeof ChevronPositionList)[number];
+export type ChevronPositionProps = {
+	/**
+	 * Position of the chevron that indicates the open state. Default: `end`.
+	 */
+	chevronPosition?: ChevronPositionType;
+};
+
 export const WidthList = ['full', 'auto'] as const;
 export type WidthType = (typeof WidthList)[number];
 export type WidthProps = {

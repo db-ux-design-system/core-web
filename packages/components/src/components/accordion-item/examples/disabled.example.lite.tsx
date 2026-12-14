@@ -1,4 +1,5 @@
 import { Fragment, useMetadata } from '@builder.io/mitosis';
+import DBAccordionItemHeader from '../../accordion-item-header/accordion-item-header.lite';
 import DBAccordionItem from '../accordion-item.lite';
 import { StorybookAccordionItemArgTypes } from './_accordion-item.arg.types';
 
@@ -13,13 +14,15 @@ export default function AccordionItemDisabled() {
 		<Fragment>
 			<div>
 				<DBAccordionItem
-					headlinePlain="(Default) False"
+					header={<DBAccordionItemHeader text="(Default) False" />}
 					disabled={false}>
 					(Default) False
 				</DBAccordionItem>
 			</div>
 			<div>
-				<DBAccordionItem headlinePlain="True" disabled={true}>
+				<DBAccordionItem
+					header={<DBAccordionItemHeader text="True" />}
+					disabled={true}>
 					True
 				</DBAccordionItem>
 			</div>
