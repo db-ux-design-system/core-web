@@ -10,6 +10,7 @@ import TagExampleStrong from '../examples/example-strong.example.lite';
 import TagInteraction from '../examples/interaction.example.lite';
 import TagNoText from '../examples/no-text.example.lite';
 import TagOverflow from '../examples/overflow.example.lite';
+import TagRemoveButtonTooltip from '../examples/remove-button-tooltip.example.lite';
 import TagSemantic from '../examples/semantic.example.lite';
 import TagShowCheckState from '../examples/show-check-state.example.lite';
 import TagShowIcon from '../examples/show-icon.example.lite';
@@ -81,6 +82,11 @@ export default function TagShowcase() {
 			<LinkWrapperShowcase exampleName="Interaction">
 				<CardWrapperShowcase>
 					<TagInteraction />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Remove Button Tooltip">
+				<CardWrapperShowcase>
+					<TagRemoveButtonTooltip />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

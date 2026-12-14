@@ -58,6 +58,7 @@ export default function DBTag(props: DBTagProps) {
 			<Show when={props.behavior === 'removable'}>
 				{/* we aren't using DBButton here because of angular would wrap it in custom component */}
 				<button
+					id={props.propOverrides?.removeButton?.id}
 					class="db-button db-tab-remove-button"
 					onClick={(event) => state.handleRemove(event)}
 					data-icon="cross"
@@ -66,7 +67,37 @@ export default function DBTag(props: DBTagProps) {
 					data-variant="ghost"
 					type="button">
 					{state.getRemoveButtonText()}
-					<DBTooltip variant="label">
+					<DBTooltip
+						propOverrides={{
+							id: props.propOverrides?.removeButton?.tooltip?.id
+						}}
+						className={
+							props.propOverrides?.removeButton?.tooltip
+								?.className
+						}
+						variant="label"
+						emphasis={
+							props.propOverrides?.removeButton?.tooltip?.emphasis
+						}
+						placement={
+							props.propOverrides?.removeButton?.tooltip
+								?.placement
+						}
+						showArrow={
+							props.propOverrides?.removeButton?.tooltip
+								?.showArrow
+						}
+						wrap={props.propOverrides?.removeButton?.tooltip?.wrap}
+						animation={
+							props.propOverrides?.removeButton?.tooltip
+								?.animation
+						}
+						delay={
+							props.propOverrides?.removeButton?.tooltip?.delay
+						}
+						width={
+							props.propOverrides?.removeButton?.tooltip?.width
+						}>
 						{state.getRemoveButtonText()}
 					</DBTooltip>
 				</button>
