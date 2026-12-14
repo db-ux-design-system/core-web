@@ -26,6 +26,8 @@
 
 	// increased inline size for elements with icons
 	&[data-icon]:not([data-show-icon="false"]) {
+		// keep the leading-icon offset for list boxes as well, %select-icon only covers drop-downs
+		--db-form-has-before: 1;
 		--db-form-component-min-inline-size: #{variables.$db-sizing-2xl};
 
 		label {
