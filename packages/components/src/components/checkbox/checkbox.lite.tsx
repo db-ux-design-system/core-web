@@ -29,7 +29,8 @@ import {
 import {
 	addCheckedResetEventListener,
 	handleFrameworkEventAngular,
-	handleFrameworkEventVue
+	handleFrameworkEventVue,
+	scheduleAfterRender
 } from '../../utils/form-components';
 import DBInfotext from '../infotext/infotext.lite';
 import { DBCheckboxProps, DBCheckboxState } from './model';
@@ -67,14 +68,30 @@ export default function DBCheckbox(props: DBCheckboxProps) {
 		hasValidState: () => {
 			return !!(props.validMessage ?? props.validation === 'valid');
 		},
+		_refreshInvalidMessage: () => {
+			const scheduled = scheduleAfterRender(() =>
+				state._applyInvalidMessage()
+			);
+			if (!scheduled) {
+				/* Server rendering: no DOM and no animation frames, so only the explicit or default message can be set. */
+				state._invalidMessage =
+					props.invalidMessage || DEFAULT_INVALID_MESSAGE;
+			}
+		},
+		_applyInvalidMessage: () => {
+			if (_ref) {
+				state._invalidMessage =
+					props.invalidMessage ||
+					_ref.validationMessage ||
+					DEFAULT_INVALID_MESSAGE;
+			}
+		},
 		handleValidation: () => {
+			/* Re-read the fallback in every branch: if it was only updated while invalid, a later validation="invalid" would show the native message of an earlier, already fixed value (#8888). */
+			state._applyInvalidMessage();
 			/* For a11y reasons we need to map the correct message with the checkbox */
 			if (!_ref?.validity.valid || props.validation === 'invalid') {
 				state._descByIds = state._invalidMessageId;
-				state._invalidMessage =
-					props.invalidMessage ||
-					_ref?.validationMessage ||
-					DEFAULT_INVALID_MESSAGE;
 				if (hasVoiceOver()) {
 					state._voiceOverFallback = state._invalidMessage;
 					void delay(() => (state._voiceOverFallback = ''), 1000);
@@ -155,12 +172,16 @@ export default function DBCheckbox(props: DBCheckboxProps) {
 		}
 	}, [props.id, props.propOverrides?.id]);
 
+	// Every prop that changes the native validationMessage (see _refreshInvalidMessage).
 	onUpdate(() => {
-		state._invalidMessage =
-			props.invalidMessage ||
-			_ref?.validationMessage ||
-			DEFAULT_INVALID_MESSAGE;
-	}, [_ref, props.invalidMessage]);
+		state._refreshInvalidMessage();
+	}, [
+		_ref,
+		props.invalidMessage,
+		props.required,
+		props.disabled,
+		props.checked
+	]);
 
 	onUpdate(() => {
 		if (state._id) {
