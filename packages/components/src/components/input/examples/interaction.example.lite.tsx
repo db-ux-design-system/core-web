@@ -1,4 +1,5 @@
 import { Fragment, useMetadata, useState, useStore } from '@builder.io/mitosis';
+import DBButton from '../../button/button.lite';
 import DBInput from '../input.lite';
 import { StorybookInputArgTypes } from './_input.arg.types';
 
@@ -16,13 +17,26 @@ useMetadata({
  the input handler can be verified without reading a JS callback. The
  remaining inputs render the attributes under test (enterkeyhint, inputmode,
  step, accept) plus a time input with a dataList so the attribute forwarding
- and datalist behavior can be asserted on the rendered input.
+ and datalist behavior can be asserted on the rendered input. The
+ "required-runtime" input toggles `required` at runtime, so the invalid
+ message has to follow the new native validationMessage. The
+ "validation-runtime" input is required and uncontrolled and toggles
+ `validation="invalid"`, so a value fixed by the user must not leave the
+ previous native message behind (#8888).
  */
 export default function InputInteraction() {
 	const state = useStore({
 		inputValue: '',
+		inputRequired: false,
+		inputInvalid: false,
 		handleInput(event: any) {
 			state.inputValue = (event.target as HTMLInputElement).value;
+		},
+		toggleRequired() {
+			state.inputRequired = !state.inputRequired;
+		},
+		toggleInvalid() {
+			state.inputInvalid = !state.inputInvalid;
 		}
 	});
 	const [timeDataList] = useState(['00:00', '00:15']);
@@ -95,6 +109,30 @@ export default function InputInteraction() {
 				type="time"
 				dataList={timeDataList}
 			/>
+			<div data-sb-ignore="true" data-testid="input-required-runtime">
+				<DBButton
+					data-testid="input-required-toggle"
+					onClick={() => state.toggleRequired()}>
+					Toggle required
+				</DBButton>
+				<DBInput
+					label="Label"
+					validation="invalid"
+					required={state.inputRequired}
+				/>
+			</div>
+			<div data-sb-ignore="true" data-testid="input-validation-runtime">
+				<DBButton
+					data-testid="input-validation-toggle"
+					onClick={() => state.toggleInvalid()}>
+					Toggle invalid
+				</DBButton>
+				<DBInput
+					label="Label"
+					required
+					validation={state.inputInvalid ? 'invalid' : undefined}
+				/>
+			</div>
 		</Fragment>
 	);
 }

@@ -172,3 +172,69 @@ test.describe('DBInput', () => {
 		}
 	});
 });
+
+test.describe('DBInput invalid message', () => {
+	runInteractionTest({
+		title: 'should follow the native validationMessage when required changes at runtime',
+		path,
+		example,
+		async run({ content }) {
+			// No id on the DBInput: Angular also puts it on the db-input host, which breaks the label association
+			const container = content.getByTestId('input-required-runtime');
+			const input = container.locator('input');
+			const message = container
+				.locator('.db-infotext[data-semantic="critical"]')
+				.first();
+
+			// Natively valid: only the fallback is available
+			await expect(message).toHaveText('TODO: Add an invalidMessage');
+
+			await content.getByTestId('input-required-toggle').click();
+			await expect(input).toHaveAttribute('required');
+
+			const nativeMessage = await input.evaluate(
+				(element: HTMLInputElement) => element.validationMessage
+			);
+			expect(nativeMessage).not.toBe('');
+			await expect(message).toHaveText(nativeMessage);
+
+			// Back to not required: natively valid again, so the fallback returns
+			await content.getByTestId('input-required-toggle').click();
+			await expect(input).not.toHaveAttribute('required');
+			await expect(message).toHaveText('TODO: Add an invalidMessage');
+		}
+	});
+
+	runInteractionTest({
+		title: 'should not keep the native validationMessage of a value the user already fixed',
+		path,
+		example,
+		async run({ content }) {
+			const container = content.getByTestId('input-validation-runtime');
+			const input = container.locator('input');
+			const message = container
+				.locator('.db-infotext[data-semantic="critical"]')
+				.first();
+
+			// Empty required value: handleValidation stores the native message
+			await input.fill('a');
+			await input.fill('');
+			const nativeMessage = await input.evaluate(
+				(element: HTMLInputElement) => element.validationMessage
+			);
+			expect(nativeMessage).not.toBe('');
+			await expect(message).toHaveText(nativeMessage);
+
+			// Fixed by the user: natively valid again
+			await input.fill('a');
+
+			// Validation="invalid" must not bring back the outdated native message
+			await content.getByTestId('input-validation-toggle').click();
+			await expect(input).toHaveAttribute(
+				'data-custom-validity',
+				'invalid'
+			);
+			await expect(message).toHaveText('TODO: Add an invalidMessage');
+		}
+	});
+});

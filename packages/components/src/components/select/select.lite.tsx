@@ -39,7 +39,8 @@ import {
 import {
 	addValueResetEventListener,
 	handleFrameworkEventAngular,
-	handleFrameworkEventVue
+	handleFrameworkEventVue,
+	scheduleAfterRender
 } from '../../utils/form-components';
 import DBInfotext from '../infotext/infotext.lite';
 import { DBSelectOptionType, DBSelectProps, DBSelectState } from './model';
@@ -74,14 +75,30 @@ export default function DBSelect(props: DBSelectProps) {
 		hasValidState: () => {
 			return !!(props.validMessage ?? props.validation === 'valid');
 		},
+		_refreshInvalidMessage: () => {
+			const scheduled = scheduleAfterRender(() =>
+				state._applyInvalidMessage()
+			);
+			if (!scheduled) {
+				/* Server rendering: no DOM and no animation frames, so only the explicit or default message can be set. */
+				state._invalidMessage =
+					props.invalidMessage || DEFAULT_INVALID_MESSAGE;
+			}
+		},
+		_applyInvalidMessage: () => {
+			if (_ref) {
+				state._invalidMessage =
+					props.invalidMessage ||
+					_ref.validationMessage ||
+					DEFAULT_INVALID_MESSAGE;
+			}
+		},
 		handleValidation: () => {
+			/* Re-read the fallback in every branch: if it was only updated while invalid, a later validation="invalid" would show the native message of an earlier, already fixed value (#8888). */
+			state._applyInvalidMessage();
 			/* For a11y reasons we need to map the correct message with the select */
 			if (!_ref?.validity.valid || props.validation === 'invalid') {
 				state._descByIds = state._invalidMessageId;
-				state._invalidMessage =
-					props.invalidMessage ||
-					_ref?.validationMessage ||
-					DEFAULT_INVALID_MESSAGE;
 				if (hasVoiceOver()) {
 					state._voiceOverFallback = state._invalidMessage;
 					void delay(() => (state._voiceOverFallback = ''), 1000);
@@ -247,12 +264,19 @@ export default function DBSelect(props: DBSelectProps) {
 		}
 	}, [props.id, props.propOverrides?.id]);
 
+	// Props that change the native validationMessage; `options` stays, as replacing them can change the selected value (see _refreshInvalidMessage).
+	// Not tracked: slotted <option> children and the placeholder option (`placeholder`, `variant`, `showEmptyOption`). Changing them at runtime keeps the previous message until the next user interaction runs handleValidation.
 	onUpdate(() => {
-		state._invalidMessage =
-			props.invalidMessage ||
-			_ref?.validationMessage ||
-			DEFAULT_INVALID_MESSAGE;
-	}, [_ref, props.invalidMessage]);
+		state._refreshInvalidMessage();
+	}, [
+		_ref,
+		props.invalidMessage,
+		props.required,
+		props.disabled,
+		props.value,
+		props.multiple,
+		props.options
+	]);
 
 	onUpdate(() => {
 		if (state._id && state._hasMounted) {

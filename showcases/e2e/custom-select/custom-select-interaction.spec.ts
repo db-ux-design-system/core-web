@@ -710,3 +710,34 @@ test.describe('DBCustomSelect', () => {
 		}
 	});
 });
+
+test.describe('DBCustomSelect invalid message', () => {
+	// https://github.com/db-ux-design-system/core-web/issues/8888
+	runInteractionTest({
+		title: 'should follow the native validationMessage when required changes at runtime',
+		path,
+		example: 'Interaction',
+		async run({ content }) {
+			const container = content.getByTestId(
+				'custom-select-required-runtime'
+			);
+			// The hidden backing <select> carries the native constraints
+			const nativeSelect = container.locator('select');
+			const message = container
+				.locator('.db-infotext[data-semantic="critical"]')
+				.first();
+
+			// Natively valid: only the fallback is available
+			await expect(message).toHaveText('TODO: Add an invalidMessage');
+
+			await content.getByTestId('custom-select-required-toggle').click();
+			await expect(nativeSelect).toHaveAttribute('required');
+
+			const nativeMessage = await nativeSelect.evaluate(
+				(element: HTMLSelectElement) => element.validationMessage
+			);
+			expect(nativeMessage).not.toBe('');
+			await expect(message).toHaveText(nativeMessage);
+		}
+	});
+});
