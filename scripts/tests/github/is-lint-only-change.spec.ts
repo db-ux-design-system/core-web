@@ -192,6 +192,18 @@ describe('is-lint-only-change', () => {
 			expect(exec()).toBe('false');
 		});
 
+		test('markdown in a dot folder referencing a @db-ux package file is lint-only (check-docs skips dot folders)', () => {
+			write(
+				'.changeset/some-change.md',
+				"@import '@db-ux/core-components/build/styles/rollup.css';"
+			);
+			write(
+				'.github/copilot-instructions.md',
+				"@import '@db-ux/core-foundations/build/styles/rollup.css';"
+			);
+			expect(run()).toBe('true');
+		});
+
 		test('markdown mentioning only a @db-ux package name is lint-only', () => {
 			write('docs/new-guide.md', 'Install `@db-ux/core-components`.');
 			expect(run()).toBe('true');

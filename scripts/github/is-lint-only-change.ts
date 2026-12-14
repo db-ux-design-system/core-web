@@ -170,6 +170,8 @@ const PACKAGE_FILE_REFERENCE = /@db-ux\/[^\/\s"'`]+\/[^\s"'`]/v;
 /**
 Returns `undefined` if no changed Markdown file contains a package file
 reference, otherwise the reason why not. Deleted files have no content to check.
+Dot files and files inside dot folders (`.github/`, `.changeset/`, `.kiro/`, ...)
+are skipped, `check-docs.js` doesn't check them either (`glob` with `dot: false`).
 */
 const checkDocumentationReferences = (): string | undefined => {
 	const existingFiles = git(
@@ -184,7 +186,11 @@ const checkDocumentationReferences = (): string | undefined => {
 	)
 		.split('\n')
 		.map((file) => file.trim())
-		.filter((file) => file.endsWith('.md'));
+		.filter(
+			(file) =>
+				file.endsWith('.md') &&
+				file.split('/').every((segment) => !segment.startsWith('.'))
+		);
 
 	const referencingFile = existingFiles.find((file) =>
 		PACKAGE_FILE_REFERENCE.test(readHead(file))

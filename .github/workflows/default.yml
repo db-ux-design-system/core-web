@@ -336,6 +336,7 @@ jobs:
           resultAuditFix="${{ needs.audit-fix.result }}"
           resultLint="$RESULT_LINT"
 
+          echo "resultLint: $resultLint"
           echo "resultBuildStorybooks: $resultBuildStorybooks"
           echo "resultTestStorybooks: $resultTestStorybooks"
           echo "resultBuildShowcaseStencil: $resultBuildShowcaseStencil"
@@ -351,7 +352,10 @@ jobs:
           echo "resultTestShowcaseVue: $resultTestShowcaseVue"
           echo "resultTestScreenReader: $resultTestScreenReader"
 
-          if [[ $resultLint == "success" ]] && \
+          # Lint is not required for releases, as cancel-on-failure-lint skips them too:
+          # the released commit already passed lint on main, and a failing Validate run
+          # (e.g. exit code 2 outside of a PR) must not block publishing and deployment.
+          if [[ $IS_RELEASE == "true" || $resultLint == "success" ]] && \
              [[ $resultBuildStorybooks == "success" ]] && \
              [[ $resultTestStorybooks == "success" || $resultTestStorybooks == "skipped" ]] && \
              [[ $resultTestFoundations == "success" ]] && \
