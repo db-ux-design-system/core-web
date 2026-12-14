@@ -561,11 +561,10 @@ export type FromValidState = {
 	handleValidation: () => void;
 	_invalidMessage?: string;
 	/**
-	 * Schedules `_applyInvalidMessage` after the next render.
-	 * Stencil (`@Watch`) and Angular (`effect()`) run dependency-based updates before the DOM is patched,
-	 * so reading `validationMessage` synchronously would return the message of the previous constraints.
-	 * Two animation frames are needed because Stencil flushes its own render in an animation frame
-	 * that is queued after the watcher.
+	 * Schedules `_applyInvalidMessage` after the next render via `scheduleAfterRender`
+	 * (`src/utils/form-components.ts`, which documents why two animation frames are needed).
+	 * Reading `validationMessage` synchronously would return the message of the previous constraints
+	 * in Stencil and Angular.
 	 * During SSR (e.g. Vue `watch` with `immediate` in Nuxt) there is neither a DOM nor `requestAnimationFrame`,
 	 * so it only sets the explicit `invalidMessage` or the default message synchronously.
 	 */

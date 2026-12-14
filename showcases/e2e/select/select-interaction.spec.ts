@@ -148,6 +148,45 @@ test.describe('DBSelect invalid message', () => {
 			);
 			expect(nativeMessage).not.toBe('');
 			await expect(message).toHaveText(nativeMessage);
+
+			// Back to not required: natively valid again, so the fallback returns
+			await content.getByTestId('select-required-toggle').click();
+			await expect(select).not.toHaveAttribute('required');
+			await expect(message).toHaveText('TODO: Add an invalidMessage');
+		}
+	});
+});
+
+test.describe('DBSelect invalid message on submit', () => {
+	// Reproduction from https://github.com/db-ux-design-system/core-web/issues/8888
+	runInteractionTest({
+		title: 'should show the native validationMessage after required and disabled change together',
+		path,
+		example: 'Interaction',
+		async run({ content }) {
+			const form = content.getByTestId('select-enable-on-submit');
+			const select = form.locator('select');
+			const message = form
+				.locator('.db-infotext[data-semantic="critical"]')
+				.first();
+
+			// Disabled: barred from constraint validation, only the fallback is available
+			await expect(select).toBeDisabled();
+			await expect(message).toHaveText('TODO: Add an invalidMessage');
+
+			await content.getByTestId('select-enable-toggle').click();
+			await expect(select).toBeEnabled();
+			await expect(select).toHaveAttribute('required');
+
+			// Submit without touching the select
+			await content.getByTestId('select-enable-submit').click();
+
+			const nativeMessage = await select.evaluate(
+				(element: HTMLSelectElement) => element.validationMessage
+			);
+			expect(nativeMessage).not.toBe('');
+			await expect(message).toBeVisible();
+			await expect(message).toHaveText(nativeMessage);
 		}
 	});
 });

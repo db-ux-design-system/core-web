@@ -35,7 +35,8 @@ import {
 import {
 	addCheckedResetEventListener,
 	handleFrameworkEventAngular,
-	handleFrameworkEventVue
+	handleFrameworkEventVue,
+	scheduleAfterRender
 } from '../../utils/form-components';
 import DBInfotext from '../infotext/infotext.lite';
 import { DBSwitchProps, DBSwitchState } from './model';
@@ -73,17 +74,14 @@ export default function DBSwitch(props: DBSwitchProps) {
 			return !!(props.validMessage ?? props.validation === 'valid');
 		},
 		_refreshInvalidMessage: () => {
-			if (typeof window === 'undefined') {
+			const scheduled = scheduleAfterRender(() =>
+				state._applyInvalidMessage()
+			);
+			if (!scheduled) {
 				/* Server rendering: no DOM and no animation frames, so only the explicit or default message can be set. */
 				state._invalidMessage =
 					props.invalidMessage || DEFAULT_INVALID_MESSAGE;
-				return;
 			}
-			requestAnimationFrame(() => {
-				requestAnimationFrame(() => {
-					state._applyInvalidMessage();
-				});
-			});
 		},
 		_applyInvalidMessage: () => {
 			if (_ref) {
@@ -94,12 +92,10 @@ export default function DBSwitch(props: DBSwitchProps) {
 			}
 		},
 		handleValidation: () => {
+			/* Re-read the fallback in every branch: if it was only updated while invalid, a later validation="invalid" would show the native message of an earlier, already fixed value (#8888). */
+			state._applyInvalidMessage();
 			if (!_ref?.validity?.valid || props.validation === 'invalid') {
 				state._descByIds = state._invalidMessageId!;
-				state._invalidMessage =
-					props.invalidMessage ||
-					_ref?.validationMessage ||
-					DEFAULT_INVALID_MESSAGE;
 				if (hasVoiceOver()) {
 					state._voiceOverFallback =
 						state._invalidMessage || DEFAULT_INVALID_MESSAGE;

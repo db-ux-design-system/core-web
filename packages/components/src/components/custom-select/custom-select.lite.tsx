@@ -50,7 +50,8 @@ import {
 import {
 	addResetEventListener,
 	handleFrameworkEventAngular,
-	handleFrameworkEventVue
+	handleFrameworkEventVue,
+	scheduleAfterRender
 } from '../../utils/form-components';
 import { IntersectionObserverListener } from '../../utils/intersection-observer-listener';
 import { ResizeObserverListener } from '../../utils/resize-observer-listener';
@@ -138,17 +139,14 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 			return !!(props.validMessage ?? props.validation === 'valid');
 		},
 		_refreshInvalidMessage: () => {
-			if (typeof window === 'undefined') {
+			const scheduled = scheduleAfterRender(() =>
+				state._applyInvalidMessage()
+			);
+			if (!scheduled) {
 				/* Server rendering: no DOM and no animation frames, so only the explicit or default message can be set. */
 				state._invalidMessage =
 					props.invalidMessage || DEFAULT_INVALID_MESSAGE;
-				return;
 			}
-			requestAnimationFrame(() => {
-				requestAnimationFrame(() => {
-					state._applyInvalidMessage();
-				});
-			});
 		},
 		_applyInvalidMessage: () => {
 			/* No syncNativeSelect here: this runs in a deferred callback that may hold the state of an older render (React), and the onUpdate below already syncs the native select after every render. */
@@ -161,13 +159,11 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 		},
 		handleValidation: () => {
 			state.syncNativeSelect();
+			/* Re-read the fallback in every branch: if it was only updated while invalid, a later validation="invalid" would show the native message of an earlier, already fixed value (#8888). */
+			state._applyInvalidMessage();
 			/* For a11y reasons we need to map the correct message with the select */
 			if (!selectRef?.validity.valid || props.validation === 'invalid') {
 				state.setDescById(state._invalidMessageId);
-				state._invalidMessage =
-					props.invalidMessage ||
-					selectRef?.validationMessage ||
-					DEFAULT_INVALID_MESSAGE;
 				if (hasVoiceOver()) {
 					state._voiceOverFallback = state._invalidMessage;
 					void delay(() => (state._voiceOverFallback = ''), 1000);

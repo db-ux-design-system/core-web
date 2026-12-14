@@ -489,3 +489,5 @@ module.exports = () => ({
 		}
 	}
 });
+
+module.exports.injectInvalidMessageGuard = injectInvalidMessageGuard;

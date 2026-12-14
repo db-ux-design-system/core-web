@@ -47,3 +47,31 @@ test.describe('DBSwitch', () => {
 		}
 	});
 });
+
+test.describe('DBSwitch invalid message', () => {
+	// https://github.com/db-ux-design-system/core-web/issues/8888
+	runInteractionTest({
+		title: 'should follow the native validationMessage when required changes at runtime',
+		path,
+		example: 'Interaction',
+		async run({ content }) {
+			const container = content.getByTestId('switch-required-runtime');
+			const input = container.locator('input[type="checkbox"]');
+			const message = container
+				.locator('.db-infotext[data-semantic="critical"]')
+				.first();
+
+			// Natively valid: only the fallback is available
+			await expect(message).toHaveText('TODO: Add an invalidMessage');
+
+			await content.getByTestId('switch-required-toggle').click();
+			await expect(input).toHaveAttribute('required');
+
+			const nativeMessage = await input.evaluate(
+				(element: HTMLInputElement) => element.validationMessage
+			);
+			expect(nativeMessage).not.toBe('');
+			await expect(message).toHaveText(nativeMessage);
+		}
+	});
+});
