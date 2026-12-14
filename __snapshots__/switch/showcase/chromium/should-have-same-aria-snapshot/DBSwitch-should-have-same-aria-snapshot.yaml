@@ -101,3 +101,7 @@
   - switch "Test Switch"
   - text: Test Switch
   - status
+  - button "Toggle required"
+  - switch "Required at runtime"
+  - text: "Required at runtime TODO: Add an invalidMessage"
+  - status

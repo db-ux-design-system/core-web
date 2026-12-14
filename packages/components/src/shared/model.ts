@@ -569,6 +569,20 @@ export type FromValidState = {
 	hasValidState: () => boolean;
 	handleValidation: () => void;
 	_invalidMessage?: string;
+	/**
+	 * Schedules `_applyInvalidMessage` after the next render via `scheduleAfterRender`
+	 * (`src/utils/form-components.ts`, which documents why two animation frames are needed).
+	 * Reading `validationMessage` synchronously would return the message of the previous constraints
+	 * in Stencil and Angular.
+	 * During SSR (e.g. Vue `watch` with `immediate` in Nuxt) there is neither a DOM nor `requestAnimationFrame`,
+	 * so it only sets the explicit `invalidMessage` or the default message synchronously.
+	 */
+	_refreshInvalidMessage: () => void;
+	/**
+	 * Re-reads the native `validationMessage` as fallback for `_invalidMessage`.
+	 * The Angular Signal Forms plugin skips this while `errors()` is set, so its messages keep priority.
+	 */
+	_applyInvalidMessage: () => void;
 };
 
 export type ResetIdState = {
