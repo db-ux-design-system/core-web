@@ -310,3 +310,8 @@
     - /placeholder: " "
   - text: "TODO: Add an invalidMessage"
   - status
+  - button "Toggle invalid"
+  - text: Label
+  - textbox "Label":
+    - /placeholder: " "
+  - status
