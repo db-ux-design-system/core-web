@@ -62,8 +62,8 @@
   - link "Remove Button Tooltip"
   - group "Remove Button Tooltip":
     - text: (Default) Tooltip
-    - button "Remove"
+    - button "Remove (Default) Tooltip"
     - text: Strong Tooltip
-    - button "Remove"
+    - button "Remove Strong Tooltip"
     - text: Tooltip Placement
-    - button "Remove"
+    - button "Remove Tooltip Placement"
