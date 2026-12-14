@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-COTFGR1b.js";e();
