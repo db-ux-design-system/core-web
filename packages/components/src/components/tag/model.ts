@@ -36,7 +36,8 @@ export type DBTagDefaultProps = {
 	behavior?: TagBehaviorType | string;
 
 	/**
-	 * The removeButton attribute shows the cancel button.
+	 * Text of the remove button, shown with `behavior="removable"`.
+	 * Used as its accessible name and as the text of its tooltip. Default: `Remove`.
 	 */
 	removeButton?: string;
 	/**

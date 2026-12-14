@@ -15,12 +15,12 @@ useMetadata({
 export default function TagRemoveButtonTooltip() {
 	return (
 		<div role="group" aria-label="Remove Button Tooltip">
-			<DBTag behavior="removable" removeButton="Remove">
+			<DBTag behavior="removable" removeButton="Remove (Default) Tooltip">
 				(Default) Tooltip
 			</DBTag>
 			<DBTag
 				behavior="removable"
-				removeButton="Remove"
+				removeButton="Remove Strong Tooltip"
 				propOverrides={{
 					removeButton: { tooltip: { emphasis: 'strong' } }
 				}}>
@@ -28,7 +28,7 @@ export default function TagRemoveButtonTooltip() {
 			</DBTag>
 			<DBTag
 				behavior="removable"
-				removeButton="Remove"
+				removeButton="Remove Tooltip Placement"
 				propOverrides={{
 					removeButton: { tooltip: { placement: 'bottom' } }
 				}}>

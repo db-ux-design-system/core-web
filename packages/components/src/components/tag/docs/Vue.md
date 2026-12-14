@@ -26,4 +26,25 @@ import { DBTag } from "@db-ux/v-core-components";
 
 ### Customize the remove button tooltip
 
-The text of the remove button and its tooltip comes from `removeButton`. Use `propOverrides.removeButton.tooltip` to change the look of the tooltip, e.g. `emphasis` or `placement`. `propOverrides.removeButton.id` sets the `id` of the remove `<button>`. The tooltip `variant` is fixed to `label` and can't be overridden, because its text is the button label and would be announced twice otherwise. See the example "Remove Button Tooltip" for the usage.
+The text of the remove button and its tooltip comes from `removeButton`. Use `propOverrides.removeButton.tooltip` to change the tooltip. It supports `id`, `className`, `emphasis`, `placement`, `showArrow`, `wrap`, `animation`, `delay` and `width`. `propOverrides.removeButton.id` sets the `id` of the remove `<button>`. The tooltip `variant` is fixed to `label` and can't be overridden, because its text is the button label and would be announced twice otherwise. See the example "Remove Button Tooltip" for the usage.
+
+```vue App.vue
+<!-- App.vue -->
+<script>
+import { DBTag } from "@db-ux/v-core-components";
+</script>
+
+<template>
+	<DBTag
+		behavior="removable"
+		removeButton="Remove Strong Tooltip"
+		:propOverrides="{
+			removeButton: {
+				tooltip: { emphasis: 'strong', placement: 'bottom' }
+			}
+		}"
+	>
+		Strong Tooltip
+	</DBTag>
+</template>
+```

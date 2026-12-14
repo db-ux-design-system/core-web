@@ -6,4 +6,4 @@
 "@db-ux/v-core-components": minor
 ---
 
-feat(DBTag): add `propOverrides.removeButton` and `propOverrides.removeButton.tooltip` to customize the remove button and its tooltip (e.g. `emphasis`, `placement`)
+feat(DBTag): add `propOverrides.removeButton` and `propOverrides.removeButton.tooltip` to customize the remove button (`id`) and its tooltip (e.g. `id`, `emphasis`, `placement`)
