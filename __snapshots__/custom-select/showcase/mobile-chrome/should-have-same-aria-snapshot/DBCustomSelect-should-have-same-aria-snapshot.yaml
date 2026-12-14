@@ -1844,6 +1844,21 @@
             - text: Option 2
       - button "Close"
   - status
+  - button "Toggle required"
+  - text: Required at runtime
+  - group:
+    - article:
+      - radiogroup "Required at runtime":
+        - list:
+          - listitem:
+            - radio "Option 1"
+            - text: Option 1
+          - listitem:
+            - radio "Option 2"
+            - text: Option 2
+      - button "Close"
+  - text: "TODO: Add an invalidMessage"
+  - status
   - link "Auto Complete"
   - text: "Needs address autofill switched on in your browser and an address saved, set to one of the countries below. Pick it in the address field: the browser then fills the whole form, including the hidden select that carries the country, so the selection below has to follow. Address"
   - textbox "Address":
