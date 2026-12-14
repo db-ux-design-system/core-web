@@ -9,11 +9,15 @@
 @use "../../styles/internal/select-components";
 
 .db-select {
-	--db-form-component-padding-inline-end: #{select-components.$select-icon-padding};
+	// default padding for list boxes (multiple with size > 1) without a drop-down icon
+	--db-form-component-padding-inline-end: #{variables.$db-spacing-fixed-sm};
 	--db-form-component-min-inline-size: #{variables.$db-sizing-xl};
 
 	// shared from form-components
 	&:has(select:is(:not([multiple]), [multiple][size="1"])) {
+		// reserve space for the drop-down icon
+		--db-form-component-padding-inline-end: #{select-components.$select-icon-padding};
+
 		@extend %select-icon;
 	}
 
