@@ -29,7 +29,10 @@ const checkbox = ref(false);
 </script>
 
 <template>
-	<DBCheckbox @change="checkbox = $event.target.checked" name="checkbox">
+	<DBCheckbox
+		@change="checkbox = ($event.target as HTMLInputElement).checked"
+		name="checkbox"
+	>
 		Checkbox
 	</DBCheckbox>
 </template>
