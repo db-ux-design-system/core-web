@@ -246,6 +246,23 @@ describe('handleFrameworkEventVue', () => {
 		handleFrameworkEventVue(emit, event);
 		expect(emit).toHaveBeenCalledWith('update:value', 'hello');
 	});
+
+	// https://github.com/db-ux-design-system/core-web/issues/2449
+	it('emits update:modelValue next to update:checked for a plain v-model', () => {
+		const emit = vi.fn();
+		const event = { target: { checked: true } };
+		handleFrameworkEventVue(emit, event, 'checked', true);
+		expect(emit).toHaveBeenCalledWith('update:checked', true);
+		expect(emit).toHaveBeenCalledWith('update:modelValue', true);
+	});
+
+	it('does not emit update:modelValue unless requested', () => {
+		const emit = vi.fn();
+		const event = { target: { checked: false } };
+		handleFrameworkEventVue(emit, event, 'checked');
+		expect(emit).toHaveBeenCalledTimes(1);
+		expect(emit).toHaveBeenCalledWith('update:checked', false);
+	});
 });
 
 /**
