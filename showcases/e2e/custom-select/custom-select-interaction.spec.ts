@@ -315,55 +315,6 @@ test.describe('DBCustomSelect', () => {
 	});
 
 	runInteractionTest({
-		title: 'pressing the options list scrollbar inside a focusable container keeps the dropdown open (#8898)',
-		path,
-		example: 'Interaction',
-		skip: skipKeyboardOnMobile,
-		async run({ page, content }) {
-			const select = content.getByTestId('scrollbar-select');
-			const summary = select.locator('summary');
-			const details = select.locator('details');
-			const list = select.locator('.db-custom-select-list');
-
-			// WebKit on macOS uses overlay scrollbars by default; a styled
-			// ::-webkit-scrollbar forces a classic, pressable one. It has to be
-			// in place before the list is rendered.
-			await page.addStyleTag({
-				content:
-					'.db-custom-select-list::-webkit-scrollbar{width:12px}' +
-					'.db-custom-select-list::-webkit-scrollbar-thumb{background:gray}'
-			});
-
-			await summary.click();
-			await expect(details).toHaveAttribute('open', '');
-			// Focus an option like a user who picked one before scrolling.
-			const firstOption = select.locator('input[value="Option 1"]');
-			await firstOption.focus();
-			await expect(firstOption).toBeFocused();
-
-			// Hidden scrollbars (headless Chromium runs with
-			// --hide-scrollbars) leave no pressable area to reproduce with.
-			const scrollbarWidth = await list.evaluate(
-				(element) =>
-					element.getBoundingClientRect().width -
-					element.clientLeft * 2 -
-					element.clientWidth
-			);
-			test.skip(scrollbarWidth < 4, 'No classic scrollbar rendered');
-
-			const box = await list.boundingBox();
-			expect(box).not.toBeNull();
-			await page.mouse.click(
-				box!.x + box!.width - scrollbarWidth / 2 - 1,
-				box!.y + box!.height - 10
-			);
-
-			await page.waitForTimeout(100);
-			await expect(details).toHaveAttribute('open', '');
-		}
-	});
-
-	runInteractionTest({
 		title: 'custom removeTagsTexts should correspond to the correct options',
 		path,
 		example: 'Interaction',

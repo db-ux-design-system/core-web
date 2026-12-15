@@ -6,4 +6,4 @@
 "@db-ux/v-core-components": patch
 ---
 
-fix(DBCustomSelect): keep the dropdown open when pressing the options list scrollbar inside a focusable container like `DBTabPanel`
+fix(DBCustomSelect): keep the dropdown open when pressing its scrollbar, padding, a group title or an option inside a focusable container like `DBTabPanel`

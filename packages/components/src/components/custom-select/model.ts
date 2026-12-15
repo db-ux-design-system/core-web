@@ -300,7 +300,17 @@ export type DBCustomSelectDefaultState = {
 	 * check would wrongly treat them as outside and close the open dropdown.
 	 */
 	fieldContains: (target?: EventTarget | null) => boolean;
-	handleScrollbarMouseDown: (event: any) => void;
+	/**
+	 * Keeps the focus inside the field on mousedown. A press on a non-focusable
+	 * part of the dropdown (scrollbar, padding, group title, label) and, in
+	 * Safari, on a checkbox, radio or button would otherwise focus the nearest
+	 * focusable ancestor, e.g. a `DBTabPanel` with `tabindex="0"`, and the
+	 * `focusout` would close the dropdown (#8898). The default is prevented and
+	 * the pressed control (or the control of a pressed label) is focused
+	 * explicitly. Summary and text fields keep their native behavior, which
+	 * includes caret placement.
+	 */
+	handleDropdownMouseDown: (event: any) => void;
 	handleOpenByKeyboardFocus: () => void;
 	handleFocusFirstDropdownCheckbox: (activeElement?: Element) => void;
 	handleKeyboardPress: (event: any) => void;

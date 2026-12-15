@@ -567,33 +567,35 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 				}
 			}
 		},
-		handleScrollbarMouseDown: (event: any) => {
-			// A mousedown on a scrollbar (e.g. of the options list) moves the
-			// focus to the nearest focusable ancestor, like a <db-tab-panel>
-			// with tabindex="0". That would trigger the focusout -> handleClose
-			// and close the dropdown (#8898). We detect a press outside the
-			// client area of the target (scrollbar or border) and keep the focus.
-			const target = event?.target;
-			// Only scroll containers have scrollbars; inline elements report
-			// clientWidth/clientHeight 0 and must not be affected.
+		handleDropdownMouseDown: (event: any) => {
+			const target = event?.target as HTMLElement | null;
+			if (!detailsRef || !target?.closest) {
+				return;
+			}
+			/* Ancestors outside <details> (e.g. DBTabPanel) are no control */
+			const found = target.closest(
+				'input, textarea, select, button, summary, a[href], [tabindex]'
+			) as HTMLElement | null;
+			const label = target.closest('label');
+			const control =
+				found && detailsRef.contains(found)
+					? found
+					: label && detailsRef.contains(label)
+						? (label.control as HTMLElement | null)
+						: undefined;
+			/* Keep the native behavior (caret placement) for these */
 			if (
-				!target?.getBoundingClientRect ||
-				(target.scrollHeight <= target.clientHeight &&
-					target.scrollWidth <= target.clientWidth)
+				control &&
+				(control.localName === 'summary' ||
+					control.matches(
+						'textarea, input:not([type="checkbox"]):not([type="radio"])'
+					))
 			) {
 				return;
 			}
-			const rect = target.getBoundingClientRect();
-			const left = rect.left + target.clientLeft;
-			const top = rect.top + target.clientTop;
-			const insideClientArea =
-				event.clientX >= left &&
-				event.clientX < left + target.clientWidth &&
-				event.clientY >= top &&
-				event.clientY < top + target.clientHeight;
-			if (!insideClientArea) {
-				event.preventDefault();
-			}
+			/* See TSDoc in model.ts, the click itself is not affected */
+			event.preventDefault();
+			control?.focus({ preventScroll: true });
 		},
 		handleDocumentClose: (event: any) => {
 			if (event) {
@@ -900,9 +902,6 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 				state.handleClose(
 					event as unknown as InteractionEvent<HTMLDetailsElement>
 				)
-			);
-			detailsRef.addEventListener('mousedown', (event: MouseEvent) =>
-				state.handleScrollbarMouseDown(event)
 			);
 		}
 	}, [detailsRef]);
@@ -1334,7 +1333,10 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 					open={props.open}
 					/* @ts-expect-error details as an event named onToggle */
 					onToggle={(event) => state.handleDropdownToggle(event)}
-					onKeyDown={(event) => state.handleKeyboardPress(event)}>
+					onKeyDown={(event) => state.handleKeyboardPress(event)}
+					onMouseDown={(event) =>
+						state.handleDropdownMouseDown(event)
+					}>
 					<summary
 						id={state._summaryId}
 						class="db-custom-select-summary"
