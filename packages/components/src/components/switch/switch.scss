@@ -34,6 +34,7 @@ $switch-inline-size: calc(2lh + #{$switch-fixed-padding});
 }
 
 .db-switch {
+	-webkit-user-select: none;
 	user-select: none;
 
 	@extend %helper-message;
