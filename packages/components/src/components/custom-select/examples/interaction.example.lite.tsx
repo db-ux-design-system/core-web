@@ -209,6 +209,8 @@ export default function CustomSelectInteraction() {
 								{ value: 'Option 10' }
 							]}
 							label="Inside tab panel"
+							showSearch={false}
+							showSelectAll={false}
 							multiple={true}
 							placeholder="Placeholder"
 						/>
