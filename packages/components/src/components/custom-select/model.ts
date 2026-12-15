@@ -300,6 +300,7 @@ export type DBCustomSelectDefaultState = {
 	 * check would wrongly treat them as outside and close the open dropdown.
 	 */
 	fieldContains: (target?: EventTarget | null) => boolean;
+	handleScrollbarMouseDown: (event: any) => void;
 	handleOpenByKeyboardFocus: () => void;
 	handleFocusFirstDropdownCheckbox: (activeElement?: Element) => void;
 	handleKeyboardPress: (event: any) => void;

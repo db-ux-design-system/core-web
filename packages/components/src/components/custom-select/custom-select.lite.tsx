@@ -567,6 +567,34 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 				}
 			}
 		},
+		handleScrollbarMouseDown: (event: any) => {
+			// A mousedown on a scrollbar (e.g. of the options list) moves the
+			// focus to the nearest focusable ancestor, like a <db-tab-panel>
+			// with tabindex="0". That would trigger the focusout -> handleClose
+			// and close the dropdown (#8898). We detect a press outside the
+			// client area of the target (scrollbar or border) and keep the focus.
+			const target = event?.target;
+			// Only scroll containers have scrollbars; inline elements report
+			// clientWidth/clientHeight 0 and must not be affected.
+			if (
+				!target?.getBoundingClientRect ||
+				(target.scrollHeight <= target.clientHeight &&
+					target.scrollWidth <= target.clientWidth)
+			) {
+				return;
+			}
+			const rect = target.getBoundingClientRect();
+			const left = rect.left + target.clientLeft;
+			const top = rect.top + target.clientTop;
+			const insideClientArea =
+				event.clientX >= left &&
+				event.clientX < left + target.clientWidth &&
+				event.clientY >= top &&
+				event.clientY < top + target.clientHeight;
+			if (!insideClientArea) {
+				event.preventDefault();
+			}
+		},
 		handleDocumentClose: (event: any) => {
 			if (event) {
 				// stencil is sending a custom event which wraps the pointer event into details
@@ -872,6 +900,9 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 				state.handleClose(
 					event as unknown as InteractionEvent<HTMLDetailsElement>
 				)
+			);
+			detailsRef.addEventListener('mousedown', (event: MouseEvent) =>
+				state.handleScrollbarMouseDown(event)
 			);
 		}
 	}, [detailsRef]);

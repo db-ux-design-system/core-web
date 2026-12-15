@@ -179,6 +179,35 @@ export default function CustomSelectInteraction() {
 				/>
 			</form>
 
+			{/* Regression fixture for #8898: a focusable ancestor (like
+			 * DBTabPanel with tabindex="0") must not take the focus and close
+			 * the dropdown when the options list scrollbar is pressed. */}
+			<div
+				style={{ width: '200px' }}
+				role="region"
+				aria-label="Focusable container"
+				tabIndex={0}
+				data-sb-ignore="true">
+				<DBCustomSelect
+					data-testid="scrollbar-select"
+					options={[
+						{ value: 'Option 1' },
+						{ value: 'Option 2' },
+						{ value: 'Option 3' },
+						{ value: 'Option 4' },
+						{ value: 'Option 5' },
+						{ value: 'Option 6' },
+						{ value: 'Option 7' },
+						{ value: 'Option 8' },
+						{ value: 'Option 9' },
+						{ value: 'Option 10' }
+					]}
+					label="Scrollbar"
+					multiple={true}
+					placeholder="Placeholder"
+				/>
+			</div>
+
 			{/* Test-only scenario for the interaction e2e spec: buttons drive
 			 * the DBCustomSelect `values` prop through null / undefined / empty
 			 * array / a real selection. Its `values` binds to component state
