@@ -13,8 +13,11 @@
  *   the value is no attribute and Volar types `v-model` correctly. Declaring
  *   the listener as a prop keeps it out of `defineEmits`, which the deprecated
  *   `scripts/post-build/vue.ts` generates from `components.ts`.
- * - reads `<prop> ?? modelValue` wherever the mapped prop is read, so an
- *   explicitly bound `:<prop>` / `v-model:<prop>` still wins.
+ * - reads `<prop> ?? modelValue` instead of the mapped prop, so an explicitly
+ *   bound `:<prop>` / `v-model:<prop>` still wins. Only two read shapes are
+ *   rewritten: `getBoolean(<prop>, ...)` in the template and `props.<prop>` in
+ *   the script. A new template read of another shape (e.g. `:data-x="<prop>"`)
+ *   is not rewritten and has to be added here.
  * - passes `true` to `handleFrameworkEventVue`, which then also emits
  *   `update:modelValue`.
  *
@@ -98,7 +101,7 @@ const transformDefaultVModel = (code, componentName) => {
 		(_match, propsType) =>
 			`withDefaults(defineProps<${propsType} & {\n` +
 			`  modelValue?: ${propsType}["${prop}"];\n` +
-			`  "onUpdate:modelValue"?: (value: boolean) => void;\n` +
+			`  "onUpdate:modelValue"?: (value: ${propsType}["${prop}"]) => void;\n` +
 			`}>(), {\n  modelValue: undefined,`,
 		'"withDefaults(defineProps<...>(), {"',
 		componentName

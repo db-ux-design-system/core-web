@@ -22,6 +22,12 @@ const checkbox = ref(false);
 Without `v-model`, listen to the change event:
 
 ```vue App.vue
+<script setup lang="ts">
+import { DBCheckbox } from "@db-ux/v-core-components";
+import { ref } from "vue";
+const checkbox = ref(false);
+</script>
+
 <template>
 	<DBCheckbox @change="checkbox = $event.target.checked" name="checkbox">
 		Checkbox

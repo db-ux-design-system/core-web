@@ -24,6 +24,7 @@ watch(
     if (props.checked != undefined) {
       _ref.value.checked = !!getBoolean(props.checked);
     }
+    _label.value = props.checkedLabel;
   }
 );
 function handleChange(event) {
@@ -44,7 +45,7 @@ describe('transformDefaultVModel', () => {
 		);
 		expect(result).toContain('modelValue?: DBCheckboxProps["checked"];');
 		expect(result).toContain(
-			'"onUpdate:modelValue"?: (value: boolean) => void;'
+			'"onUpdate:modelValue"?: (value: DBCheckboxProps["checked"]) => void;'
 		);
 		expect(result).toContain('modelValue: undefined,');
 		expect(result).toContain('() => [(props.checked ?? props.modelValue)]');
@@ -76,6 +77,7 @@ describe('transformDefaultVModel', () => {
 
 		expect(result).toContain('  checked: undefined,');
 		expect(result).toContain('  checkedLabel: undefined,');
+		expect(result).toContain('_label.value = props.checkedLabel;');
 	});
 
 	it('leaves components without a config untouched', () => {

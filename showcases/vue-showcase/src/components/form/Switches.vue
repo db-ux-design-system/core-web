@@ -10,7 +10,11 @@ const vModelDefault = ref(true);
 </script>
 
 <template>
-	<FormWrapper :plain="plain" :vmodel="vModel" :vmodeldefault="vModelDefault">
+	<FormWrapper
+		:plain="plain"
+		:vmodel="vModel"
+		:vmodel-default="vModelDefault"
+	>
 		<DBSwitch
 			name="switch-1"
 			@change="plain = $event.target.checked"

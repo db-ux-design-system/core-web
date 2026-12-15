@@ -59,7 +59,9 @@ scripts/
 
 ## Vue plain `v-model` (`configs/plugins/vue/default-v-model.cjs`)
 
-The checked form components support `v-model:checked`. For the components listed in `DEFAULT_V_MODEL_COMPONENTS` (currently `DBCheckbox`, `DBSwitch`), the plugin also adds a plain `v-model`: it declares the `modelValue` and `"onUpdate:modelValue"` props, reads `<prop> ?? modelValue` wherever the mapped prop is read, and passes `true` to `handleFrameworkEventVue`, which then also emits `update:modelValue`. To enable it for another component, add it to that table. Don't touch the `.lite.tsx` or `scripts/post-build/`. Every transform throws if its anchor is missing.
+The checked form components support `v-model:checked`. For the components listed in `DEFAULT_V_MODEL_COMPONENTS` (currently `DBCheckbox`, `DBSwitch`), the plugin also adds a plain `v-model`: it declares the `modelValue` and `"onUpdate:modelValue"` props, rewrites the reads `getBoolean(<prop>, ...)` (template) and `props.<prop>` (script) to `<prop> ?? modelValue`, and passes `true` to `handleFrameworkEventVue`, which then also emits `update:modelValue`.
+
+To enable it for another component, add it to that table. Don't touch the `.lite.tsx` or `scripts/post-build/`. Every transform throws if its anchor is missing. A template read of another shape (e.g. `:data-x="checked"`) is not rewritten, so extend the plugin when a component adds one.
 
 ## CSS custom properties (styling API)
 
