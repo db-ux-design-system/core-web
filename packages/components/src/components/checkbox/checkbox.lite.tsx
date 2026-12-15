@@ -136,8 +136,7 @@ export default function DBCheckbox(props: DBCheckboxProps) {
 			useTarget({
 				angular: () =>
 					handleFrameworkEventAngular(state, event, 'checked'),
-				vue: () =>
-					handleFrameworkEventVue(() => {}, event, 'checked', true)
+				vue: () => handleFrameworkEventVue(() => {}, event, 'checked')
 			});
 			state.handleValidation();
 		},

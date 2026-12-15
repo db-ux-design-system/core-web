@@ -21,14 +21,6 @@ export type Component = {
 	config?: {
 		vue?: {
 			vModel?: { modelValue: string; binding: string }[];
-			/**
-			 * Prop that a plain `v-model` (without argument) maps to. Adds the
-			 * `modelValue` prop and the `update:modelValue` emit, so
-			 * `v-model="x"` works next to `v-model:<prop>="x"`.
-			 * The component has to pass `true` as the 4th argument of
-			 * `handleFrameworkEventVue` to emit `update:modelValue`.
-			 */
-			defaultVModel?: string;
 		};
 		angular?: {
 			directives?: { name: string; ngContentName?: string }[];
@@ -471,9 +463,7 @@ export const getComponents = (): Component[] => [
 		},
 		config: {
 			vue: {
-				vModel: [{ modelValue: 'checked', binding: ':checked' }],
-				// https://github.com/db-ux-design-system/core-web/issues/2449
-				defaultVModel: 'checked'
+				vModel: [{ modelValue: 'checked', binding: ':checked' }]
 			}
 		}
 	},

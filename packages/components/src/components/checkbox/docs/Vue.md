@@ -8,10 +8,20 @@ For general installation and configuration take a look at the [v-core-components
 <!-- App.vue -->
 <script setup lang="ts">
 import { DBCheckbox } from "@db-ux/v-core-components";
-import { _ref } from "vue";
-const checkbox = _ref("");
+import { ref } from "vue";
+const checkbox = ref(false);
 </script>
 
+<template>
+	<DBCheckbox v-model="checkbox" name="checkbox">Checkbox</DBCheckbox>
+</template>
+```
+
+`v-model:checked="checkbox"` works as well. If both are set, `:checked` / `v-model:checked` wins over `v-model`.
+
+Without `v-model`, listen to the change event:
+
+```vue App.vue
 <template>
 	<DBCheckbox @change="checkbox = $event.target.checked" name="checkbox">
 		Checkbox

@@ -6,4 +6,4 @@
 "@db-ux/v-core-components": patch
 ---
 
-fix(DBCheckbox): support plain `v-model` in Vue next to `v-model:checked`
+fix(DBCheckbox, DBSwitch): support plain `v-model` in Vue next to `v-model:checked`

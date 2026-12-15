@@ -18,10 +18,10 @@ const vModelDefault = ref(true);
 		>
 			Plain
 		</DBCheckbox>
-		<DBCheckbox name="checkbox-1" v-model:checked="vModel">
+		<DBCheckbox name="checkbox-2" v-model:checked="vModel">
 			VModel
 		</DBCheckbox>
-		<DBCheckbox name="checkbox-1" v-model="vModelDefault">
+		<DBCheckbox name="checkbox-3" v-model="vModelDefault">
 			VModel (default)
 		</DBCheckbox>
 	</FormWrapper>

@@ -46,53 +46,14 @@ export default (tmp?: boolean) => {
 			}
 
 			if (component?.config?.vue?.vModel) {
-				const defaultVModel = component.config.vue.defaultVModel;
-				const emits = component.config.vue.vModel.map(
-					(bin) => `update:${bin.modelValue}`
-				);
-				if (defaultVModel) {
-					emits.push('update:modelValue');
-				}
-
 				replacements.push({
 					from: 'const props =',
-					to: `const emit = defineEmits(${JSON.stringify(emits)})\n\nconst props =`
+					to: `const emit = defineEmits(${JSON.stringify(component?.config?.vue?.vModel.map((bin) => `update:${bin.modelValue}`))})\n\nconst props =`
 				});
 				replacements.push({
 					from: /handleFrameworkEventVue\(\s*\(\)\s*=>\s*\{}\s*?/g,
 					to: 'handleFrameworkEventVue(emit'
 				});
-
-				/* A plain `v-model` passes `modelValue` and listens to
-				 * `update:modelValue`. Declare the prop (otherwise it falls
-				 * through as an attribute on the root element) and read it
-				 * wherever the mapped prop is read. An explicitly bound
-				 * `v-model:<prop>` or `:<prop>` still wins.
-				 * https://github.com/db-ux-design-system/core-web/issues/2449 */
-				if (defaultVModel) {
-					replacements.push(
-						{
-							from: /withDefaults\(defineProps<(\w+)>\(\),\s*\{/,
-							to: `withDefaults(defineProps<$1 & { modelValue?: $1["${defaultVModel}"] }>(), {\n  modelValue: undefined,`
-						},
-						{
-							// <script>
-							from: new RegExp(
-								String.raw`props\.${defaultVModel}\b`,
-								'g'
-							),
-							to: `(props.${defaultVModel} ?? props.modelValue)`
-						},
-						{
-							// <template>, where props are read without `props.`
-							from: new RegExp(
-								String.raw`getBoolean\(${defaultVModel},`,
-								'g'
-							),
-							to: `getBoolean(${defaultVModel} ?? modelValue,`
-						}
-					);
-				}
 			}
 
 			runReplacements(replacements, component, 'vue', vueFile);

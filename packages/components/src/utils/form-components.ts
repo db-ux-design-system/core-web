@@ -107,6 +107,13 @@ export const scheduleAfterRender = (callback: () => void): boolean => {
 	return true;
 };
 
+/**
+ * Emits `update:<modelValue>` for `v-model:<modelValue>`.
+ *
+ * @param emitDefaultModel - also emit `update:modelValue` for a plain
+ * `v-model`. Injected by `configs/plugins/vue/default-v-model.cjs` for the
+ * components listed there, not set by hand in the component sources.
+ */
 export const handleFrameworkEventVue = (
 	emit: (event: string, ...args: any[]) => void,
 	event: any,
