@@ -313,3 +313,18 @@
   - text: Choose an option
   - status
   - button "Submit"
+  - link "Multiple"
+  - text: Label
+  - listbox "Label":
+    - option "Option 1"
+    - option "Option 2"
+    - option "Option 3"
+    - option "Option 4"
+  - status
+  - text: Label
+  - listbox "Label":
+    - option "Option 1"
+    - option "Option 2"
+    - option "Option 3"
+    - option "Option 4"
+  - status
