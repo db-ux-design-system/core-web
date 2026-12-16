@@ -1,3 +1,4 @@
+@use "sass:list";
 @use "@db-ux/core-foundations/build/styles/colors";
 @use "@db-ux/core-foundations/build/styles/variables";
 
@@ -87,8 +88,38 @@ $max-columns: 20;
 	}
 }
 
-%sub-header-strong {
+// Mixin instead of placeholder: an `@extend` can't be used inside of an `@scope`
+@mixin sub-header-strong {
 	background-color: colors.$db-adaptive-bg-vibrant-default;
 	color: colors.$db-adaptive-on-bg-vibrant-default;
 	border-color: colors.$db-adaptive-on-bg-basic-emphasis-70-default;
+}
+
+// Selectors of the cells in the rows of one table, without the cells of a
+// table nested in it. Native elements are children of the table, the
+// Angular/Stencil sections and rows are wrapped in a custom element host.
+// Use it in a relative selector, e.g. `table:has(#{own-cells(":nth-child(2)")})`.
+// Every combination of native/wrapped section and native/wrapped row is
+// listed, e.g. `tbody > db-table-row > tr`. Other wrapper elements between
+// the section and the row (e.g. a custom component of the consumer) are not
+// counted, set `--db-table-columns` for those.
+@function own-cells($cell-selector) {
+	$cells: ":is(td, th, db-table-data-cell, db-table-header-cell)#{$cell-selector}";
+	$sections:
+		"> :is(thead, tbody, tfoot)",
+		"> :is(db-table-head, db-table-body, db-table-footer) > :is(thead, tbody, tfoot)";
+	$rows: "> tr", "> db-table-row > tr";
+	$selectors: ();
+
+	@each $section in $sections {
+		@each $row in $rows {
+			$selectors: list.append(
+				$selectors,
+				"#{$section} #{$row} > #{$cells}",
+				comma
+			);
+		}
+	}
+
+	@return $selectors;
 }
