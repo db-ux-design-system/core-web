@@ -66,8 +66,8 @@ defineProps<Props>();
 		<DBSelect
 			variant="floating"
 			label="Amount of Entries"
-			:modelValue="pageSize"
-			@update:modelValue="setPageSize(Number($event))"
+			:value="pageSize"
+			@update:value="setPageSize(Number($event))"
 		>
 			<option
 				v-for="size in [5, 10, 20, 30, 40, 50]"

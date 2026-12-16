@@ -40,6 +40,6 @@ watch(value, (newVal) => {
 		variant="floating"
 		:label="label"
 		:placeholder="placeholder"
-		v-model="value"
+		v-model:value="value"
 	/>
 </template>
