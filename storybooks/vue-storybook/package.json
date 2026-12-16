@@ -38,6 +38,6 @@
     "storybook": "10.6.9",
     "typescript": "~5.9.3",
     "vite": "8.4.2",
-    "vue-tsc": "3.3.14"
+    "vue-tsc": "3.4.1"
   }
 }
