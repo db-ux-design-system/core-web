@@ -1,6 +1,6 @@
 {
   "name": "@db-ux/core-postcss-plugin",
-  "version": "6.6.0",
+  "version": "6.7.0",
   "type": "module",
   "description": "PostCSS plugins for DB UX Design System",
   "repository": {
@@ -41,7 +41,7 @@
   "devDependencies": {
     "cpy-cli": "7.0.0",
     "npm-run-all2": "9.1.0",
-    "postcss": "8.5.34",
+    "postcss": "8.5.35",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
   },

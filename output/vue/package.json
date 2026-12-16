@@ -1,6 +1,6 @@
 {
   "name": "@db-ux/v-core-components",
-  "version": "6.6.0",
+  "version": "6.7.0",
   "type": "module",
   "description": "Vue components for @db-ux/core-components",
   "repository": {
@@ -42,15 +42,15 @@
     "@db-ux/core-foundations": "workspace:*"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "6.0.11",
-    "@vue/compiler-dom": "3.5.46",
+    "@vitejs/plugin-vue": "6.1.1",
+    "@vue/compiler-dom": "3.5.47",
     "cpy-cli": "7.0.0",
     "npm-run-all2": "9.1.0",
     "replace-in-file": "9.0.0",
     "tsx": "4.23.15",
     "typescript": "5.9.3",
-    "vite": "8.3.8",
-    "vue": "3.5.46",
+    "vite": "8.4.2",
+    "vue": "3.5.47",
     "vue-tsc": "3.3.14"
   },
   "publishConfig": {

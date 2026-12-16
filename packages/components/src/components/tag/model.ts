@@ -7,9 +7,11 @@ import type {
 	IconProps,
 	NoTextProps,
 	OverflowProps,
+	PropOverridesType,
 	SemanticProps,
 	ShowIconProps
 } from '../../shared/model';
+import type { DBTooltipProps } from '../tooltip/model';
 
 export const TagBehaviorList = ['static', 'removable'] as const;
 export type TagBehaviorType = (typeof TagBehaviorList)[number];
@@ -34,7 +36,8 @@ export type DBTagDefaultProps = {
 	behavior?: TagBehaviorType | string;
 
 	/**
-	 * The removeButton attribute shows the cancel button.
+	 * Text of the remove button, shown with `behavior="removable"`.
+	 * Used as its accessible name and as the text of its tooltip. Default: `Remove`.
 	 */
 	removeButton?: string;
 	/**
@@ -52,8 +55,38 @@ export type DBTagDefaultProps = {
 	value?: string;
 };
 
+/**
+ * Mirrors the DOM tree of the remove button: `propOverrides.removeButton` targets the `<button>`,
+ * `propOverrides.removeButton.tooltip` targets the `DBTooltip` inside of it.
+ * The tooltip `variant` is not overridable: its text is the same as the button label, so `description` would announce it twice.
+ */
+export type DBTagPropOverridesType = PropOverridesType & {
+	removeButton?: PropOverridesType & {
+		tooltip?: Pick<
+			DBTooltipProps,
+			| 'id'
+			| 'className'
+			| 'emphasis'
+			| 'placement'
+			| 'showArrow'
+			| 'wrap'
+			| 'animation'
+			| 'delay'
+			| 'width'
+		>;
+	};
+};
+
+export type DBTagPropOverridesProps = {
+	/**
+	 * Allows overriding props of nested elements: `id`, `removeButton` (the remove `<button>`) and `removeButton.tooltip` (its `DBTooltip`, e.g. `emphasis`, `placement`). The text of the tooltip is taken from `removeButton`.
+	 */
+	propOverrides?: DBTagPropOverridesType;
+};
+
 export type DBTagProps = DBTagDefaultProps &
 	GlobalProps &
+	DBTagPropOverridesProps &
 	IconProps &
 	SemanticProps &
 	OverflowProps &

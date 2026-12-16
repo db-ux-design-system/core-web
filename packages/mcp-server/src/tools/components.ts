@@ -166,11 +166,30 @@ export async function handleGetExampleCode({
 				// the frameworks that actually have generated examples.
 				const ext = FRAMEWORK_EXT[framework];
 				const fwExamples = comp.exampleCode[framework] ?? {};
+				if (Object.keys(fwExamples).length === 0) {
+					// No component has examples for this framework: the build ran
+					// without the framework outputs. Say so, instead of sending the
+					// agent back to get_component_details in a loop.
+					const hasExamplesInBuild = Object.values(
+						manifest.components
+					).some(
+						(component) =>
+							Object.keys(component.exampleCode[framework] ?? {})
+								.length > 0
+					);
+					return error(
+						hasExamplesInBuild
+							? `Error: Component '${componentName}' has no ${framework} example code. Use 'get_component_props' for the props and 'docs_search' with category 'component' for the usage instead.`
+							: `Error: This build of the MCP server contains no ${framework} example code. Use 'get_component_props' for the props and 'docs_search' with category 'component' for the usage instead.`
+					);
+				}
+
 				const directKey = `${kebab}.example.${ext}`;
 				const matchKey = fwExamples[directKey]
 					? directKey
 					: fuzzyMatchExample(Object.keys(fwExamples), kebab, ext);
 				const code = matchKey ? fwExamples[matchKey] : undefined;
+
 				if (code === undefined) {
 					return error(
 						`Error: Example '${exampleName}' for component '${componentName}' not found. Use 'get_component_details' to see available examples.`

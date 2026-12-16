@@ -69,7 +69,8 @@
 				}
 			</db-control-panel-navigation>
 		</db-control-panel-mobile>
-		<db-shell-content [class]="getChangeableClasses()">
+		<!-- Use the `className` input: host `class` forwarding only adds classes, so a stale `db-color-neutral` from the first render would stay on the inner element -->
+		<db-shell-content [className]="getChangeableClasses()">
 			<router-outlet></router-outlet>
 		</db-shell-content>
 	</db-shell>

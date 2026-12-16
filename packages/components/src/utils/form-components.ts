@@ -80,6 +80,33 @@ export const handleFrameworkEventAngular = (
 export const shouldKeepDisplayValue = (element: any, value: any): boolean =>
 	Boolean(element?.validity?.badInput) && !value;
 
+/**
+ * Runs `callback` once the framework has patched the DOM after a prop change.
+ * Stencil (`@Watch`) and Angular (`effect()`) run dependency-based updates
+ * before the DOM is patched, so a synchronous read of e.g. `validationMessage`
+ * would still see the previous constraints. Two animation frames are needed
+ * because Stencil flushes its own render in an animation frame that is queued
+ * after the watcher.
+ *
+ * @returns `false` without scheduling anything during server rendering
+ * (e.g. Vue `watch` with `immediate` in Nuxt), where there is neither a DOM nor
+ * `requestAnimationFrame`. The caller has to fall back to a synchronous value.
+ * @internal
+ */
+export const scheduleAfterRender = (callback: () => void): boolean => {
+	if (
+		typeof window === 'undefined' ||
+		typeof requestAnimationFrame !== 'function'
+	) {
+		return false;
+	}
+
+	requestAnimationFrame(() => {
+		requestAnimationFrame(callback);
+	});
+	return true;
+};
+
 export const handleFrameworkEventVue = (
 	emit: (event: string, ...args: any[]) => void,
 	event: any,

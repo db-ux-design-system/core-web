@@ -9,16 +9,25 @@
 @use "../../styles/internal/select-components";
 
 .db-select {
-	--db-form-component-padding-inline-end: #{select-components.$select-icon-padding};
+	// default padding for list boxes (multiple with size > 1) without a drop-down icon
+	--db-form-component-padding-inline-end: #{variables.$db-spacing-fixed-sm};
 	--db-form-component-min-inline-size: #{variables.$db-sizing-xl};
 
 	// shared from form-components
-	@extend %select-icon;
+	&:has(select:is(:not([multiple]), [multiple][size="1"])) {
+		// reserve space for the drop-down icon
+		--db-form-component-padding-inline-end: #{select-components.$select-icon-padding};
+
+		@extend %select-icon;
+	}
+
 	@extend %select-placeholder;
 	@include form-components.set-default-form-component(select);
 
 	// increased inline size for elements with icons
 	&[data-icon]:not([data-show-icon="false"]) {
+		// keep the leading-icon offset for list boxes as well, %select-icon only covers drop-downs
+		--db-form-has-before: 1;
 		--db-form-component-min-inline-size: #{variables.$db-sizing-2xl};
 
 		label {
@@ -35,6 +44,13 @@
 		&:open ~ [id$="-placeholder"],
 		&:has(option:checked:not(.placeholder)) ~ [id$="-placeholder"] {
 			display: none;
+		}
+
+		// Displaying similar to Custom Select
+		&[multiple][size="1"] {
+			option {
+				align-items: stretch;
+			}
 		}
 	}
 

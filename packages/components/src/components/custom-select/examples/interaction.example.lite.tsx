@@ -18,6 +18,8 @@ useMetadata({
 type CustomSelectInteractionState = {
 	resetValues?: string[] | null;
 	updateResetValues: (values?: string[] | null) => void;
+	customSelectRequired: boolean;
+	toggleRequired: () => void;
 };
 
 export default function CustomSelectInteraction() {
@@ -29,6 +31,10 @@ export default function CustomSelectInteraction() {
 		resetValues: ['Option 1', 'Option 2'],
 		updateResetValues(values?: string[] | null) {
 			state.resetValues = values;
+		},
+		customSelectRequired: false,
+		toggleRequired() {
+			state.customSelectRequired = !state.customSelectRequired;
 		}
 	});
 
@@ -209,6 +215,27 @@ export default function CustomSelectInteraction() {
 					label="Values reset"
 					multiple={true}
 					values={state.resetValues ?? undefined}
+					placeholder="Placeholder"
+				/>
+			</div>
+
+			{/* Test-only: `required` toggles at runtime, so the invalid message
+			 * has to follow the native validationMessage (#8888). Bound to
+			 * component state, so excluded from story generation. */}
+			<div
+				style={{ width: '200px' }}
+				data-sb-ignore="true"
+				data-testid="custom-select-required-runtime">
+				<DBButton
+					data-testid="custom-select-required-toggle"
+					onClick={() => state.toggleRequired()}>
+					Toggle required
+				</DBButton>
+				<DBCustomSelect
+					options={[{ value: 'Option 1' }, { value: 'Option 2' }]}
+					label="Required at runtime"
+					validation="invalid"
+					required={state.customSelectRequired}
 					placeholder="Placeholder"
 				/>
 			</div>

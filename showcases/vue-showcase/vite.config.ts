@@ -20,8 +20,12 @@ export default defineConfig({
 			'@components': path.resolve(__dirname, '../../output/vue/src')
 		}
 	},
+	dev: {
+		sourcemap: {
+			css: true // Enables source maps in dev mode for CSS
+		}
+	},
 	css: {
-		devSourcemap: true, // Enables source maps in dev mode for CSS
 		postcss: {
 			plugins: [dbUxFlatten()]
 		}

@@ -1,7 +1,8 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
 	handleFrameworkEventAngular,
 	handleFrameworkEventVue,
+	scheduleAfterRender,
 	shouldKeepDisplayValue
 } from './form-components';
 
@@ -378,5 +379,60 @@ describe('shouldKeepDisplayValue', () => {
 	it('does not keep the display value before the element exists', () => {
 		expect(shouldKeepDisplayValue(undefined, undefined)).toBe(false);
 		expect(shouldKeepDisplayValue({}, undefined)).toBe(false);
+	});
+});
+
+/**
+ * Regression tests for https://github.com/db-ux-design-system/core-web/issues/8888
+ *
+ * Form components re-read `validationMessage` after a constraint prop changed.
+ * Stencil and Angular patch the DOM after the dependency update, so the read
+ * has to wait two animation frames. During server rendering there is no
+ * `requestAnimationFrame`, and the caller needs to know that nothing was
+ * scheduled so it can set a synchronous fallback.
+ */
+describe('scheduleAfterRender', () => {
+	afterEach(() => {
+		vi.unstubAllGlobals();
+	});
+
+	it('runs the callback after two animation frames', () => {
+		const frames: FrameRequestCallback[] = [];
+		vi.stubGlobal('window', {});
+		vi.stubGlobal(
+			'requestAnimationFrame',
+			vi.fn((frame: FrameRequestCallback) => {
+				frames.push(frame);
+				return frames.length;
+			})
+		);
+		const callback = vi.fn();
+
+		expect(scheduleAfterRender(callback)).toBe(true);
+		expect(callback).not.toHaveBeenCalled();
+
+		frames.shift()?.(0);
+		expect(callback).not.toHaveBeenCalled();
+
+		frames.shift()?.(0);
+		expect(callback).toHaveBeenCalledTimes(1);
+		expect(frames).toHaveLength(0);
+	});
+
+	it('schedules nothing and returns false during server rendering', () => {
+		const callback = vi.fn();
+
+		expect(typeof window).toBe('undefined');
+		expect(scheduleAfterRender(callback)).toBe(false);
+		expect(callback).not.toHaveBeenCalled();
+	});
+
+	it('returns false when requestAnimationFrame is missing', () => {
+		vi.stubGlobal('window', {});
+		vi.stubGlobal('requestAnimationFrame', undefined);
+		const callback = vi.fn();
+
+		expect(scheduleAfterRender(callback)).toBe(false);
+		expect(callback).not.toHaveBeenCalled();
 	});
 });
