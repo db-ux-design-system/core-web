@@ -32,7 +32,7 @@ Use `@layer` to ensure the theme overrides base component styles. The plugin det
 /* styles.css */
 @layer db-ux, db-theme;
 @import "@db-ux/db-theme/build/styles/rollup.css" layer(db-theme);
-@import "@db-ux/core-components/build/styles/rollup.css" layer(db-ux);
+@import "@db-ux/core-components/build/styles/bundle.css" layer(db-ux);
 ```
 
 ## Framework Integration
@@ -197,7 +197,7 @@ This works even when the bundler processes each imported file independently (e.g
 ```css
 @layer db-ux, db-theme;
 @import "@db-ux/db-theme/build/styles/rollup.css" layer(db-theme);
-@import "@db-ux/core-components/build/styles/rollup.css" layer(db-ux);
+@import "@db-ux/core-components/build/styles/bundle.css" layer(db-ux);
 ```
 
 Unlayered CSS always wins over all layers, matching the CSS spec.
