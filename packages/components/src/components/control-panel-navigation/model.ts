@@ -42,6 +42,16 @@ export type DBControlPanelNavigationDefaultState = {
 	_disconnectMenuContentObserver: () => void;
 	_attachSingleBehaviorObserver: () => void;
 	_disconnectSingleBehaviorObserver: () => void;
+	/**
+	 * Derives the variant from the shell layout and `variant` and only
+	 * updates state and DOM when it actually changed.
+	 *
+	 * The comparison uses the rendered `data-variant` instead of `_variant`:
+	 * `_update` is also called from observer callbacks that are registered
+	 * once, and in React those callbacks keep the state value from
+	 * registration time. A stale value made the comparison skip the switch
+	 * back after a resize across the desktop breakpoint (resolves #8933).
+	 */
 	_update: () => void;
 };
 

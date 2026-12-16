@@ -182,12 +182,7 @@ export default function DBControlPanelNavigation(
 				}
 			}
 
-			// Only update state and DOM when variant actually changed.
-			// Compare against the rendered data-variant instead of
-			// state._variant: _update is also called from observer callbacks
-			// that are registered once, and in React those callbacks keep the
-			// state value from registration time. A stale value made the
-			// comparison skip the switch back after a resize (resolves #8933).
+			/* Only update when the rendered variant differs, see TSDoc of _update in model.ts */
 			const currentVariant = (_ref as HTMLElement).getAttribute(
 				'data-variant'
 			);

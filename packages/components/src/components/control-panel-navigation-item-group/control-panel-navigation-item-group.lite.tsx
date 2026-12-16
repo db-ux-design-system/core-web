@@ -47,7 +47,6 @@ export default function DBControlPanelNavigationItemGroup(
 		_variantObserver: undefined,
 		_itemGroupMenuId:
 			'db-control-panel-navigation-item-group-menu-' + uuid(),
-		_intersectionObserverCallbackId: undefined,
 		navigationItemSafeTriangle: undefined,
 		_update() {
 			if (!_ref) return;
@@ -91,11 +90,7 @@ export default function DBControlPanelNavigationItemGroup(
 			}
 
 			handleSubNavigationPosition({ element: _menuRef, isPopover });
-			// Track the applied variant on the DOM element instead of reading
-			// state._variant: _update is also called from the data-variant
-			// MutationObserver, which is registered once. In React that
-			// callback keeps the state from registration time, so a state
-			// comparison would never see the switch back (resolves #8933).
+			/* Applied variant lives on the DOM element, see TSDoc of _update in model.ts */
 			if ((_ref as any).__appliedVariant === variantValue) return;
 			(_ref as any).__appliedVariant = variantValue;
 			state._variant = variantValue;
@@ -218,9 +213,6 @@ export default function DBControlPanelNavigationItemGroup(
 			}
 		},
 		_enablePopover: () => {
-			// The attached listeners on the DOM element are the source of
-			// truth, not state: this runs from observer callbacks that can
-			// hold stale state in React (see _update, resolves #8933).
 			if (!_ref || (_ref as any).__popoverListeners) return;
 
 			if (!state.navigationItemSafeTriangle) {
@@ -238,7 +230,6 @@ export default function DBControlPanelNavigationItemGroup(
 					}
 				);
 				(_ref as any).__intersectionObserverCallbackId = callbackId;
-				state._intersectionObserverCallbackId = callbackId;
 			}
 
 			const mouseEnter = () => {
@@ -271,7 +262,6 @@ export default function DBControlPanelNavigationItemGroup(
 			_ref.addEventListener('focusout', focusOut);
 		},
 		_teardownPopover: () => {
-			// Read from the DOM element instead of state, see _enablePopover.
 			const listeners = _ref
 				? (_ref as any).__popoverListeners
 				: undefined;
@@ -291,7 +281,6 @@ export default function DBControlPanelNavigationItemGroup(
 				new IntersectionObserverListener().unobserve(callbackId);
 				(_ref as any).__intersectionObserverCallbackId = undefined;
 			}
-			state._intersectionObserverCallbackId = undefined;
 		},
 		onScroll: () => {
 			if (_menuRef) {
