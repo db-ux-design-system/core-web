@@ -1775,6 +1775,26 @@
             - text: Option 2
   - text: "TODO: Add an invalidMessage"
   - status
+  - button "Set search value"
+  - button "Clear search value"
+  - text: Search value
+  - group:
+    - article:
+      - text: LABEL SHOULD BE SET
+      - searchbox "LABEL SHOULD BE SET"
+      - status
+      - group "Search value":
+        - list:
+          - listitem:
+            - checkbox "Option 1"
+            - text: Option 1
+          - listitem:
+            - checkbox "Option 2"
+            - text: Option 2
+          - listitem:
+            - checkbox "Option 3"
+            - text: Option 3
+  - status
   - link "Auto Complete"
   - text: "Needs address autofill switched on in your browser and an address saved, set to one of the countries below. Pick it in the address field: the browser then fills the whole form, including the hidden select that carries the country, so the selection below has to follow. Address"
   - textbox "Address":
