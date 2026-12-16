@@ -107,7 +107,7 @@ test.describe('DBCustomSelect inside a DBTabPanel (#8898)', () => {
 		path,
 		example: 'Interaction',
 		skip: skipScrollbarOnMobile,
-		async run({ page, content }) {
+		async run({ page, content, project }) {
 			const { select, details, firstOption } = await openTabPanelSelect(
 				page,
 				content
@@ -120,7 +120,17 @@ test.describe('DBCustomSelect inside a DBTabPanel (#8898)', () => {
 					element.clientLeft * 2 -
 					element.clientWidth
 			);
-			test.skip(scrollbarWidth < 4, 'No classic scrollbar rendered');
+			if (
+				project.name.startsWith('chromium') ||
+				project.name === 'webkit'
+			) {
+				// The setup above forces a classic scrollbar here (no
+				// --hide-scrollbars, styled ::-webkit-scrollbar). If it stops
+				// working, fail instead of skipping this test silently.
+				expect(scrollbarWidth).toBeGreaterThanOrEqual(4);
+			} else {
+				test.skip(scrollbarWidth < 4, 'No classic scrollbar rendered');
+			}
 
 			const box = await list.boundingBox();
 			if (!box) {

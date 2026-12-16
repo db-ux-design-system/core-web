@@ -307,8 +307,10 @@ export type DBCustomSelectDefaultState = {
 	 * focusable ancestor, e.g. a `DBTabPanel` with `tabindex="0"`, and the
 	 * `focusout` would close the dropdown (#8898). The default is prevented and
 	 * the pressed control (or the control of a pressed label) is focused
-	 * explicitly. Summary and text fields keep their native behavior, which
-	 * includes caret placement.
+	 * explicitly. Summary, text fields, native `<select>` and `contenteditable`
+	 * elements keep their native behavior (caret placement, picker, editing).
+	 * As a trade-off, text inside the dropdown (e.g. option labels) cannot be
+	 * selected by dragging.
 	 */
 	handleDropdownMouseDown: (event: any) => void;
 	handleOpenByKeyboardFocus: () => void;

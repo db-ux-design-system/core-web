@@ -572,6 +572,13 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 			if (!detailsRef || !target?.closest) {
 				return;
 			}
+			/* Picker, caret placement and editing need the native default */
+			const native = target.closest(
+				'summary, select, textarea, input:not([type="checkbox"]):not([type="radio"]), [contenteditable]:not([contenteditable="false"])'
+			);
+			if (native && detailsRef.contains(native)) {
+				return;
+			}
 			/* Ancestors outside <details> (e.g. DBTabPanel) are no control */
 			const found = target.closest(
 				'input, textarea, select, button, summary, a[href], [tabindex]'
@@ -583,16 +590,6 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 					: label && detailsRef.contains(label)
 						? (label.control as HTMLElement | null)
 						: undefined;
-			/* Keep the native behavior (caret placement) for these */
-			if (
-				control &&
-				(control.localName === 'summary' ||
-					control.matches(
-						'textarea, input:not([type="checkbox"]):not([type="radio"])'
-					))
-			) {
-				return;
-			}
 			/* See TSDoc in model.ts, the click itself is not affected */
 			event.preventDefault();
 			control?.focus({ preventScroll: true });
