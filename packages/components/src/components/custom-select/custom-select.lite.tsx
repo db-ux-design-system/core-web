@@ -1004,11 +1004,11 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 	}, [props.options]);
 
 	onUpdate(() => {
-		state._searchValue = props.searchValue ?? '';
-		if (props.searchValue) {
-			const sValue = props.searchValue!; // <- workaround for Angular
-			state.handleSearch(sValue);
-		}
+		const sValue = props.searchValue ?? ''; // <- workaround for Angular
+		state._searchValue = sValue;
+		// Always filter, also for '': clearing `searchValue` has to reset
+		// the previously filtered options, not only the input (#7850).
+		state.handleSearch(sValue);
 	}, [props.searchValue]);
 
 	onUpdate(() => {

@@ -1,6 +1,7 @@
 import { Fragment, useMetadata, useStore } from '@builder.io/mitosis';
 import DBButton from '../../button/button.lite';
 import DBCustomSelect from '../custom-select.lite';
+import type { CustomSelectOptionType } from '../model';
 import { StorybookCustomSelectArgTypes } from './_custom-select.arg.types';
 
 useMetadata({
@@ -20,6 +21,9 @@ type CustomSelectInteractionState = {
 	updateResetValues: (values?: string[] | null) => void;
 	customSelectRequired: boolean;
 	toggleRequired: () => void;
+	searchValue?: string;
+	searchValueOptions: CustomSelectOptionType[];
+	updateSearchValue: (value?: string) => void;
 };
 
 export default function CustomSelectInteraction() {
@@ -35,6 +39,18 @@ export default function CustomSelectInteraction() {
 		customSelectRequired: false,
 		toggleRequired() {
 			state.customSelectRequired = !state.customSelectRequired;
+		},
+		searchValue: undefined,
+		// Stable reference on purpose: an inline array literal is recreated
+		// on every render in some frameworks, which re-runs the options sync
+		// and would mask the #7850 regression.
+		searchValueOptions: [
+			{ value: 'Option 1' },
+			{ value: 'Option 2' },
+			{ value: 'Option 3' }
+		],
+		updateSearchValue(value?: string) {
+			state.searchValue = value;
 		}
 	});
 
@@ -236,6 +252,32 @@ export default function CustomSelectInteraction() {
 					label="Required at runtime"
 					validation="invalid"
 					required={state.customSelectRequired}
+					placeholder="Placeholder"
+				/>
+			</div>
+
+			{/* Test-only: buttons drive `searchValue` between a filter value
+			 * and undefined. Clearing it has to reset the filtered options as
+			 * well as the search input (#7850). Bound to component state, so
+			 * excluded from story generation. */}
+			<div style={{ width: '200px' }} data-sb-ignore="true">
+				<DBButton
+					data-testid="search-value-set"
+					onClick={() => state.updateSearchValue('Option 1')}>
+					Set search value
+				</DBButton>
+				<DBButton
+					data-testid="search-value-clear"
+					onClick={() => state.updateSearchValue(undefined)}>
+					Clear search value
+				</DBButton>
+				<DBCustomSelect
+					data-testid="search-value-select"
+					options={state.searchValueOptions}
+					label="Search value"
+					multiple={true}
+					showSearch={true}
+					searchValue={state.searchValue}
 					placeholder="Placeholder"
 				/>
 			</div>
