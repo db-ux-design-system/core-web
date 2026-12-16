@@ -24,6 +24,8 @@ type CustomSelectInteractionState = {
 	searchValue?: string;
 	searchValueOptions: CustomSelectOptionType[];
 	updateSearchValue: (value?: string) => void;
+	asyncSearchOptions: CustomSelectOptionType[];
+	loadAsyncSearchOptions: () => void;
 };
 
 export default function CustomSelectInteraction() {
@@ -51,6 +53,21 @@ export default function CustomSelectInteraction() {
 		],
 		updateSearchValue(value?: string) {
 			state.searchValue = value;
+		},
+		asyncSearchOptions: [
+			{ value: 'Option 1' },
+			{ value: 'Option 2' },
+			{ value: 'Option 3' }
+		],
+		loadAsyncSearchOptions() {
+			// Simulates a server search: new options arrive after typing.
+			setTimeout(() => {
+				state.asyncSearchOptions = [
+					{ value: 'Option 2' },
+					{ value: 'Option 20' },
+					{ value: 'Option 21' }
+				];
+			}, 100);
 		}
 	});
 
@@ -278,6 +295,22 @@ export default function CustomSelectInteraction() {
 					multiple={true}
 					showSearch={true}
 					searchValue={state.searchValue}
+					placeholder="Placeholder"
+				/>
+			</div>
+
+			{/* Test-only: `onSearch` loads new options asynchronously, like a
+			 * server search. The term the user typed has to survive the new
+			 * options. Bound to component state, so excluded from story
+			 * generation. */}
+			<div style={{ width: '200px' }} data-sb-ignore="true">
+				<DBCustomSelect
+					data-testid="async-search-select"
+					options={state.asyncSearchOptions}
+					label="Async search"
+					multiple={true}
+					showSearch={true}
+					onSearch={() => state.loadAsyncSearchOptions()}
 					placeholder="Placeholder"
 				/>
 			</div>
