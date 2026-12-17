@@ -44,7 +44,7 @@ npm install @db-ux/react-core-components @db-ux/core-foundations
 ```typescript
 import "@testing-library/jest-dom";
 // Import DB UX styles
-import "@db-ux/core-components/build/styles/rollup.css";
+import "@db-ux/core-components/build/styles/bundle.css";
 
 // Optional: Mock DB UX icons globally if not using real assets
 jest.mock("@db-ux/core-foundations/build/styles/icons", () => ({}));
@@ -154,7 +154,7 @@ import { createApp } from "vue";
 import { config } from "@vue/test-utils";
 
 // Import DB UX styles
-import "@db-ux/core-components/build/styles/rollup.css";
+import "@db-ux/core-components/build/styles/bundle.css";
 
 // Global component registration (optional)
 import { DBButton, DBInput } from "@db-ux/v-core-components";
@@ -250,7 +250,7 @@ npm install @db-ux/ngx-core-components @db-ux/core-foundations
 ```typescript
 // Import DB UX styles in your angular.json or component styles
 // Or in src/styles.css:
-// @import '@db-ux/core-components/build/styles/rollup.css';
+// @import '@db-ux/core-components/build/styles/bundle.css';
 ```
 
 #### Module Setup for Testing
@@ -370,7 +370,7 @@ npm install @db-ux/wc-core-components @db-ux/core-foundations
 
 ```typescript
 import { newSpecPage } from "@stencil/core/testing";
-import "@db-ux/core-components/build/styles/rollup.css";
+import "@db-ux/core-components/build/styles/bundle.css";
 
 // Define custom elements if needed
 import { defineCustomElements } from "@db-ux/wc-core-components/dist/loader/index.js";
@@ -505,13 +505,13 @@ test("toggle component state", async () => {
 
 ```typescript
 // React
-import '@db-ux/core-components/build/styles/rollup.css';
+import '@db-ux/core-components/build/styles/bundle.css';
 
 // Vue
-import '@db-ux/core-components/build/styles/rollup.css';
+import '@db-ux/core-components/build/styles/bundle.css';
 
 // Angular - Add to angular.json or styles.css
-@import '@db-ux/core-components/build/styles/rollup.css';
+@import '@db-ux/core-components/build/styles/bundle.css';
 ```
 
 #### 2. Icon Loading Issues

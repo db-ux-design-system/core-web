@@ -16,7 +16,7 @@ Import the styles in `scss` or `css`. Based on your technology the file names co
 
 ```css
 // index.css
-@import "@db-ux/core-components/build/styles/rollup.css";
+@import "@db-ux/core-components/build/styles/bundle.css";
 ```
 
 > **Note:** Create a new `.css` file if not present to include the styles
