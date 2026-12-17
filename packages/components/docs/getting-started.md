@@ -55,13 +55,13 @@ The integration depends on your tech stack and varies from copying the files fro
 #### Via HTML stylesheet include
 
 ```html
-<link rel="stylesheet" href="<PATH>/relative.css" type="text/css" />
+<link rel="stylesheet" href="<PATH>/bundle.css" type="text/css" />
 ```
 
 #### Via SCSS import
 
 ```scss
-@use "@db-ux/core-components/build/styles/relative";
+@use "@db-ux/core-components/build/styles/bundle";
 ```
 
 ### SCSS: node_modules include path / load path
