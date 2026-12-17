@@ -3,7 +3,7 @@
 Load SCSS globally in a `index.scss` file and import it in your `main.ts`/`main.js` file in your app:
 
 ```scss
-@forward "@db-ux/core-components/build/styles/rollup";
+@forward "@db-ux/core-components/build/styles/bundle";
 ```
 
 Use component:
