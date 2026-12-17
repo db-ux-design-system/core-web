@@ -270,6 +270,7 @@ export type DBCustomSelectDefaultState = {
 	_intersectionObserverCallbackId?: string;
 	_resizeObserverCallbackId?: string;
 	_searchValue?: string;
+	_lastSearchValueProp?: string;
 	_userInteraction?: boolean;
 	getNativeSelectValue: () => string;
 	syncNativeSelect: () => void;

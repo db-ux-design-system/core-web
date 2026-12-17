@@ -135,6 +135,7 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 			}
 		},
 		_searchValue: '',
+		_lastSearchValueProp: undefined,
 		hasValidState: () => {
 			return !!(props.validMessage ?? props.validation === 'valid');
 		},
@@ -1004,11 +1005,18 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 	}, [props.options]);
 
 	onUpdate(() => {
-		state._searchValue = props.searchValue ?? '';
-		if (props.searchValue) {
-			const sValue = props.searchValue!; // <- workaround for Angular
-			state.handleSearch(sValue);
+		// Only react to real `searchValue` changes: Angular also tracks every
+		// signal handleSearch reads (e.g. `options`) in this effect, so without
+		// this check new options would wipe the term the user is typing.
+		if (props.searchValue === state._lastSearchValueProp) {
+			return;
 		}
+		state._lastSearchValueProp = props.searchValue;
+		const sValue = props.searchValue ?? '';
+		state._searchValue = sValue;
+		// Always filter, also for '': clearing `searchValue` has to reset
+		// the previously filtered options, not only the input (#7850).
+		state.handleSearch(sValue);
 	}, [props.searchValue]);
 
 	onUpdate(() => {
