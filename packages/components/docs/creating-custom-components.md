@@ -51,7 +51,7 @@ Add the design system styles to your application:
 /* Quick start */
 @layer db-ux, theme;
 
-@import "@db-ux/core-components/build/styles/rollup.css" layer(db-ux);
+@import "@db-ux/core-components/build/styles/bundle.css" layer(db-ux);
 
 /* Optional: You'll might need a theme as well */
 @import "@db-ux/db-theme/build/styles/rollup.css" layer(theme);
