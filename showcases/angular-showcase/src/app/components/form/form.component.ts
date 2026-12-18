@@ -135,12 +135,13 @@ export class FormComponent {
 			// City is disabled until a country is selected
 			disabled(path.city, ({ valueOf }) => valueOf(path.country) === '');
 
-			// Email becomes readonly once both username AND email are filled
-			// (prevents locking an empty required field)
+			// Search is readonly until a username is entered.
+			// Keep readonly() off validated fields: Signal Forms skip validation
+			// for readonly fields, so an invalid value would be locked and
+			// reported as valid (see #7277).
 			readonly(
-				path.email,
-				({ valueOf }) =>
-					valueOf(path.username) !== '' && valueOf(path.email) !== ''
+				path.search,
+				({ valueOf }) => valueOf(path.username) === ''
 			);
 
 			// Phone field is hidden unless contact method is "phone"
