@@ -57,6 +57,12 @@ scripts/
 └── post-build/                     # ⚠️ DEPRECATED — see note below
 ```
 
+## Vue plain `v-model` (`configs/plugins/vue/default-v-model.cjs`)
+
+The checked form components support `v-model:checked`. For the components listed in `DEFAULT_V_MODEL_COMPONENTS` (currently `DBCheckbox`, `DBSwitch`), the plugin also adds a plain `v-model`: it declares the `modelValue` and `"onUpdate:modelValue"` props, rewrites the reads `getBoolean(<prop>, ...)` (template) and `props.<prop>` (script) to `<prop> ?? modelValue`, and passes `true` to `handleFrameworkEventVue`, which then also emits `update:modelValue`.
+
+To enable it for another component, add it to that table. Don't touch the `.lite.tsx` or `scripts/post-build/`. Every transform throws if its anchor is missing. A template read of another shape (e.g. `:data-x="checked"`) is not rewritten, so extend the plugin when a component adds one.
+
 ## CSS custom properties (styling API)
 
 CSS custom properties that consumers may set are registered with `@property` and documented in a `/** */` comment right above it (description, optional `@default <value>`). Shared ones live in a `*.properties.scss` partial, e.g. `src/styles/internal/_form-components.properties.scss`. Each component that supports them loads it with `@forward "../../styles/internal/form-components.properties";` (`@forward` emits the CSS like `@use`, but creates no namespace that would clash with `form-components`).

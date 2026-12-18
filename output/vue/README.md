@@ -146,6 +146,8 @@ import { DBButton } from "@db-ux/v-core-components";
 We add `v-model` support which fires on every change.
 But you can use normal `@` events as well.
 
+Bind the form value with `v-model:<prop>`, e.g. `v-model:value` for `DBInput`, `DBSelect` or `DBTextarea` and `v-model:checked` for `DBCheckbox` or `DBSwitch`. `DBCheckbox` and `DBSwitch` also accept a plain `v-model`.
+
 Both inputs in this example do the same:
 
 ```vue
