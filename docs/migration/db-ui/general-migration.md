@@ -33,7 +33,7 @@ Every variant imports the component bundle `@db-ux/core-components/build/styles/
 - **DB brand (DB Theme):** the usual case for applications of Deutsche Bahn, see "DB Theme" below.
 - **Whitelabel:** for applications without the DB brand, see "Whitelabel" below.
 
-Don't import `@db-ux/core-components/build/styles/rollup.css`, `relative.css`, `absolute.css` or `webpack.css`. They are deprecated and only forward to `bundle.css`.
+Don't import `@db-ux/core-components/build/styles/rollup.css`, `relative.css`, `absolute.css` or `webpack.css`. They were removed in version 7.0.0; use `bundle.css` instead.
 
 Without a theme, components render without colors. Without the bundle, they have no styling at all.
 

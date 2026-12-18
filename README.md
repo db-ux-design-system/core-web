@@ -197,6 +197,7 @@ For a comprehensive overview of all components and their migration status, inclu
 
 Check our migration docs for breaking changes:
 
+- [v6.x ➡ v7.0](https://github.com/db-ux-design-system/core-web/blob/main/docs/migration/v6.x.x-to-v7.0.0.md)
 - [v5.x ➡ v6.0](https://github.com/db-ux-design-system/core-web/blob/main/docs/migration/v5.x.x-to-v6.0.0.md)
 - [v4.x ➡ v5.0](https://github.com/db-ux-design-system/core-web/blob/main/docs/migration/v4.x.x-to-v5.0.0.md)
 - [v3.x ➡ v4.0](https://github.com/db-ux-design-system/core-web/blob/main/docs/migration/v3.x.x-to-v4.0.0.md)
