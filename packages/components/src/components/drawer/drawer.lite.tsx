@@ -11,6 +11,11 @@ import {
 import { ClickEvent, GeneralEvent } from '../../shared/model';
 import { cls, getBoolean, getBooleanAsString, uuid } from '../../utils';
 import { connectCloseButton, syncDialogOpenState } from '../../utils/dialog';
+import {
+	releaseOutsideInert,
+	resolveDialogContainer,
+	setOutsideInert
+} from '../../utils/dialog/inert-outside';
 // BEGIN: dialog ponyfill
 import {
 	commandForCloseFallback,
@@ -45,11 +50,42 @@ export default function DBDrawer(props: DBDrawerProps) {
 				props.variant === 'inside'
 			);
 		},
+		shouldInertOutside: () => {
+			// A non-modal drawer that still shows a backdrop (variant="inside")
+			// or overlays its container (position="absolute") looks modal, so
+			// the content behind it must not be reachable (#3412).
+			// backdrop="none" stays a plain non-modal dialog.
+			return (
+				props.backdrop !== 'none' &&
+				(props.variant === 'inside' || props.position === 'absolute')
+			);
+		},
 		handleDialogOpen: () => {
-			syncDialogOpenState(
-				_ref,
-				getBoolean(props.open, 'open'),
-				state.isNotModal()
+			const open = getBoolean(props.open, 'open');
+			if (open === false) {
+				// Release before close(): native focus restoration cannot move
+				// focus back to an opener that is still inert.
+				releaseOutsideInert(_ref);
+			}
+			// Captured before show() moves focus into the drawer.
+			const previouslyFocused =
+				typeof document === 'undefined' ? null : document.activeElement;
+			syncDialogOpenState(_ref, open, state.isNotModal());
+			if (open) {
+				state.applyOutsideInert(previouslyFocused);
+			}
+		},
+		applyOutsideInert: (previouslyFocused?: Element | null) => {
+			const dialog = _ref as HTMLDialogElement | null;
+			if (!dialog?.open || !state.shouldInertOutside()) {
+				return;
+			}
+			setOutsideInert(
+				dialog,
+				props.position === 'absolute'
+					? resolveDialogContainer(dialog)
+					: document.body,
+				previouslyFocused
 			);
 		},
 		// BEGIN: dialog ponyfill
@@ -69,6 +105,9 @@ export default function DBDrawer(props: DBDrawerProps) {
 		},
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		handleClose: (event?: any) => {
+			// Covers every close path (close button, Escape, backdrop click,
+			// ponyfill, open=false) and restores focus if it got lost.
+			releaseOutsideInert(_ref);
 			if (props.onClose) {
 				props.onClose(event);
 			}
@@ -95,8 +134,12 @@ export default function DBDrawer(props: DBDrawerProps) {
 		state._hasMounted = true;
 	});
 
-	// BEGIN: dialog ponyfill
+	// Unmounting an open drawer fires no close event, so the inert content is
+	// released here as well. releaseOutsideInert stays the last statement: the
+	// Vue output appends the closing brace to the last line, so a trailing
+	// comment there would swallow it.
 	onUnMount(() => {
+		// BEGIN: dialog ponyfill
 		if (state._documentKeydownListenerCallbackId) {
 			// Non-null assertion: the guard above narrows this, but in the Angular
 			// signal output the state getter is re-invoked here and loses the
@@ -106,8 +149,9 @@ export default function DBDrawer(props: DBDrawerProps) {
 			);
 			state._documentKeydownListenerCallbackId = undefined;
 		}
+		// END: dialog ponyfill
+		releaseOutsideInert(_ref);
 	});
-	// END: dialog ponyfill
 
 	// Re-run on every id-dependency change, unguarded: resetId() falls back to
 	// the generated id when the consumer clears an explicit one, so state._id
@@ -131,13 +175,9 @@ export default function DBDrawer(props: DBDrawerProps) {
 
 	onUpdate(() => {
 		if (_ref && state._hasMounted && props.position === 'absolute') {
-			const refElement = _ref as HTMLDialogElement;
-			let parent = refElement.parentElement;
-			// Skip host elements with display:contents (Angular/Stencil)
+			// Skips host elements with display:contents (Angular/Stencil)
 			// which do not create a containing block.
-			if (parent && getComputedStyle(parent).display === 'contents') {
-				parent = parent.parentElement;
-			}
+			const parent = resolveDialogContainer(_ref as HTMLDialogElement);
 			if (parent) {
 				const pos = getComputedStyle(parent).position;
 				if (pos === 'static') {
