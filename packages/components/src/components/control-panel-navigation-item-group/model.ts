@@ -41,11 +41,9 @@ export type DBControlPanelNavigationItemGroupDefaultState = {
 	handleBackClick: (event: ClickEvent<HTMLButtonElement>) => void;
 	isSubNavigationExpanded: boolean;
 	_itemGroupMenuId: string;
-	_intersectionObserverCallbackId?: string;
 	_attributeObserver?: MutationObserver;
 	_variantObserver?: MutationObserver;
 	_role?: string;
-	_popoverListenersAttached: boolean;
 
 	/**
 	 * Internal state property to show/hide sub-navigation button
@@ -56,8 +54,29 @@ export type DBControlPanelNavigationItemGroupDefaultState = {
 	onScroll: () => void;
 	handleEscape: (event: any) => void;
 	forceClose: () => void;
+	/**
+	 * Attaches the popover hover/focus listeners and the intersection
+	 * observer. The listeners (`__popoverListeners`) and the observer id
+	 * (`__intersectionObserverCallbackId`) are stored on the DOM element
+	 * and act as the guard, not state: this runs from observer callbacks
+	 * that hold stale state in React (see `_update`, resolves #8933).
+	 */
 	_enablePopover: () => void;
+	/**
+	 * Removes what `_enablePopover` attached. Reads the listeners and the
+	 * observer id from the DOM element instead of state, see `_enablePopover`.
+	 */
 	_teardownPopover: () => void;
+	/**
+	 * Derives the variant from the closest navigation `data-variant` and
+	 * switches between popover and drilldown behavior.
+	 *
+	 * The applied variant is tracked on the DOM element (`__appliedVariant`)
+	 * instead of `_variant`: `_update` is also called from the `data-variant`
+	 * MutationObserver, which is registered once. In React that callback
+	 * keeps the state from registration time, so a state comparison would
+	 * never see the switch back after a resize across the desktop breakpoint.
+	 */
 	_update: () => void;
 	_handleFocusIn: () => void;
 	_handleFocusOut: (event: any) => void;

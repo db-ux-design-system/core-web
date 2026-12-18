@@ -182,8 +182,11 @@ export default function DBControlPanelNavigation(
 				}
 			}
 
-			// Only update state and DOM when variant actually changed
-			if (state._variant !== mVariant) {
+			/* Only update when the rendered variant differs, see TSDoc of _update in model.ts */
+			const currentVariant = (_ref as HTMLElement).getAttribute(
+				'data-variant'
+			);
+			if (currentVariant !== mVariant) {
 				state._variant = mVariant;
 				state._handleVariantArias(mVariant);
 			} else if (mVariant === 'tree') {

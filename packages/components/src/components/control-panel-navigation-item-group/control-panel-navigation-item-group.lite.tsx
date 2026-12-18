@@ -47,8 +47,6 @@ export default function DBControlPanelNavigationItemGroup(
 		_variantObserver: undefined,
 		_itemGroupMenuId:
 			'db-control-panel-navigation-item-group-menu-' + uuid(),
-		_intersectionObserverCallbackId: undefined,
-		_popoverListenersAttached: false,
 		navigationItemSafeTriangle: undefined,
 		_update() {
 			if (!_ref) return;
@@ -92,7 +90,9 @@ export default function DBControlPanelNavigationItemGroup(
 			}
 
 			handleSubNavigationPosition({ element: _menuRef, isPopover });
-			if (state._variant === variantValue) return;
+			/* Applied variant lives on the DOM element, see TSDoc of _update in model.ts */
+			if ((_ref as any).__appliedVariant === variantValue) return;
+			(_ref as any).__appliedVariant = variantValue;
 			state._variant = variantValue;
 
 			if (isPopover) {
@@ -213,23 +213,23 @@ export default function DBControlPanelNavigationItemGroup(
 			}
 		},
 		_enablePopover: () => {
-			if (state._popoverListenersAttached || !_ref) return;
+			if (!_ref || (_ref as any).__popoverListeners) return;
 
 			if (!state.navigationItemSafeTriangle) {
 				state.navigationItemSafeTriangle =
 					new NavigationItemSafeTriangle(_ref, _menuRef);
 			}
 
-			if (!state._intersectionObserverCallbackId) {
-				state._intersectionObserverCallbackId =
-					new IntersectionObserverListener().observe(
-						_buttonRef,
-						(entry) => {
-							if (!entry.isIntersecting) {
-								state.forceClose();
-							}
+			if (!(_ref as any).__intersectionObserverCallbackId) {
+				const callbackId = new IntersectionObserverListener().observe(
+					_buttonRef,
+					(entry) => {
+						if (!entry.isIntersecting) {
+							state.forceClose();
 						}
-					);
+					}
+				);
+				(_ref as any).__intersectionObserverCallbackId = callbackId;
 			}
 
 			const mouseEnter = () => {
@@ -260,29 +260,26 @@ export default function DBControlPanelNavigationItemGroup(
 			_ref.addEventListener('mouseleave', mouseLeave);
 			_ref.addEventListener('focusin', focusIn);
 			_ref.addEventListener('focusout', focusOut);
-			state._popoverListenersAttached = true;
 		},
 		_teardownPopover: () => {
-			if (!state._popoverListenersAttached || !_ref) return;
+			const listeners = _ref
+				? (_ref as any).__popoverListeners
+				: undefined;
+			if (!listeners) return;
 
-			const listeners = (_ref as any).__popoverListeners;
-			if (listeners) {
-				_ref.removeEventListener('mouseenter', listeners.mouseEnter);
-				_ref.removeEventListener('mouseleave', listeners.mouseLeave);
-				_ref.removeEventListener('focusin', listeners.focusIn);
-				_ref.removeEventListener('focusout', listeners.focusOut);
-				(_ref as any).__popoverListeners = undefined;
-			}
+			_ref.removeEventListener('mouseenter', listeners.mouseEnter);
+			_ref.removeEventListener('mouseleave', listeners.mouseLeave);
+			_ref.removeEventListener('focusin', listeners.focusIn);
+			_ref.removeEventListener('focusout', listeners.focusOut);
+			(_ref as any).__popoverListeners = undefined;
 
 			state.isSubNavigationExpanded = false;
-			state._popoverListenersAttached = false;
 			state.navigationItemSafeTriangle = undefined;
 
-			if (state._intersectionObserverCallbackId) {
-				new IntersectionObserverListener().unobserve(
-					state._intersectionObserverCallbackId!
-				);
-				state._intersectionObserverCallbackId = undefined;
+			const callbackId = (_ref as any).__intersectionObserverCallbackId;
+			if (callbackId) {
+				new IntersectionObserverListener().unobserve(callbackId);
+				(_ref as any).__intersectionObserverCallbackId = undefined;
 			}
 		},
 		onScroll: () => {
