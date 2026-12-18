@@ -50,3 +50,6 @@
       - link "Link 2"
   - link "Interaction"
   - button "Open"
+  - button "Open inside"
+  - button "Open absolute"
+  - button "Covered by absolute drawer"
