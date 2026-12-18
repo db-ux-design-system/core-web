@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-Bnlc4fos.js";e();
