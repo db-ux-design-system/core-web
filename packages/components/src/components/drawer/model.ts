@@ -87,13 +87,16 @@ export type DBDrawerDefaultProps = {
 	rounded?: boolean | string;
 	/**
 	 * Set the variant modal|inside. Defaults to modal.
+	 * `inside` renders with `show()` (not in the top layer). While open, the rest
+	 * of the page is made `inert` (unless `backdrop="none"`).
 	 */
 	variant?: DrawerVariantType;
 	/**
 	 * The position attribute changes the css-position (fixed or absolute) of the drawer.
 	 *
 	 * - `fixed` (default): Renders with `showModal()`, creating a true modal with a focus trap.
-	 * - `absolute`: Renders with `show()`, acting as a simple overlay **without** a focus trap.
+	 * - `absolute`: Renders with `show()` inside its parent element. While open, the
+	 *   other content of that parent is made `inert` (unless `backdrop="none"`).
 	 */
 	position?: DrawerPositionType;
 
@@ -117,7 +120,15 @@ export type DBDrawerProps = DBDrawerDefaultProps &
 		| GeneralKeyboardEvent<HTMLDialogElement>
 	>;
 
-export type DBDrawerDefaultState = DialogDrawerDefaultState;
+export type DBDrawerDefaultState = DialogDrawerDefaultState & {
+	/**
+	 * `true` if the drawer opens non-modally but still covers content
+	 * (`variant="inside"` or `position="absolute"`, without `backdrop="none"`),
+	 * so the covered content is made inert while open.
+	 */
+	shouldInertOutside: () => boolean;
+	applyOutsideInert: (previouslyFocused?: Element | null) => void;
+};
 
 export type DBDrawerState = DBDrawerDefaultState &
 	GlobalState &

@@ -36,6 +36,11 @@ or wire a [custom command](https://developer.mozilla.org/en-US/docs/Web/API/Invo
 </script>
 ```
 
+`dialog.show()` does not make the rest of the page inert. A drawer with `data-variant="inside"` or
+`data-position="absolute"` still covers content, so set the [`inert`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert)
+attribute on that content while the drawer is open (the rest of the page for `inside`, the other children of the parent
+element for `absolute`) and remove it again on `close`. The framework components do this for you.
+
 ```html index.html
 <!-- index.html -->
 ...

@@ -23,9 +23,15 @@ useMetadata({
  `data-rounded` styling still applies. `rounded` has no public showcase example
  (it is deprecated and should not be advertised to consumers), so this fixture
  is the only place that keeps it under regression coverage.
+
+ The `variant="inside"` and `position="absolute"` drawers cover the keyboard
+ focus check (#3412): both open via show(), so the content they cover is made
+ inert while they are open.
  */
 export default function DrawerInteraction() {
 	const [open, setOpen] = useState<boolean>(false);
+	const [insideOpen, setInsideOpen] = useState<boolean>(false);
+	const [absoluteOpen, setAbsoluteOpen] = useState<boolean>(false);
 
 	return (
 		<div>
@@ -49,6 +55,49 @@ export default function DrawerInteraction() {
 				}>
 				<span data-testid="drawer-content">Test</span>
 			</DBDrawer>
+			{/* e2e-only drawers (#3412), excluded from story generation so the
+			 * single "Interaction" story keeps mapping to the drawer above. */}
+			<div data-sb-ignore="true">
+				<DBButton
+					data-testid="open-inside-button"
+					onClick={() => setInsideOpen(true)}>
+					Open inside
+				</DBButton>
+				<DBDrawer
+					variant="inside"
+					open={insideOpen}
+					onClose={() => setInsideOpen(false)}
+					header={
+						<DBDrawerHeader closeButtonText="Close inside">
+							Inside
+						</DBDrawerHeader>
+					}>
+					<span data-testid="inside-drawer-content">Inside</span>
+				</DBDrawer>
+				<DBButton
+					data-testid="open-absolute-button"
+					onClick={() => setAbsoluteOpen(true)}>
+					Open absolute
+				</DBButton>
+				<div data-testid="absolute-container">
+					<DBButton data-testid="absolute-covered-button">
+						Covered by absolute drawer
+					</DBButton>
+					<DBDrawer
+						position="absolute"
+						open={absoluteOpen}
+						onClose={() => setAbsoluteOpen(false)}
+						header={
+							<DBDrawerHeader closeButtonText="Close absolute">
+								Absolute
+							</DBDrawerHeader>
+						}>
+						<span data-testid="absolute-drawer-content">
+							Absolute
+						</span>
+					</DBDrawer>
+				</div>
+			</div>
 		</div>
 	);
 }
