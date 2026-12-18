@@ -1,5 +1,9 @@
 import { Fragment, useMetadata, useStore } from '@builder.io/mitosis';
 import DBButton from '../../button/button.lite';
+import DBTabItem from '../../tab-item/tab-item.lite';
+import DBTabList from '../../tab-list/tab-list.lite';
+import DBTabPanel from '../../tab-panel/tab-panel.lite';
+import DBTabs from '../../tabs/tabs.lite';
 import DBCustomSelect from '../custom-select.lite';
 import { StorybookCustomSelectArgTypes } from './_custom-select.arg.types';
 
@@ -178,6 +182,41 @@ export default function CustomSelectInteraction() {
 					placeholder="Placeholder"
 				/>
 			</form>
+
+			{/* Test-only: inside a DBTabPanel (tabindex="0"), pressing the
+			 * options list scrollbar, its padding or a group title must not
+			 * move the focus to the panel and close the dropdown (#8898). */}
+			<div style={{ width: '240px' }} data-sb-ignore="true">
+				<DBTabs data-testid="tab-panel-tabs">
+					<DBTabList>
+						<DBTabItem>Tab with custom select</DBTabItem>
+					</DBTabList>
+					<DBTabPanel>
+						<DBCustomSelect
+							data-testid="tab-panel-select"
+							options={[
+								{ label: 'Option group 1', isGroupTitle: true },
+								{ value: 'Option 1' },
+								{ value: 'Option 2' },
+								{ value: 'Option 3' },
+								{ value: 'Option 4' },
+								{ value: 'Option 5' },
+								{ label: 'Option group 2', isGroupTitle: true },
+								{ value: 'Option 6' },
+								{ value: 'Option 7' },
+								{ value: 'Option 8' },
+								{ value: 'Option 9' },
+								{ value: 'Option 10' }
+							]}
+							label="Inside tab panel"
+							showSearch={false}
+							showSelectAll={false}
+							multiple={true}
+							placeholder="Placeholder"
+						/>
+					</DBTabPanel>
+				</DBTabs>
+			</div>
 
 			{/* Test-only scenario for the interaction e2e spec: buttons drive
 			 * the DBCustomSelect `values` prop through null / undefined / empty

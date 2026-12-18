@@ -567,6 +567,33 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 				}
 			}
 		},
+		handleDropdownMouseDown: (event: any) => {
+			const target = event?.target as HTMLElement | null;
+			if (!detailsRef || !target?.closest) {
+				return;
+			}
+			/* Picker, caret placement and editing need the native default */
+			const native = target.closest(
+				'summary, select, textarea, input:not([type="checkbox"]):not([type="radio"]), [contenteditable]:not([contenteditable="false"])'
+			);
+			if (native && detailsRef.contains(native)) {
+				return;
+			}
+			/* Ancestors outside <details> (e.g. DBTabPanel) are no control */
+			const found = target.closest(
+				'input, textarea, select, button, summary, a[href], [tabindex]'
+			) as HTMLElement | null;
+			const label = target.closest('label');
+			const control =
+				found && detailsRef.contains(found)
+					? found
+					: label && detailsRef.contains(label)
+						? (label.control as HTMLElement | null)
+						: undefined;
+			/* See TSDoc in model.ts, the click itself is not affected */
+			event.preventDefault();
+			control?.focus({ preventScroll: true });
+		},
 		handleDocumentClose: (event: any) => {
 			if (event) {
 				// stencil is sending a custom event which wraps the pointer event into details
@@ -1303,7 +1330,10 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 					open={props.open}
 					/* @ts-expect-error details as an event named onToggle */
 					onToggle={(event) => state.handleDropdownToggle(event)}
-					onKeyDown={(event) => state.handleKeyboardPress(event)}>
+					onKeyDown={(event) => state.handleKeyboardPress(event)}
+					onMouseDown={(event) =>
+						state.handleDropdownMouseDown(event)
+					}>
 					<summary
 						id={state._summaryId}
 						class="db-custom-select-summary"
