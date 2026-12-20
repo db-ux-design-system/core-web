@@ -16,7 +16,7 @@
   ],
   "scripts": {
     "build": "run-s build-components build-assets && pnpm run build-style:01_sass && pnpm run build-style:02_postcss && pnpm run build-style:03_css-properties",
-    "build-assets": "cpy \"src/**\" \"!src/**/*.ts\" \"!src/**/*.tsx\" \"!src/**/*.md\" \"!src/**/*.html\" build --dot",
+    "build-assets": "cpy \"src/**\" \"!src/**/*.ts\" \"!src/**/*.tsx\" \"!src/**/*.md\" \"!src/**/*.html\" build --dot && cpy ../foundations/assets/icons/fonts/fallback/icon-font-fallback.woff2 build/assets/icons/fonts/fallback/",
     "build-components": "pnpm run build:mitosis && pnpm run build-components:post && pnpm run build-components:docs",
     "build-components:docs": "pnpm --filter @db-ux/wc-core-components run build:cem",
     "build-components:post": "tsx scripts/post-build/index.ts",
