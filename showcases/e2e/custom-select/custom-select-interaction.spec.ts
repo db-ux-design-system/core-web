@@ -600,6 +600,56 @@ test.describe('DBCustomSelect', () => {
 	});
 
 	runInteractionTest({
+		title: 'should reset filtered options when searchValue is cleared (#7850)',
+		path,
+		example: 'Interaction',
+		async run({ content }) {
+			const select = content.getByTestId('search-value-select');
+			const searchInput = select.locator('input[type="search"]');
+			// Filtered-out options are not rendered at all, so counting the
+			// option inputs in the (closed) dropdown is enough - no need to
+			// open it and race the mobile bottom-sheet layout.
+			const optionInputs = select.locator(
+				'.db-custom-select-list-item input[value]'
+			);
+
+			await expect(searchInput).toHaveValue('');
+			await expect(optionInputs).toHaveCount(3);
+
+			await content.getByTestId('search-value-set').click();
+			await expect(searchInput).toHaveValue('Option 1');
+			await expect(optionInputs).toHaveCount(1);
+
+			// Clearing the prop must clear the input *and* the filter.
+			await content.getByTestId('search-value-clear').click();
+			await expect(searchInput).toHaveValue('');
+			await expect(optionInputs).toHaveCount(3);
+		}
+	});
+
+	runInteractionTest({
+		title: 'should keep the typed search term when onSearch loads new options',
+		path,
+		example: 'Interaction',
+		skip: skipKeyboardOnMobile,
+		async run({ page, content }) {
+			const select = content.getByTestId('async-search-select');
+			const summary = select.locator('summary');
+			const searchInput = select.locator('input[type="search"]');
+
+			await openDropdown(page, summary);
+			await page.keyboard.type('2');
+
+			// Wait until the simulated server response has replaced the options.
+			await expect(
+				select.locator('input[value="Option 20"]')
+			).toHaveCount(1);
+			// New options must not reset the term the user typed.
+			await expect(searchInput).toHaveValue('2');
+		}
+	});
+
+	runInteractionTest({
 		title: 'should synchronize a value autofilled into the native select (#7466)',
 		path,
 		example: 'Interaction',
