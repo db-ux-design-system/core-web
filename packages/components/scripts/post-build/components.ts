@@ -77,7 +77,9 @@ export const getComponents = (): Component[] => [
 		name: 'pagination',
 		config: {
 			react: {
-				propsPassingFilter: ['onPageChange']
+				/* `items` matches the `item*` prefix in `filterPassingProps`
+				 * and would otherwise be serialized onto the root <nav>. */
+				propsPassingFilter: ['onPageChange', 'items']
 			}
 		}
 	},
