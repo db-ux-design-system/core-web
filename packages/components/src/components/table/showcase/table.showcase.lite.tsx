@@ -15,6 +15,7 @@ import TableShowCaption from '../examples/show-caption.example.lite';
 import TableSize from '../examples/size.example.lite';
 import TableStickyHeader from '../examples/sticky-header.example.lite';
 import TableSubHeaderEmphasis from '../examples/sub-header-emphasis.example.lite';
+import TableInDrawer from '../examples/table-in-drawer.example.lite';
 import TableText from '../examples/text.example.lite';
 import TableVariant from '../examples/variant.example.lite';
 import TableVerticalAlignment from '../examples/vertical-alignment.example.lite';
@@ -111,6 +112,11 @@ export default function TableShowcase() {
 			<LinkWrapperShowcase exampleName="Mobile Variant List Divider">
 				<CardWrapperShowcase>
 					<TableMobileVariantListDivider />
+				</CardWrapperShowcase>
+			</LinkWrapperShowcase>
+			<LinkWrapperShowcase exampleName="Table in Drawer">
+				<CardWrapperShowcase>
+					<TableInDrawer />
 				</CardWrapperShowcase>
 			</LinkWrapperShowcase>
 		</ContainerWrapperShowcase>

@@ -11,7 +11,7 @@
 		}
 
 		&[data-sub-header-emphasis="strong"] {
-			@extend %sub-header-strong;
+			@include table-components.sub-header-strong;
 		}
 	}
 }
