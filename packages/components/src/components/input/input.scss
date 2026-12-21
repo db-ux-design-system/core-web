@@ -75,17 +75,18 @@ $icon-padding: calc(
 			--db-form-component-padding-inline-end: #{$icon-padding};
 		}
 
-		&:has(input[type="date"]),
-		&:has(input[type="datetime-local"]) {
+		&:has(input[type="date"], input[type="datetime-local"]) {
 			--db-form-component-padding-inline-end: calc(
 				1lh + #{variables.$db-spacing-fixed-xs}
 			);
 		}
 
-		&:has(input[type="date"]),
-		&:has(input[type="week"]),
-		&:has(input[type="datetime-local"]),
-		&:has(input[type="month"]) {
+		&:has(
+			input[type="date"],
+			input[type="week"],
+			input[type="datetime-local"],
+			input[type="month"]
+		) {
 			@include icons.set-icon("calendar", "after");
 		}
 

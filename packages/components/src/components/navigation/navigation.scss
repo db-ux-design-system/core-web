@@ -82,10 +82,11 @@
 				}
 			}
 
-			&:has([aria-current="page"]),
-			&:has([data-active="true"]),
-			&[aria-current="page"],
-			&[data-active="true"] {
+			&:is(
+				[aria-current="page"],
+				[data-active="true"],
+				:has([aria-current="page"], [data-active="true"])
+			) {
 				@extend %show-indicator-auto;
 			}
 
