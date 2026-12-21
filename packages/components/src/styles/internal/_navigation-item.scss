@@ -118,10 +118,15 @@ $z-index-popover: 71;
 }
 
 @mixin active-navigation-item() {
-	&:has([aria-current="page"]),
-	&:has([data-active="true"]),
-	&[aria-current="page"],
-	&[data-active="true"] {
+	// :is() keeps the specificity of every arm (all are 1 class + 1 attribute
+	// or :has(attribute)) and avoids a 4x selector cross-product with the
+	// custom-element host variants.
+	&:is(
+		:has([aria-current="page"]),
+		:has([data-active="true"]),
+		[aria-current="page"],
+		[data-active="true"]
+	) {
 		@content;
 	}
 }
