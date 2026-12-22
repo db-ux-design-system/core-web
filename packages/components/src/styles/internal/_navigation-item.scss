@@ -118,10 +118,14 @@ $z-index-popover: 71;
 }
 
 @mixin active-navigation-item() {
-	&:has([aria-current="page"]),
-	&:has([data-active="true"]),
-	&[aria-current="page"],
-	&[data-active="true"] {
+	// :is() keeps the specificity of every arm (all are 1 class + 1 attribute,
+	// :has() takes the specificity of its most specific argument) and avoids a
+	// 4x selector cross-product with the custom-element host variants.
+	&:is(
+		[aria-current="page"],
+		[data-active="true"],
+		:has([aria-current="page"], [data-active="true"])
+	) {
 		@content;
 	}
 }
@@ -213,10 +217,7 @@ $z-index-popover: 71;
 		inline-size: fit-content;
 	}
 
-	&:has([aria-current="page"]),
-	&:has([data-active="true"]),
-	&[aria-current="page"],
-	&[data-active="true"] {
+	@include active-navigation-item {
 		> :is(a, button) {
 			font-weight: 700;
 		}

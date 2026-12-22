@@ -1,12 +1,12 @@
 /**
- * Build step `build-style:03_css-properties`: runs the css-properties plugin
+ * Build step `build-style:02_css-properties`: runs the css-properties plugin
  * (css-properties.ts) over the compiled CSS of every component and writes
  * `build/components/<name>/<name>.css-properties.json`. The CSS files stay
  * unchanged.
  *
- * A separate step instead of postcss.config.cjs: `build-style:02_postcss`
- * only reaches the bundles in `build/styles/`, because the shell of the
- * package scripts expands `build/**\/*.css` like `build/*\/*.css`.
+ * A separate step before `build-style:03_postcss` instead of part of
+ * postcss.config.cjs: the plugin reads the `/** *\/` doc comments above the
+ * `@property` rules, which cssnano removes.
  *
  *   node scripts/write-css-properties.ts
  */

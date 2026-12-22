@@ -7,6 +7,7 @@ PostCSS plugins for the DB UX Design System.
 | Plugin        | Description                                                                                                  |
 | ------------- | ------------------------------------------------------------------------------------------------------------ |
 | `dbUxFlatten` | Flatten CSS custom properties by resolving `var()`, `@property`, `calc()`, `color-mix()`, and `light-dark()` |
+| `dbUxNest`    | Rewrite long comma separated selector lists as native CSS nesting to reduce the CSS size                     |
 
 ## Install
 
@@ -282,12 +283,66 @@ When both arguments resolve to the same value, the function is collapsed:
 
 ---
 
+## `dbUxNest`
+
+Sass expands nested selectors and `@extend` into the cross product of all selectors, so a single rule can carry more than a hundred long selectors. `dbUxNest` folds them back into native CSS nesting:
+
+```css
+/* before */
+.a > b > c::after,
+.a > b > d::after {
+	color: red;
+}
+
+/* after */
+.a > b {
+	> c::after,
+	> d::after {
+		color: red;
+	}
+}
+```
+
+The CSS files in `@db-ux/core-components/build/` are already processed with it: the minified bundles in `build/styles/` are about 19% smaller, the readable per-component files in `build/components/` about 14%. Use it in your own build for CSS that you compile from our SCSS sources.
+
+### Usage
+
+```js
+// postcss.config.mjs
+import { dbUxNest } from "@db-ux/core-postcss-plugin";
+
+export default {
+	plugins: [dbUxNest()]
+};
+```
+
+The plugin runs in `OnceExit`, so it also works after minifiers such as cssnano that merge rules into the comma separated lists it compresses. List it after them. The output uses relaxed CSS nesting (no `&` before type selectors), supported by all browsers in our Browserslist. Do not combine it with plugins that unwrap nesting (e.g. `postcss-nested`), which would undo the savings.
+
+### Safety
+
+- The parent of every nested rule is a single selector, so the specificity of every original selector is unchanged.
+- Rules are only split in place, so the cascade order is unchanged.
+- `@keyframes`, single selectors and already nested rules are left alone. Running it twice changes nothing.
+
+### Options
+
+| Option                             | Default | Description                                                                     |
+| ---------------------------------- | ------- | ------------------------------------------------------------------------------- |
+| `minSavings`                       | `1`     | Only rewrite a rule if the nested form is at least this many characters shorter |
+| `collapseCustomPropertyWhitespace` | `true`  | Collapse whitespace in custom property values (`var(\n\t--x\n)` -> `var(--x)`)  |
+
+---
+
 ## Package Structure
 
 ```text
 src/
 ├── index.ts                              # barrel export
 └── plugins/
+    ├── nest/
+    │   ├── index.ts                      # dbUxNest plugin
+    │   ├── data.ts                       # types
+    │   └── helpers/                      # selector splitting + nested rendering
     └── flatten/
         ├── index.ts                      # dbUxFlatten plugin
         ├── data.ts                       # types & constants

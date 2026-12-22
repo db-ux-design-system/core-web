@@ -41,6 +41,16 @@ $custom-elements: //hygen-insert
 	@return "> * > #{$selector} > .#{$selector} > #{$child}, > #{$selector} > .#{$selector} > #{$child}, > .#{$selector} > #{$child}";
 }
 
+// Subject-first variant of get-sub-component for rules that are scoped by an
+// ancestor (e.g. ".db-shell[data-...]"). The three host variants are folded
+// into one :is() on the component class instead of three arms, so a following
+// @extend / nested selector list isn't multiplied by three. Only the
+// specificity of the type selector in the wrapped arms (0,0,1) is added to
+// the plain arm.
+@function get-sub-component-in($context, $selector) {
+	@return ".#{$selector}:is(#{$context} > *, #{$context} > #{$selector} > *, #{$context} > * > #{$selector} > *)";
+}
+
 $control-panel-desktop: get-sub-component(db-control-panel-desktop);
 $control-panel-flat-icon: get-sub-component(db-control-panel-flat-icon);
 $control-panel-mobile: get-sub-component(db-control-panel-mobile);
