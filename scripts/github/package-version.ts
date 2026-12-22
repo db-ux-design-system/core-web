@@ -19,6 +19,16 @@ export const packageVersion = () => {
 
 	const SEMVER_VERSION: string = findVersions(TAG).toString();
 
+	if (!SEMVER_VERSION) {
+		// The semver-regex (used by find-versions) rejects a hyphen-separated part
+		// of a prerelease that is only digits with a leading zero, e.g. `-01`,
+		// even though SemVer allows it inside `css-optimization-01`.
+		console.error(
+			`No valid semver version found in tag "${TAG}". Prerelease parts must not be numeric with a leading zero (e.g. use "-1" instead of "-01").`
+		);
+		process.exit(1);
+	}
+
 	if (IS_RELEASE) {
 		if (SEMVER_VERSION.includes('-')) {
 			console.error(
