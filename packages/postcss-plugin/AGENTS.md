@@ -5,7 +5,7 @@ PostCSS plugin that flattens DB UX Design System CSS custom properties by resolv
 ## Key Facts
 
 - **ESM only** (`"type": "module"`)
-- Single plugin exported: `dbUxFlatten`
+- Plugins exported: `dbUxFlatten`, `dbUxNest`
 - Built with `tsc` to `build/`
 - Peer dependency: `postcss ^8.0.0`
 
@@ -23,6 +23,12 @@ pnpm run test:update  # Update vitest snapshots
 src/
 ├── index.ts                    # Barrel export
 └── plugins/
+    ├── nest/
+    │   ├── index.ts            # dbUxNest plugin entry
+    │   ├── data.ts             # Types
+    │   └── helpers/
+    │       ├── selector.ts     # Split selectors into compound selectors
+    │       └── render.ts       # Build the nested CSS text
     └── flatten/
         ├── index.ts            # dbUxFlatten plugin entry
         ├── data.ts             # Types and constants
@@ -40,7 +46,11 @@ src/
 - **Layer priority**: Detected from `@layer` order declarations and `@import ... layer()` rules — theme values override base values
 - **`light-dark()` collapsing**: When both arguments resolve to the same value, the function is collapsed to a single value
 
-## Plugin Options
+## dbUxNest
+
+Rewrites comma separated selector lists as native CSS nesting (`helpers/selector.ts` splits selectors, `helpers/render.ts` builds the nested text). It runs in `OnceExit`, so it sees the comma lists cssnano merged in the same pipeline. Invariants: single selector as parent (specificity unchanged), rules only split in place (cascade unchanged), nested rules and `@keyframes` skipped. `test/nest.spec.ts` flattens the output again and compares it with the input; keep that check when changing the algorithm. Always applied to every CSS file in `packages/components/build/` (`packages/components/postcss.config.cjs`), so the root `build` script builds this package before `@db-ux/core-components`.
+
+## Plugin Options (dbUxFlatten)
 
 | Option             | Default              | Description                                        |
 | ------------------ | -------------------- | -------------------------------------------------- |

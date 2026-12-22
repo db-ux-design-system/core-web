@@ -10,6 +10,8 @@ PVTSSF
 ADOC
 # Labels
 communityfeedback
+# GitHub Actions workflow commands
+endgroup
 # further words
 moz
 webkit
@@ -293,5 +295,5 @@ headingreset
 headingoffset
 rangegroup
 iconafter
-# GitHub Actions workflow commands
-endgroup
+minifiers
+unminified

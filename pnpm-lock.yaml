@@ -607,6 +607,9 @@ importers:
       '@builder.io/mitosis-cli':
         specifier: 0.14.4
         version: 0.14.4(encoding@0.1.13)(less@4.9.0(supports-color@5.5.0))(postcss@8.5.35)(pug@3.0.4)(sass@1.108.2)(supports-color@5.5.0)(typescript@5.9.3)
+      '@db-ux/core-postcss-plugin':
+        specifier: workspace:*
+        version: link:../postcss-plugin
       '@prettier/sync':
         specifier: 0.6.1
         version: 0.6.1(prettier@3.10.2)

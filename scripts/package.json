@@ -14,7 +14,7 @@
     "agent:00_mitosis-agent": "pnpm --filter @db-ux/core-components run generate:agent",
     "agent:01_merge_docs": "tsx documentation/merge-component-docs.ts",
     "agent:x00_typedoc": "typedoc --options typedoc.json --tsconfig tsconfig.typedoc.json",
-    "build": "pnpm run build:foundations && pnpm run build:components && run-p build:stylelint build:eslint-plugin build:postcss-plugin build:vite-plugin build:agent-cli build:mcp-server",
+    "build": "pnpm run build:foundations && pnpm run build:postcss-plugin && pnpm run build:components && run-p build:stylelint build:eslint-plugin build:vite-plugin build:agent-cli build:mcp-server",
     "build-outputs": "run-p build-outputs:*",
     "build-outputs:agent-cli": "pnpm --filter @db-ux/agent-cli run copy-output",
     "build-outputs:components": "pnpm --filter @db-ux/core-components run copy-output",
