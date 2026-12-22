@@ -46,7 +46,7 @@ jobs:
       - name: 🧩 Changesets Action
         id: changesets
         if: github.event_name == 'push'
-        uses: changesets/action@v2.1.2
+        uses: changesets/action@v2.2.0
         with:
           github-token: ${{ steps.generate-token.outputs.token }}
           commit-message: "chore(release): version packages"
