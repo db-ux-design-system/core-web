@@ -51,7 +51,7 @@
     "typescript": "5.9.3",
     "vite": "8.4.2",
     "vue": "3.5.47",
-    "vue-tsc": "3.3.14"
+    "vue-tsc": "3.4.4"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",
