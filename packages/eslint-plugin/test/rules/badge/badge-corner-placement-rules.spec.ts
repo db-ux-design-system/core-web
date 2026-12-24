@@ -1,6 +1,7 @@
 import * as angularTemplateParser from '@angular-eslint/template-parser';
 import { RuleTester as AngularRuleTester } from '@angular-eslint/test-utils';
 import { RuleTester } from '@typescript-eslint/rule-tester';
+import * as vueParser from 'vue-eslint-parser';
 
 import rule from '../../../src/rules/badge/badge-corner-placement-rules.js';
 
@@ -15,6 +16,12 @@ const ruleTester = new RuleTester({
 const angularRuleTester = new AngularRuleTester({
 	languageOptions: {
 		parser: angularTemplateParser
+	}
+});
+
+const vueRuleTester = new RuleTester({
+	languageOptions: {
+		parser: vueParser
 	}
 });
 
@@ -81,4 +88,69 @@ describe('badge-corner-placement-rules', () => {
 			}
 		]
 	});
+
+	ruleTester.run(
+		'badge-corner-placement-rules: bound text and existing label (React)',
+		rule,
+		{
+			valid: [
+				{
+					code: '<DBBadge placement="corner-top-right" text={count} label="Items" />'
+				}
+			],
+			invalid: [
+				{
+					code: '<DBBadge placement="corner-top-right" text="1234" label="Items" />',
+					errors: [{ messageId: 'textTooLong' }],
+					output: '<DBBadge placement="corner-top-right" text="123" label="Items" />'
+				},
+				{
+					code: '<DBBadge placement="corner-top-right" label="">9999</DBBadge>',
+					errors: [
+						{ messageId: 'textTooLong' },
+						{ messageId: 'missingLabel' }
+					],
+					output: '<DBBadge placement="corner-top-right" label="">999</DBBadge>'
+				}
+			]
+		}
+	);
+
+	angularRuleTester.run(
+		'badge-corner-placement-rules: bound text and existing label (Angular)',
+		rule,
+		{
+			valid: [
+				{
+					code: '<db-badge placement="corner-top-right" [text]="count" label="Items"></db-badge>'
+				}
+			],
+			invalid: [
+				{
+					code: '<db-badge placement="corner-top-right" [label]="\'\'">99</db-badge>',
+					errors: [{ messageId: 'missingLabel' }],
+					output: null
+				}
+			]
+		}
+	);
+
+	vueRuleTester.run(
+		'badge-corner-placement-rules: bound text and existing label (Vue)',
+		rule,
+		{
+			valid: [
+				{
+					code: '<template><DBBadge placement="corner-top-right" :text="count" label="Items" /></template>'
+				}
+			],
+			invalid: [
+				{
+					code: '<template><DBBadge placement="corner-top-right" text="1234" label="Items" /></template>',
+					errors: [{ messageId: 'textTooLong' }],
+					output: '<template><DBBadge placement="corner-top-right" text="123" label="Items" /></template>'
+				}
+			]
+		}
+	);
 });

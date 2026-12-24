@@ -1,5 +1,6 @@
 import { COMPONENTS, MESSAGES, MESSAGE_IDS } from '../../shared/constants.js';
 import {
+	DYNAMIC_EXPRESSION,
 	createAngularFix,
 	createAngularVisitors,
 	defineTemplateBodyVisitor,
@@ -70,6 +71,10 @@ export default {
 					loc,
 					messageId: MESSAGE_IDS.BADGE_CORNER_MISSING_LABEL,
 					fix(fixer: any) {
+						if (label !== undefined) {
+							return null;
+						}
+
 						const fixData = createAngularFix(
 							context,
 							node,
@@ -109,7 +114,11 @@ export default {
 
 			const text = getAttributeValue(openingElement, 'text');
 			const children = getTextContent(node);
-			const content = (typeof text === 'string' ? text : children) || '';
+			// The length of a bound text is unknown, so it cannot be too long.
+			const content =
+				text === DYNAMIC_EXPRESSION
+					? ''
+					: (typeof text === 'string' ? text : children) || '';
 			const label = getAttributeValue(openingElement, 'label');
 
 			if (content.length > 3) {
@@ -134,7 +143,9 @@ export default {
 								fixes.push(
 									fixer.replaceText(
 										textAttr,
-										`text="${shortText}" label="${content}"`
+										label === undefined
+											? `text="${shortText}" label="${content}"`
+											: `text="${shortText}"`
 									)
 								);
 							}
@@ -146,7 +157,7 @@ export default {
 								fixes.push(
 									fixer.replaceText(textChild, shortText)
 								);
-								if (!label) {
+								if (label === undefined) {
 									const lastAttr =
 										openingElement.attributes.at(-1);
 									const insertPos = lastAttr
