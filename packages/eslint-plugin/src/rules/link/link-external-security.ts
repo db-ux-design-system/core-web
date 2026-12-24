@@ -24,6 +24,8 @@ export default {
 		schema: []
 	},
 	create(context: any) {
+		// The fixes only add missing attributes. If the attribute is already there
+		// with another value or a binding, adding it again would duplicate it.
 		const angularHandler = (node: any, parserServices: any) => {
 			const content = getAttributeValue(node, 'content');
 			const target = getAttributeValue(node, 'target');
@@ -37,6 +39,10 @@ export default {
 					loc,
 					messageId: MESSAGE_IDS.LINK_MISSING_TARGET_BLANK,
 					fix(fixer: any) {
+						if (target !== undefined) {
+							return null;
+						}
+
 						const fixData = createAngularFix(
 							context,
 							node,
@@ -58,6 +64,10 @@ export default {
 					loc,
 					messageId: MESSAGE_IDS.LINK_MISSING_REFERRER_POLICY,
 					fix(fixer: any) {
+						if (referrerPolicy !== undefined) {
+							return null;
+						}
+
 						const fixData = createAngularFix(
 							context,
 							node,
@@ -79,6 +89,10 @@ export default {
 					loc,
 					messageId: MESSAGE_IDS.LINK_MISSING_CONTENT_EXTERNAL,
 					fix(fixer: any) {
+						if (content !== undefined) {
+							return null;
+						}
+
 						const fixData = createAngularFix(
 							context,
 							node,
@@ -124,6 +138,10 @@ export default {
 						node: openingElement,
 						messageId: MESSAGE_IDS.LINK_MISSING_TARGET_BLANK,
 						fix(fixer: any) {
+							if (target !== undefined) {
+								return null;
+							}
+
 							if (node.openingElement) {
 								const lastAttr =
 									openingElement.attributes.at(-1);
@@ -164,6 +182,10 @@ export default {
 						node: openingElement,
 						messageId: MESSAGE_IDS.LINK_MISSING_REFERRER_POLICY,
 						fix(fixer: any) {
+							if (referrerPolicy !== undefined) {
+								return null;
+							}
+
 							if (node.openingElement) {
 								const lastAttr =
 									openingElement.attributes.at(-1);
@@ -205,6 +227,10 @@ export default {
 					node: openingElement,
 					messageId: MESSAGE_IDS.LINK_MISSING_CONTENT_EXTERNAL,
 					fix(fixer: any) {
+						if (content !== undefined) {
+							return null;
+						}
+
 						if (node.openingElement) {
 							const lastAttr = openingElement.attributes.at(-1);
 							const insertPos = lastAttr

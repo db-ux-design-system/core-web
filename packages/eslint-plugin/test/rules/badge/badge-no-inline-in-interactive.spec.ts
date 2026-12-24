@@ -78,6 +78,22 @@ describe('badge-no-inline-in-interactive', () => {
 				code: '<db-button><db-badge placement="corner-top-right" label="New">5</db-badge>Button</db-button>'
 			}
 		],
-		invalid: []
+		invalid: [
+			{
+				code: '<db-button><db-badge placement="inline">1</db-badge></db-button>',
+				errors: [{ messageId: 'noInline' }],
+				output: '<db-button><db-badge placement="corner-top-right">1</db-badge></db-button>'
+			},
+			{
+				code: '<db-button><db-badge>1</db-badge></db-button>',
+				errors: [{ messageId: 'noInline' }],
+				output: '<db-button><db-badge placement="corner-top-right">1</db-badge></db-button>'
+			},
+			{
+				code: '<db-button><db-badge [placement]="\'\'">1</db-badge></db-button>',
+				errors: [{ messageId: 'noInline' }],
+				output: null
+			}
+		]
 	});
 });

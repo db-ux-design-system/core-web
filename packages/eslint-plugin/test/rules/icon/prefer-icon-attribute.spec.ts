@@ -1,6 +1,7 @@
 import * as angularTemplateParser from '@angular-eslint/template-parser';
 import { RuleTester as AngularRuleTester } from '@angular-eslint/test-utils';
 import { RuleTester } from '@typescript-eslint/rule-tester';
+import * as vueParser from 'vue-eslint-parser';
 
 import rule from '../../../src/rules/icon/prefer-icon-attribute.js';
 
@@ -15,6 +16,12 @@ const ruleTester = new RuleTester({
 const angularRuleTester = new AngularRuleTester({
 	languageOptions: {
 		parser: angularTemplateParser
+	}
+});
+
+const vueRuleTester = new RuleTester({
+	languageOptions: {
+		parser: vueParser
 	}
 });
 
@@ -74,4 +81,49 @@ describe('prefer-icon-attribute', () => {
 		valid: [{ code: '<db-button icon="save">Save</db-button>' }],
 		invalid: []
 	});
+
+	ruleTester.run(
+		'prefer-icon-attribute: only moves a static icon to a parent without icon (React)',
+		rule,
+		{
+			valid: [],
+			invalid: [
+				{
+					code: '<DBButton><DBIcon icon={icon} />Save</DBButton>',
+					errors: [{ messageId: 'preferAttribute' }],
+					output: null
+				},
+				{
+					code: '<DBButton icon="add"><DBIcon icon="save" />Save</DBButton>',
+					errors: [{ messageId: 'preferAttribute' }],
+					output: null
+				}
+			]
+		}
+	);
+
+	vueRuleTester.run(
+		'prefer-icon-attribute: only moves a static icon to a parent without icon (Vue)',
+		rule,
+		{
+			valid: [],
+			invalid: [
+				{
+					code: '<template><DBButton><DBIcon :icon="icon" />Save</DBButton></template>',
+					errors: [{ messageId: 'preferAttribute' }],
+					output: null
+				},
+				{
+					code: '<template><DBButton icon="add"><DBIcon icon="save" />Save</DBButton></template>',
+					errors: [{ messageId: 'preferAttribute' }],
+					output: null
+				},
+				{
+					code: '<template><DBButton><DBIcon icon="save" />Save</DBButton></template>',
+					errors: [{ messageId: 'preferAttribute' }],
+					output: '<template><DBButton icon="save">Save</DBButton></template>'
+				}
+			]
+		}
+	);
 });
