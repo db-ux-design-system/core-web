@@ -383,11 +383,25 @@ const vueAttributeShapes: AttributeShape[] = [
 		reports: true
 	},
 	{
-		// Pre-existing gap: vue-eslint-parser lowercases static attribute names in an SFC template,
-		// so `closeButtonText="..."` never matches `closeButtonText` or `close-button-text` and is
-		// treated as absent. Use the kebab-case form or a binding in Vue templates.
+		// vue-eslint-parser lowercases static attribute names in an SFC template, so
+		// `closeButtonText="..."` arrives as `closebuttontext` and has to be matched as such.
 		shape: 'non-empty static string, camelCase attribute (lowercased by the Vue parser)',
 		code: '<template><DBDialogHeader closeButtonText="Close dialog">Title</DBDialogHeader></template>',
+		reports: false
+	},
+	{
+		shape: 'empty string, camelCase attribute (lowercased by the Vue parser)',
+		code: '<template><DBDialogHeader closeButtonText="">Title</DBDialogHeader></template>',
+		reports: true
+	},
+	{
+		shape: 'bare boolean, camelCase attribute (lowercased by the Vue parser)',
+		code: '<template><DBDialogHeader closeButtonText>Title</DBDialogHeader></template>',
+		reports: true
+	},
+	{
+		shape: 'object v-bind before an empty camelCase label',
+		code: '<template><DBDialogHeader v-bind="headerProps" closeButtonText="">Title</DBDialogHeader></template>',
 		reports: true
 	},
 	{

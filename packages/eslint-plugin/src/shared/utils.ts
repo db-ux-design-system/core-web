@@ -55,6 +55,22 @@ function isAngularElement(node: any): node is AngularElement {
 	);
 }
 
+/**
+ * Whether an attribute name read from a Vue template AST refers to `attrName`.
+ * `vue-eslint-parser` lowercases attribute names in `key.name`, so a camelCase
+ * attribute (`closeButtonText="Close"`) arrives as `closebuttontext`.
+ */
+function isVueAttributeName(
+	name: string | undefined,
+	attrName: string
+): boolean {
+	return (
+		name === attrName ||
+		name === attrName.toLowerCase() ||
+		name === toKebabCase(attrName)
+	);
+}
+
 export function getAttributeValue(
 	node: ElementNode,
 	attrName: string
@@ -96,19 +112,12 @@ export function getAttributeValue(
 						? a.key.argument.name
 						: a.key.argument.name?.name
 				: undefined;
-			if (
-				keyName === 'bind' &&
-				(argName === attrName ||
-					argName === kebabAttrName ||
-					argName === attrName.toLowerCase() ||
-					argName === kebabAttrName.toLowerCase())
-			) {
+			if (keyName === 'bind' && isVueAttributeName(argName, attrName)) {
 				return true;
 			}
 
 			return (
-				keyName === attrName ||
-				keyName === kebabAttrName ||
+				isVueAttributeName(keyName, attrName) ||
 				keyName === `:${attrName}` ||
 				keyName === `:${kebabAttrName}`
 			);
@@ -204,7 +213,7 @@ export function isBareBooleanAttribute(
 				typeof a.key?.name === 'string'
 					? a.key.name
 					: a.key?.name?.name;
-			return keyName === attrName || keyName === kebabAttrName;
+			return isVueAttributeName(keyName, attrName);
 		});
 		return Boolean(attr && !attr.value);
 	}
@@ -285,6 +294,28 @@ export function isStaticallyEmptyExpression(expression: any): boolean {
 		);
 	}
 	return false;
+}
+
+/**
+ * Whether the element has a click handler: `onClick` (React), `(click)` (Angular)
+ * or `@click` / `v-on:click` including modifiers (Vue). Event listeners are not
+ * attributes in the Angular and Vue ASTs, so `getAttributeValue` cannot find them.
+ */
+export function hasClickHandler(node: ElementNode): boolean {
+	if (isAngularElement(node)) {
+		return node.outputs.some((output) => output.name === 'click');
+	}
+
+	if (isVElement(node)) {
+		return node.startTag.attributes.some(
+			(a: any) =>
+				a.directive &&
+				a.key.name.name === 'on' &&
+				a.key.argument?.name === 'click'
+		);
+	}
+
+	return Boolean(getAttributeValue(node, 'onClick'));
 }
 
 export function hasChildOfType(
@@ -487,18 +518,15 @@ export function isUnresolvedBySpread(
 	// `bind` directive with no argument, so its object contents cannot be resolved.
 	const vueAttributes = openingElement.startTag?.attributes;
 	if (vueAttributes) {
-		const kebabAttr = toKebabCase(attribute);
 		const directiveName = (a: any) =>
 			typeof a.key?.name === 'string' ? a.key.name : a.key?.name?.name;
 		const lastAttributeIndex = vueAttributes.findLastIndex((a: any) => {
 			const keyName = directiveName(a);
 			// Static attr (key.name is the attr) or bound `:attr` (bind + argument).
 			return (
-				keyName === attribute ||
-				keyName === kebabAttr ||
+				isVueAttributeName(keyName, attribute) ||
 				(keyName === 'bind' &&
-					(a.key?.argument?.name === attribute ||
-						a.key?.argument?.name === kebabAttr))
+					isVueAttributeName(a.key?.argument?.name, attribute))
 			);
 		});
 		const lastObjectVBindIndex = vueAttributes.findLastIndex(
