@@ -298,8 +298,9 @@ export function isStaticallyEmptyExpression(expression: any): boolean {
 
 /**
  * Whether the element has a click handler: `onClick` (React), `(click)` (Angular)
- * or `@click` / `v-on:click` including modifiers (Vue). Event listeners are not
- * attributes in the Angular and Vue ASTs, so `getAttributeValue` cannot find them.
+ * or `@click` / `v-on:click` including modifiers and `:onClick` (Vue). Event
+ * listeners are not attributes in the Angular and Vue ASTs, so `getAttributeValue`
+ * cannot find them.
  */
 export function hasClickHandler(node: ElementNode): boolean {
 	if (isAngularElement(node)) {
@@ -307,12 +308,15 @@ export function hasClickHandler(node: ElementNode): boolean {
 	}
 
 	if (isVElement(node)) {
-		return node.startTag.attributes.some(
+		const hasListener = node.startTag.attributes.some(
 			(a: any) =>
 				a.directive &&
 				a.key.name.name === 'on' &&
 				a.key.argument?.name === 'click'
 		);
+		if (hasListener) {
+			return true;
+		}
 	}
 
 	return Boolean(getAttributeValue(node, 'onClick'));

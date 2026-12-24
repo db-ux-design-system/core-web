@@ -116,7 +116,13 @@ describe('button-type-required', () => {
 				errors: [{ messageId: 'missingType' }],
 				output: '<template><DBButton type="submit">Save</DBButton></template>'
 			},
-			...['@click', 'v-on:click', '@click.stop'].map((listener) => ({
+			...[
+				'@click',
+				'v-on:click',
+				'@click.stop',
+				':onClick',
+				'v-bind:onClick'
+			].map((listener) => ({
 				code: `<template><DBButton ${listener}="open">Open</DBButton></template>`,
 				errors: [{ messageId: 'missingType' as const }],
 				output: `<template><DBButton ${listener}="open" type="button">Open</DBButton></template>`
