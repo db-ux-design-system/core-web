@@ -1,5 +1,9 @@
 # @db-ux/mcp-server
 
+## 6.8.0
+
+No changes in this release.
+
 ## 6.7.0
 
 ### Minor Changes
