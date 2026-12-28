@@ -136,7 +136,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.4.0'
         - 'actions/setup-node@v7.1.0'
-        - 'changesets/action@v2.1.2'
+        - 'changesets/action@v2.2.0'
         - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/cleanup.yml':
         - 'actions/checkout@v7.0.1'
@@ -208,9 +208,9 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'changesets/action@v2.1.2':
-        ref: 'v2.1.2'
-        commit: 'sha1-ae32849d5ba541f9ae29e40e22a623bc13562f51'
+    'changesets/action@v2.2.0':
+        ref: 'v2.2.0'
+        commit: 'sha1-8e7ff653316c02f4d48119ea3c54515d9625d65a'
         owner_id: 51163350
         repo_id: 202093906
     'dependabot/fetch-metadata@v3.1.0':
