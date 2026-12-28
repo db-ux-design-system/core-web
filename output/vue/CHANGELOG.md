@@ -1,5 +1,21 @@
 # @db-ux/v-core-components
 
+## 6.8.0
+
+### Minor Changes
+
+- feat(DBSelect): set `size="1"` by default when `multiple` is used - [see commit 9252ff7](https://github.com/db-ux-design-system/core-web/commit/9252ff7251928adbf3988dd5e0a746d8a84c81f8):
+
+    - the native `select` now renders `size="1"` for `multiple` selects so it keeps the dropdown display, a custom `size` still overrides it
+    - browsers that don't support the drop-down display for `multiple` selects yet (currently Firefox, Safari support is in development) render a single-row list box instead
+    - to keep the previous multi-row list box, set `size` explicitly, e.g. `size={4}` (or `size="4"` for HTML)
+
+- feat(DBTag): add `propOverrides.removeButton` and `propOverrides.removeButton.tooltip` to customize the remove button (`id`) and its tooltip (e.g. `id`, `emphasis`, `placement`) - [see commit 393e93d](https://github.com/db-ux-design-system/core-web/commit/393e93de5d49a51e1bdbdd25316412fe0ed408d0)
+
+### Patch Changes
+
+- fix(DBSelect, DBInput, DBTextarea, DBCheckbox, DBSwitch, DBCustomSelect): re-read the browser `validationMessage` fallback when `required`, `disabled`, the value or a constraint like `min`/`max`/`pattern` changes at runtime or the user enters a valid value, so a stale message is no longer shown - [see commit 4d5e3d7](https://github.com/db-ux-design-system/core-web/commit/4d5e3d74d33e4d045392ab26c43144443043085e)
+
 ## 6.7.0
 
 ### Minor Changes
