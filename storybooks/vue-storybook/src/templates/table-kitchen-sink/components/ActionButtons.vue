@@ -27,7 +27,7 @@ defineProps<Props>();
 			icon="double_chevron_left"
 		>
 			First Page
-			<DBTooltip placement="top">First Page</DBTooltip>
+			<DBTooltip variant="label" placement="top">First Page</DBTooltip>
 		</DBButton>
 		<DBButton
 			@click="previousPage()"
@@ -37,7 +37,7 @@ defineProps<Props>();
 			icon="chevron_left"
 		>
 			Previous Page
-			<DBTooltip placement="top">Previous Page</DBTooltip>
+			<DBTooltip variant="label" placement="top">Previous Page</DBTooltip>
 		</DBButton>
 		<DBButton
 			@click="nextPage()"
@@ -47,7 +47,7 @@ defineProps<Props>();
 			icon="chevron_right"
 		>
 			Next Page
-			<DBTooltip placement="top">Next Page</DBTooltip>
+			<DBTooltip variant="label" placement="top">Next Page</DBTooltip>
 		</DBButton>
 		<DBButton
 			@click="setPageIndex(pageCount - 1)"
@@ -57,7 +57,7 @@ defineProps<Props>();
 			icon="double_chevron_right"
 		>
 			Last Page
-			<DBTooltip placement="top">Last Page</DBTooltip>
+			<DBTooltip variant="label" placement="top">Last Page</DBTooltip>
 		</DBButton>
 		<DBStack style="width: fit-content" gap="3x-small">
 			<div>Page</div>

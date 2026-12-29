@@ -170,7 +170,9 @@ export default function DBBreadcrumb(props: DBBreadcrumbProps) {
 						aria-label={props.expandText}
 						onClick={() => state.handleExpand()}>
 						{'\u2026'}
-						<DBTooltip>{props.expandText}</DBTooltip>
+						<DBTooltip variant="label">
+							{props.expandText}
+						</DBTooltip>
 					</button>
 				</div>
 			</Show>

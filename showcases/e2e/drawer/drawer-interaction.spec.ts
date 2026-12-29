@@ -53,7 +53,20 @@ test.describe('DBDrawer', () => {
 
 			// The drawer renders in the top layer, so query the close button on
 			// the page rather than within the scoped content.
-			await page.getByRole('button', { name: 'Close' }).click();
+			const closeButton = page.getByRole('button', {
+				name: 'Dismiss drawer',
+				exact: true
+			});
+			const tooltip = closeButton.locator('.db-tooltip');
+			await expect(tooltip).toHaveAttribute('id', /.+/v);
+			const tooltipId = (await tooltip.getAttribute('id'))!;
+			await expect(closeButton).toHaveAttribute(
+				'aria-labelledby',
+				tooltipId
+			);
+			await expect(closeButton).toHaveAccessibleName('Dismiss drawer');
+			await expect(closeButton).toHaveAccessibleDescription('');
+			await closeButton.click();
 			await expect(drawerContent).toBeHidden();
 		}
 	});

@@ -99,7 +99,7 @@ export default function DBDialogHeader(props: DBDialogHeaderProps) {
 				type="button"
 				noText>
 				{props.closeButtonText}
-				<DBTooltip>{props.closeButtonText}</DBTooltip>
+				<DBTooltip variant="label">{props.closeButtonText}</DBTooltip>
 			</DBButton>
 		</div>
 	);

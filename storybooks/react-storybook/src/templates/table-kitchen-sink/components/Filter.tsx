@@ -115,7 +115,10 @@ export function Filter<T extends RowData>({ column, table }: Props<T>) {
 			placement="top"
 			trigger={
 				<DBButton size="small" variant="ghost" noText icon="funnel">
-					Filter<DBTooltip placement="right">Filter</DBTooltip>
+					Filter
+					<DBTooltip variant="label" placement="right">
+						Filter
+					</DBTooltip>
 				</DBButton>
 			}>
 			{typeof firstValue === 'number' ? (

@@ -43,7 +43,7 @@ export default function DrawerInteraction() {
 				rounded
 				onClose={() => setOpen(false)}
 				header={
-					<DBDrawerHeader closeButtonText="Close">
+					<DBDrawerHeader closeButtonText="Dismiss drawer">
 						Title
 					</DBDrawerHeader>
 				}>

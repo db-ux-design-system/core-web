@@ -5,7 +5,7 @@
 - available variants are `outlined`, `brand`, `filled`, `ghost`
 - always use variant `outlined` as default
 - use variant `brand` as CTA or primary action
-- if `noText`/`no-text` property is used add a `DBTooltip` or `db-tooltip` inside the Button
+- if `noText`/`no-text` property is used add a `DBTooltip` or `db-tooltip` inside the Button. For a tooltip repeating the button name, use `variant="label"` and retain the button text as a fallback; reserve the description variant for additional information
 - if `noText`/`no-text` property is used, an icon attribute (`icon`, `iconLeading`, or `iconTrailing`) is also required
 - always add a `type` as property as best practise (`button`, `submit`, or `reset`)
 - there is no `size=large` button

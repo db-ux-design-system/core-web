@@ -30,6 +30,9 @@ test.describe('DBBreadcrumb', () => {
 				'.db-breadcrumb-auto-truncation-item-button'
 			);
 			await expect(toggle).toBeVisible();
+			await expect(toggle).toHaveAttribute('aria-labelledby', /.+/v);
+			await expect(toggle).toHaveAccessibleName('Show more breadcrumbs');
+			await expect(toggle).toHaveAccessibleDescription('');
 
 			await toggle.click();
 

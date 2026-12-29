@@ -34,7 +34,9 @@ export function ActionButtons({
 					noText
 					icon="double_chevron_left">
 					First Page
-					<DBTooltip placement="top">First Page</DBTooltip>
+					<DBTooltip variant="label" placement="top">
+						First Page
+					</DBTooltip>
 				</DBButton>
 				<DBButton
 					onClick={() => previousPage()}
@@ -43,7 +45,9 @@ export function ActionButtons({
 					noText
 					icon="chevron_left">
 					Previous Page
-					<DBTooltip placement="top">Previous Page</DBTooltip>
+					<DBTooltip variant="label" placement="top">
+						Previous Page
+					</DBTooltip>
 				</DBButton>
 				<DBButton
 					onClick={() => nextPage()}
@@ -52,7 +56,9 @@ export function ActionButtons({
 					noText
 					icon="chevron_right">
 					Next Page
-					<DBTooltip placement="top">Next Page</DBTooltip>
+					<DBTooltip variant="label" placement="top">
+						Next Page
+					</DBTooltip>
 				</DBButton>
 				<DBButton
 					onClick={() => setPageIndex(pageCount - 1)}
@@ -61,7 +67,9 @@ export function ActionButtons({
 					noText
 					icon="double_chevron_right">
 					Last Page
-					<DBTooltip placement="top">Last Page</DBTooltip>
+					<DBTooltip variant="label" placement="top">
+						Last Page
+					</DBTooltip>
 				</DBButton>
 				<DBStack style={{ width: 'fit-content' }} gap="3x-small">
 					<div>Page</div>

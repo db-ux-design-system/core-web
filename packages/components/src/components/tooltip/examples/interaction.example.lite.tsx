@@ -40,6 +40,19 @@ export default function TooltipInteraction() {
 			</div>
 			<div>
 				<DBButton
+					data-testid="label-button"
+					aria-describedby="label-button-hint"
+					noText
+					icon="cross">
+					Dismiss
+					<DBTooltip variant="label" data-testid="label-tooltip">
+						Dismiss
+					</DBTooltip>
+				</DBButton>
+				<span id="label-button-hint">Unsaved changes will be lost</span>
+			</div>
+			<div>
+				<DBButton
 					data-sb-ignore="true"
 					data-testid="open-drawer"
 					onClick={() => setOpen(true)}>
