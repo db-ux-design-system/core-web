@@ -201,6 +201,7 @@ export default function DBSwitch(props: DBSwitchProps) {
 	onUpdate(() => {
 		state.handleValidation();
 	}, [
+		state._messageId,
 		props.validation,
 		props.required,
 		props.message,

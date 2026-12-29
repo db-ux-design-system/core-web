@@ -5,6 +5,34 @@ const path = '03/switch';
 
 test.describe('DBSwitch', () => {
 	runInteractionTest({
+		title: 'should describe the switch before and after toggling it',
+		path,
+		example: 'Show Message',
+		async run({ content }) {
+			const input = content.getByRole('switch', { name: 'True' });
+			await expect(input).toHaveAccessibleDescription('Message');
+
+			await input.check();
+			await expect(input).toHaveAccessibleDescription('Message');
+		}
+	});
+
+	runInteractionTest({
+		title: 'should omit aria-describedby when there is no message',
+		path,
+		example: 'Show Message',
+		async run({ content }) {
+			const input = content.getByRole('switch', {
+				name: '(Default) False'
+			});
+			await expect(input).not.toHaveAttribute('aria-describedby');
+
+			await input.check();
+			await expect(input).not.toHaveAttribute('aria-describedby');
+		}
+	});
+
+	runInteractionTest({
 		title: 'should toggle on ENTER key press',
 		path,
 		example: 'Interaction',
