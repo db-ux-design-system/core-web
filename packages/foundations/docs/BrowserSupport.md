@@ -23,7 +23,7 @@ These are the features that we use or plan to integrate, which are stable in the
 | [`style()` container queries for custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_size_and_style_queries#container_style_queries) | 111 (07.03.2023) | 151 (19.05.2026) | 18 (16.09.2024)                                                                     |
 | [Anchor Positioning](https://caniuse.com/css-anchor-positioning)                                                                                                               | 125 (14.05.2024) | 147 (13.01.2026) | 26 (15.09.2025)                                                                     |
 | [Invoker Commands](https://caniuse.com/mdn-html_elements_button_commandfor)                                                                                                    | 135 (01.04.2025) | 144 (14.10.2025) | [26.2 (12.12.2025)](https://webkit.org/blog/17640/webkit-features-for-safari-26-2/) |
-| [CSS `@scope`](https://caniuse.com/css-cascade-scope) (planned)                                                                                                                | 118 (10.10.2023) | 146 (09.12.2025) | 17.4 (05.03.2024)                                                                   |
+| [CSS `@scope`](https://caniuse.com/css-cascade-scope)                                                                                                                          | 118 (10.10.2023) | 146 (09.12.2025) | 17.4 (05.03.2024)                                                                   |
 
 Popover is loosely depending on Anchor Positioning.
 
