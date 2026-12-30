@@ -419,7 +419,7 @@ export default function DBInput(props: DBInputProps) {
 					].includes(props.type ?? '') && isIOSSafari()
 						? 'textbox'
 						: undefined
-				})
+				)}
 			/>
 			<Show when={props.dataList}>
 				<datalist id={state._dataListId}>
