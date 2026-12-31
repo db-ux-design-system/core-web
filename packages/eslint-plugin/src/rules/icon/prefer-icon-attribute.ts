@@ -1,5 +1,6 @@
 import { MESSAGES, MESSAGE_IDS } from '../../shared/constants.js';
 import {
+	DYNAMIC_EXPRESSION,
 	createAngularVisitors,
 	defineTemplateBodyVisitor,
 	getAttributeValue,
@@ -111,7 +112,15 @@ export default {
 					messageId: MESSAGE_IDS.ICON_PREFER_ATTRIBUTE,
 					data: { component: componentName },
 					fix(fixer: any) {
-						if (!iconValue || typeof iconValue !== 'string') {
+						// A bound icon has no static value to move, and a parent
+						// that already has an icon would get a second one.
+						if (
+							!iconValue ||
+							typeof iconValue !== 'string' ||
+							iconValue === DYNAMIC_EXPRESSION ||
+							getAttributeValue(openingElement, 'icon') !==
+								undefined
+						) {
 							return null;
 						}
 

@@ -50,6 +50,22 @@ export default {
 								MESSAGE_IDS.BADGE_NO_INLINE_IN_INTERACTIVE,
 							data: { parent: parentName },
 							fix(fixer: any) {
+								const placementAttr = node.attributes.find(
+									(a: any) => a.name === 'placement'
+								);
+								if (placementAttr) {
+									const { start, end } =
+										placementAttr.sourceSpan;
+									return fixer.replaceTextRange(
+										[start.offset, end.offset],
+										'placement="corner-top-right"'
+									);
+								}
+
+								if (placement !== undefined) {
+									return null;
+								}
+
 								const fixData = createAngularFix(
 									context,
 									node,

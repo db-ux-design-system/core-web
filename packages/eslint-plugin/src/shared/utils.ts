@@ -3,9 +3,10 @@ import type { TSESTree } from '@typescript-eslint/utils';
 /**
  * Sentinel returned by getAttributeValue for dynamic expressions
  * (JSX: attr={expr}, Vue: :attr="expr"). Distinguishes from valueless
- * boolean attributes which return literal `true`.
+ * boolean attributes which return literal `true`. It is not a real value, so a
+ * fixer must never write it into the source.
  */
-const DYNAMIC_EXPRESSION = '__DYNAMIC__';
+export const DYNAMIC_EXPRESSION = '__DYNAMIC__';
 
 type VElement = {
 	type: 'VElement';
@@ -560,10 +561,12 @@ export function createAngularFix(
 ) {
 	const { sourceCode } = context;
 	const text = sourceCode.getText();
-	const startOffset = node.sourceSpan.start.offset;
-	const endOffset = node.sourceSpan.end.offset;
-	const tagText = text.substring(startOffset, endOffset);
-	const closeTagIndex = tagText.indexOf('>');
+	// Only look at the start tag and search from its end: attribute values may
+	// contain `>` as well, e.g. `[disabled]="count > 3"`.
+	const { start, end } = node.startSourceSpan;
+	const startOffset = start.offset;
+	const tagText = text.substring(startOffset, end.offset);
+	const closeTagIndex = tagText.lastIndexOf('>');
 	if (closeTagIndex === -1) {
 		return null;
 	}

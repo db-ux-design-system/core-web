@@ -78,4 +78,19 @@ describe('button-type-required', () => {
 			}
 		]
 	});
+
+	angularRuleTester.run(
+		'button-type-required: attribute value containing ">" (Angular)',
+		rule,
+		{
+			valid: [],
+			invalid: [
+				{
+					code: '<db-button [disabled]="count > 3">Save</db-button>',
+					errors: [{ messageId: 'missingType' }],
+					output: '<db-button [disabled]="count > 3" type="submit">Save</db-button>'
+				}
+			]
+		}
+	);
 });

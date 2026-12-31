@@ -59,4 +59,19 @@ describe('input-type-required', () => {
 			}
 		]
 	});
+
+	angularRuleTester.run(
+		'input-type-required: attribute value containing ">" (Angular)',
+		rule,
+		{
+			valid: [],
+			invalid: [
+				{
+					code: '<db-input label="a > b" />',
+					errors: [{ messageId: 'missingType' }],
+					output: '<db-input label="a > b" type="text" />'
+				}
+			]
+		}
+	);
 });
