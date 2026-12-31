@@ -1529,19 +1529,9 @@ exports[`Framework ESLint Integration > should lint Vue test file > vue-errors 1
   },
   {
     "column": 3,
-    "endColumn": 59,
-    "endLine": 71,
-    "line": 71,
-    "message": "DBButton must have either a text property or children content",
-    "messageId": "missingContent",
-    "ruleId": "db-ux/text-or-children-required",
-    "severity": 2,
-  },
-  {
-    "column": 3,
     "endColumn": 26,
-    "endLine": 78,
-    "line": 78,
+    "endLine": 79,
+    "line": 79,
     "message": "DBInput must have a label attribute for accessibility",
     "messageId": "missingLabel",
     "ruleId": "db-ux/form-label-required",
@@ -1550,8 +1540,8 @@ exports[`Framework ESLint Integration > should lint Vue test file > vue-errors 1
   {
     "column": 3,
     "endColumn": 49,
-    "endLine": 81,
-    "line": 81,
+    "endLine": 82,
+    "line": 82,
     "message": "DBInput with required will use default browser validation message. Consider adding invalidMessage attribute for better UX",
     "messageId": "missingInvalidMessage",
     "ruleId": "db-ux/form-validation-message-required",
@@ -1560,8 +1550,8 @@ exports[`Framework ESLint Integration > should lint Vue test file > vue-errors 1
   {
     "column": 3,
     "endColumn": 48,
-    "endLine": 84,
-    "line": 84,
+    "endLine": 85,
+    "line": 85,
     "message": "DBControlPanelMobile must have burgerMenuLabel attribute for accessibility",
     "messageId": "missingBurgerMenuLabel",
     "ruleId": "db-ux/control-panel-mobile-burger-menu-label-required",
@@ -1569,26 +1559,9 @@ exports[`Framework ESLint Integration > should lint Vue test file > vue-errors 1
   },
   {
     "column": 3,
-    "endColumn": 4,
-    "endLine": 92,
-    "fix": {
-      "range": [
-        3205,
-        3205,
-      ],
-      "text": " referrerPolicy="no-referrer"",
-    },
-    "line": 90,
-    "message": "DBLink with content="external" should have referrerPolicy attribute",
-    "messageId": "missingReferrerPolicy",
-    "ruleId": "db-ux/link-external-security",
-    "severity": 1,
-  },
-  {
-    "column": 3,
     "endColumn": 39,
-    "endLine": 97,
-    "line": 95,
+    "endLine": 98,
+    "line": 96,
     "message": "DBControlPanelNavigationItemGroup must have backButtonText attribute for accessibility",
     "messageId": "missingBackButtonText",
     "ruleId": "db-ux/navigation-item-back-button-text-required",
@@ -1597,28 +1570,18 @@ exports[`Framework ESLint Integration > should lint Vue test file > vue-errors 1
   {
     "column": 3,
     "endColumn": 15,
-    "endLine": 102,
-    "line": 100,
+    "endLine": 103,
+    "line": 101,
     "message": "DBTooltip must be a child of an interactive element (button, link, etc.) for accessibility",
     "messageId": "requiresInteractive",
     "ruleId": "db-ux/tooltip-requires-interactive-parent",
     "severity": 2,
   },
   {
-    "column": 4,
-    "endColumn": 22,
-    "endLine": 108,
-    "line": 106,
-    "message": "DBAccordionItem must have either headline or headlinePlain attribute",
-    "messageId": "headlineRequired",
-    "ruleId": "db-ux/accordion-item-headline-required",
-    "severity": 2,
-  },
-  {
     "column": 5,
     "endColumn": 32,
-    "endLine": 107,
-    "line": 107,
+    "endLine": 108,
+    "line": 108,
     "message": "DBAccordion must not be nested inside another DBAccordion as it confuses users",
     "messageId": "noNested",
     "ruleId": "db-ux/no-nested-accordion",
@@ -1627,8 +1590,8 @@ exports[`Framework ESLint Integration > should lint Vue test file > vue-errors 1
   {
     "column": 3,
     "endColumn": 14,
-    "endLine": 114,
-    "line": 112,
+    "endLine": 115,
+    "line": 113,
     "message": "DBButton must have either a text property or children content",
     "messageId": "missingContent",
     "ruleId": "db-ux/text-or-children-required",
@@ -1637,8 +1600,8 @@ exports[`Framework ESLint Integration > should lint Vue test file > vue-errors 1
   {
     "column": 3,
     "endColumn": 39,
-    "endLine": 117,
-    "line": 117,
+    "endLine": 118,
+    "line": 118,
     "message": "DBSelect must have either an options property or <option> children",
     "messageId": "missingOptions",
     "ruleId": "db-ux/select-requires-options",
@@ -1647,8 +1610,8 @@ exports[`Framework ESLint Integration > should lint Vue test file > vue-errors 1
   {
     "column": 3,
     "endColumn": 39,
-    "endLine": 120,
-    "line": 120,
+    "endLine": 121,
+    "line": 121,
     "message": "DBTag with behavior="removable" must have removeButton attribute for accessibility",
     "messageId": "missingRemoveButton",
     "ruleId": "db-ux/tag-removable-remove-button-required",
@@ -1657,8 +1620,8 @@ exports[`Framework ESLint Integration > should lint Vue test file > vue-errors 1
   {
     "column": 3,
     "endColumn": 50,
-    "endLine": 123,
-    "line": 123,
+    "endLine": 124,
+    "line": 124,
     "message": "DBCustomHeading must contain one heading (h1-h6 or DBHeadingH1-DBHeadingH6). It only provides layout and has no heading semantics of its own",
     "messageId": "missingHeading",
     "ruleId": "db-ux/custom-heading-single-heading",
@@ -1667,8 +1630,8 @@ exports[`Framework ESLint Integration > should lint Vue test file > vue-errors 1
   {
     "column": 3,
     "endColumn": 21,
-    "endLine": 127,
-    "line": 124,
+    "endLine": 128,
+    "line": 125,
     "message": "DBCustomHeading must contain only one heading, found 2. Multiple headings inside one wrapper break the document outline",
     "messageId": "multipleHeadings",
     "ruleId": "db-ux/custom-heading-single-heading",
@@ -1677,8 +1640,8 @@ exports[`Framework ESLint Integration > should lint Vue test file > vue-errors 1
   {
     "column": 3,
     "endColumn": 21,
-    "endLine": 131,
-    "line": 128,
+    "endLine": 132,
+    "line": 129,
     "message": "DBCustomHeading must contain only one heading, found 2. Multiple headings inside one wrapper break the document outline",
     "messageId": "multipleHeadings",
     "ruleId": "db-ux/custom-heading-single-heading",
@@ -1687,8 +1650,8 @@ exports[`Framework ESLint Integration > should lint Vue test file > vue-errors 1
   {
     "column": 4,
     "endColumn": 61,
-    "endLine": 135,
-    "line": 135,
+    "endLine": 136,
+    "line": 136,
     "message": "DBTooltip must be a child of an interactive element (button, link, etc.) for accessibility",
     "messageId": "requiresInteractive",
     "ruleId": "db-ux/tooltip-requires-interactive-parent",
@@ -1727,8 +1690,8 @@ exports[`Framework ESLint Integration > should lint Vue test file > vue-fixed 1`
 		<DBDialog>Content without header</DBDialog>
 		<DBDialog>
 			<template #header>
-				<!-- kebab-case attribute: a static camelCase attribute is
-				lowercased by vue-eslint-parser and therefore not resolvable -->
+				<!-- a static camelCase attribute (closeButtonText) is resolved
+				as well, although vue-eslint-parser lowercases its name -->
 				<DBDialogHeader close-button-text="Close">Title</DBDialogHeader>
 			</template>
 			Valid dialog
@@ -1768,7 +1731,8 @@ exports[`Framework ESLint Integration > should lint Vue test file > vue-fixed 1`
 		<DBTableCaption>Outside table</DBTableCaption>
 
 		<!-- db-ux/button-no-text-requires-tooltip -->
-		<DBButton type="submit" noText icon="search"></DBButton>
+		<DBButton type="submit" noText icon="search">
+  <DBTooltip>Describe action</DBTooltip></DBButton>
 
 		<!-- db-ux/button-type-required -->
 		<DBButton type="submit">Missing type</DBButton>
@@ -1787,7 +1751,7 @@ exports[`Framework ESLint Integration > should lint Vue test file > vue-fixed 1`
 		<DBInput label="Test" type="text" />
 
 		<!-- db-ux/link-external-security -->
-		<DBLink href="https://example.com" target="_blank" content="external" referrerPolicy="no-referrer" referrerPolicy="no-referrer" referrerPolicy="no-referrer" referrerPolicy="no-referrer" referrerPolicy="no-referrer" referrerPolicy="no-referrer" referrerPolicy="no-referrer" referrerPolicy="no-referrer" referrerPolicy="no-referrer"
+		<DBLink href="https://example.com" target="_blank" content="external" referrerPolicy="no-referrer"
 			>External link</DBLink
 		>
 

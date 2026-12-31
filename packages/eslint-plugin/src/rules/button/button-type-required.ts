@@ -5,6 +5,7 @@ import {
 	createJsxVueFix,
 	defineTemplateBodyVisitor,
 	getAttributeValue,
+	hasClickHandler,
 	isDBComponent
 } from '../../shared/utils.js';
 
@@ -25,10 +26,9 @@ export default {
 		const angularHandler = (node: any, parserServices: any) => {
 			const type = getAttributeValue(node, 'type');
 			if (type === undefined) {
-				const clickHandler = getAttributeValue(node, '(click)');
 				const commandFor = getAttributeValue(node, 'commandfor');
 				const typeValue =
-					clickHandler || commandFor ? 'button' : 'submit';
+					hasClickHandler(node) || commandFor ? 'button' : 'submit';
 				const loc = parserServices.convertNodeSourceSpanToLoc(
 					node.sourceSpan
 				);
@@ -73,13 +73,9 @@ export default {
 				return;
 			}
 
-			const clickHandler =
-				getAttributeValue(openingElement, 'onClick') ||
-				getAttributeValue(openingElement, '(click)') ||
-				getAttributeValue(openingElement, '@click');
-
 			const typeValue =
-				clickHandler || getAttributeValue(openingElement, 'commandfor')
+				hasClickHandler(openingElement) ||
+				getAttributeValue(openingElement, 'commandfor')
 					? 'button'
 					: 'submit';
 

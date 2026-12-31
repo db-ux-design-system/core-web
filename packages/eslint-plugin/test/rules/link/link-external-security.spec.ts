@@ -1,6 +1,7 @@
 import * as angularTemplateParser from '@angular-eslint/template-parser';
 import { RuleTester as AngularRuleTester } from '@angular-eslint/test-utils';
 import { RuleTester } from '@typescript-eslint/rule-tester';
+import * as vueParser from 'vue-eslint-parser';
 
 import rule from '../../../src/rules/link/link-external-security.js';
 
@@ -15,6 +16,12 @@ const ruleTester = new RuleTester({
 const angularRuleTester = new AngularRuleTester({
 	languageOptions: {
 		parser: angularTemplateParser
+	}
+});
+
+const vueRuleTester = new RuleTester({
+	languageOptions: {
+		parser: vueParser
 	}
 });
 
@@ -66,5 +73,26 @@ describe('link-external-security', () => {
 			}
 		],
 		invalid: []
+	});
+
+	vueRuleTester.run('link-external-security (Vue)', rule, {
+		valid: [
+			{
+				code: '<template><DBLink content="external" target="_blank" referrerPolicy="no-referrer">External</DBLink></template>'
+			},
+			{
+				code: '<template><DBLink content="external" target="_blank" referrer-policy="no-referrer">External</DBLink></template>'
+			},
+			{
+				code: '<template><DBLink content="external" target="_blank" :referrerPolicy="policy">External</DBLink></template>'
+			}
+		],
+		invalid: [
+			{
+				code: '<template><DBLink content="external" target="_blank">External</DBLink></template>',
+				errors: [{ messageId: 'missingReferrerPolicy' }],
+				output: '<template><DBLink content="external" target="_blank" referrerPolicy="no-referrer">External</DBLink></template>'
+			}
+		]
 	});
 });

@@ -27,8 +27,8 @@
 		<DBDialog>Content without header</DBDialog>
 		<DBDialog>
 			<template #header>
-				<!-- kebab-case attribute: a static camelCase attribute is
-				lowercased by vue-eslint-parser and therefore not resolvable -->
+				<!-- a static camelCase attribute (closeButtonText) is resolved
+				as well, although vue-eslint-parser lowercases its name -->
 				<DBDialogHeader close-button-text="Close">Title</DBDialogHeader>
 			</template>
 			Valid dialog
