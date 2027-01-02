@@ -408,7 +408,8 @@ export default function DBInput(props: DBInputProps) {
 				// iOS Safari VoiceOver input:is([type="date"], [type="datetime-local"], [type="time"], [type="week"], [type="month"], [type="color"]) hack
 				// TODO: Remove with the next iOS major release in September 2027
 				role={
-					[
+					props.propOverrides?.role ??
+					([
 						'datetime-local',
 						'date',
 						'time',
@@ -417,7 +418,7 @@ export default function DBInput(props: DBInputProps) {
 						'color'
 					].includes(props.type ?? '') && isIOSSafari()
 						? 'textbox'
-						: undefined
+						: undefined)
 				}
 			/>
 			<Show when={props.dataList}>
