@@ -280,7 +280,7 @@ function renderActions1(): string {
 				no-text="true"
 			>
 				Settings
-				<db-tooltip>Settings</db-tooltip>
+				<db-tooltip variant="label">Settings</db-tooltip>
 			</db-button>
 		</db-control-panel-actions-1>`;
 }

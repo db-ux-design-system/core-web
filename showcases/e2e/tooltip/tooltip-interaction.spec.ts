@@ -9,8 +9,38 @@ test.describe('DBTooltip', () => {
 		path,
 		example: 'Interaction',
 		async run({ content }) {
-			await content.getByTestId('button').focus();
+			const button = content.getByTestId('button');
+			await expect(button).toHaveAccessibleName('Button');
+			await expect(button).toHaveAccessibleDescription('Test');
+			await button.focus();
 			await expect(content.getByTestId('tooltip')).toBeVisible();
+		}
+	});
+
+	runInteractionTest({
+		title: 'label variant should preserve distinct descriptions and open on focus',
+		path,
+		example: 'Interaction',
+		async run({ content }) {
+			const button = content.getByTestId('label-button');
+			await expect(button).toHaveAttribute('aria-labelledby', /.+/v);
+			await expect(button).toHaveAccessibleName('Dismiss');
+			await expect(button).toHaveAccessibleDescription(
+				'Unsaved changes will be lost'
+			);
+			await button.focus();
+			await expect(content.getByTestId('label-tooltip')).toBeVisible();
+		}
+	});
+
+	runInteractionTest({
+		title: 'label variant should open on hover',
+		path,
+		example: 'Interaction',
+		skip: { project: (project) => project.name.startsWith('mobile') },
+		async run({ content }) {
+			await content.getByTestId('label-button').hover();
+			await expect(content.getByTestId('label-tooltip')).toBeVisible();
 		}
 	});
 

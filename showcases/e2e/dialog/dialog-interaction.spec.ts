@@ -139,9 +139,19 @@ test.describe('DBDialog', () => {
 			// Click the native <button> (marked data-dialog-close-button), not
 			// the `[command="request-close"]` attribute, which in Angular/
 			// Stencil also matches the <db-button> host wrapper.
-			await scope
-				.locator('.db-dialog-header button[data-dialog-close-button]')
-				.click();
+			const closeButton = scope.locator(
+				'.db-dialog-header button[data-dialog-close-button]'
+			);
+			const tooltip = closeButton.locator('.db-tooltip');
+			await expect(tooltip).toHaveAttribute('id', /.+/v);
+			const tooltipId = (await tooltip.getAttribute('id'))!;
+			await expect(closeButton).toHaveAttribute(
+				'aria-labelledby',
+				tooltipId
+			);
+			await expect(closeButton).toHaveAccessibleName('Close');
+			await expect(closeButton).toHaveAccessibleDescription('');
+			await closeButton.click();
 
 			await expect(scope.getByTestId('events-close-readout')).toHaveText(
 				'close: 1'

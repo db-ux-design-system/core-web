@@ -104,7 +104,7 @@ const Actions1 = ({
 					setOpen(true);
 				}}>
 				Settings
-				<DBTooltip>Settings</DBTooltip>
+				<DBTooltip variant="label">Settings</DBTooltip>
 			</DBButton>
 		</DBControlPanelActions1>
 	);

@@ -65,7 +65,9 @@ export default function TableComplex() {
 										icon="arrows_vertical"
 										noText>
 										Sort button
-										<DBTooltip placement="top">
+										<DBTooltip
+											variant="label"
+											placement="top">
 											Sort button
 										</DBTooltip>
 									</DBButton>
@@ -132,7 +134,9 @@ export default function TableComplex() {
 									noText
 									icon="more_vertical">
 									More
-									<DBTooltip placement="left">More</DBTooltip>
+									<DBTooltip variant="label" placement="left">
+										More
+									</DBTooltip>
 								</DBButton>
 							</DBTableDataCell>
 						</DBTableRow>
@@ -176,7 +180,9 @@ export default function TableComplex() {
 									noText
 									icon="more_vertical">
 									More
-									<DBTooltip placement="left">More</DBTooltip>
+									<DBTooltip variant="label" placement="left">
+										More
+									</DBTooltip>
 								</DBButton>
 							</DBTableDataCell>
 						</DBTableRow>
@@ -218,7 +224,9 @@ export default function TableComplex() {
 									noText
 									icon="more_vertical">
 									More
-									<DBTooltip placement="left">More</DBTooltip>
+									<DBTooltip variant="label" placement="left">
+										More
+									</DBTooltip>
 								</DBButton>
 							</DBTableDataCell>
 						</DBTableRow>
@@ -265,7 +273,9 @@ export default function TableComplex() {
 										icon="arrows_vertical"
 										noText>
 										Sort button
-										<DBTooltip placement="top">
+										<DBTooltip
+											variant="label"
+											placement="top">
 											Sort button
 										</DBTooltip>
 									</DBButton>
@@ -332,7 +342,9 @@ export default function TableComplex() {
 									noText
 									icon="more_vertical">
 									More
-									<DBTooltip placement="left">More</DBTooltip>
+									<DBTooltip variant="label" placement="left">
+										More
+									</DBTooltip>
 								</DBButton>
 							</DBTableDataCell>
 						</DBTableRow>
@@ -376,7 +388,9 @@ export default function TableComplex() {
 									noText
 									icon="more_vertical">
 									More
-									<DBTooltip placement="left">More</DBTooltip>
+									<DBTooltip variant="label" placement="left">
+										More
+									</DBTooltip>
 								</DBButton>
 							</DBTableDataCell>
 						</DBTableRow>
@@ -418,7 +432,9 @@ export default function TableComplex() {
 									noText
 									icon="more_vertical">
 									More
-									<DBTooltip placement="left">More</DBTooltip>
+									<DBTooltip variant="label" placement="left">
+										More
+									</DBTooltip>
 								</DBButton>
 							</DBTableDataCell>
 						</DBTableRow>
@@ -465,7 +481,9 @@ export default function TableComplex() {
 										icon="arrows_vertical"
 										noText>
 										Sort button
-										<DBTooltip placement="top">
+										<DBTooltip
+											variant="label"
+											placement="top">
 											Sort button
 										</DBTooltip>
 									</DBButton>
@@ -532,7 +550,9 @@ export default function TableComplex() {
 									noText
 									icon="more_vertical">
 									More
-									<DBTooltip placement="left">More</DBTooltip>
+									<DBTooltip variant="label" placement="left">
+										More
+									</DBTooltip>
 								</DBButton>
 							</DBTableDataCell>
 						</DBTableRow>
@@ -576,7 +596,9 @@ export default function TableComplex() {
 									noText
 									icon="more_vertical">
 									More
-									<DBTooltip placement="left">More</DBTooltip>
+									<DBTooltip variant="label" placement="left">
+										More
+									</DBTooltip>
 								</DBButton>
 							</DBTableDataCell>
 						</DBTableRow>
@@ -618,7 +640,9 @@ export default function TableComplex() {
 									noText
 									icon="more_vertical">
 									More
-									<DBTooltip placement="left">More</DBTooltip>
+									<DBTooltip variant="label" placement="left">
+										More
+									</DBTooltip>
 								</DBButton>
 							</DBTableDataCell>
 						</DBTableRow>
@@ -661,7 +685,7 @@ export default function TableComplex() {
 									icon="arrows_vertical"
 									noText>
 									Sort button
-									<DBTooltip placement="top">
+									<DBTooltip variant="label" placement="top">
 										Sort button
 									</DBTooltip>
 								</DBButton>
@@ -727,7 +751,9 @@ export default function TableComplex() {
 									noText
 									icon="more_vertical">
 									More
-									<DBTooltip placement="left">More</DBTooltip>
+									<DBTooltip variant="label" placement="left">
+										More
+									</DBTooltip>
 								</DBButton>
 							</DBTableDataCell>
 						</DBTableRow>
@@ -771,7 +797,9 @@ export default function TableComplex() {
 									noText
 									icon="more_vertical">
 									More
-									<DBTooltip placement="left">More</DBTooltip>
+									<DBTooltip variant="label" placement="left">
+										More
+									</DBTooltip>
 								</DBButton>
 							</DBTableDataCell>
 						</DBTableRow>
@@ -813,7 +841,9 @@ export default function TableComplex() {
 									noText
 									icon="more_vertical">
 									More
-									<DBTooltip placement="left">More</DBTooltip>
+									<DBTooltip variant="label" placement="left">
+										More
+									</DBTooltip>
 								</DBButton>
 							</DBTableDataCell>
 						</DBTableRow>

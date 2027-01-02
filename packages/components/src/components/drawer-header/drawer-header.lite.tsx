@@ -96,7 +96,7 @@ export default function DBDrawerHeader(props: DBDrawerHeaderProps) {
 				type="button"
 				noText>
 				{props.closeButtonText}
-				<DBTooltip>{props.closeButtonText}</DBTooltip>
+				<DBTooltip variant="label">{props.closeButtonText}</DBTooltip>
 			</DBButton>
 		</header>
 	);

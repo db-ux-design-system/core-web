@@ -53,7 +53,7 @@ const updateMaxFilter = (value: string | number) => {
 				icon="funnel"
 			>
 				Filter
-				<DBTooltip placement="right">Filter</DBTooltip>
+				<DBTooltip variant="label" placement="right">Filter</DBTooltip>
 			</DBButton>
 		</template>
 		<DBStack v-if="typeof firstValue === 'number'">

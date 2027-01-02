@@ -62,7 +62,9 @@ export default function TableInteractiveRow() {
 									data-no-text="true"
 									data-icon="arrow_up_right">
 									Open Link
-									<DBTooltip>Open Link</DBTooltip>
+									<DBTooltip variant="label">
+										Open Link
+									</DBTooltip>
 								</a>
 							</DBTableDataCell>
 						</DBTableRow>
@@ -82,7 +84,9 @@ export default function TableInteractiveRow() {
 									data-no-text="true"
 									data-icon="arrow_up_right">
 									Open Link
-									<DBTooltip>Open Link</DBTooltip>
+									<DBTooltip variant="label">
+										Open Link
+									</DBTooltip>
 								</a>
 							</DBTableDataCell>
 						</DBTableRow>
@@ -102,7 +106,9 @@ export default function TableInteractiveRow() {
 									data-no-text="true"
 									data-icon="arrow_up_right">
 									Open Link
-									<DBTooltip>Open Link</DBTooltip>
+									<DBTooltip variant="label">
+										Open Link
+									</DBTooltip>
 								</a>
 							</DBTableDataCell>
 						</DBTableRow>
@@ -152,7 +158,9 @@ export default function TableInteractiveRow() {
 									data-no-text="true"
 									data-icon="arrow_up_right">
 									Open Link
-									<DBTooltip>Open Link</DBTooltip>
+									<DBTooltip variant="label">
+										Open Link
+									</DBTooltip>
 								</a>
 							</DBTableDataCell>
 						</DBTableRow>
@@ -172,7 +180,9 @@ export default function TableInteractiveRow() {
 									data-no-text="true"
 									data-icon="arrow_up_right">
 									Open Link
-									<DBTooltip>Open Link</DBTooltip>
+									<DBTooltip variant="label">
+										Open Link
+									</DBTooltip>
 								</a>
 							</DBTableDataCell>
 						</DBTableRow>
@@ -192,7 +202,9 @@ export default function TableInteractiveRow() {
 									data-no-text="true"
 									data-icon="arrow_up_right">
 									Open Link
-									<DBTooltip>Open Link</DBTooltip>
+									<DBTooltip variant="label">
+										Open Link
+									</DBTooltip>
 								</a>
 							</DBTableDataCell>
 						</DBTableRow>

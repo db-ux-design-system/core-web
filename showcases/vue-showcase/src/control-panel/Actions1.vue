@@ -83,7 +83,7 @@ const open = ref(false);
 			@click="() => (open = true)"
 		>
 			Settings
-			<DBTooltip>Settings</DBTooltip>
+			<DBTooltip variant="label">Settings</DBTooltip>
 		</DBButton>
 	</DBControlPanelActions1>
 </template>

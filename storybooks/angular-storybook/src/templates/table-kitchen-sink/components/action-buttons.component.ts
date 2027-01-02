@@ -17,7 +17,9 @@ import { DBButton, DBSelect, DBStack, DBTooltip } from '@components';
 				[icon]="'double_chevron_left'"
 				(click)="setPageIndex.emit(0)">
 				First Page
-				<db-tooltip [placement]="'top'">First Page</db-tooltip>
+				<db-tooltip variant="label" [placement]="'top'"
+					>First Page</db-tooltip
+				>
 			</db-button>
 			<db-button
 				[disabled]="!hasPreviousPage"
@@ -26,7 +28,9 @@ import { DBButton, DBSelect, DBStack, DBTooltip } from '@components';
 				[icon]="'chevron_left'"
 				(click)="previousPage.emit()">
 				Previous Page
-				<db-tooltip [placement]="'top'">Previous Page</db-tooltip>
+				<db-tooltip variant="label" [placement]="'top'"
+					>Previous Page</db-tooltip
+				>
 			</db-button>
 			<db-button
 				[disabled]="!hasNextPage"
@@ -35,7 +39,9 @@ import { DBButton, DBSelect, DBStack, DBTooltip } from '@components';
 				[icon]="'chevron_right'"
 				(click)="nextPage.emit()">
 				Next Page
-				<db-tooltip [placement]="'top'">Next Page</db-tooltip>
+				<db-tooltip variant="label" [placement]="'top'"
+					>Next Page</db-tooltip
+				>
 			</db-button>
 			<db-button
 				[disabled]="!hasNextPage"
@@ -44,7 +50,9 @@ import { DBButton, DBSelect, DBStack, DBTooltip } from '@components';
 				[icon]="'double_chevron_right'"
 				(click)="setPageIndex.emit(pageCount - 1)">
 				Last Page
-				<db-tooltip [placement]="'top'">Last Page</db-tooltip>
+				<db-tooltip variant="label" [placement]="'top'"
+					>Last Page</db-tooltip
+				>
 			</db-button>
 			<db-stack style="width: fit-content" [gap]="'3x-small'">
 				<div>Page</div>

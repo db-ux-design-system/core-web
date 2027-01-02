@@ -407,7 +407,11 @@ test.describe('DBCustomSelect', () => {
 			// Clearing the whole selection empties the tag list in one go.
 			// Same scoped-slot relocation crash as single tag removal in the
 			// Web Component output before the fix (#8466).
-			await select.locator('.db-custom-select-clear').click();
+			const clear = select.locator('.db-custom-select-clear');
+			await expect(clear).toHaveAttribute('aria-labelledby', /.+/v);
+			await expect(clear).toHaveAccessibleName('Clear selection');
+			await expect(clear).toHaveAccessibleDescription('');
+			await clear.click();
 
 			await expect(tags).toHaveCount(0);
 		}

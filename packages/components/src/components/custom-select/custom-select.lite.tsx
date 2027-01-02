@@ -1292,7 +1292,7 @@ export default function DBCustomSelect(props: DBCustomSelectProps) {
 							disabled={getBoolean(props.disabled, 'disabled')}
 							onClick={(event) => state.handleClearAll(event)}>
 							{props.clearSelectionText}
-							<DBTooltip placement="top">
+							<DBTooltip variant="label" placement="top">
 								{props.clearSelectionText}
 							</DBTooltip>
 						</button>

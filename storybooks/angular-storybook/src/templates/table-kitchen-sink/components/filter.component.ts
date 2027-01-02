@@ -21,7 +21,9 @@ import { DebouncedInputComponent } from './debounced-input.component';
 				[noText]="true"
 				[icon]="'funnel'">
 				Filter
-				<db-tooltip [placement]="'right'">Filter</db-tooltip>
+				<db-tooltip variant="label" [placement]="'right'"
+					>Filter</db-tooltip
+				>
 			</db-button>
 			@if (isNumber) {
 				<db-stack>

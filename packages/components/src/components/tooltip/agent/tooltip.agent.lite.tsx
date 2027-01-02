@@ -19,9 +19,9 @@ export default function Tooltip() {
 					Description Tooltip Content
 				</DBTooltip>
 			</DBButton>
-			<DBButton>
-				Label Tooltip
-				<DBTooltip variant="label">Label Tooltip Content</DBTooltip>
+			<DBButton noText icon="cross">
+				Close
+				<DBTooltip variant="label">Close</DBTooltip>
 			</DBButton>
 
 			<h2>3. Tooltip with Arrow</h2>

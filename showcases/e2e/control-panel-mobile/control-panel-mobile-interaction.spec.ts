@@ -70,6 +70,13 @@ test.describe('DBControlPanelMobile', () => {
 			);
 			await expandButton.click();
 
+			const backButton = dialog.locator(
+				'.db-control-panel-navigation-item-group-back-button button'
+			);
+			await expect(backButton).toHaveAttribute('aria-labelledby', /.+/v);
+			await expect(backButton).toHaveAccessibleName('Back');
+			await expect(backButton).toHaveAccessibleDescription('');
+
 			await dialog.getByTestId('drilldown-sub1').locator('a').click();
 			// The drawer closes on navigation-item click. The sub-item link
 			// points at `#`, which can re-render the example container, so the

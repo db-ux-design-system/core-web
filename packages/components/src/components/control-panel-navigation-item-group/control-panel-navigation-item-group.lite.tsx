@@ -505,7 +505,10 @@ export default function DBControlPanelNavigationItemGroup(
 							state.handleBackClick(event)
 						}>
 						{props.backButtonText ?? DEFAULT_BACK}
-						<DBTooltip forceAbsolute placement="bottom-start">
+						<DBTooltip
+							variant="label"
+							forceAbsolute
+							placement="bottom-start">
 							{props.backButtonText ?? DEFAULT_BACK}
 						</DBTooltip>
 					</DBButton>
